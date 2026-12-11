@@ -1,0 +1,88 @@
+module
+
+public import JainFirst.Unconditional.ContinuationJets.Displacement
+
+/-!
+# One physical displacement modulus for all continuation data
+
+The compact feature set, physical readout, original positive weight and
+Sobolev value bound fix the modulus before the continuation datum. The datum,
+boundary trace planes, centre and completed tube may therefore vary together.
+This is the original displacement proof with those unused indices quantified
+after the modulus; no new value estimate or source norm is introduced.
+-/
+
+@[expose] public noncomputable section
+
+open Filter Function Manifold MeasureTheory Metric Set TauCeti Topology
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
+
+namespace JainFirst.Unconditional.ContinuationJets
+
+open JainFirst.Floer JainFirst.NativeInterface.V2 JainFirst.Analysis
+  JainFirst.Unconditional.ContinuationBreakingFrames
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1600000
+
+local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+local notation "Point" => ℝ × ℝ
+local notation "Square" => ChordInterval × ChordInterval
+
+variable {X H M Amb F : Type}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [ProperSpace X]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ X H}
+  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [NormedAddCommGroup Amb] [NormedSpace ℝ Amb]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [ProperSpace (F × (Point →L[ℝ] F))]
+  {incl : SmoothEmbedding I 𝓘(ℝ, Amb) ∞ M Amb}
+  {form : SmoothTwoForm I M} {δ : ℝ}
+
+/-- The original physical displacement bound is uniform before choosing the
+continuation member or any of its boundary and centre indices. -/
+theorem exists_uniform_physical_displacement_all_data
+    (A : FixedCoefficients incl F) (hδ : 0 ≤ δ) (hi : Isometry incl)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ η > (0 : ℝ), ∀ {K : ContinuationData form}
+      {lower upper : ChordInterval → Set M}
+      {lowerBrane upperBrane : ChordInterval → BraneData I M}
+      {input output : C(ChordInterval, M)} {centre : C(Square, M)}
+      (S : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
+      (b : StripW1p δ S.planes 4), b ∈ S.tube.region → ‖b‖ < η →
+      ∀ z ∈ Floer.closedStrip,
+        dist (stripMap (S.tube.map b) z) (stripMap centre z) < ε := by
+  obtain ⟨η, hη, hRead⟩ := exists_readout_displacement A hε
+  obtain ⟨c, hc, hValue⟩ := SpatialStripTube.exists_uniform_spatialStripTube_value_norm
+    (I := I) (M := M) δ hδ
+  refine ⟨η / c, div_pos hη hc, ?_⟩
+  intro K lower upper lowerBrane upperBrane input output centre S b hb hSmall z hz
+  have hv : ‖S.tube.value b ⟨z, hz⟩‖ < η := by
+    have hFull : S.tube.fullBoundedValue b z = S.tube.value b ⟨z, hz⟩ := by
+      rw [S.tube.fullBoundedValue_apply]
+      congr 1
+      exact Subtype.ext (closedStripValuePoint_coe hz)
+    rw [← hFull]
+    calc
+      ‖S.tube.fullBoundedValue b z‖ ≤ ‖S.tube.fullBoundedValue b‖ :=
+        BoundedContinuousFunction.norm_coe_le_norm _ _
+      _ ≤ ‖S.tube.fullBoundedValue‖ * ‖b‖ := S.tube.fullBoundedValue.le_opNorm _
+      _ ≤ c * ‖b‖ := mul_le_mul_of_nonneg_right (hValue _ S.tube) (norm_nonneg _)
+      _ < η := (lt_div_iff₀' hc).1 hSmall
+  have hvBall : S.tube.value b ⟨z, hz⟩ ∈ ball (0 : X) A.radius := by
+    rw [← S.tube_radius]
+    exact S.tube.value_ball hb ⟨z, hz⟩
+  have hZeroBall : (0 : X) ∈ ball (0 : X) A.radius := mem_ball_self A.radius_pos
+  have hD : dist (stripMap (S.tube.map b) z) (stripMap (S.tube.map 0) z) < ε := by
+    rw [← hi.dist_eq, S.tube.stripMap_eq_tube hb hz,
+      S.tube.stripMap_eq_tube S.tube.zero_mem_region hz, map_zero]
+    change dist (incl (S.tube.tube (z, S.tube.value b ⟨z, hz⟩)))
+      (incl (S.tube.tube (z, 0))) < ε
+    rw [← S.readout_tube z hz _ hvBall, ← S.readout_tube z hz 0 hZeroBall]
+    exact hRead _ (S.features_mem _) _ hv
+  have hCentre : stripMap (S.tube.map 0) z = stripMap centre z :=
+    congrArg (fun m : C(Square, M) ↦ stripMap m z) S.centre_map
+  exact hCentre ▸ hD
+
+end JainFirst.Unconditional.ContinuationJets

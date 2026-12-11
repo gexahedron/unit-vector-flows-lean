@@ -1,0 +1,207 @@
+module
+
+public import JainFirst.Unconditional.ContinuationJets.ParameterFamily
+public import JainFirst.Unconditional.ContinuationHomotopySmallEnergy.RawGraph
+public import JainFirst.Pairwise.NativeRelativeContinuationCompact
+
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff
+
+/-!
+# Original physical jets in the native parameter family
+
+The original raw physical maps satisfy the retained member of the smooth
+continuation family and its actual moving-boundary clock. These equations and
+labels need hold only eventually on each compact window. The inverse clock
+straightens the lower label, the real parameter is frozen in a second plane,
+and the same clock is read back exactly after the existing C0-to-jets theorem.
+
+No native membership in a globally different continuation problem is assumed.
+In particular this wrapper accepts the original translated homotopy maps in
+the composition windows, as well as the untranslated end-breaking maps at
+their actual corrected parameters.
+-/
+
+@[expose] public noncomputable section
+
+open Filter Function Manifold Metric Set TauCeti Topology
+open scoped ContDiff Manifold Topology
+
+namespace JainFirst.Unconditional.ContinuationJets
+
+open Floer ContinuationCentralSmallEnergy ContinuationCentralEquationPassage
+  ContinuationHomotopySmallEnergy JainFirst.Pairwise
+  JainFirst.Pairwise.NativeCylindricalSelectedComparison JainFirst.Pairwise.GraphTrace
+  JainFirst.Pairwise.NativeRelativeContinuation
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+
+local notation "R2" => (ℝ × ℝ)
+local notation "IR" => 𝓘(ℝ, R2)
+
+variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
+  {F : Type} [Fintype F]
+  {E₀ H₀ N₀ E₁ H₁ N₁ : Type}
+  [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless]
+  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
+  [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
+
+local notation "M" => CobordismFixedBoundaryAmbient (F → UnitSphere)
+local notation "I" => (ModelWithCorners.prod
+  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel F))
+local notation "IG" => ModelWithCorners.prod IR I
+local notation "IA" => ModelWithCorners.prod IR IG
+local notation "form" => (nativeLiftedCollarForm.prod (sphereProductForm F))
+local notation "Y" => ((ℂ × (Vec3 × Vec3)) × (F → Vec3))
+
+/-- Every original physical chart jet converges for a varying member of the
+retained family. The original boundary clock, smooth maps, local equations,
+and full sequence are retained exactly. -/
+theorem native_parameter_family_jets_of_locallyUniformly
+    (κ : ℝ × R2 → ℝ) (hκ : ContDiff ℝ ∞ κ)
+    (hf : SmoothTwoForm.IsNondegenerate form) (D : SmoothFamily form)
+    {j₀ : N₀ → M} {j₁ : N₁ → M}
+    (hj₀ : hf.IsLagrangianEmbedding I₀ j₀) (hj₁ : hf.IsLagrangianEmbedding I₁ j₁)
+    (hc₀ : IsClosed (range j₀)) (hc₁ : IsClosed (range j₁))
+    {a : ℕ → ℝ} {a₀ : ℝ} (ha : Tendsto a atTop (𝓝 a₀))
+    {u : ℕ → R2 → M} {v : R2 → M}
+    (hu : ∀ n, ContMDiffOn IR I ∞ (u n) Floer.closedStrip)
+    (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn u v atTop Floer.closedStrip)
+    (hLocalEquation : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
+      (∀ z ∈ openStrip ∩ A, ContinuationEquationAt (D.data (a n)) (u n) z) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 0 →
+        u n z ∈ planarGaugeMotion W (κ (a n, z)) '' range j₀) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 1 →
+        κ (a n, z) = 0 ∧ u n z ∈ range j₁)) :
+    ∀ p (A : Set R2), IsCompact A →
+      A ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
+      TendstoUniformlyOn
+        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ u n) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) Floer.closedStrip) atTop A := by
+  let w (n : ℕ) := parameterStraightenedGraph W κ hκ (a n) (u n)
+  let wLim := parameterStraightenedGraph W κ hκ a₀ v
+  let J := gaugedGraphFamily W κ hκ hf D
+  let P : R2 × (R2 × M) → M :=
+    fun p ↦ planarGaugeMotion W (κ (p.2.1.1, p.1)) p.2.2
+  have hP : ContMDiff IA I ∞ P :=
+    (parameterFibreMap_smooth W κ hκ).comp
+      (((contDiff_fst.contMDiff.comp contMDiff_fst).comp contMDiff_snd).prodMk
+        (contMDiff_fst.prodMk (contMDiff_snd.comp contMDiff_snd)))
+  have hw (n : ℕ) : ContMDiffOn IR IG ∞ (w n) Floer.closedStrip :=
+    (parameterGauge W κ hκ (a n)).symm.contMDiff.comp_contMDiffOn
+      (contMDiffOn_id.prodMk (hu n))
+  have hvG : ContinuousOn wLim Floer.closedStrip :=
+    (parameterGauge W κ hκ a₀).symm.contMDiff.continuous.comp_continuousOn
+      (continuous_id.continuousOn.prodMk hv)
+  have haVal : TendstoLocallyUniformlyOn (fun n (_ : R2) ↦ a n)
+      (fun _ ↦ a₀) atTop Floer.closedStrip :=
+    (ha.tendstoUniformlyOn_const Floer.closedStrip).tendstoLocallyUniformlyOn
+  have hPair : TendstoLocallyUniformlyOn (fun n z ↦ (a n, u n z))
+      (fun z ↦ (a₀, v z)) atTop Floer.closedStrip :=
+    haVal.prodMk hval
+  have hGraph : TendstoLocallyUniformlyOn w wLim atTop Floer.closedStrip := by
+    let T : R2 × (ℝ × M) → R2 × M :=
+      fun q ↦ (parameterGauge W κ hκ q.2.1).symm (q.1, q.2.2)
+    have hT : Continuous T :=
+      (parameterGauge_inverse_jointSmooth W κ hκ).continuous.comp
+        ((continuous_fst.comp continuous_snd).prodMk
+          (continuous_fst.prodMk (continuous_snd.comp continuous_snd)))
+    exact continuous_graph_transform_locallyUniformly hT
+      (fun n ↦ continuousOn_const.prodMk (hu n).continuousOn)
+      (continuousOn_const.prodMk hv) hPair
+  have hH : ∀ p (b : TangentSpace IG p.2),
+      (J.tangentEndomorphism p b).1 = (-b.1.2, b.1.1) := by
+    intro p b
+    rw [gaugedGraphFamily_apply]
+    exact parameterGaugedStructure_horizontal W κ hκ hf D p.1.1 p.2 b
+  have hT : ∀ (p : R2 × (R2 × M)) (b : TangentSpace I p.2.2), b ≠ 0 →
+      0 < (form).eval₂ p.2.2 b (J.tangentEndomorphism p (0, b)).2 := by
+    intro p b hb
+    rw [gaugedGraphFamily_apply]
+    exact parameterGaugedStructure_vertical_tame W κ hκ hf D p.1.1 p.2 b hb
+  have hLocal : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
+      (∀ z ∈ openStrip ∩ A, mfderiv IR IG (w n) z (0, 1) =
+        J.tangentEndomorphism ((a n, 0), w n z) (mfderiv IR IG (w n) z (1, 0))) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 0 →
+        w n z ∈ {q : R2 | q.2 = 0} ×ˢ range j₀) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 1 →
+        w n z ∈ {q : R2 | q.2 = 1} ×ˢ range j₁) := by
+    intro A hA
+    filter_upwards [hLocalEquation A hA] with n hn
+    refine ⟨?_, ?_, ?_⟩
+    · intro z hz
+      have hd : MDifferentiableAt IR I (u n) z :=
+        (((hu n).mono (show openStrip ⊆ Floer.closedStrip from
+          fun _ hz ↦ Ioo_subset_Icc_self hz)).contMDiffAt
+          ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz.1)).mdifferentiableAt (by simp)
+      have he := parameterStraightenedGraph_equation W κ hκ hf D (a n) hd (hn.1 z hz)
+      rw [isComplexLinearMap_stdComplexLine_iff] at he
+      simp only [ContinuousLinearMap.coe_coe, stdComplexLineReal_eq, stdComplexLineImag_eq,
+        SmoothAlmostComplexStructure.almostComplexStructureAt_apply] at he
+      rw [gaugedGraphFamily_apply]
+      exact he
+    · intro z hz h0
+      exact parameterStraightenedGraph_lower W κ hκ (a n) (u n) h0 (hn.2.1 z hz h0)
+    · intro z hz h1
+      have hb := hn.2.2 z hz h1
+      exact parameterStraightenedGraph_upper W κ hκ (a n) (u n) h1 hb.1 hb.2
+  have h := parameter_family_readout_jets_of_locallyUniformly hf J hH hT
+    hj₀ hj₁ hc₀ hc₁
+    (CrossBlock.Confined.cobordismFixedBoundary_fullAmbientInclusion_isometry F)
+    (cobordismFixedBoundary_fullAmbientInclusion F).isImmersion
+    hP ha hw hvG hGraph hLocal
+  have hRead (b : ℝ) (f : R2 → M) :
+      P ∘ parameterGraphLift b (parameterStraightenedGraph W κ hκ b f) = f := by
+    funext z
+    change planarGaugeMotion W (κ (b, z))
+      (planarGaugeMotion W (-κ (b, z)) (f z)) = f z
+    rw [planarGaugeMotion_add, add_neg_cancel, planarGaugeMotion_zero]
+  have hW (n : ℕ) : P ∘ parameterGraphLift (a n) (w n) = u n := hRead _ _
+  have hWL : P ∘ parameterGraphLift a₀ wLim = v := hRead _ _
+  simpa only [← Function.comp_assoc, hW, hWL] using h
+
+/-- The same theorem accepts an original autonomous-end window from its
+eventually exact local equation. It requires no global native strip for the
+autonomous datum and introduces no translation or choice of representative. -/
+theorem native_local_fixed_equation_jets_of_locallyUniformly
+    (hf : SmoothTwoForm.IsNondegenerate form) (D : ContinuationData form)
+    {j₀ : N₀ → M} {j₁ : N₁ → M}
+    (hj₀ : hf.IsLagrangianEmbedding I₀ j₀) (hj₁ : hf.IsLagrangianEmbedding I₁ j₁)
+    (hc₀ : IsClosed (range j₀)) (hc₁ : IsClosed (range j₁))
+    {u : ℕ → R2 → M} {v : R2 → M}
+    (hu : ∀ n, ContMDiffOn IR I ∞ (u n) Floer.closedStrip)
+    (hv : ContinuousOn v Floer.closedStrip)
+    (hval : TendstoLocallyUniformlyOn u v atTop Floer.closedStrip)
+    (hLocalEquation : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
+      (∀ z ∈ openStrip ∩ A, ContinuationEquationAt D (u n) z) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 0 → u n z ∈ range j₀) ∧
+      (∀ z ∈ Floer.closedStrip ∩ A, z.2 = 1 → u n z ∈ range j₁)) :
+    ∀ p (A : Set R2), IsCompact A →
+      A ⊆ Floer.closedStrip ∩ v ⁻¹' (extChartAt I p).source → ∀ k,
+      TendstoUniformlyOn
+        (fun n ↦ iteratedFDerivWithin ℝ k (extChartAt I p ∘ u n) Floer.closedStrip)
+        (iteratedFDerivWithin ℝ k (extChartAt I p ∘ v) Floer.closedStrip) atTop A := by
+  have hdata : (SmoothFamily.constant D).data (0 : ℝ) = D :=
+    data_eq_of_agreesAt (SmoothFamily.constant_agrees D 0)
+  apply native_parameter_family_jets_of_locallyUniformly W (fun _ ↦ 0) contDiff_const
+    hf (SmoothFamily.constant D) hj₀ hj₁ hc₀ hc₁
+    (a := fun _ ↦ 0) (a₀ := 0) tendsto_const_nhds hu hv hval
+  intro A hA
+  filter_upwards [hLocalEquation A hA] with n hn
+  refine ⟨?_, ?_, ?_⟩
+  · intro z hz
+    rw [hdata]
+    exact hn.1 z hz
+  · intro z hz h0
+    exact ⟨u n z, hn.2.1 z hz h0, planarGaugeMotion_zero W _⟩
+  · intro z hz h1
+    exact ⟨rfl, hn.2.2 z hz h1⟩
+
+end JainFirst.Unconditional.ContinuationJets

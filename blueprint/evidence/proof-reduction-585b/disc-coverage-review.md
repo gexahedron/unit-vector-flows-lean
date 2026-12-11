@@ -70,7 +70,8 @@ The original state, preglue, tube and radius are not reselected.
 
 Put `a_m = Q_m.sourceEquiv.symm b_m`. Positivity of the retained weight
 and the accepted theorem
-`SpatialStripTube.mem_core_of_fullBoundedValue_contDiffOn` put `a_m`+in that same tube's smooth represented core. The original
+`SpatialStripTube.mem_core_of_fullBoundedValue_contDiffOn` put `a_m`
+in that same tube's smooth represented core. The original
 `core_eq` and `map_eq` identify this with the core and map of
 `Q_m.native.chart`.
 
@@ -113,7 +114,8 @@ norm(b_m) <= 2 * M * norm(Q_m.equation 0).
 
 For the original fixed finite node assignment the right side tends
 to zero, with the original factor
-`exp(delta * (abs(node) + 1/4)) * sqrt(epsilon_m)`. Thus `b_m`+eventually enters `C`'s original closed Newton ball. The uniqueness
+`exp(delta * (abs(node) + 1/4)) * sqrt(epsilon_m)`. Thus `b_m`
+eventually enters `C`'s original closed Newton ball. The uniqueness
 clause of that same correction family gives
 `b_m = C(face, epsilon_m)`. Taking the actual physical map and then
 the original unary quotient proves that the original sequence is
@@ -139,15 +141,26 @@ identity
 gamma '' (n, infinity) = raw '' (times(n), infinity).
 ```
 
-The raw physical scale is `epsilon0/(t+1)`. To reach the tail after
-any prescribed new ray parameter `n`, use the physical coverage
-just proved with bound `epsilon0/(times(n)+1)`. The resulting raw
-point belongs to that exact tail image, hence to the already chosen
-ray and collar. This proves every-tail coverage of the same chosen
-collar; it does not choose a different ray for each sequence.
+The raw physical scale is `epsilon0/(t+1)`. For any prescribed
+positive physical bound `eta` and any prescribed new ray tail,
+first choose an integer `n` past that tail and large enough that
+`r > n` implies `epsilon0/(theta(r)+1) < eta`. This is the exact
+`reader_tends_to_infinity` conclusion of the retained proper-ray
+contract. Use the physical coverage just proved with bound
+`min(eta, epsilon0/(times(n)+1))`. A normalized physical scale below
+this bound has old time `t = epsilon0/epsilon - 1 > times(n)`.
+The right-to-left inclusion in the strict-tail identity then puts
+its raw point in `gamma '' (n,infinity)`, so it is on the already
+chosen ray and collar at a parameter `r > n`.
 
-In the forward direction, `theta(t) >= t` implies the original
-physical scales tend to zero. The still-required physical jets,
+Both the normalized scale and the scale attached by this collar's
+chosen reader are below `eta`. This distinction matters: a raw curve
+can repeat points, so `c(t)=gamma(r)` does not imply `t=theta(r)`.
+The argument proves every-tail coverage of the same chosen collar;
+it does not choose a different ray for each sequence.
+
+In the forward direction, `reader_tends_to_infinity` implies the
+original physical scales tend to zero. The still-required physical jets,
 the separately retained full signed class input, and the accepted
 same-regional-zero raw-convergence theorem give FullConverges to
 the designated face. In the reverse direction, exact strict tails

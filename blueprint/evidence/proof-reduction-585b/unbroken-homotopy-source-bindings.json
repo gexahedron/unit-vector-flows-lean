@@ -1,0 +1,218 @@
+{
+  "schema": "proof-route-replacement/v1",
+  "baseline_commit": "94a881902930039e96e6d5ed204459e23ccf530f",
+  "review": "unbroken-homotopy-review.md",
+  "retire": [
+    "continuation-homotopies--parameter-unbroken-convergence"
+  ],
+  "old_records": {
+    "continuation-homotopies--parameter-unbroken-convergence": {
+      "status": "open",
+      "legacyId": "continuation-homotopies",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "§3.1",
+      "id": "continuation-homotopies--parameter-unbroken-convergence",
+      "title": "Converge unbroken homotopy limits in the parametric moduli",
+      "statement": "If the retained extraction subsequence has one central native level (τ∞,u), with τ∞ finite, and no bubbles or additional levels, then along that subsequence τ_k tends to τ∞ and the original unshifted maps u_k tend uniformly on the compactified square to u.",
+      "needs": [
+        "continuation-homotopies--parameter-ordered-levels",
+        "continuation-homotopies--parameter-level-chord-matching",
+        "continuation-maps--central-level-chord-ends",
+        "continuation-analysis--end-jets",
+        "continuation-analysis--parameter-sections"
+      ],
+      "files": [
+        "JainFirst/Floer/ContinuationCore.lean"
+      ],
+      "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The autonomous template is strip-compactness--index-one-sequential-compactness. Missing: uniform end decay along a convergent homotopy sequence.",
+      "assumptions": "Use the original family, complete endpoints and the canonical unshifted central level. The conclusion concerns the extracted subsequence, not an arbitrary sequence merely possessing that subsequential limit. Uniform control of its two tails must be derived from exact tail attachment, nondegenerate ends and the retained extraction; solution-dependent end-jet constants alone are insufficient."
+    }
+  },
+  "new_nodes": [],
+  "replacements": {
+    "continuation-homotopies--parameter-unbroken-convergence": [
+      "continuation-homotopies--parameter-ordered-levels",
+      "continuation-homotopies--parameter-level-chord-matching",
+      "continuation-maps--central-level-chord-ends",
+      "continuation-analysis--end-jets",
+      "continuation-analysis--parameter-sections",
+      "continuation-homotopies--parameter-bubble-extraction",
+      "cylindrical-test-curves--member-chords-finite"
+    ]
+  },
+  "direct_consumers": [
+    "continuation-homotopies--parameter-convergence-topology",
+    "continuation-homotopies--end-breaking-preglue-error"
+  ],
+  "consumer_ancestry_check": {
+    "continuation-homotopies--parameter-convergence-topology": {
+      "new_transitive_ancestors": [],
+      "all_original_direct_needs_retained": true,
+      "statement_and_assumptions_unchanged": true
+    },
+    "continuation-homotopies--end-breaking-preglue-error": {
+      "new_transitive_ancestors": [],
+      "all_original_direct_needs_retained": true,
+      "statement_and_assumptions_unchanged": true
+    }
+  },
+  "expected_count_delta": {
+    "open": -1,
+    "conditional": 0,
+    "proved": 0,
+    "total": -1
+  },
+  "source_bindings": [
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "declaration": "translatedData_exact_tails",
+      "line": 112,
+      "sha256": "4d5a1c0101b8fa5848c64ca3eb8174686c685a45600561273f96b72e18027f51",
+      "material_hypotheses_or_role": "For every T >= 0 and original relative c, exact autonomous tails on s <= -T or T+1 <= s; original equation retained on the middle."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingClock.lean",
+      "declaration": "clock_negative_tail",
+      "line": 87,
+      "sha256": "a11b887e34138f6cebb5990b54773cbe1f343b4d5adddb79d6bb3063bb757509",
+      "material_hypotheses_or_role": "Original round-trip clock is zero for T >= 0 and s <= -T."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingClock.lean",
+      "declaration": "clock_positive_tail",
+      "line": 93,
+      "sha256": "a11b887e34138f6cebb5990b54773cbe1f343b4d5adddb79d6bb3063bb757509",
+      "material_hypotheses_or_role": "Original round-trip clock is zero for T >= 0 and s >= T+1."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "declaration": "compactClock_stripParameter",
+      "line": 43,
+      "sha256": "77be5f90b5cfef990542add5043b7142ef7446819c181d56698d531f780b367c",
+      "material_hypotheses_or_role": "Original finite-source oriented clock; forward or prescribed reverse."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "declaration": "lowerTrack_chordStart",
+      "line": 212,
+      "sha256": "77be5f90b5cfef990542add5043b7142ef7446819c181d56698d531f780b367c",
+      "material_hypotheses_or_role": "Original lower track at negative compactified end is original starting brane."
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "declaration": "lowerTrack_chordFinish",
+      "line": 219,
+      "sha256": "77be5f90b5cfef990542add5043b7142ef7446819c181d56698d531f780b367c",
+      "material_hypotheses_or_role": "Original lower track at positive compactified end is same starting brane."
+    },
+    {
+      "path": "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+      "declaration": "LevelsExhaust",
+      "line": 92,
+      "sha256": "f4ad3b5dab96ae3a9abc6acff1b08a85ab1da37177cf79799e44453b9cbdaf58",
+      "material_hypotheses_or_role": "Template contract: all sufficiently remote radius-two windows eventually have mass below each positive tolerance. No total long-neck energy conclusion."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Generic.lean",
+      "declaration": "tendsto_zero_of_escaping_subsequence",
+      "line": 32,
+      "sha256": "8f20bd0c8fd83e5864bcc9aa389d670f04e92924f29bd2740b532bfc2d257f94",
+      "material_hypotheses_or_role": "Pure finite-centre reindexing lemma; preserves a given strict selected subsequence."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Generic.lean",
+      "declaration": "eq_of_continuous_path_near",
+      "line": 72,
+      "sha256": "8f20bd0c8fd83e5864bcc9aa389d670f04e92924f29bd2740b532bfc2d257f94",
+      "material_hypotheses_or_role": "Continuous interval path near one separated set; endpoint nearby members are identical."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Generic.lean",
+      "declaration": "exists_pos_separation_of_finite",
+      "line": 115,
+      "sha256": "8f20bd0c8fd83e5864bcc9aa389d670f04e92924f29bd2740b532bfc2d257f94",
+      "material_hypotheses_or_role": "Any finite subset of a metric space has positive uniform separation for distinct members."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+      "declaration": "continuous_slice",
+      "line": 82,
+      "sha256": "146ea8e46ea5a49e9d5bf3f52b632ed26134b993148cc8d45af57640b8e348ce",
+      "material_hypotheses_or_role": "Any native ContinuationStrip individually; datum may vary between applications."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+      "declaration": "tendsto_slice_atBot",
+      "line": 86,
+      "sha256": "146ea8e46ea5a49e9d5bf3f52b632ed26134b993148cc8d45af57640b8e348ce",
+      "material_hypotheses_or_role": "Individual native compactified map has output full-chord limit; no uniform rate."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+      "declaration": "tendsto_slice_atTop",
+      "line": 96,
+      "sha256": "146ea8e46ea5a49e9d5bf3f52b632ed26134b993148cc8d45af57640b8e348ce",
+      "material_hypotheses_or_role": "Individual native compactified map has input full-chord limit; no uniform rate."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+      "declaration": "tendsto_of_tendstoUniformlyOn_segment",
+      "line": 106,
+      "sha256": "146ea8e46ea5a49e9d5bf3f52b632ed26134b993148cc8d45af57640b8e348ce",
+      "material_hypotheses_or_role": "Raw-map uniform segment convergence with exact full path readbacks; no fixed datum assumption."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Neck.lean",
+      "declaration": "eventually_slice_near_chord",
+      "line": 162,
+      "sha256": "146ea8e46ea5a49e9d5bf3f52b632ed26134b993148cc8d45af57640b8e348ce",
+      "material_hypotheses_or_role": "PROOF TEMPLATE ONLY: one fixed D. H proof instead obtains these same compactness ingredients from original H equation passage and unit-window exhaustion; never instantiate D separately for every n."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordEnds/Families.lean",
+      "declaration": "exists_continuationStrip_of_autonomous",
+      "line": 133,
+      "sha256": "447a7cdcd2e5d240281b02779811fb37090ba7a2295e52cd98a090ac8ab5ec07",
+      "material_hypotheses_or_role": "Same autonomous datum/branes, endpoint regime, smooth actual limit, equation/tracks, compact closure and integrable density. Completes that same map."
+    },
+    {
+      "path": "JainFirst/Floer/ContinuationZeroEnergy.lean",
+      "declaration": "ContinuationStrip.map_eq_output_of_energy_eq_zero",
+      "line": 98,
+      "sha256": "22e9d4e36f29ee8797e74b3be1727cc25de3796ef0dde0e931121c057fa18701",
+      "material_hypotheses_or_role": "Any native continuation strip with zero actual geometric energy equals its output full chord everywhere. No index assumption."
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalAlignedMembers/Chords.lean",
+      "declaration": "retainedData_outgoing_chords_finite",
+      "line": 63,
+      "sha256": "865b2adb01ffceb96511bf5ad50329fe2a66a5b778e5728637bbe936e018aa99",
+      "material_hypotheses_or_role": "Original retainedData at every stage; same original outgoing labels, selected height and parameters."
+    },
+    {
+      "path": "JainFirst/Unconditional/CylindricalAlignedMembers/Chords.lean",
+      "declaration": "retainedData_incoming_chords_finite",
+      "line": 72,
+      "sha256": "865b2adb01ffceb96511bf5ad50329fe2a66a5b778e5728637bbe936e018aa99",
+      "material_hypotheses_or_role": "Original retainedData at proper stages edge notin s; same incoming labels, height and parameters."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/NeckCloseness.lean",
+      "declaration": "eventual_neck_closeness_of_signed_chord_readings",
+      "line": 33,
+      "sha256": "5728fced16a3545cd032cac5d1496f90ca70b9a12e546be3f75d2086a264e689",
+      "material_hypotheses_or_role": "Datum-free pseudometric theorem. At N=0 sole centre zero: continuous slices, separated chord sets, remote near-chord reading, central convergence and individual native endpoints imply uniform entire-tail closeness to original full chords."
+    }
+  ],
+  "preservation": [
+    "same original H_tau,c* family, compact window, parameter subsequence and unshifted maps",
+    "same complete full endpoint chords and original starting-brane orientation",
+    "same central map at centre zero, no new translation or source phase",
+    "same retained extraction; contradiction subsubsequences do not replace the asserted convergent subsequence",
+    "no uniform exponential end-jet assumption, no total neck-energy premise",
+    "parameter-bubble-extraction stays Open and supplies no-bubble implies no concentration",
+    "same actual metrizable topology stays Open; no topology producer is enlarged"
+  ],
+  "validation_boundary": "Exact sources read. No Lean compilation claimed. Fixed-D near-chord theorem is proof template only; the original H equation-passage statement supplies needed varying-data convergence without stronger hypotheses."
+}

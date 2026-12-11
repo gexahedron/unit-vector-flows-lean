@@ -1,0 +1,293 @@
+module
+
+public import JainFirst.Unconditional.ContinuationJets.CentralMoving
+public import JainFirst.Unconditional.ContinuationHomotopySmallEnergy.CompactFamilyStructure
+public import JainFirst.Unconditional.ContinuationCentralEquationPassage.GraphEmbedding
+public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import all TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
+
+/-!
+# Physical jets for a varying member of a smooth family
+
+The real family parameter is a constant auxiliary holomorphic coordinate.
+Exchanging the auxiliary and source planes puts the frozen structure in the
+exact horizontal form required by the existing closed-strip C0-to-jets theorem.
+Both auxiliary boundary labels are the real axis. The equations need hold only
+eventually on each compact window, so translated homotopy maps are allowed.
+
+This module changes no source map, phase, weight or limiting subsequence. Its
+readout may depend smoothly on the parameter and recovers the original moving
+gauge in the native application.
+-/
+
+@[expose] public noncomputable section
+
+open Bundle Filter Function Manifold Metric Set TauCeti Topology
+open scoped ContDiff Manifold Topology
+
+namespace JainFirst.Unconditional.ContinuationJets
+
+open Floer ContinuationCentralSmallEnergy ContinuationCentralEquationPassage
+  ContinuationHomotopySmallEnergy
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+
+local notation "R2" => (ℝ × ℝ)
+local notation "IR" => 𝓘(ℝ, R2)
+
+section Structure
+
+variable {E H M : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+local notation "IG" => ModelWithCorners.prod IR I
+local notation "IA" => ModelWithCorners.prod IR IG
+
+/-- Exchange the two literal complex planes; the physical point is unchanged. -/
+def familyPlaneSwap : (R2 × (R2 × M)) ≃ₘ^∞⟮IA, IA⟯ (R2 × (R2 × M)) where
+  toFun p := (p.2.1, (p.1, p.2.2))
+  invFun p := (p.2.1, (p.1, p.2.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+  contMDiff_toFun := (contMDiff_fst.comp contMDiff_snd).prodMk
+    (contMDiff_fst.prodMk (contMDiff_snd.comp contMDiff_snd))
+  contMDiff_invFun := (contMDiff_fst.comp contMDiff_snd).prodMk
+    (contMDiff_fst.prodMk (contMDiff_snd.comp contMDiff_snd))
+
+theorem familyPlaneSwap_mfderiv (p : R2 × (R2 × M)) (v : TangentSpace IA p) :
+    mfderiv IA IA (familyPlaneSwap (I := I)) p v = (v.2.1, (v.1, v.2.2)) := by
+  have h₁ : MDifferentiableAt IA IR (fun q : R2 × (R2 × M) ↦ q.2.1) p :=
+    mdifferentiableAt_fst.comp p mdifferentiableAt_snd
+  have h₂ : MDifferentiableAt IA I (fun q : R2 × (R2 × M) ↦ q.2.2) p :=
+    mdifferentiableAt_snd.comp p mdifferentiableAt_snd
+  have h₁' : mfderiv IA IR (fun q : R2 × (R2 × M) ↦ q.2.1) p v = v.2.1 := by
+    change mfderiv IA IR (Prod.fst ∘ Prod.snd) p v = _
+    rw [mfderiv_comp p mdifferentiableAt_fst mdifferentiableAt_snd,
+      mfderiv_fst, mfderiv_snd]
+    rfl
+  have h₂' : mfderiv IA I (fun q : R2 × (R2 × M) ↦ q.2.2) p v = v.2.2 := by
+    change mfderiv IA I (Prod.snd ∘ Prod.snd) p v = _
+    rw [mfderiv_comp p mdifferentiableAt_snd mdifferentiableAt_snd,
+      mfderiv_snd, mfderiv_snd]
+    rfl
+  change mfderiv IA IA (fun q : R2 × (R2 × M) ↦ (q.2.1, (q.1, q.2.2))) p v = _
+  rw [mfderiv_prodMk h₁ (mdifferentiableAt_fst.prodMk h₂),
+    mfderiv_prodMk mdifferentiableAt_fst h₂]
+  change (mfderiv IA IR (fun q : R2 × (R2 × M) ↦ q.2.1) p v,
+    (mfderiv IA IR Prod.fst p v,
+      mfderiv IA I (fun q : R2 × (R2 × M) ↦ q.2.2) p v)) = _
+  rw [h₁', h₂', mfderiv_fst]
+  rfl
+
+/-- A fixed graph structure encoding every original family member. -/
+def frozenGraphStructure
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤) :
+    SmoothAlmostComplexStructure IA (R2 × (R2 × M)) :=
+  SmoothAlmostComplexStructure.pullback (familyPlaneSwap (I := I))
+    (frozenFamilyStructure J)
+
+theorem frozenGraphStructure_apply
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤)
+    (p : R2 × (R2 × M)) (v : TangentSpace IA p) :
+    frozenGraphStructure J p v =
+      ((J.tangentEndomorphism (p.2.1, (p.1, p.2.2)) (v.1, v.2.2)).1,
+        ((-v.2.1.2, v.2.1.1),
+          (J.tangentEndomorphism (p.2.1, (p.1, p.2.2)) (v.1, v.2.2)).2)) := by
+  have h := SmoothAlmostComplexStructure.mfderiv_pullback_apply
+    (familyPlaneSwap (I := I)) (frozenFamilyStructure J) p v
+  rw [familyPlaneSwap_mfderiv, familyPlaneSwap_mfderiv, frozenFamilyStructure_apply] at h
+  exact Prod.ext (congrArg (Prod.fst ∘ Prod.snd) h)
+    (Prod.ext (congrArg Prod.fst h) (congrArg (Prod.snd ∘ Prod.snd) h))
+
+theorem frozenGraphStructure_horizontal
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤)
+    (hH : ∀ p (v : TangentSpace IG p.2),
+      (J.tangentEndomorphism p v).1 = (-v.1.2, v.1.1))
+    (p : R2 × (R2 × M)) (v : TangentSpace IA p) :
+    (frozenGraphStructure J p v).1 = (-v.1.2, v.1.1) := by
+  rw [frozenGraphStructure_apply]
+  exact hH _ _
+
+/-- Auxiliary-plane positivity plus the original vertical positivity. -/
+theorem frozenGraphStructure_vertical_tame
+    (form : SmoothTwoForm I M)
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤)
+    (hT : ∀ (p : R2 × (R2 × M)) (v : TangentSpace I p.2.2), v ≠ 0 →
+      0 < form.eval₂ p.2.2 v (J.tangentEndomorphism p (0, v)).2)
+    (p : R2 × (R2 × M)) (v : TangentSpace IG p.2) (hv : v ≠ 0) :
+    0 < ((graphPlaneForm 1 one_ne_zero).prod form).eval₂ p.2 v
+      (frozenGraphStructure J p (0, v)).2 := by
+  rw [frozenGraphStructure_apply, graphProductForm_eval]
+  have hp : 0 ≤ v.1.1 * v.1.1 - v.1.2 * -v.1.2 := by
+    nlinarith [sq_nonneg v.1.1, sq_nonneg v.1.2]
+  by_cases h : v.2 = 0
+  · have hn : v.1 ≠ 0 := fun hz ↦ hv (Prod.ext hz h)
+    have hpp : 0 < v.1.1 * v.1.1 - v.1.2 * -v.1.2 := by
+      by_cases h1 : v.1.1 = 0
+      · have h2 : v.1.2 ≠ 0 := fun h2 ↦ hn (Prod.ext h1 h2)
+        nlinarith [sq_pos_of_ne_zero h2]
+      · nlinarith [sq_pos_of_ne_zero h1, sq_nonneg v.1.2]
+    simp only [h, SmoothBundleForm.eval₂_zero_left, add_zero, one_mul]
+    exact hpp
+  · have ht := hT (p.2.1, (p.1, p.2.2)) v.2 h
+    simpa only [one_mul] using add_pos_of_nonneg_of_pos hp ht
+
+/-- The same map with its frozen parameter inserted after the source plane. -/
+def parameterGraphLift (a : ℝ) (w : R2 → R2 × M) : R2 → R2 × (R2 × M) :=
+  fun z ↦ ((w z).1, ((a, 0), (w z).2))
+
+theorem parameterGraphLift_smooth_on {w : R2 → R2 × M} {S : Set R2}
+    (a : ℝ) (hw : ContMDiffOn IR IG ∞ w S) :
+    ContMDiffOn IR IA ∞ (parameterGraphLift a w) S :=
+  ((familyPlaneSwap (I := I)).contMDiff.comp_contMDiffOn
+    (frozenFamilyLift_smooth_on hw a))
+
+theorem parameterGraphLift_mfderiv {w : R2 → R2 × M} {z : R2}
+    (hw : MDifferentiableAt IR IG w z) (a : ℝ) (v : R2) :
+    mfderiv IR IA (parameterGraphLift a w) z v =
+      ((mfderiv IR IG w z v).1, (0, (mfderiv IR IG w z v).2)) := by
+  change mfderiv IR IA ((familyPlaneSwap (I := I)) ∘ frozenFamilyLift a w) z v = _
+  rw [mfderiv_comp z ((familyPlaneSwap (I := I)).contMDiff.mdifferentiableAt (by simp))
+    (mdifferentiableAt_const.prodMk hw)]
+  change mfderiv IA IA (familyPlaneSwap (I := I)) _
+    (mfderiv IR IA (frozenFamilyLift a w) z v) = _
+  rw [familyPlaneSwap_mfderiv, frozenFamilyLift_mfderiv hw]
+
+/-- The original member equation is read literally in the fixed structure. -/
+theorem parameterGraphLift_holomorphic
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤)
+    {w : R2 → R2 × M} {z : R2} (hw : MDifferentiableAt IR IG w z) (a : ℝ)
+    (he : mfderiv IR IG w z (0, 1) =
+      J.tangentEndomorphism ((a, 0), w z) (mfderiv IR IG w z (1, 0))) :
+    IsComplexLinearMap (AlmostComplexStructure.product ℝ)
+      ((frozenGraphStructure J).almostComplexStructureAt (parameterGraphLift a w z))
+      (mfderiv IR IA (parameterGraphLift a w) z).toLinearMap := by
+  rw [isComplexLinearMap_stdComplexLine_iff]
+  simp only [ContinuousLinearMap.coe_coe, stdComplexLineReal_eq, stdComplexLineImag_eq,
+    SmoothAlmostComplexStructure.almostComplexStructureAt_apply]
+  rw [parameterGraphLift_mfderiv hw, parameterGraphLift_mfderiv hw,
+    frozenGraphStructure_apply]
+  exact Prod.ext (congrArg Prod.fst he)
+    (Prod.ext (by simp) (congrArg Prod.snd he))
+
+end Structure
+
+section Jets
+
+variable {E H M W E₀ H₀ N₀ E₁ H₁ N₁ F H' N : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless]
+  [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
+  [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+  [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [TopologicalSpace H'] {I' : ModelWithCorners ℝ F H'}
+  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
+
+local notation "IG" => ModelWithCorners.prod IR I
+local notation "IA" => ModelWithCorners.prod IR IG
+
+/-- A convergent real parameter and the original local member equations suffice
+for all original readout jets. No derivative, compact-target, energy, or
+subsequence hypothesis is added to the existing C0 theorem. -/
+theorem parameter_family_readout_jets_of_locallyUniformly
+    {form : SmoothTwoForm I M} (hf : form.IsNondegenerate)
+    (J : ContMDiffAlmostComplexStructureFamily IG (R2 × M) IR R2 ⊤)
+    (hH : ∀ p (v : TangentSpace IG p.2),
+      (J.tangentEndomorphism p v).1 = (-v.1.2, v.1.1))
+    (hT : ∀ (p : R2 × (R2 × M)) (v : TangentSpace I p.2.2), v ≠ 0 →
+      0 < form.eval₂ p.2.2 v (J.tangentEndomorphism p (0, v)).2)
+    {j₀ : N₀ → M} {j₁ : N₁ → M}
+    (hj₀ : hf.IsLagrangianEmbedding I₀ j₀) (hj₁ : hf.IsLagrangianEmbedding I₁ j₁)
+    (hc₀ : IsClosed (range j₀)) (hc₁ : IsClosed (range j₁))
+    {i : M → W} (hi : Isometry i) (hi' : IsImmersion I 𝓘(ℝ, W) ∞ i)
+    {P : R2 × (R2 × M) → N} (hP : ContMDiff IA I' ∞ P)
+    {a : ℕ → ℝ} {a₀ : ℝ} (ha : Tendsto a atTop (𝓝 a₀))
+    {w : ℕ → R2 → R2 × M} {v₀ : R2 → R2 × M}
+    (hw : ∀ n, ContMDiffOn IR IG ∞ (w n) closedStrip)
+    (hv₀ : ContinuousOn v₀ closedStrip)
+    (hval : TendstoLocallyUniformlyOn w v₀ atTop closedStrip)
+    (hLocalEquation : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
+      (∀ z ∈ openStrip ∩ A, mfderiv IR IG (w n) z (0, 1) =
+        J.tangentEndomorphism ((a n, 0), w n z) (mfderiv IR IG (w n) z (1, 0))) ∧
+      (∀ z ∈ closedStrip ∩ A, z.2 = 0 →
+        w n z ∈ {q : R2 | q.2 = 0} ×ˢ range j₀) ∧
+      (∀ z ∈ closedStrip ∩ A, z.2 = 1 →
+        w n z ∈ {q : R2 | q.2 = 1} ×ˢ range j₁)) :
+    ∀ p (A : Set R2), IsCompact A →
+      A ⊆ closedStrip ∩ (P ∘ parameterGraphLift a₀ v₀) ⁻¹' (extChartAt I' p).source → ∀ k,
+      TendstoUniformlyOn
+        (fun n ↦ iteratedFDerivWithin ℝ k
+          (extChartAt I' p ∘ P ∘ parameterGraphLift (a n) (w n)) closedStrip)
+        (iteratedFDerivWithin ℝ k
+          (extChartAt I' p ∘ P ∘ parameterGraphLift a₀ v₀) closedStrip) atTop A := by
+  let jhat₀ := Prod.map (graphBoundaryLine 0) j₀
+  let jhat₁ := Prod.map (graphBoundaryLine 0) j₁
+  have hca : Tendsto (fun n ↦ (a n, (0 : ℝ))) atTop (𝓝 (a₀, 0)) :=
+    ha.prodMk_nhds tendsto_const_nhds
+  have haVal : TendstoLocallyUniformlyOn
+      (fun n (_ : R2) ↦ (a n, (0 : ℝ))) (fun _ ↦ (a₀, 0)) atTop closedStrip :=
+    (hca.tendstoUniformlyOn_const closedStrip).tendstoLocallyUniformlyOn
+  have hpair : TendstoLocallyUniformlyOn
+      (fun n z ↦ ((a n, (0 : ℝ)), w n z)) (fun z ↦ ((a₀, 0), v₀ z)) atTop closedStrip :=
+    haVal.prodMk hval
+  have hLift : TendstoLocallyUniformlyOn
+      (fun n ↦ parameterGraphLift (a n) (w n)) (parameterGraphLift a₀ v₀) atTop closedStrip :=
+    continuous_graph_transform_locallyUniformly
+      ((familyPlaneSwap (I := I)).contMDiff.continuous.comp continuous_snd)
+      (fun n ↦ continuousOn_const.prodMk (hw n).continuousOn)
+      (continuousOn_const.prodMk hv₀) hpair
+  have hlim : ContinuousOn (parameterGraphLift a₀ v₀) closedStrip :=
+    (familyPlaneSwap (I := I)).contMDiff.continuous.comp_continuousOn
+      (continuousOn_const.prodMk hv₀)
+  have hLocal : ∀ A : Set R2, IsCompact A → ∀ᶠ n in atTop,
+      (∀ z ∈ openStrip ∩ A, IsComplexLinearMap (AlmostComplexStructure.product ℝ)
+        ((frozenGraphStructure J).almostComplexStructureAt (parameterGraphLift (a n) (w n) z))
+        (mfderiv IR IA (parameterGraphLift (a n) (w n)) z).toLinearMap) ∧
+      (∀ z ∈ closedStrip ∩ A, z.2 = 0 →
+        parameterGraphLift (a n) (w n) z ∈ {q : R2 | q.2 = 0} ×ˢ range jhat₀) ∧
+      (∀ z ∈ closedStrip ∩ A, z.2 = 1 →
+        parameterGraphLift (a n) (w n) z ∈ {q : R2 | q.2 = 1} ×ˢ range jhat₁) := by
+    intro A hA
+    filter_upwards [hLocalEquation A hA] with n hn
+    refine ⟨?_, ?_, ?_⟩
+    · intro z hz
+      have hd : MDifferentiableAt IR IG (w n) z :=
+        (((hw n).mono (show openStrip ⊆ closedStrip from fun _ hz ↦ Ioo_subset_Icc_self hz)).contMDiffAt
+          ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz.1)).mdifferentiableAt (by simp)
+      exact parameterGraphLift_holomorphic J hd (a n) (hn.1 z hz)
+    · intro z hz h0
+      have hl := hn.2.1 z hz h0
+      refine ⟨hl.1, ?_⟩
+      change ((a n, 0), (w n z).2) ∈ range (Prod.map (graphBoundaryLine 0) j₀)
+      rw [graphProductLabel_range]
+      exact ⟨rfl, hl.2⟩
+    · intro z hz h1
+      have hl := hn.2.2 z hz h1
+      refine ⟨hl.1, ?_⟩
+      change ((a n, 0), (w n z).2) ∈ range (Prod.map (graphBoundaryLine 0) j₁)
+      rw [graphProductLabel_range]
+      exact ⟨rfl, hl.2⟩
+  exact graph_readout_jets_of_locallyUniformly
+    ((graphPlane_nondegenerate 1 one_ne_zero).prod hf) (frozenGraphStructure J)
+    (frozenGraphStructure_horizontal J hH) (frozenGraphStructure_vertical_tame form J hT)
+    (graphProductLabel_isLagrangian 1 one_ne_zero 0 hf hj₀)
+    (graphProductLabel_isLagrangian 1 one_ne_zero 0 hf hj₁)
+    (graphProductLabel_closed 0 hc₀) (graphProductLabel_closed 0 hc₁)
+    (isometry_id.prodMap (isometry_id.prodMap hi))
+    (source_graph_embedding_isImmersion (source_graph_embedding_isImmersion hi'))
+    hP (fun n ↦ parameterGraphLift_smooth_on (a n) (hw n)) hlim hLift hLocal
+
+end Jets
+
+end JainFirst.Unconditional.ContinuationJets
