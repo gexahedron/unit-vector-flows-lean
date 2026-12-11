@@ -1,0 +1,42 @@
+{
+  "yaml_parsed": true,
+  "python_programs": [
+    {
+      "step": "Verify the exact proof parent and owned source blobs",
+      "sha256": "fa9f7fddddd7d9346daa1d9d06f83ef1d4c8353c2064420f57d3cf3939a0cadf"
+    },
+    {
+      "step": "Verify the pinned compiler and cache ABI",
+      "sha256": "277a5b521574dcd83369c2e9dfdc3089f3793122cf2060c4cdbdaf4aab16c9f4"
+    },
+    {
+      "step": "Plan exactly the owned contribution",
+      "sha256": "a062ffc9b2184312bcd3e0132651644e184e7937896cddd757ed046e00b68425"
+    },
+    {
+      "step": "Restore authenticated failed-build dependency progress",
+      "sha256": "f18cab165cac1ed1600eeb2264995d97ca429e74b4d190709eb4c3049056c37d"
+    },
+    {
+      "step": "Collect bounded current receipts, errors, and warnings",
+      "sha256": "3b91ce63b44eeb199687600304ae98e2be4c208759251877042d646bd3a05ffa"
+    }
+  ],
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "source_guard_count": 50,
+  "plan_commands": [
+    {
+      "name": "Plan exactly the owned contribution",
+      "run": "python3 tools/lean/ci.py plan --contribution ci/lean/contributions/relative-parameter-fredholm-23c584.json\npython3 - <<'PY'\nimport hashlib, json, os\nfrom pathlib import Path\nimplementation = [\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedFredholm\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedEnds\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactFrozenEndAttachment\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNormalizedEnds\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCompletedFredholm\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCertifiedReference\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCapEndJets\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactSignedFrame\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactReferenceRetain\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactGeometryAttachment\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficientTail\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionFixedZero\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactOperatorCoefficients\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.RawSection\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.RawEnds\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.RawGeometry\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrame\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingReference\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingFrameEnds\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingCoefficients\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingFeatureEnds\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingEndGeometry\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.Compact\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.JointFreeze\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingOneEnd\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.Moving\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingProduction\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingSelected\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingAttachment\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindrical\",\n    \"JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption\",\n    \"JainFirst.Pairwise.NativeRelativeContinuationSectionMovingSelectedAttachment\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachment\",\n    \"JainFirst.Unconditional.ContinuationIdentityFace.Selected\"\n]\naudits = [\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.CompactAudit\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelectedAudit\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.CompactCylindricalAudit\",\n    \"JainFirst.Unconditional.RelativeContinuationFredholm.MovingRegularAttachmentAudit\"\n]\nroots = sorted(implementation + audits)\nassert len(implementation) == len(set(implementation)) == 37\nassert len(audits) == len(set(audits)) == 6\nassert len(roots) == len(set(roots)) == 43\nspec = json.loads(Path(\"ci/lean/contributions/relative-parameter-fredholm-23c584.json\").read_text())\nassert spec[\"roots\"] == implementation and spec[\"audits\"] == audits\nplan = json.loads(Path(\".lean-ci/plan.json\").read_text())\nassert plan[\"source_commit\"] == os.environ[\"GITHUB_SHA\"]\nassert plan[\"roots\"] == roots and plan[\"audits\"] == audits\nassert plan[\"action\"] == spec[\"action\"] == \"continuation-analysis--parameter-fredholm\"\nassert plan[\"whole_project\"] is False\nassert plan[\"base\"] is None and plan[\"comparison_base\"] is None and plan[\"changed_paths\"] == []\nassert plan[\"source_sha256\"] == {\n    module: hashlib.sha256(Path(module.replace(\".\", \"/\") + \".lean\").read_bytes()).hexdigest()\n    for module in roots}\nprint(\"EXACT_PARAMETER_FREDHOLM_PLAN_VERIFIED \" + json.dumps(plan, sort_keys=True))\nPY\necho 'has-roots=true' >> \"$GITHUB_OUTPUT\"\n"
+    }
+  ],
+  "build_commands": [
+    {
+      "name": "Incremental build and scoped fresh checks",
+      "run": "python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000\n"
+    }
+  ]
+}
