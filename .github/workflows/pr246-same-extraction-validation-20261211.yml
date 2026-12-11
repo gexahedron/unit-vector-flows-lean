@@ -1,0 +1,1370 @@
+name: Fresh same-extraction composition preglue PR246
+
+on:
+  push:
+    branches: [codex/pr246-same-extraction-20261211-codex]
+    paths:
+      - '.github/workflows/pr246-same-extraction-validation-20261211.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: relative-parameter-fredholm-final-validation-23c584
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the exact proof parent and owned source blobs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          proof = '755700d7b7d411f806225ca7e1870e51d2b4aa62'
+          expected = {'.github/workflows/lean-ci.yml': '9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Application.lean': '315bd721b9e4b92b3f66d30fbf291e7b3b50df4c', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Audit.lean': '10a15b9186c9e6a6badefbe9bbbbc7772e7f5d3d', 'JainFirst/Unconditional/HomotopyCompositionPreglue/CurrentApplication.lean': '77d62f6c8fd48d3e1a1290bc90be997dbbf802a3', 'JainFirst/Unconditional/HomotopyCompositionPreglue/CurrentApplicationAudit.lean': '2d5d9b2ae0ee1296d91f4ee6366b61147ebc6239', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Generic.lean': '0f39ec88113450d4bb8c850d68e0d62434c2cf8d', 'JainFirst/Unconditional/HomotopyCompositionPreglue/IndexZeroClosure.lean': '8a6331edb20546789253c3dffc14301cd100a484', 'JainFirst/Unconditional/HomotopyCompositionPreglue/IndexZeroClosureAudit.lean': 'eb7fc0c7de04987a6eedc34a00077e894b980b9f', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Main.lean': '3d65019b2f7aced3c7d1bbf2e0f983d4b86bd1e1', 'JainFirst/Unconditional/HomotopyCompositionPreglue/NativeFiniteness.lean': '2ad8e1734b2ab3196261c592d16863226d4ee865', 'JainFirst/Unconditional/HomotopyCompositionPreglue/OriginalIndexZeroClosure.lean': '9e5e6aa1bea2752a18c0824509245029e9e8351c', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Selected.lean': '8b18948e08a3173d43994f243bafca73e9c96500', 'JainFirst/Unconditional/HomotopyCompositionPreglue/SelectedLimits.lean': '5a23f67d2d0d774d8b3a0b7fe19cfe147cd44870', 'JainFirst/Unconditional/HomotopyCompositionPreglue/Tracks.lean': 'e458459303718dd7d1df54b309fe720cdb4c3e75', 'JainFirst/Unconditional/HomotopyCompositionPreglue/UnbrokenMap.lean': 'e6fa65f9ac532ae0324278d4150171417ea3d9da', 'JainFirst/Unconditional/HomotopyCompositionPreglue/UnbrokenMapAudit.lean': '8d7c18961239df275c65e4aa7ffd73fae2081624', 'ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json': '927b3a545366e87a9fb8bb0f71a8971c4c9d12d0', 'ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json': 'ce0566babb42fd67b95d6d39e5a2a053318cdc0d', 'lake-manifest.json': '91cb985e775b02a98ea5f72c4c696893702c6e03', 'lakefile.toml': '8ca984471b85e5b56644f7aa12d55f988beb7f58', 'lean-toolchain': '00f848359b1cdaf7c12cd6b7acc5b4364752e154', 'tools/lean/ci.py': 'e54aab6a61d786c96d0ea94301f92240e4296ae5', 'tools/lean/lean_gate.py': '6ca3bf0ddf9629f721a4c1c494534d33da641d4b'}
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          assert git('rev-parse', 'HEAD') == os.environ['GITHUB_SHA']
+          assert git('rev-parse', 'HEAD^') == proof
+          assert git('diff', '--name-only', proof, 'HEAD').splitlines() == ['.github/workflows/pr246-same-extraction-validation-20261211.yml']
+          for path, wanted in expected.items():
+              raw = Path(path).read_bytes()
+              actual = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+              assert actual == wanted, (path, actual, wanted)
+          identity = {'proof_commit':proof,'source_commit':git('rev-parse','HEAD'),
+                      'files':{path:{'git_blob':blob,'sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+                               for path,blob in expected.items()}}
+          Path('.lean-ci').mkdir(exist_ok=True)
+          Path('.lean-ci/source-identity.json').write_text(json.dumps(identity,indent=2)+'\n')
+          print('Exact proof755700 parent,15 owned roots,two manifests,six controls and workflow-only child verified.')
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Test build infrastructure
+        run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+      - name: Compute compatible cache key
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Verify the pinned compiler and cache ABI
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess
+          from pathlib import Path
+          key = subprocess.check_output(["python3", "tools/lean/ci.py", "key"], text=True).strip()
+          assert key == "46bc52e7df9951794fac271d46a5013a", key
+          prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+          actual = hashlib.sha256((prefix / "bin" / "lean").read_bytes()).hexdigest()
+          assert actual == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00", actual
+          print("Pinned Lean compiler and compatible cache ABI verified.")
+          PY
+      - name: Plan exactly the owned contribution
+        id: plan
+        shell: bash
+        run: |
+          python3 tools/lean/ci.py plan --contribution ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          implementation = ['JainFirst.Unconditional.HomotopyCompositionPreglue.Generic', 'JainFirst.Unconditional.HomotopyCompositionPreglue.Tracks', 'JainFirst.Unconditional.HomotopyCompositionPreglue.Selected', 'JainFirst.Unconditional.HomotopyCompositionPreglue.Main', 'JainFirst.Unconditional.HomotopyCompositionPreglue.NativeFiniteness', 'JainFirst.Unconditional.HomotopyCompositionPreglue.SelectedLimits', 'JainFirst.Unconditional.HomotopyCompositionPreglue.Application', 'JainFirst.Unconditional.HomotopyCompositionPreglue.UnbrokenMap', 'JainFirst.Unconditional.HomotopyCompositionPreglue.IndexZeroClosure', 'JainFirst.Unconditional.HomotopyCompositionPreglue.OriginalIndexZeroClosure', 'JainFirst.Unconditional.HomotopyCompositionPreglue.CurrentApplication']
+          audits = ['JainFirst.Unconditional.HomotopyCompositionPreglue.Audit', 'JainFirst.Unconditional.HomotopyCompositionPreglue.UnbrokenMapAudit', 'JainFirst.Unconditional.HomotopyCompositionPreglue.IndexZeroClosureAudit', 'JainFirst.Unconditional.HomotopyCompositionPreglue.CurrentApplicationAudit']
+          roots = sorted(implementation + audits)
+          assert len(implementation) == len(set(implementation)) == 11
+          assert len(audits) == len(set(audits)) == 4
+          assert len(roots) == len(set(roots)) == 15
+          spec = json.loads(Path('ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json').read_text())
+          assert spec == {'action':'continuation-homotopies--composition-preglue','roots':implementation,'audits':audits}
+          plan = json.loads(Path('.lean-ci/plan.json').read_text())
+          assert plan['source_commit'] == os.environ['GITHUB_SHA']
+          assert plan['roots'] == roots and plan['audits'] == audits
+          assert plan['action'] == spec['action']
+          assert plan['whole_project'] is False
+          assert plan['base'] is None and plan['comparison_base'] is None and plan['changed_paths'] == []
+          assert plan['source_sha256'] == {module:hashlib.sha256(Path(module.replace('.','/')+'.lean').read_bytes()).hexdigest()
+                                           for module in roots}
+          print('EXACT_COMPOSITION_PREGLUE_PLAN_VERIFIED ' + json.dumps(plan,sort_keys=True))
+          PY
+          echo 'has-roots=true' >> "$GITHUB_OUTPUT"
+      - name: Upload the bounded verified plan immediately
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-same-extraction-plan-${{ github.run_attempt }}
+          path: |
+            .lean-ci/plan.json
+            .lean-ci/source-identity.json
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore authenticated failed-build dependency progress
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, shutil, stat, subprocess, tarfile, tempfile, zipfile
+          from pathlib import Path
+          # Restore one authenticated progress packet into an empty cache. Merging
+          # an unrelated Actions cache first could conflict with recipe metadata.
+          cache = Path('.lean-ci/cache')
+          assert not cache.exists() or not any(cache.iterdir())
+          artifact_id = 16487372162
+          api = f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{artifact_id}"
+          zip_sha = "2a32580c2eed1b1ffeccae4b1043267ef2a9210fa33918ebd1a5a2d696d612a9"
+          meta = json.loads(subprocess.check_output(["gh", "api", api], text=True))
+          assert meta["id"] == artifact_id and meta["size_in_bytes"] == 3925633736
+          assert meta["digest"] == "sha256:" + zip_sha and not meta["expired"]
+          assert meta["workflow_run"]["id"] == 48708865927
+          assert meta["workflow_run"]["head_sha"] == "9b062853c1b98757f0d9f4b0b3777593cd1e710f"
+          producer_source = "9b062853c1b98757f0d9f4b0b3777593cd1e710f"
+          producer_run = json.loads(subprocess.check_output([
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48708865927/attempts/1"], text=True))
+          assert producer_run["id"] == 48708865927 and producer_run["run_attempt"] == 1
+          assert producer_run["head_sha"] == producer_source
+          assert producer_run["event"] == "push"
+          assert producer_run["path"] == ".github/workflows/pr256-same-packet-validation-20261211.yml"
+          assert producer_run["workflow_id"] == 449305865
+          assert producer_run["head_branch"] == "codex/pr256-same-packet-validation-20261211-codex"
+          assert producer_run["status"] == "completed" and producer_run["conclusion"] == "failure"
+          producer_jobs = json.loads(subprocess.check_output([
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48708865927/attempts/1/jobs?per_page=100"], text=True))
+          assert producer_jobs["total_count"] == 1
+          producer_job = producer_jobs["jobs"][0]
+          assert producer_job["id"] == 149726831556 and producer_job["run_id"] == 48708865927
+          assert producer_job["name"] == "lean" and producer_job["status"] == "completed"
+          assert producer_job["conclusion"] == "failure"
+          producer_steps = {step["name"]: step["conclusion"] for step in producer_job["steps"]}
+          assert producer_steps["Verify the exact proof parent and owned source blobs"] == "success"
+          assert producer_steps["Plan exactly the owned contribution"] == "success"
+          assert producer_steps["Restore authenticated failed-build dependency progress"] == "success"
+          assert producer_steps["Incremental build and scoped fresh checks"] == "failure"
+          assert producer_steps["Refuse cold inherited proof inputs before the bounded build"] == "success"
+          assert producer_steps["Verify the full source boundary after the owned build"] == "success"
+          assert producer_steps["Collect bounded current receipts, errors, and warnings"] == "success"
+          assert producer_steps["Upload current diagnostic receipts before checkpoint packaging"] == "success"
+          assert producer_steps["Package a portable checkpoint and complete logs"] == "success"
+          assert producer_steps["Upload checkpoint"] == "success"
+          producer_blobs = {"lean-toolchain":"00f848359b1cdaf7c12cd6b7acc5b4364752e154","lakefile.toml":"8ca984471b85e5b56644f7aa12d55f988beb7f58","lake-manifest.json":"91cb985e775b02a98ea5f72c4c696893702c6e03","tools/lean/ci.py":"e54aab6a61d786c96d0ea94301f92240e4296ae5","tools/lean/lean_gate.py":"6ca3bf0ddf9629f721a4c1c494534d33da641d4b",".github/workflows/lean-ci.yml":"9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d",".github/workflows/pr256-same-packet-validation-20261211.yml":"953e072faf51b8a44a211d6187931cd15d157336"}
+          for path, expected_blob in producer_blobs.items():
+              body = json.loads(subprocess.check_output([
+                  "gh", "api", "repos/gexahedron/unit-vector-flows-lean/contents/" + path +
+                  "?ref=" + producer_source], text=True))
+              assert body["sha"] == expected_blob, ("Producer source mismatch", path)
+          with tempfile.TemporaryDirectory(prefix="fredholm-progress-23c584-", dir=".lean-ci") as directory:
+              outer = Path(directory) / "artifact.zip"
+              checkpoint = Path(directory) / "checkpoint.tar.gz"
+              with outer.open("xb") as output:
+                  subprocess.run(["gh", "api", "--method", "GET", api + "/zip"], stdout=output, check=True)
+              assert outer.stat().st_size == 3925633736
+              with outer.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == zip_sha
+              with zipfile.ZipFile(outer) as archive:
+                  entries = archive.infolist()
+                  assert len(entries) == 2 and {e.filename for e in entries} == {"checkpoint.tar.gz", "checkpoint.sha256"}
+                  assert not any(e.is_dir() or stat.S_ISLNK(e.external_attr >> 16) or e.flag_bits & 1 for e in entries)
+                  fields = archive.read("checkpoint.sha256").decode("ascii").split()
+                  assert len(fields) == 2 and fields[1] == "checkpoint.tar.gz"
+                  checkpoint_sha = fields[0]
+                  assert checkpoint_sha == "7f8966dc08c9659a0de63f601ec47a8c4b7aa66dfbcae9aacf0b226573134092"
+                  assert len(checkpoint_sha) == 64 and all(c in "0123456789abcdef" for c in checkpoint_sha)
+                  with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
+                      shutil.copyfileobj(source, output, length=1024 * 1024)
+              assert checkpoint.stat().st_size == 3925633378
+              outer.unlink()
+              with checkpoint.open("rb") as source:
+                  assert hashlib.file_digest(source, "sha256").hexdigest() == checkpoint_sha
+              with tarfile.open(checkpoint, "r|gz") as archive:
+                  entry = archive.next()
+                  assert entry is not None and entry.name == "checkpoint.json" and entry.isfile()
+                  assert entry.size <= 64 * 1024**2
+                  marker = json.load(archive.extractfile(entry))
+              assert marker["producer"]["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean"
+              assert marker["producer"]["GITHUB_RUN_ID"] == "48708865927"
+              assert marker["producer"]["GITHUB_RUN_ATTEMPT"] == "1"
+              assert marker["producer"]["GITHUB_SHA"] == marker["source_commit"] == producer_source
+              assert marker["producer"]["GITHUB_WORKFLOW_SHA"] == producer_source
+              assert marker["producer"]["GITHUB_EVENT_NAME"] == "push"
+              assert len(marker["files_sha256"]) == 107523
+              # The unchanged controller authenticates every file body and identity
+              # before admitting any dependency-cache or progress file.
+              subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
+                              "--sha256", checkpoint_sha], check=True)
+          output = Path(".lean-ci/previous-attempt-readable")
+          output.mkdir(exist_ok=True)
+          binding = {"artifact": meta, "checkpoint_sha256": checkpoint_sha,
+                     "source_commit": marker["source_commit"], "producer": marker["producer"],
+                     "identity": marker["identity"], "files_verified_by_standard_restore": len(marker["files_sha256"]),
+                     "acceptance": "failed build progress only; no theorem acceptance"}
+          binding["producer_attempt"] = producer_run
+          binding["producer_job"] = producer_job
+          binding["producer_source_blobs"] = producer_blobs
+          binding["checkpoint_bytes"] = 3925633378
+          binding["oversized_prior_receipts"] = []
+          run_tags = {name.split("/")[1] for name in marker["files_sha256"] if name.startswith("runs/")}
+          assert len(run_tags) == 1
+          previous = Path(".lean-ci/runs") / next(iter(run_tags))
+          prior_plan = json.loads((previous / "plan.json").read_text())
+          assert prior_plan["source_commit"] == producer_source
+          binding["previous_plan_source_commit"] = prior_plan["source_commit"]
+          for name in ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json"]:
+              path = previous / name
+              if path.is_file():
+                  if name in ["plan.json", "summary.json"]:
+                      assert path.stat().st_size <= 2 * 1024**2
+                      if name == "summary.json":
+                          assert json.loads(path.read_text())["plan"] == prior_plan
+                  if path.stat().st_size > 16 * 1024**2:
+                      with path.open("rb") as source:
+                          digest = hashlib.file_digest(source, "sha256").hexdigest()
+                      binding["oversized_prior_receipts"].append({
+                          "path": name, "bytes": path.stat().st_size, "sha256": digest,
+                          "location": "complete prior receipt authenticated by standard restore; no proof acceptance transferred"})
+                      continue
+                  shutil.copyfile(path, output / name)
+          log = previous / "logs" / "incremental.log"
+          if log.is_file():
+              with log.open("rb") as source:
+                  source.seek(max(0, log.stat().st_size - 128 * 1024))
+                  (output / "incremental-tail.log").write_bytes(source.read(128 * 1024))
+              snippets, used, following = [], 0, 0
+              with log.open(errors="replace") as source:
+                  while used < 256 * 1024:
+                      line = source.readline(16384)
+                      if not line:
+                          break
+                      matched = any(word in line for word in ["error:", "error ", "failed", "Failed", "FAILED"])
+                      if matched:
+                          following = 6
+                      if following:
+                          piece = line[:4096]
+                          snippets.append(piece)
+                          used += len(piece.encode())
+                          following -= 1
+              (output / "incremental-errors.log").write_text("".join(snippets))
+          binding["diagnostic_packet_status"] = ("incomplete-bounded-prior-receipts"
+              if binding["oversized_prior_receipts"] else "bounded-prior-receipts")
+          (output / "binding.json").write_text(json.dumps(binding, indent=2) + "\n")
+          print("Authenticated prior dependency progress restored. Owned roots still require the new fresh gate.")
+          print("PRIOR_ATTEMPT_SCOPE " + (output / "plan.json").read_text())
+          PY
+      - name: Upload bounded previous-attempt diagnostics
+        if: always() && steps.baseline.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-preserved-pr256-progress-${{ github.run_attempt }}
+          path: .lean-ci/previous-attempt-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Restore locked package sources and official mathlib cache
+        if: steps.plan.outputs.has-roots == 'true'
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Refuse cold inherited proof inputs before the bounded build
+        id: bounded-preflight
+        timeout-minutes: 15
+        run: |
+          python3 - preflight ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json --proof 755700d7b7d411f806225ca7e1870e51d2b4aa62 <<'PY'
+          """PR246 full inherited input guard."""
+          import argparse
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          import re
+          from collections import deque
+          G = ['git', '--no-optional-locks', '-c', 'core.fsmonitor=false']
+          IMPORT_CACHE = {}
+
+          def _letter_like(char):
+              code = ord(char)
+              return 945 <= code <= 969 and code != 955 or (913 <= code <= 937 and code not in (928, 931)) or 970 <= code <= 1019 or (7936 <= code <= 8190) or (8448 <= code <= 8527) or (119964 <= code <= 120223) or (192 <= code <= 255 and code not in (215, 247)) or (256 <= code <= 383)
+
+          def _id_first(char):
+              return char == '_' or 'A' <= char <= 'Z' or 'a' <= char <= 'z' or _letter_like(char)
+
+          def _id_rest(char):
+              code = ord(char)
+              return _id_first(char) or '0' <= char <= '9' or char in "'!?" or (8320 <= code <= 8329) or (8336 <= code <= 8348) or (7522 <= code <= 7530) or (code == 11388)
+
+          def parse_import_header(text):
+              pos, length = (0, len(text))
+
+              def whitespace():
+                  nonlocal pos
+                  while pos < length:
+                      if text[pos] == '\t':
+                          raise ValueError('Tabs are not permitted in a Lean import header')
+                      if text[pos] in ' \r\n':
+                          pos += 1
+                      elif text.startswith('--', pos):
+                          end = text.find('\n', pos + 2)
+                          pos = length if end < 0 else end
+                      elif text.startswith('/-', pos) and (not text.startswith(('/--', '/-!'), pos)):
+                          pos += 2
+                          nesting = 1
+                          while nesting:
+                              if pos >= length:
+                                  raise ValueError('Unterminated nested import-header comment')
+                              if text.startswith('/-', pos):
+                                  nesting += 1
+                                  pos += 2
+                              elif text.startswith('-/', pos):
+                                  nesting -= 1
+                                  pos += 2
+                              else:
+                                  pos += 1
+                      else:
+                          break
+
+              def keyword(word):
+                  nonlocal pos
+                  end = pos + len(word)
+                  if text.startswith(word, pos) and (end == length or not _id_rest(text[end])):
+                      pos = end
+                      whitespace()
+                      return True
+                  return False
+
+              def name():
+                  nonlocal pos
+                  components = []
+                  while True:
+                      if pos >= length:
+                          raise ValueError('Missing imported module identifier')
+                      if text[pos] == '«':
+                          end = text.find('»', pos + 1)
+                          if end < 0:
+                              raise ValueError('Unterminated escaped module identifier')
+                          component = text[pos + 1:end]
+                          if not component or any((c in component for c in './\\\x00')):
+                              raise ValueError('Ambiguous/path-like escaped module component is not supported by this cache policy')
+                          pos = end + 1
+                      elif _id_first(text[pos]):
+                          start = pos
+                          pos += 1
+                          while pos < length and _id_rest(text[pos]):
+                              pos += 1
+                          component = text[start:pos]
+                      else:
+                          raise ValueError('Expected imported module identifier')
+                      components.append(component)
+                      if pos < length and text[pos] == '.':
+                          pos += 1
+                          if pos >= length or not (_id_first(text[pos]) or text[pos] == '«'):
+                              raise ValueError('Partial/trailing module identifier is not a complete import')
+                      else:
+                          break
+                  whitespace()
+                  return '.'.join(components)
+              whitespace()
+              has_module = keyword('module')
+              has_prelude = keyword('prelude')
+              directives = []
+              while pos < length:
+                  start = pos
+                  exported = keyword('public')
+                  meta = keyword('meta')
+                  if not keyword('import'):
+                      pos = start
+                      probe_modifiers = []
+                      while True:
+                          matched = False
+                          for modifier in ['public', 'meta', 'all']:
+                              if keyword(modifier):
+                                  probe_modifiers.append(modifier)
+                                  matched = True
+                                  break
+                          if not matched:
+                              break
+                      if probe_modifiers and keyword('import'):
+                          raise ValueError('Malformed import modifier order for pinned Lean4.36')
+                      pos = start
+                      break
+                  all_scopes = keyword('all')
+                  if (exported or meta or all_scopes) and (not has_module):
+                      raise ValueError('public/meta/all import requires the module header')
+                  if exported and all_scopes:
+                      raise ValueError('public import all is rejected by pinned Lean4.36')
+                  directives.append({'module': name(), 'public': exported, 'meta': meta, 'all': all_scopes})
+              return {'module': has_module, 'prelude': has_prelude, 'directives': directives, 'implicit_Init': not has_prelude, 'header_end': pos}
+
+          def imports(text):
+              header = parse_import_header(text)
+              names = {entry['module'] for entry in header['directives']}
+              if header['implicit_Init']:
+                  names.add('Init')
+              return sorted(names)
+
+          class Store:
+
+              def __init__(self, path, ref, owner):
+                  self.path, self.ref, self.owner = (path, ref, owner)
+                  raw = subprocess.check_output(G + ['-C', str(path), 'ls-tree', '-rz', ref])
+                  self.tree = {}
+                  self.modules = {}
+                  for row in raw.split(b'\x00'):
+                      if not row:
+                          continue
+                      header, name = row.split(b'\t', 1)
+                      mode, typ, oid = header.decode().split()
+                      name = name.decode()
+                      self.tree[name] = (mode, typ, oid)
+                      if name.endswith('.lean') and typ == 'blob' and (mode == '100644'):
+                          self.modules[name[:-5].replace('/', '.')] = name
+                  self.batch = subprocess.Popen(G + ['-C', str(path), 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                  self.cache = {}
+
+              def read(self, path):
+                  oid = self.tree[path][2]
+                  if oid not in self.cache:
+                      self.batch.stdin.write((oid + '\n').encode())
+                      self.batch.stdin.flush()
+                      actual, typ, size = self.batch.stdout.readline().decode().split()
+                      need(actual == oid and typ == 'blob', 'Unexpected Git object response')
+                      raw = self.batch.stdout.read(int(size))
+                      need(len(raw) == int(size) and self.batch.stdout.read(1) == b'\n', 'Truncated Git object')
+                      self.cache[oid] = raw
+                  return self.cache[oid]
+
+              def close(self):
+                  self.batch.stdin.close()
+                  self.batch.stdout.close()
+                  self.batch.wait()
+
+          def closure(project, packages, roots, overrides=None):
+              overrides = overrides or {}
+              queue = deque(roots)
+              records, sdk = ({}, set())
+              parent = {root: None for root in roots}
+              while queue:
+                  module = queue.popleft()
+                  if module in records or module in sdk:
+                      continue
+                  choices = [s for s in [project, *packages] if module in s.modules]
+                  if not choices:
+                      need(module.split('.')[0] in {'Init', 'Std', 'Lean', 'Lake'}, 'Unresolved external module ' + module)
+                      sdk.add(module)
+                      continue
+                  need(len(choices) == 1, 'Ambiguous module source ' + module)
+                  store = choices[0]
+                  path = store.modules[module]
+                  raw = overrides.get(path, store.read(path)) if store is project else store.read(path)
+                  blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\x00' + raw).hexdigest()
+                  if blob not in IMPORT_CACHE:
+                      IMPORT_CACHE[blob] = imports(raw.decode())
+                  direct_imports = IMPORT_CACHE[blob]
+                  records[module] = {'owner': store.owner, 'revision': store.ref, 'path': path, 'git_blob': blob, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'imports': direct_imports}
+                  for dep in direct_imports:
+                      if dep not in parent:
+                          parent[dep] = module
+                      queue.append(dep)
+              return (records, sdk, parent)
+          SCHEMA = 'pr246-same-extraction-bounded-source-policy-v1'
+          ABI = '46bc52e7df9951794fac271d46a5013a'
+          PROOF = '755700d7b7d411f806225ca7e1870e51d2b4aa62'
+          MANIFEST = 'ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json'
+          ORIGINAL_MANIFEST = 'ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json'
+          PG = 'JainFirst.Unconditional.HomotopyCompositionPreglue.'
+          EXPECTED_SPEC = {'action': 'continuation-homotopies--composition-preglue', 'roots': [PG + name for name in ['Generic', 'Tracks', 'Selected', 'Main', 'NativeFiniteness', 'SelectedLimits', 'Application', 'UnbrokenMap', 'IndexZeroClosure', 'OriginalIndexZeroClosure', 'CurrentApplication']], 'audits': [PG + name for name in ['Audit', 'UnbrokenMapAudit', 'IndexZeroClosureAudit', 'CurrentApplicationAudit']]}
+          PROJECT_NAMES_SHA = 'f66a3568db04903846092a4d35c9d451562beab31a3ecae1c03df20b5ebcc31b'
+          PACKAGE_NAMES_SHA = 'fb28e961f6e643438fc4fc02e26f8870a10b9cbd7bd4f8db9855b648568dc8cf'
+          SDK_NAMES_SHA = '022415721badd61a11ceb97d1c0a7c8bae8304a5e98a5847107c89cc7a8c85c8'
+          WARM_NAMES_SHA = '5fcb01e4cfdd147cd849e4810eb940884747538553f3e2d12bcbc12a9611f38b'
+
+          def names_digest(names):
+              return hashlib.sha256(('\n'.join(names) + '\n').encode()).hexdigest()
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+          def command(args, cwd):
+              return subprocess.check_output(args, cwd=cwd, text=True).strip()
+
+          def build_policy(repo, proof, spec):
+              need(proof == PROOF, 'Unreviewed immutable proof parent')
+              need(spec == EXPECTED_SPEC, 'Wrong exact11+4 contribution scope')
+              stores = []
+              try:
+                  project = Store(repo, proof, 'project')
+                  stores.append(project)
+                  need(hashlib.sha256(project.read(MANIFEST)).hexdigest() == 'abc757a6052e9ab9ecad5c2fd1489a8cf689a147c84f64815ac226a93b37b3ab', 'Immutable new contribution manifest differs')
+                  original_raw = project.read(ORIGINAL_MANIFEST)
+                  need(hashlib.sha256(original_raw).hexdigest() == '1fb9730533b915046cb7e7d599e6e453343315028a346b015912253aa61e26a8', 'Original7+Audit contribution changed')
+                  original = json.loads(original_raw)
+                  need(original == {'action': spec['action'], 'roots': spec['roots'][:7], 'audits': spec['audits'][:1]}, 'Original contribution is not retained exactly')
+                  lock = json.loads(project.read('lake-manifest.json'))
+                  packages = []
+                  for package in lock['packages']:
+                      need(package['type'] == 'git' and package['subDir'] is None, 'Unreviewed package resolution')
+                      store = Store(repo / '.lake/packages' / package['name'], package['rev'], package['name'])
+                      packages.append(store)
+                      stores.append(store)
+                  roots = spec['roots'] + spec['audits']
+                  records, sdk, _ = closure(project, packages, roots)
+                  projects = {module: record for module, record in records.items() if record['owner'] == 'project'}
+                  pkg = {module: record for module, record in records.items() if record['owner'] != 'project'}
+                  inherited = set(projects) - set(roots)
+                  warm = inherited | set(pkg)
+                  for module, record in pkg.items():
+                      need(set(record['imports']) <= warm | sdk, 'Package boundary imports an owned/unclassified target: ' + module)
+                  return {'schema': SCHEMA, 'source_tree_anchor': proof, 'cache_abi': ABI, 'owned_implementation_roots': spec['roots'], 'owned_audit_roots': spec['audits'], 'project_sources': {module: {key: record[key] for key in ['path', 'git_blob', 'sha256', 'imports']} for module, record in projects.items()}, 'package_modules': sorted(pkg), 'package_pins': lock['packages'], 'SDK_frontier': sorted(sdk), 'must_be_warm_project': sorted(inherited), 'no_existing_dependency_rebuild_exemption': True, 'cached_coverage_claimed': False}
+              finally:
+                  for store in stores:
+                      store.close()
+
+          def validate_policy(spec, policy):
+              need(spec == EXPECTED_SPEC, 'Exact contribution scope/order changed')
+              need(policy['schema'] == SCHEMA and policy['source_tree_anchor'] == PROOF, 'Wrong source policy')
+              owned = spec['roots'] + spec['audits']
+              need(len(spec['roots']) == 11 and len(spec['audits']) == 4 and (len(set(owned)) == 15), 'Expected exactly11 implementation and4 Audit roots')
+              need(policy['owned_implementation_roots'] == spec['roots'] and policy['owned_audit_roots'] == spec['audits'], 'Policy owned scope differs')
+              projects, packages = (policy['project_sources'], policy['package_modules'])
+              sdk, inherited = (set(policy['SDK_frontier']), set(policy['must_be_warm_project']))
+              need(len(projects) == 3359 and names_digest(sorted(projects)) == PROJECT_NAMES_SHA, 'Project source frontier changed')
+              need(len(packages) == 8395 and names_digest(sorted(packages)) == PACKAGE_NAMES_SHA, 'Package source frontier changed')
+              need(len(sdk) == 221 and names_digest(sorted(sdk)) == SDK_NAMES_SHA, 'SDK frontier changed')
+              need(len(inherited) == 3344 and set(projects) == set(owned) | inherited and (not set(owned) & inherited), 'Every nonowned project input must be in the inherited probe')
+              need(policy['no_existing_dependency_rebuild_exemption'] is True and policy['cached_coverage_claimed'] is False, 'No bounded/cold dependency-rebuild exception or presumed cache coverage is allowed')
+              warm = inherited | set(packages)
+              need(len(warm) == 11739 and names_digest(sorted(warm)) == WARM_NAMES_SHA, 'Full inherited no-build target boundary changed')
+              for module, record in projects.items():
+                  need(record['path'] == module.replace('.', '/') + '.lean', 'Bad project source path')
+                  need(set(record['imports']) <= set(projects) | set(packages) | sdk, 'Unexpected project import')
+                  if module in inherited:
+                      need(set(record['imports']) <= warm | sdk, 'Inherited input depends on an owned target: ' + module)
+              need(len(policy['package_pins']) == 10, 'Package set changed')
+              pins_digest = hashlib.sha256(json.dumps({entry['name']: entry['rev'] for entry in policy['package_pins']}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+              need(pins_digest == '059cdb18c3c2f3a775682be75bcc4d211e69cc8d1cf5b2679740c8d5a3eb56cb', 'Locked package revisions changed')
+              need(policy['cache_abi'] == ABI, 'Cache ABI differs')
+              return (policy, sorted(warm))
+
+          def verify_sources(repo, policy):
+              records = {}
+              for module, entry in policy['project_sources'].items():
+                  relative = Path(entry['path'])
+                  need(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe source path')
+                  path = repo / relative
+                  need(path.is_file() and (not path.is_symlink()) and path.resolve().is_relative_to(repo), 'Missing/nonregular project source')
+                  actual = digest(path)
+                  need(actual == entry['sha256'], 'Project source changed: ' + module)
+                  records[module] = actual
+              pins = {}
+              for entry in policy['package_pins']:
+                  path = repo / '.lake/packages' / entry['name']
+                  need(path.is_dir(), 'Missing pinned package')
+                  rev = command(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'rev-parse', 'HEAD'], path)
+                  need(rev == entry['rev'], 'Package revision differs: ' + entry['name'])
+                  result = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'diff', '--quiet', entry['rev'], '--', '.'], cwd=path)
+                  need(result.returncode == 0, 'Tracked package source changed: ' + entry['name'])
+                  pins[entry['name']] = rev
+              return (records, pins)
+
+          def probe_command(targets):
+              return ['lake', '--no-ansi', '--no-build', '--rehash', 'build', *('+' + module + ':olean' for module in targets)]
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('mode', choices=['preflight', 'postcheck'])
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              repo = Path.cwd().resolve()
+              output = repo / '.lean-ci/bounded-preflight'
+              output.mkdir(parents=True, exist_ok=True)
+              receipt = {'schema': SCHEMA, 'mode': args.mode, 'status': 'refused-or-incomplete', 'interpretation': 'Source/warm-boundary control only; no mathematical acceptance', 'all_nonowned_inputs_must_be_warm': True, 'no_existing_dependency_rebuild_exemption': True, 'cached_coverage_claimed': False}
+              try:
+                  spec = json.loads(args.manifest.read_text())
+                  policy = build_policy(repo, args.proof, spec)
+                  policy, targets = validate_policy(spec, policy)
+                  policy_raw = (json.dumps(policy, indent=2, sort_keys=True) + '\n').encode()
+                  receipt['source_policy_sha256'] = hashlib.sha256(policy_raw).hexdigest()
+                  if args.mode == 'preflight':
+                      (output / 'source-policy.json').write_bytes(policy_raw)
+                  receipt['manifest_sha256'] = digest(args.manifest)
+                  receipt['source_commit'] = command(['git', 'rev-parse', 'HEAD'], repo)
+                  need(receipt['source_commit'] == os.environ['GITHUB_SHA'], 'Current controller HEAD differs')
+                  need(command(['git', 'rev-parse', 'HEAD^'], repo) == args.proof, 'Wrong immutable proof parent')
+                  receipt['proof_parent'] = args.proof
+                  before, pins = verify_sources(repo, policy)
+                  receipt.update(project_sources=len(before), package_pins=pins, must_warm_targets=len(targets), must_warm_targets_sha256=hashlib.sha256(('\n'.join(targets) + '\n').encode()).hexdigest())
+                  if args.mode == 'preflight':
+                      argv = probe_command(targets)
+                      environment = os.environ.copy()
+                      environment.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / ABI))
+                      receipt['official_compiler_githash'] = command(['lean', '--githash'], repo)
+                      receipt['official_compiler_prefix'] = command(['lean', '--print-prefix'], repo)
+                      need(environment.get('LEAN_GITHASH') in (None, receipt['official_compiler_githash']), 'Conflicting externally supplied compiler trace identity')
+                      size = sum((len(x.encode()) + 1 for x in argv)) + sum((len(k.encode()) + len(v.encode()) + 2 for k, v in environment.items()))
+                      need(size < os.sysconf('SC_ARG_MAX') // 2, 'Probe argv/environment exceeds conservative bound; do not silently split or broaden the probe')
+                      receipt['command'] = argv
+                      receipt['warning_policy'] = 'No --wfail for inherited probe; original ci.py incremental and owned warningAsError remain unchanged'
+                      log = output / 'no-build.log'
+                      with log.open('wb') as stream:
+                          result = subprocess.run(argv, cwd=repo, env=environment, stdout=stream, stderr=subprocess.STDOUT, timeout=14 * 60)
+                      receipt['exit_code'] = result.returncode
+                      receipt['log_sha256'] = digest(log)
+                      need(result.returncode == 0, 'Inherited input is cold/outdated or probe failed; stop before ci.py build. Exit3 means required rebuild. Do not waive or fetch another donor automatically.')
+                      after, after_pins = verify_sources(repo, policy)
+                      need(before == after and pins == after_pins, 'Inputs changed during no-build probe')
+                      receipt['status'] = 'closed-inherited-boundary-up-to-date-no-proof-build-performed'
+                  else:
+                      prior = json.loads((output / 'preflight.json').read_text())
+                      need(prior['status'] == 'closed-inherited-boundary-up-to-date-no-proof-build-performed', 'No successful prior preflight')
+                      need(prior['source_commit'] == receipt['source_commit'] and prior['manifest_sha256'] == receipt['manifest_sha256'] and (prior['source_policy_sha256'] == receipt['source_policy_sha256']), 'Preflight binding differs')
+                      receipt['status'] = 'full-project-source-and-package-pins-stable-after-build'
+              except Exception as error:
+                  receipt['error_type'] = type(error).__name__
+                  receipt['error'] = str(error)
+                  raise
+              finally:
+                  (output / (args.mode + '.json')).write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          if __name__ == '__main__':
+              main()
+          PY
+      - name: Upload the inherited-boundary probe immediately
+        if: always() && steps.bounded-preflight.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-same-extraction-boundary-${{ github.run_attempt }}
+          path: .lean-ci/bounded-preflight/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Incremental build and scoped fresh checks
+        id: build
+        if: success() && steps.bounded-preflight.outcome == 'success'
+        timeout-minutes: 180
+        run: |
+          python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Verify the full source boundary after the owned build
+        if: always() && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        timeout-minutes: 5
+        run: |
+          python3 - postcheck ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json --proof 755700d7b7d411f806225ca7e1870e51d2b4aa62 <<'PY'
+          """PR246 full inherited input guard."""
+          import argparse
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+          import re
+          from collections import deque
+          G = ['git', '--no-optional-locks', '-c', 'core.fsmonitor=false']
+          IMPORT_CACHE = {}
+
+          def _letter_like(char):
+              code = ord(char)
+              return 945 <= code <= 969 and code != 955 or (913 <= code <= 937 and code not in (928, 931)) or 970 <= code <= 1019 or (7936 <= code <= 8190) or (8448 <= code <= 8527) or (119964 <= code <= 120223) or (192 <= code <= 255 and code not in (215, 247)) or (256 <= code <= 383)
+
+          def _id_first(char):
+              return char == '_' or 'A' <= char <= 'Z' or 'a' <= char <= 'z' or _letter_like(char)
+
+          def _id_rest(char):
+              code = ord(char)
+              return _id_first(char) or '0' <= char <= '9' or char in "'!?" or (8320 <= code <= 8329) or (8336 <= code <= 8348) or (7522 <= code <= 7530) or (code == 11388)
+
+          def parse_import_header(text):
+              pos, length = (0, len(text))
+
+              def whitespace():
+                  nonlocal pos
+                  while pos < length:
+                      if text[pos] == '\t':
+                          raise ValueError('Tabs are not permitted in a Lean import header')
+                      if text[pos] in ' \r\n':
+                          pos += 1
+                      elif text.startswith('--', pos):
+                          end = text.find('\n', pos + 2)
+                          pos = length if end < 0 else end
+                      elif text.startswith('/-', pos) and (not text.startswith(('/--', '/-!'), pos)):
+                          pos += 2
+                          nesting = 1
+                          while nesting:
+                              if pos >= length:
+                                  raise ValueError('Unterminated nested import-header comment')
+                              if text.startswith('/-', pos):
+                                  nesting += 1
+                                  pos += 2
+                              elif text.startswith('-/', pos):
+                                  nesting -= 1
+                                  pos += 2
+                              else:
+                                  pos += 1
+                      else:
+                          break
+
+              def keyword(word):
+                  nonlocal pos
+                  end = pos + len(word)
+                  if text.startswith(word, pos) and (end == length or not _id_rest(text[end])):
+                      pos = end
+                      whitespace()
+                      return True
+                  return False
+
+              def name():
+                  nonlocal pos
+                  components = []
+                  while True:
+                      if pos >= length:
+                          raise ValueError('Missing imported module identifier')
+                      if text[pos] == '«':
+                          end = text.find('»', pos + 1)
+                          if end < 0:
+                              raise ValueError('Unterminated escaped module identifier')
+                          component = text[pos + 1:end]
+                          if not component or any((c in component for c in './\\\x00')):
+                              raise ValueError('Ambiguous/path-like escaped module component is not supported by this cache policy')
+                          pos = end + 1
+                      elif _id_first(text[pos]):
+                          start = pos
+                          pos += 1
+                          while pos < length and _id_rest(text[pos]):
+                              pos += 1
+                          component = text[start:pos]
+                      else:
+                          raise ValueError('Expected imported module identifier')
+                      components.append(component)
+                      if pos < length and text[pos] == '.':
+                          pos += 1
+                          if pos >= length or not (_id_first(text[pos]) or text[pos] == '«'):
+                              raise ValueError('Partial/trailing module identifier is not a complete import')
+                      else:
+                          break
+                  whitespace()
+                  return '.'.join(components)
+              whitespace()
+              has_module = keyword('module')
+              has_prelude = keyword('prelude')
+              directives = []
+              while pos < length:
+                  start = pos
+                  exported = keyword('public')
+                  meta = keyword('meta')
+                  if not keyword('import'):
+                      pos = start
+                      probe_modifiers = []
+                      while True:
+                          matched = False
+                          for modifier in ['public', 'meta', 'all']:
+                              if keyword(modifier):
+                                  probe_modifiers.append(modifier)
+                                  matched = True
+                                  break
+                          if not matched:
+                              break
+                      if probe_modifiers and keyword('import'):
+                          raise ValueError('Malformed import modifier order for pinned Lean4.36')
+                      pos = start
+                      break
+                  all_scopes = keyword('all')
+                  if (exported or meta or all_scopes) and (not has_module):
+                      raise ValueError('public/meta/all import requires the module header')
+                  if exported and all_scopes:
+                      raise ValueError('public import all is rejected by pinned Lean4.36')
+                  directives.append({'module': name(), 'public': exported, 'meta': meta, 'all': all_scopes})
+              return {'module': has_module, 'prelude': has_prelude, 'directives': directives, 'implicit_Init': not has_prelude, 'header_end': pos}
+
+          def imports(text):
+              header = parse_import_header(text)
+              names = {entry['module'] for entry in header['directives']}
+              if header['implicit_Init']:
+                  names.add('Init')
+              return sorted(names)
+
+          class Store:
+
+              def __init__(self, path, ref, owner):
+                  self.path, self.ref, self.owner = (path, ref, owner)
+                  raw = subprocess.check_output(G + ['-C', str(path), 'ls-tree', '-rz', ref])
+                  self.tree = {}
+                  self.modules = {}
+                  for row in raw.split(b'\x00'):
+                      if not row:
+                          continue
+                      header, name = row.split(b'\t', 1)
+                      mode, typ, oid = header.decode().split()
+                      name = name.decode()
+                      self.tree[name] = (mode, typ, oid)
+                      if name.endswith('.lean') and typ == 'blob' and (mode == '100644'):
+                          self.modules[name[:-5].replace('/', '.')] = name
+                  self.batch = subprocess.Popen(G + ['-C', str(path), 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                  self.cache = {}
+
+              def read(self, path):
+                  oid = self.tree[path][2]
+                  if oid not in self.cache:
+                      self.batch.stdin.write((oid + '\n').encode())
+                      self.batch.stdin.flush()
+                      actual, typ, size = self.batch.stdout.readline().decode().split()
+                      need(actual == oid and typ == 'blob', 'Unexpected Git object response')
+                      raw = self.batch.stdout.read(int(size))
+                      need(len(raw) == int(size) and self.batch.stdout.read(1) == b'\n', 'Truncated Git object')
+                      self.cache[oid] = raw
+                  return self.cache[oid]
+
+              def close(self):
+                  self.batch.stdin.close()
+                  self.batch.stdout.close()
+                  self.batch.wait()
+
+          def closure(project, packages, roots, overrides=None):
+              overrides = overrides or {}
+              queue = deque(roots)
+              records, sdk = ({}, set())
+              parent = {root: None for root in roots}
+              while queue:
+                  module = queue.popleft()
+                  if module in records or module in sdk:
+                      continue
+                  choices = [s for s in [project, *packages] if module in s.modules]
+                  if not choices:
+                      need(module.split('.')[0] in {'Init', 'Std', 'Lean', 'Lake'}, 'Unresolved external module ' + module)
+                      sdk.add(module)
+                      continue
+                  need(len(choices) == 1, 'Ambiguous module source ' + module)
+                  store = choices[0]
+                  path = store.modules[module]
+                  raw = overrides.get(path, store.read(path)) if store is project else store.read(path)
+                  blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\x00' + raw).hexdigest()
+                  if blob not in IMPORT_CACHE:
+                      IMPORT_CACHE[blob] = imports(raw.decode())
+                  direct_imports = IMPORT_CACHE[blob]
+                  records[module] = {'owner': store.owner, 'revision': store.ref, 'path': path, 'git_blob': blob, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'imports': direct_imports}
+                  for dep in direct_imports:
+                      if dep not in parent:
+                          parent[dep] = module
+                      queue.append(dep)
+              return (records, sdk, parent)
+          SCHEMA = 'pr246-same-extraction-bounded-source-policy-v1'
+          ABI = '46bc52e7df9951794fac271d46a5013a'
+          PROOF = '755700d7b7d411f806225ca7e1870e51d2b4aa62'
+          MANIFEST = 'ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json'
+          ORIGINAL_MANIFEST = 'ci/lean/contributions/homotopy-composition-preglue-20261210-9bf8.json'
+          PG = 'JainFirst.Unconditional.HomotopyCompositionPreglue.'
+          EXPECTED_SPEC = {'action': 'continuation-homotopies--composition-preglue', 'roots': [PG + name for name in ['Generic', 'Tracks', 'Selected', 'Main', 'NativeFiniteness', 'SelectedLimits', 'Application', 'UnbrokenMap', 'IndexZeroClosure', 'OriginalIndexZeroClosure', 'CurrentApplication']], 'audits': [PG + name for name in ['Audit', 'UnbrokenMapAudit', 'IndexZeroClosureAudit', 'CurrentApplicationAudit']]}
+          PROJECT_NAMES_SHA = 'f66a3568db04903846092a4d35c9d451562beab31a3ecae1c03df20b5ebcc31b'
+          PACKAGE_NAMES_SHA = 'fb28e961f6e643438fc4fc02e26f8870a10b9cbd7bd4f8db9855b648568dc8cf'
+          SDK_NAMES_SHA = '022415721badd61a11ceb97d1c0a7c8bae8304a5e98a5847107c89cc7a8c85c8'
+          WARM_NAMES_SHA = '5fcb01e4cfdd147cd849e4810eb940884747538553f3e2d12bcbc12a9611f38b'
+
+          def names_digest(names):
+              return hashlib.sha256(('\n'.join(names) + '\n').encode()).hexdigest()
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+          def command(args, cwd):
+              return subprocess.check_output(args, cwd=cwd, text=True).strip()
+
+          def build_policy(repo, proof, spec):
+              need(proof == PROOF, 'Unreviewed immutable proof parent')
+              need(spec == EXPECTED_SPEC, 'Wrong exact11+4 contribution scope')
+              stores = []
+              try:
+                  project = Store(repo, proof, 'project')
+                  stores.append(project)
+                  need(hashlib.sha256(project.read(MANIFEST)).hexdigest() == 'abc757a6052e9ab9ecad5c2fd1489a8cf689a147c84f64815ac226a93b37b3ab', 'Immutable new contribution manifest differs')
+                  original_raw = project.read(ORIGINAL_MANIFEST)
+                  need(hashlib.sha256(original_raw).hexdigest() == '1fb9730533b915046cb7e7d599e6e453343315028a346b015912253aa61e26a8', 'Original7+Audit contribution changed')
+                  original = json.loads(original_raw)
+                  need(original == {'action': spec['action'], 'roots': spec['roots'][:7], 'audits': spec['audits'][:1]}, 'Original contribution is not retained exactly')
+                  lock = json.loads(project.read('lake-manifest.json'))
+                  packages = []
+                  for package in lock['packages']:
+                      need(package['type'] == 'git' and package['subDir'] is None, 'Unreviewed package resolution')
+                      store = Store(repo / '.lake/packages' / package['name'], package['rev'], package['name'])
+                      packages.append(store)
+                      stores.append(store)
+                  roots = spec['roots'] + spec['audits']
+                  records, sdk, _ = closure(project, packages, roots)
+                  projects = {module: record for module, record in records.items() if record['owner'] == 'project'}
+                  pkg = {module: record for module, record in records.items() if record['owner'] != 'project'}
+                  inherited = set(projects) - set(roots)
+                  warm = inherited | set(pkg)
+                  for module, record in pkg.items():
+                      need(set(record['imports']) <= warm | sdk, 'Package boundary imports an owned/unclassified target: ' + module)
+                  return {'schema': SCHEMA, 'source_tree_anchor': proof, 'cache_abi': ABI, 'owned_implementation_roots': spec['roots'], 'owned_audit_roots': spec['audits'], 'project_sources': {module: {key: record[key] for key in ['path', 'git_blob', 'sha256', 'imports']} for module, record in projects.items()}, 'package_modules': sorted(pkg), 'package_pins': lock['packages'], 'SDK_frontier': sorted(sdk), 'must_be_warm_project': sorted(inherited), 'no_existing_dependency_rebuild_exemption': True, 'cached_coverage_claimed': False}
+              finally:
+                  for store in stores:
+                      store.close()
+
+          def validate_policy(spec, policy):
+              need(spec == EXPECTED_SPEC, 'Exact contribution scope/order changed')
+              need(policy['schema'] == SCHEMA and policy['source_tree_anchor'] == PROOF, 'Wrong source policy')
+              owned = spec['roots'] + spec['audits']
+              need(len(spec['roots']) == 11 and len(spec['audits']) == 4 and (len(set(owned)) == 15), 'Expected exactly11 implementation and4 Audit roots')
+              need(policy['owned_implementation_roots'] == spec['roots'] and policy['owned_audit_roots'] == spec['audits'], 'Policy owned scope differs')
+              projects, packages = (policy['project_sources'], policy['package_modules'])
+              sdk, inherited = (set(policy['SDK_frontier']), set(policy['must_be_warm_project']))
+              need(len(projects) == 3359 and names_digest(sorted(projects)) == PROJECT_NAMES_SHA, 'Project source frontier changed')
+              need(len(packages) == 8395 and names_digest(sorted(packages)) == PACKAGE_NAMES_SHA, 'Package source frontier changed')
+              need(len(sdk) == 221 and names_digest(sorted(sdk)) == SDK_NAMES_SHA, 'SDK frontier changed')
+              need(len(inherited) == 3344 and set(projects) == set(owned) | inherited and (not set(owned) & inherited), 'Every nonowned project input must be in the inherited probe')
+              need(policy['no_existing_dependency_rebuild_exemption'] is True and policy['cached_coverage_claimed'] is False, 'No bounded/cold dependency-rebuild exception or presumed cache coverage is allowed')
+              warm = inherited | set(packages)
+              need(len(warm) == 11739 and names_digest(sorted(warm)) == WARM_NAMES_SHA, 'Full inherited no-build target boundary changed')
+              for module, record in projects.items():
+                  need(record['path'] == module.replace('.', '/') + '.lean', 'Bad project source path')
+                  need(set(record['imports']) <= set(projects) | set(packages) | sdk, 'Unexpected project import')
+                  if module in inherited:
+                      need(set(record['imports']) <= warm | sdk, 'Inherited input depends on an owned target: ' + module)
+              need(len(policy['package_pins']) == 10, 'Package set changed')
+              pins_digest = hashlib.sha256(json.dumps({entry['name']: entry['rev'] for entry in policy['package_pins']}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+              need(pins_digest == '059cdb18c3c2f3a775682be75bcc4d211e69cc8d1cf5b2679740c8d5a3eb56cb', 'Locked package revisions changed')
+              need(policy['cache_abi'] == ABI, 'Cache ABI differs')
+              return (policy, sorted(warm))
+
+          def verify_sources(repo, policy):
+              records = {}
+              for module, entry in policy['project_sources'].items():
+                  relative = Path(entry['path'])
+                  need(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe source path')
+                  path = repo / relative
+                  need(path.is_file() and (not path.is_symlink()) and path.resolve().is_relative_to(repo), 'Missing/nonregular project source')
+                  actual = digest(path)
+                  need(actual == entry['sha256'], 'Project source changed: ' + module)
+                  records[module] = actual
+              pins = {}
+              for entry in policy['package_pins']:
+                  path = repo / '.lake/packages' / entry['name']
+                  need(path.is_dir(), 'Missing pinned package')
+                  rev = command(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'rev-parse', 'HEAD'], path)
+                  need(rev == entry['rev'], 'Package revision differs: ' + entry['name'])
+                  result = subprocess.run(['git', '--no-optional-locks', '-c', 'core.fsmonitor=false', 'diff', '--quiet', entry['rev'], '--', '.'], cwd=path)
+                  need(result.returncode == 0, 'Tracked package source changed: ' + entry['name'])
+                  pins[entry['name']] = rev
+              return (records, pins)
+
+          def probe_command(targets):
+              return ['lake', '--no-ansi', '--no-build', '--rehash', 'build', *('+' + module + ':olean' for module in targets)]
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('mode', choices=['preflight', 'postcheck'])
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              repo = Path.cwd().resolve()
+              output = repo / '.lean-ci/bounded-preflight'
+              output.mkdir(parents=True, exist_ok=True)
+              receipt = {'schema': SCHEMA, 'mode': args.mode, 'status': 'refused-or-incomplete', 'interpretation': 'Source/warm-boundary control only; no mathematical acceptance', 'all_nonowned_inputs_must_be_warm': True, 'no_existing_dependency_rebuild_exemption': True, 'cached_coverage_claimed': False}
+              try:
+                  spec = json.loads(args.manifest.read_text())
+                  policy = build_policy(repo, args.proof, spec)
+                  policy, targets = validate_policy(spec, policy)
+                  policy_raw = (json.dumps(policy, indent=2, sort_keys=True) + '\n').encode()
+                  receipt['source_policy_sha256'] = hashlib.sha256(policy_raw).hexdigest()
+                  if args.mode == 'preflight':
+                      (output / 'source-policy.json').write_bytes(policy_raw)
+                  receipt['manifest_sha256'] = digest(args.manifest)
+                  receipt['source_commit'] = command(['git', 'rev-parse', 'HEAD'], repo)
+                  need(receipt['source_commit'] == os.environ['GITHUB_SHA'], 'Current controller HEAD differs')
+                  need(command(['git', 'rev-parse', 'HEAD^'], repo) == args.proof, 'Wrong immutable proof parent')
+                  receipt['proof_parent'] = args.proof
+                  before, pins = verify_sources(repo, policy)
+                  receipt.update(project_sources=len(before), package_pins=pins, must_warm_targets=len(targets), must_warm_targets_sha256=hashlib.sha256(('\n'.join(targets) + '\n').encode()).hexdigest())
+                  if args.mode == 'preflight':
+                      argv = probe_command(targets)
+                      environment = os.environ.copy()
+                      environment.update(LAKE_ARTIFACT_CACHE='true', LAKE_RESTORE_ARTIFACTS='true', LAKE_CACHE_DIR=str(repo / '.lean-ci/cache' / ABI))
+                      receipt['official_compiler_githash'] = command(['lean', '--githash'], repo)
+                      receipt['official_compiler_prefix'] = command(['lean', '--print-prefix'], repo)
+                      need(environment.get('LEAN_GITHASH') in (None, receipt['official_compiler_githash']), 'Conflicting externally supplied compiler trace identity')
+                      size = sum((len(x.encode()) + 1 for x in argv)) + sum((len(k.encode()) + len(v.encode()) + 2 for k, v in environment.items()))
+                      need(size < os.sysconf('SC_ARG_MAX') // 2, 'Probe argv/environment exceeds conservative bound; do not silently split or broaden the probe')
+                      receipt['command'] = argv
+                      receipt['warning_policy'] = 'No --wfail for inherited probe; original ci.py incremental and owned warningAsError remain unchanged'
+                      log = output / 'no-build.log'
+                      with log.open('wb') as stream:
+                          result = subprocess.run(argv, cwd=repo, env=environment, stdout=stream, stderr=subprocess.STDOUT, timeout=14 * 60)
+                      receipt['exit_code'] = result.returncode
+                      receipt['log_sha256'] = digest(log)
+                      need(result.returncode == 0, 'Inherited input is cold/outdated or probe failed; stop before ci.py build. Exit3 means required rebuild. Do not waive or fetch another donor automatically.')
+                      after, after_pins = verify_sources(repo, policy)
+                      need(before == after and pins == after_pins, 'Inputs changed during no-build probe')
+                      receipt['status'] = 'closed-inherited-boundary-up-to-date-no-proof-build-performed'
+                  else:
+                      prior = json.loads((output / 'preflight.json').read_text())
+                      need(prior['status'] == 'closed-inherited-boundary-up-to-date-no-proof-build-performed', 'No successful prior preflight')
+                      need(prior['source_commit'] == receipt['source_commit'] and prior['manifest_sha256'] == receipt['manifest_sha256'] and (prior['source_policy_sha256'] == receipt['source_policy_sha256']), 'Preflight binding differs')
+                      receipt['status'] = 'full-project-source-and-package-pins-stable-after-build'
+              except Exception as error:
+                  receipt['error_type'] = type(error).__name__
+                  receipt['error'] = str(error)
+                  raise
+              finally:
+                  (output / (args.mode + '.json')).write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          if __name__ == '__main__':
+              main()
+          PY
+      - name: Upload the complete inherited-boundary receipts
+        if: always() && steps.bounded-preflight.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-same-extraction-boundary-final-${{ github.run_attempt }}
+          path: .lean-ci/bounded-preflight/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Collect bounded current receipts, errors, and warnings
+        id: current-diagnostics
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil
+          from pathlib import Path
+          
+          state = Path(".lean-ci")
+          output = state / "current-readable"
+          output.mkdir(exist_ok=True)
+          assert (state / "plan.json").stat().st_size <= 2 * 1024**2
+          assert (state / "source-identity.json").stat().st_size <= 2 * 1024**2
+          plan = json.loads((state / "plan.json").read_text())
+          head = os.environ["GITHUB_SHA"]
+          assert plan["source_commit"] == head
+          assert json.loads((state / "source-identity.json").read_text())["source_commit"] == head
+          candidates = []
+          for path in (state / "runs").glob("*/plan.json"):
+              value = json.loads(path.read_text())
+              if value.get("source_commit") == head and value.get("roots") == plan["roots"]:
+                  assert value == plan
+                  candidates.append(path.parent)
+          assert len(candidates) <= 1, "Ambiguous current-run diagnostic source"
+          shutil.copyfile(state / "plan.json", output / "requested-plan.json")
+          shutil.copyfile(state / "source-identity.json", output / "source-identity.json")
+          report = {"schema": "pr246-current-diagnostics-v1",
+              "source_commit": head, "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "build_step_outcome": os.environ["BUILD_OUTCOME"],
+              "acceptance": "diagnostic progress only; complete fresh receipts and independent review remain required",
+              "current_run": candidates[0].name if candidates else None,
+              "diagnostics": [], "logs": [], "diagnostics_seen": 0, "capture_truncated": False,
+              "oversized_receipts": [], "receipt_copy_complete": True}
+          if candidates:
+              run = candidates[0]
+              for name in ["plan.json", "summary.json", "strict-results.json", "strict-inherited.json"]:
+                  path = run / name
+                  if path.is_file():
+                      if name in ["plan.json", "summary.json"]:
+                          assert path.stat().st_size <= 2 * 1024**2, ("Oversized binding receipt", name)
+                          if name == "summary.json":
+                              assert json.loads(path.read_text())["plan"] == plan
+                      if path.stat().st_size > 16 * 1024**2:
+                          with path.open("rb") as source:
+                              digest = hashlib.file_digest(source, "sha256").hexdigest()
+                          report["oversized_receipts"].append({
+                              "path": name, "bytes": path.stat().st_size, "sha256": digest,
+                              "location": "complete receipt retained in the standard checkpoint"})
+                          report["receipt_copy_complete"] = False
+                          continue
+                      shutil.copyfile(path, output / name)
+              captured = 0
+              for log in sorted((run / "logs").glob("*.log")):
+                  sha, size, number, following, current = hashlib.sha256(), 0, 0, 0, None
+                  with log.open("rb") as source:
+                      while True:
+                          raw = source.readline(65536)
+                          if not raw:
+                              break
+                          sha.update(raw)
+                          size += len(raw)
+                          number += 1
+                          line = raw.decode("utf-8", errors="replace")
+                          diagnostic = re.search(r"(?:^|\s)(error|warning):", line)
+                          if diagnostic:
+                              report["diagnostics_seen"] += 1
+                              if captured < 512 * 1024 and len(report["diagnostics"]) < 512:
+                                  current = {"log": log.name, "line_or_chunk": number,
+                                      "severity": diagnostic.group(1), "context": [], "truncated": False}
+                                  report["diagnostics"].append(current)
+                                  following = 17
+                              else:
+                                  report["capture_truncated"] = True
+                                  current, following = None, 0
+                          if following and current is not None:
+                              if line.startswith("trace: .> LEAN_PATH="):
+                                  following = 0
+                                  continue
+                              piece = line[:4096]
+                              encoded = len(piece.encode())
+                              if captured + encoded <= 512 * 1024:
+                                  current["context"].append(piece)
+                                  captured += encoded
+                              else:
+                                  report["capture_truncated"] = True
+                              current["truncated"] = current["truncated"] or len(line) > 4096
+                              following -= 1
+                  report["logs"].append({"path": log.name, "bytes": size, "sha256": sha.hexdigest()})
+          report["diagnostic_packet_status"] = ("bounded-current-receipts" if report["receipt_copy_complete"]
+              else "incomplete-bounded-current-receipts")
+          report["files_sha256"] = {
+              path.name: {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+              for path in output.iterdir() if path.is_file()}
+          (output / "diagnostics.json").write_text(json.dumps(report, indent=2) + "\n")
+          print("CURRENT_FREDHOLM_DIAGNOSTICS " + json.dumps(
+              {key: value for key, value in report.items() if key not in ["diagnostics", "files_sha256", "logs"]},
+              sort_keys=True))
+          for record in report["diagnostics"][:12]:
+              print("CURRENT_DIAGNOSTIC_HEAD " + "".join(record["context"][:4])[:2048])
+          
+          PY
+      - name: Preserve complete current owned stdout and raw receipts
+        id: owned-readable
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 - ci/lean/contributions/homotopy-composition-preglue-same-extraction-20261211.json --proof 755700d7b7d411f806225ca7e1870e51d2b4aa62 <<'PY'
+          #!/usr/bin/env python3
+          """Copy exact current owned stdout/receipts and six owned native facets.
+
+          Only current passed owned facets are copied; no inherited/cache outputs enter.
+          Oversized/missing outputs are never silently truncated. A successful build
+          without the complete owned packet fails this step.
+          Independent actual-type/body/origin and mechanical acceptance remain required.
+          """
+          import argparse
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          from pathlib import Path, PurePosixPath
+
+          META_LIMIT = 32 * 1024**2
+          LOG_LIMIT = 16 * 1024**2
+          NATIVE_LIMIT = 64 * 1024**2
+          TOTAL_LIMIT = 512 * 1024**2
+          FACETS = ('.olean','.olean.private','.olean.server','.ilean','.ir','.ir.sig')
+          MANDATORY_RECEIPTS = ('requested-plan.json','source-identity.json','originals/plan.json',
+                                'originals/summary.json','originals/strict-results.json','originals/strict-inherited.json')
+
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open('rb') as stream:
+                  return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('manifest', type=Path)
+              parser.add_argument('--proof', required=True)
+              args = parser.parse_args()
+              state = Path('.lean-ci')
+              output = state / 'complete-owned-readable'
+              output.mkdir(parents=True, exist_ok=False)
+              copied = 0
+              report = {
+                  'schema':'pr246-complete-owned-stdout-v1',
+                  'status':'unavailable-or-incomplete',
+                  'acceptance':'Exact compiler stdout and raw receipts only; independent mechanical/original-contract review still required',
+                  'producer':{key:os.environ.get(key) for key in ['GITHUB_REPOSITORY','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_SHA','GITHUB_WORKFLOW_SHA','GITHUB_EVENT_NAME','GITHUB_JOB']},
+                  'proof_parent':args.proof,'build_outcome':os.environ.get('BUILD_OUTCOME'),
+                  'complete_for_actual_owned_log_review':False,
+                  'mandatory_raw_receipts_complete':False,
+                  'complete_for_owned_native_rehash':False,
+                  'files':{},'owned_logs':[],'owned_native':[],'unavailable_or_oversized':[],
+                  'limits':{'per_metadata_bytes':META_LIMIT,'per_log_bytes':LOG_LIMIT,'per_native_file_bytes':NATIVE_LIMIT,'total_packet_bytes':TOTAL_LIMIT},
+                  'source_or_receipt_rewrites':False,'borrowed_cache_package_or_SDK_facets_copied':False,
+              }
+              def preserve(source, destination, limit, expected_sha=None):
+                  nonlocal copied
+                  need(source.is_file() and not source.is_symlink(),'Missing/nonregular original '+str(source))
+                  size = source.stat().st_size
+                  entry = {'original':str(source),'bytes':size,'sha256':digest(source),'copied':False}
+                  if expected_sha is not None:
+                      need(entry['sha256']==expected_sha,'Physical owned output differs from current strict receipt')
+                  report['files'][destination]=entry
+                  if size > limit or copied + size > TOTAL_LIMIT:
+                      report['unavailable_or_oversized'].append(entry | {'reason':'bounded-copy-limit; complete original remains in standard checkpoint'})
+                      return False
+                  target = output / destination
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(source,target)
+                  need(target.stat().st_size == size and digest(target) == entry['sha256'],'Original changed during copy')
+                  entry['copied']=True;copied+=size
+                  return True
+              try:
+                  head = os.environ['GITHUB_SHA']
+                  spec = json.loads(args.manifest.read_text())
+                  roots, audits = sorted(spec['roots']+spec['audits']),spec['audits']
+                  need(len(roots)==len(set(roots))==15 and len(audits)==4,'Wrong15/4 capture scope')
+                  need(all(re.fullmatch(r'JainFirst(?:\.[A-Za-z_][A-Za-z_0-9]*)*',module) for module in roots),'Unsafe owned module name')
+                  plan = json.loads((state/'plan.json').read_text())
+                  identity = json.loads((state/'source-identity.json').read_text())
+                  need(plan['source_commit']==identity['source_commit']==head and identity['proof_commit']==args.proof,'Wrong current source/controller binding')
+                  need(plan['roots']==roots and plan['audits']==audits,'Requested/current owned scope differs')
+                  preserve(state/'plan.json','requested-plan.json',META_LIMIT)
+                  preserve(state/'source-identity.json','source-identity.json',META_LIMIT)
+                  candidates=[]
+                  for path in (state/'runs').glob('*/plan.json'):
+                      need(path.stat().st_size<=META_LIMIT,'Oversized run-plan candidate')
+                      value=json.loads(path.read_text())
+                      if value.get('source_commit')==head and value.get('roots')==roots:
+                          need(value==plan,'Current run plan differs')
+                          candidates.append(path.parent)
+                  need(len(candidates)<=1,'Ambiguous current run')
+                  if not candidates:
+                      report['status']='unavailable-current-build-did-not-create-a-run'
+                  else:
+                      run=candidates[0]
+                      report['current_run']=run.name
+                      preserve(run/'plan.json','originals/plan.json',META_LIMIT)
+                      summary_path=run/'summary.json'
+                      if summary_path.exists():
+                          need(summary_path.stat().st_size<=META_LIMIT,'Oversized summary')
+                          summary=json.loads(summary_path.read_text())
+                          need(summary['plan']==plan,'Summary plan mismatch')
+                          preserve(summary_path,'originals/summary.json',META_LIMIT)
+                      strict=run/'strict-results.json'
+                      if not strict.exists():
+                          report['status']='unavailable-fresh-gate-not-reached'
+                      else:
+                          need(strict.stat().st_size<=META_LIMIT,'Strict receipt exceeds readable parser/copy bound; no partial success evidence')
+                          records=json.loads(strict.read_text())
+                          need(records['audits']==audits,'Wrong strict audit set')
+                          rows=records['records']
+                          need(len({row['module'] for row in rows})==len(rows) and {row['module'] for row in rows}<=set(roots),'Unexpected/duplicate strict roots')
+                          preserve(strict,'originals/strict-results.json',META_LIMIT)
+                          inherited=run/'strict-inherited.json'
+                          if inherited.exists():
+                              preserve(inherited,'originals/strict-inherited.json',META_LIMIT)
+                          passed=set()
+                          native_passed=set()
+                          for row in rows:
+                              module=row['module'];path=run/'logs'/(module+'.log')
+                              entry={'module':module,'strict_status':row['status'],'audit':module in audits,'complete_log_copied':False}
+                              report['owned_logs'].append(entry)
+                              if not path.exists():
+                                  report['unavailable_or_oversized'].append({'module':module,'reason':'no fresh leaf log; blocked/unreached root is not acceptance'})
+                                  continue
+                              need(row.get('source_sha256')==plan['source_sha256'][module],'Wrong strict source hash')
+                              actual=digest(path)
+                              need(row.get('log_sha256')==actual,'Fresh leaf log differs from raw strict receipt')
+                              entry.update(log_sha256=actual,source_sha256=row['source_sha256'],bytes=path.stat().st_size)
+                              entry['complete_log_copied']=preserve(path,'originals/logs/'+path.name,LOG_LIMIT)
+                              if row['status']=='passed' and row.get('exit_code')==0 and row.get('inputs_stable') is True and entry['complete_log_copied']:
+                                  passed.add(module)
+                                  stem='strict/'+module.replace('.','/')
+                                  expected_paths={stem+suffix for suffix in FACETS}
+                                  outputs=row.get('outputs_sha256',{})
+                                  need(set(outputs)==expected_paths,'Passed root lacks exactly its six owned facets: '+module)
+                                  complete=True
+                                  for relative,wanted in sorted(outputs.items()):
+                                      path=PurePosixPath(relative)
+                                      need(not path.is_absolute() and '..' not in path.parts and '\\' not in relative and path.as_posix()==relative,'Unsafe owned output path')
+                                      source=run.joinpath(*path.parts)
+                                      cursor=run
+                                      for component in path.parts:
+                                          cursor=cursor/component
+                                          need(not cursor.is_symlink(),'Owned native output path contains a symlink')
+                                      need(source.resolve().is_relative_to(run.resolve()),'Owned output escaped current strict run')
+                                      copied_ok=preserve(source,'originals/'+relative,NATIVE_LIMIT,expected_sha=wanted)
+                                      report['owned_native'].append({'module':module,'path':relative,'sha256':wanted,'complete_copy':copied_ok})
+                                      complete=complete and copied_ok
+                                  if complete:native_passed.add(module)
+                          driver=run/'logs/fresh-driver.log'
+                          driver_ok=preserve(driver,'originals/logs/fresh-driver.log',LOG_LIMIT) if driver.exists() else False
+                          report['mandatory_raw_receipts_complete']=all(report['files'].get(name,{}).get('copied') is True for name in MANDATORY_RECEIPTS)
+                          report['complete_for_actual_owned_log_review']=(passed==set(roots) and driver_ok and not report['unavailable_or_oversized'] and report['mandatory_raw_receipts_complete'])
+                          report['complete_for_owned_native_rehash']=native_passed==set(roots) and len(report['owned_native'])==90 and not report['unavailable_or_oversized']
+                          report['status']='complete-all15-owned-logs-4audits-90native-facets' if report['complete_for_actual_owned_log_review'] and report['complete_for_owned_native_rehash'] else 'incomplete-current-fresh-logs-receipts-or-native-facets'
+                  report['copied_bytes']=copied
+                  if report['build_outcome']=='success':
+                      need(report['complete_for_actual_owned_log_review'] and report['complete_for_owned_native_rehash'],'Compiler succeeded but owned packet is incomplete; do not infer acceptance from truncated/missing stdout or facets')
+              except Exception as error:
+                  report['error_type']=type(error).__name__;report['error']=str(error)
+                  raise
+              finally:
+                  report['copied_bytes']=copied
+                  report['missing_mandatory_receipts']=[name for name in MANDATORY_RECEIPTS if report['files'].get(name,{}).get('copied') is not True]
+                  (output/'binding.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+                  print(json.dumps({key:report.get(key) for key in ['schema','status','current_run','build_outcome','complete_for_actual_owned_log_review','complete_for_owned_native_rehash','copied_bytes','error']}))
+
+
+          if __name__=='__main__':
+              main()
+          PY
+      - name: Upload complete current owned logs before checkpoint packaging
+        if: always() && steps.owned-readable.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-complete-owned-15-${{ github.run_attempt }}
+          path: .lean-ci/complete-owned-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload current diagnostic receipts before checkpoint packaging
+        if: always() && steps.current-diagnostics.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr246-current-diagnostics-${{ github.run_attempt }}
+          path: .lean-ci/current-readable/
+          compression-level: 6
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve incremental progress, including failed builds
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package a portable checkpoint and complete logs
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Upload checkpoint
+        if: always() && steps.cache-key.outcome == 'success' && steps.plan.outputs.has-roots == 'true' && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
