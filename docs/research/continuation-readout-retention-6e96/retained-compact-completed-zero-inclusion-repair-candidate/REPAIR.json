@@ -1,0 +1,102 @@
+{
+  "schema": "same-retained-completed-zero-explicit-inclusion-repair-v1",
+  "status": "UNCOMPILED_SOURCE_REFINEMENT",
+  "author": "root",
+  "review_finding_by": "evidence_review",
+  "parent": "8c8cfdc017c2a9a6a6b93306b433ee06e454b91c",
+  "parent_tree": "5fee169bc979428c2bfd6c496dfe998fb2c9147b",
+  "original": {
+    "ref": "8c8cfdc017c2a9a6a6b93306b433ee06e454b91c",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-completed-zero-recovery-candidate/JainFirst/Pairwise/NativeRetainedCompactCompletedZeroRecovery.lean",
+    "bytes": 20638,
+    "sha256": "79a452f113bfa57e5af1fcda7bc6e23bcb22776b72cbc767186717c72310fbb4"
+  },
+  "proposed": {
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-completed-zero-inclusion-repair-candidate/JainFirst/Pairwise/NativeRetainedCompactCompletedZeroRecovery.lean",
+    "bytes": 20922,
+    "sha256": "3651711f7d96152e42e5cfd023636add751013bb48e36a6c8c3ef7ac1e6f3a6c"
+  },
+  "rationale": "Make the already existing equality between the bundled sphere inclusion and its raw function explicit at both longitudinal-energy API boundaries. SmoothEmbedding.ofIsSmoothEmbedding has an unexposed implementation body; the public coe_ofIsSmoothEmbedding theorem is the supported bridge. This is a prospective static elaboration refinement, not a reproduced compiler error or a changed mathematical hypothesis.",
+  "exact_changes": {
+    "group_count": 3,
+    "positions": 3,
+    "groups": [
+      {
+        "label": "Explicit existing inclusion coercion theorem",
+        "from": "  have hCentre : MemLp\n",
+        "to": "  have hIncl : ⇑(cobordismFixedBoundary_sphereProductInclusion (Dart Edge)) =\n      sphereProductInclusion (Dart Edge) := by\n    rw [cobordismFixedBoundary_sphereProductInclusion,\n      SmoothEmbedding.coe_ofIsSmoothEmbedding]\n  have hCentre : MemLp\n",
+        "position": 17582
+      },
+      {
+        "label": "Normalize the original centre longitudinal L2 fact",
+        "from": "    exact sphereProduct_strip_longitudinal_memLp_two (Dart Edge) H u\n",
+        "to": "    simpa only [hIncl] using\n      sphereProduct_strip_longitudinal_memLp_two (Dart Edge) H u\n",
+        "position": 17945
+      },
+      {
+        "label": "Normalize the derived longitudinal field for original energy theorem",
+        "from": "  exact sphereProduct_stripFiniteEnergy_of_longitudinal_memLp (Dart Edge) H\n    (C.tube.map b) hSmooth hEq hds\n",
+        "to": "  exact sphereProduct_stripFiniteEnergy_of_longitudinal_memLp (Dart Edge) H\n    (C.tube.map b) hSmooth hEq (by simpa only [hIncl] using hds)\n",
+        "position": 18249
+      }
+    ],
+    "whole_forward": true,
+    "whole_inverse": true,
+    "all_changes_within": "completedZero_finiteEnergy_at_autonomous",
+    "written_public_headers": [
+      {
+        "name": "RetainedCompactSectionConstruction.completedZero_regular_at_autonomous",
+        "bytes": 983,
+        "sha256": "9ac2e36a65d5521885929da2c0488092bb6404c04a3711530f909c0704e5c96e",
+        "unchanged": true
+      },
+      {
+        "name": "RetainedCompactSectionConstruction.completedZero_finiteEnergy_at_autonomous",
+        "bytes": 696,
+        "sha256": "208c86c79956160c34245d9e345a8804e7da8279ee11969d72c2ca480cac8521",
+        "unchanged": true
+      },
+      {
+        "name": "RetainedCompactSectionConstruction.exists_native_of_completedZero_at_autonomous",
+        "bytes": 756,
+        "sha256": "622ca5e3e176e8c7843599bfcf6eb621585b962626f5bd351e3cceed228e6fa3",
+        "unchanged": true
+      }
+    ]
+  },
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrame.lean",
+      "bytes": 14464,
+      "sha256": "391fe128bebdb60b1cf5f981c21678242415bbc147c7bc2e66c6f9c7bd5f2473"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "bytes": 15090,
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727"
+    }
+  ],
+  "inherited_provenance": {
+    "ref": "8c8cfdc017c2a9a6a6b93306b433ee06e454b91c",
+    "path": "docs/research/continuation-readout-retention-6e96/retained-compact-completed-zero-recovery-candidate/PROVENANCE.json",
+    "bytes": 9951,
+    "sha256": "96074bfa4774aca83cfb4cc293dac67edd46bf64060e2da97ecb073f03126170"
+  },
+  "preservation": [
+    "Same P, reference readout, tube, delta, branes, complete Hamiltonian, chords and original physical map",
+    "All three public theorem statements and all other proof bytes",
+    "All private definitions, imports, options and existing NormedSpace/Fact instances",
+    "Derived regularity and energy, with no assumed recovery or unknown-solution energy premise"
+  ],
+  "limitations": {
+    "native_execution": false,
+    "compiler_acceptance": false,
+    "independent_updated_source_review": "pending",
+    "action_closed": false,
+    "production_mutation": false
+  }
+}
