@@ -1,0 +1,224 @@
+✖ [22759/22784] Building JainFirst.Unconditional.ContinuationEquationContinuity.Preglue (3.8s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.setup.json --json
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:120:31: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:98:68: unsolved goals
+E H M V : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁴ : MetricSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+P : StripData form
+L₀ L₁ : Set M
+lower upper : ChordInterval → Set M
+input : C(ChordInterval, M)
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower upper input ↑x
+u : Strip P x y
+N : ℝ
+B : NegativeBreakingPreglueAt C w u N
+hshift : Continuous fun R => compactStripShift (↑R) u.map
+h :
+  Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun p =>
+    compactifyStrip (C.negativeFormula w.map u.map ↑p.1) (compactStripShift (↑p.1) u.map) w.map p.2
+p : ↑(Ici N) × ChordInterval × ChordInterval
+hc : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (negativeRaw C w u ↑p.1)
+⊢ negativeRaw C w u (↑p.1) p.2 = { toFun := negativeRaw C w u ↑p.1, continuous_toFun := hc } p.2
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:196:31: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: JainFirst/Unconditional/ContinuationEquationContinuity/Preglue.lean:174:68: unsolved goals
+E H M V : Type
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁴ : MetricSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+form : SmoothTwoForm I M
+K : ContinuationData form
+P : StripData form
+L₀ L₁ : Set M
+lower upper : ChordInterval → Set M
+output : C(ChordInterval, M)
+x y : HamiltonianChord P L₀ L₁
+C : ChordFlowCoordinates P L₀ L₁ (↑x) V
+w : ContinuationStrip K lower upper (↑x) output
+u : Strip P y x
+N : ℝ
+B : PositiveBreakingPreglueAt C w u N
+hshift : Continuous fun R => compactStripShift (-↑R) u.map
+h :
+  Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun p =>
+    compactifyStrip (C.positiveFormula w.map u.map ↑p.1) w.map (compactStripShift (-↑p.1) u.map) p.2
+p : ↑(Ici N) × ChordInterval × ChordInterval
+hc : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (positiveRaw C w u ↑p.1)
+⊢ positiveRaw C w u (↑p.1) p.2 = { toFun := positiveRaw C w u ↑p.1, continuous_toFun := hc } p.2
+✔ [22762/22856] Built JainFirst.Unconditional.ContinuationEquationContinuity.CompactSourceGauge (10s)
+✖ [22817/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth (13s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:64:8: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ {z | z.2 ∈ Icc 0 1}
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:69:34: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ {z | z.2 ∈ Icc 0 1}
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:126:34: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ {z | z.2 ∈ Icc 0 1}
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+error: JainFirst/Unconditional/ContinuationEquationContinuity/PreglueSmooth.lean:133:8: Type mismatch: After simplification, term
+  hp.right
+ has type
+  p.2 ∈ {z | z.2 ∈ Icc 0 1}
+but is expected to have type
+  p.2.2 ∈ Icc 0 1
+✔ [22839/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsFixed (42s)
+✔ [22841/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.FrameJointSmooth (48s)
+✖ [22843/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout (5.1s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.setup.json --json
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean:53:6: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean:52:75: unsolved goals
+case hl.snd.fst
+Q X : Type
+inst✝³ : NormedAddCommGroup Q
+inst✝² : NormedSpace ℝ Q
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+L : ℝ × ℝ →L[ℝ] X
+⊢ ((readoutInputDerivative L ∘SL ContinuousLinearMap.inl ℝ ℝ ℝ) 1).2.1 =
+    ((ContinuousLinearMap.prod 0 ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) ∘SL ContinuousLinearMap.inl ℝ ℝ ℝ) 1).2.1
+
+case hl.snd.snd
+Q X : Type
+inst✝³ : NormedAddCommGroup Q
+inst✝² : NormedSpace ℝ Q
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+L : ℝ × ℝ →L[ℝ] X
+⊢ ((readoutInputDerivative L ∘SL ContinuousLinearMap.inl ℝ ℝ ℝ) 1).2.2 =
+    ((ContinuousLinearMap.prod 0 ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) ∘SL ContinuousLinearMap.inl ℝ ℝ ℝ) 1).2.2
+
+case hr.fst
+Q X : Type
+inst✝³ : NormedAddCommGroup Q
+inst✝² : NormedSpace ℝ Q
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+L : ℝ × ℝ →L[ℝ] X
+⊢ ((readoutInputDerivative L ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).1 =
+    ((ContinuousLinearMap.prod 0 ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).1
+
+case hr.snd.fst
+Q X : Type
+inst✝³ : NormedAddCommGroup Q
+inst✝² : NormedSpace ℝ Q
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+L : ℝ × ℝ →L[ℝ] X
+⊢ ((readoutInputDerivative L ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).2.1 =
+    ((ContinuousLinearMap.prod 0 ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).2.1
+
+case hr.snd.snd
+Q X : Type
+inst✝³ : NormedAddCommGroup Q
+inst✝² : NormedSpace ℝ Q
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+L : ℝ × ℝ →L[ℝ] X
+⊢ ((readoutInputDerivative L ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).2.2 =
+    ((ContinuousLinearMap.prod 0 ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod L) ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1).2.2
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean:89:4: Application type mismatch: The argument
+  HasFDerivWithinAt.prodMk (HasFDerivAt.hasFDerivWithinAt hasFDerivAt_snd) hd
+has type
+  HasFDerivWithinAt (fun x => (x.2, stripMap f (x.1 + c, x.2)))
+    ((ContinuousLinearMap.snd ℝ ℝ ℝ).prod (fderivWithin ℝ (stripMap f) closedStrip (z.1 + c, z.2))) closedStrip z
+but is expected to have type
+  HasFDerivWithinAt ?m.194 ?m.195 ?m.193 q
+in the application
+  HasFDerivWithinAt.prodMk (HasFDerivAt.hasFDerivWithinAt (hasFDerivAt_const z q))
+    (HasFDerivWithinAt.prodMk (HasFDerivAt.hasFDerivWithinAt hasFDerivAt_snd) hd)
+error: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean:138:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.220 ∈ ball ?m.219 ?m.221
+in the target expression
+  dist (c a') (c a) < ρ
+
+A X : Type
+inst✝³ : TopologicalSpace A
+inst✝² : NormedAddCommGroup X
+inst✝¹ : NormedSpace ℝ X
+inst✝ : FiniteDimensional ℝ X
+J : ℝ × ℝ → X × (ℝ × ℝ →L[ℝ] X)
+hJ : ∀ ε > 0, ∃ ρ > 0, ∀ (r : ℝ), |r| ≤ ρ → ∀ z ∈ closedStrip, ‖J (z + (r, 0)) - J z‖ ≤ ε
+c : A → ℝ
+hc : Continuous[inst✝³, _] c
+a : A
+ε : ℝ
+hε : ε > 0
+ρ : ℝ
+hρ : ρ > 0
+hsmall : ∀ (r : ℝ), |r| ≤ ρ → ∀ z ∈ closedStrip, ‖J (z + (r, 0)) - J z‖ ≤ ε / 2
+he : ∀ᶠ (x : A) in 𝓝 a, dist (c x) (c a) < ρ
+a' : A
+ha' : dist (c a') (c a) < ρ
+z : ℝ × ℝ
+hz : z.2 ∈ Icc 0 1
+⊢ |c a' - c a| ≤ ρ
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean:189:44: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [22861/22883] Built JainFirst.Unconditional.ContinuationEquationContinuity.MovingSourceGauge (51s)
+✖ [22863/22883] Building JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed (21s)
+trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.setup.json --json
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:81:69: unexpected token 'omit'; expected 'lemma'
+warning: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:83:0: automatically included section variable(s) unused in theorem `JainFirst.Unconditional.ContinuationEquationContinuity.zeroHChord_readoutProfile`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:31: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:34: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:31: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:34: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:31: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:34: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean:128:76: Unknown constant `D✝`
+Some required targets logged failures:
+- JainFirst.Unconditional.ContinuationEquationContinuity.Preglue
+- JainFirst.Unconditional.ContinuationEquationContinuity.PreglueSmooth
+- JainFirst.Unconditional.ContinuationEquationContinuity.FramesJetsReadout
+- JainFirst.Unconditional.ContinuationEquationContinuity.MovingJetsFixed
+error: build failed

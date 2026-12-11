@@ -1,0 +1,115 @@
+{
+  "checkpoint": "7",
+  "commit": "cd867431d9c20548f24f2960dfebad2f3dadefa7",
+  "review_kind": "read-only source review against diagnosed elaboration pitfalls",
+  "lean_executed": false,
+  "source_edits": false,
+  "sources": {
+    "FramesActual.lean": {
+      "sha256": "0168c67988b010b2590ee8e9636290b1c33c642beadda9c086cce57e004c58e6",
+      "lines": 173
+    },
+    "FramesJetsReadout.lean": {
+      "sha256": "b9a4971df12740f55bca79ae4c6aeb0196b1c2a52df3bf83423eecea8e90ff30",
+      "lines": 208
+    },
+    "FramesJetsFeatures.lean": {
+      "sha256": "d78d9f465e9c8ec6a646f57c9e31fb4ff1ffc95fb178add8f1311e822025db98",
+      "lines": 128
+    },
+    "FramesJetsExterior.lean": {
+      "sha256": "8af2913000784277f7c58cd74d2baeae0f025eef5cb795ca8a15e16fa03f8ff0",
+      "lines": 295
+    },
+    "FramesJetsCompact.lean": {
+      "sha256": "4c8cd2173f06cdba1b5b4cd8f7b42bf55a77721e4ef2c1a24bbdfad0a0c06569",
+      "lines": 333
+    },
+    "FramesJetsMovingReadout.lean": {
+      "sha256": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+      "lines": 185
+    },
+    "FramesJetsMovingExterior.lean": {
+      "sha256": "604a18027a119eb908bab78b105ba35ac42be6f6d4b2a81b4475cf4707d76165",
+      "lines": 250
+    },
+    "FramesJetsMovingCore.lean": {
+      "sha256": "fdc6ccbfaba6029bd7a5c96c7586badf11832e7102c39fa51455c61b819cea53",
+      "lines": 238
+    },
+    "FramesJetsMoving.lean": {
+      "sha256": "a3c1e2ebf983f16c70dea1b7cce05572cf1e09abd4644d2ac4a5c4182cbe2959",
+      "lines": 226
+    },
+    "FramesProjectionProfiles.lean": {
+      "sha256": "c9f4d710aa0b81a7231b79da043b4adc2a2b30bc12568ac33a2f691f580dad61",
+      "lines": 218
+    },
+    "MovingJetsFixed.lean": {
+      "sha256": "e699216dbe1d4fc0c851262f8889f79e63c53033ee2c14707aecaf917e200cfd",
+      "lines": 221
+    },
+    "CompactClass.lean": {
+      "sha256": "f503cc213ad2062fc82fd661f4f008828d8186005eea7c00953f297ab03cad1a",
+      "lines": 287
+    },
+    "Retained.lean": {
+      "sha256": "97d20d31ab7946050081b9c2c9c4eb5dca38c575907d674a90fcbca5b5c7a148",
+      "lines": 264
+    }
+  },
+  "direct_duplicate_concerns": [
+    {
+      "file": "MovingJetsFixed.lean",
+      "lines": [
+        41,
+        144,
+        153,
+        161,
+        182,
+        185
+      ],
+      "category": "parameterized local notation",
+      "evidence": "Same local notation tail b => if b = true then atTop else atBot that failed with letMVar/unimplemented macro in FramesJetsFixed on hosted run48237676889.",
+      "proposed_minimal_repair": "Remove local notation and expand five tail positive occurrences to the literal same if-filter.",
+      "mathematical_change": false,
+      "owner_notified": "equation_transport"
+    },
+    {
+      "file": "FramesJetsFeatures.lean",
+      "lines": [
+        51,
+        52,
+        53,
+        54,
+        60,
+        61
+      ],
+      "category": "underconstrained continuity composition and stripMap body conversion",
+      "evidence": "straightTransportFeatures uses the same raw continuous_pi/ofLp/subtype composition as fixedStraightFeatures that failed at225/226 in run48240365687; the smoothness proof also has the same physical stripMap conversion as failure232.",
+      "proposed_minimal_repair": "Type the raw coordinate continuous map before ofLp composition; add direct import all StripDomain if the same physical map conversion requires it.",
+      "mathematical_change": false
+    }
+  ],
+  "additional_watchpoints": [
+    {
+      "files": [
+        "FramesJetsCompact.lean",
+        "FramesJetsMovingExterior.lean",
+        "FramesJetsMovingReadout.lean",
+        "FramesJetsMoving.lean"
+      ],
+      "category": "direct defining import for stripMap",
+      "evidence": "These source proofs convert stripMap of a locally constructed compactified product/composition to the pointwise physical formula, but do not import all the defining StripDomain module directly. Import-all visibility from another module should not be assumed transitive.",
+      "status": "Await exact compiler diagnostic; no speculative source change."
+    }
+  ],
+  "negative_findings": [
+    "No further Type-valued existential cases/obtain elimination found in the reviewed definitions. boundedEdgeJetReadout now uses choose/choose_spec; retained selectors choose the stronger witness directly.",
+    "No omitted proof-only section variables found in these reviewed source theorem headers. MovingJetsFixed already includes hH hCert hEnds, and signed jet/class hypotheses are explicit theorem binders.",
+    "No further equality rewrite between notation product and literal Set.prod analogous to FramesJetsFixed190 found. Existing products in window/carrier definitions have consistent local notation on both sides.",
+    "No reserved uppercase Pi identifiers or deprecated BoundedContinuousFunction.sub_apply in the reviewed Frames/CompactClass/Retained sources.",
+    "CompactClass brane identification proofs match the existing original Branes producer proof shape. No speculative change indicated.",
+    "Retained compact/moving choices still use the same stronger existential witness and its choose_spec, with exact original retained type and all nine branch projections."
+  ]
+}
