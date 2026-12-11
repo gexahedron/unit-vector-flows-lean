@@ -191,7 +191,7 @@ theorem support :
         | some false => (P.center j (σ n)).im = 0
         | some true => (P.center j (σ n)).im = 1 := by
       cases hEdge : (actual.shapes.shape j).edge with
-      | none => exact Eventually.of_forall fun _ ↦ by simp only [hEdge]
+      | none => exact Eventually.of_forall fun _ ↦ True.intro
       | some top =>
         have h := S.clock_strict.tendsto_atTop.eventually
           ((actual.shapes.shape j).literalEdge top hEdge)
@@ -227,17 +227,36 @@ theorem exterior_readback (n : ℕ) (j : Fin N) (z : ℂ)
           |P.scale j (σ n)| (S.radius j n)
         else nativeLowerDiscExterior (P.center j (σ n)).re
           |P.scale j (σ n)| (S.radius j n) := by
-  have h := originalNodeFullPhysicalCut_exterior (actual.shapes.shape j).edge
-    (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside
   cases hEdge : (actual.shapes.shape j).edge with
   | none =>
-    simpa only [hEdge,interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h
+    have hOutside' : z ∉ originalNodeFullPhysicalCut none
+        (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by
+      simpa only [originalForestPhysicalCut,hEdge] using hOutside
+    have h := originalNodeFullPhysicalCut_exterior none
+      (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'
+    simpa only [interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using h
   | some top =>
     cases top with
     | false =>
-      simpa only [hEdge,Bool.false_eq_true,ite_false,nativeLowerDiscExterior,mul_comm] using h
+      have hOutside' : z ∉ originalNodeFullPhysicalCut (some false)
+          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by
+        simpa only [originalForestPhysicalCut,hEdge] using hOutside
+      have h := originalNodeFullPhysicalCut_exterior (some false)
+        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'
+      change (stripParameter z.re,chordParameter z.im) ∈
+        nativeLowerDiscExterior (P.center j (σ n)).re
+          |P.scale j (σ n)| (S.radius j n)
+      simpa only [nativeLowerDiscExterior,mul_comm] using h
     | true =>
-      simpa only [hEdge,ite_true,nativeUpperDiscExterior,mul_comm] using h
+      have hOutside' : z ∉ originalNodeFullPhysicalCut (some true)
+          (P.center j (σ n)) (S.radius j n*|P.scale j (σ n)|) := by
+        simpa only [originalForestPhysicalCut,hEdge] using hOutside
+      have h := originalNodeFullPhysicalCut_exterior (some true)
+        (P.center j (σ n)) z (S.radius j n*|P.scale j (σ n)|) hStrip hOutside'
+      change (stripParameter z.re,chordParameter z.im) ∈
+        nativeUpperDiscExterior (P.center j (σ n)).re
+          |P.scale j (σ n)| (S.radius j n)
+      simpa only [nativeUpperDiscExterior,mul_comm] using h
 
 end CoefficientForestCutState
 

@@ -65,8 +65,9 @@ reference graph. All horizontal and compact coordinates are fixed. -/
 def frozenGraphShear (prof ref : ℝ → ℝ)
     (hprof : Continuous prof) (href : Continuous ref) :
     C(CobordismFixedBoundaryAmbient N, CobordismFixedBoundaryAmbient N) :=
-  ⟨verticalGraphShift prof ref 1,
-    (continuous_verticalGraphShift hprof href).comp
+  ⟨fun z ↦ ((⟨z.1.1.re, z.1.1.im + 1 * (ref z.1.1.re - prof z.1.1.re)⟩,
+      z.1.2), z.2), by
+    exact (continuous_verticalGraphShift hprof href).comp
       (continuous_const.prodMk continuous_id)⟩
 
 private theorem frozenGraphShear_graph
@@ -126,13 +127,15 @@ def frozenLowerGraphPairMap :
     TopPair.ofSubset (X := TopCat.of Target) (Track prof) ⟶
       TopPair.ofSubset (X := TopCat.of Target) (Track ref) :=
   TopPair.ofSubsetMap (TopCat.ofHom (frozenGraphShear prof ref hprof href))
-    (frozenGraphShear_graph Support prof ref hprof href)
+    (by exact frozenGraphShear_graph Support prof ref hprof href)
 
 private theorem frozenGraphShearHomotopy_coefficient
     (τ : unitInterval) (z : Target) (hz : z ∈ Track prof) :
     frozenGraphShearHomotopy prof ref hprof href (τ, z) ∈ Low := by
-  change assemble edge (z.1.2, z.2) ∈ originalMovedLower G hRef upper hUpper a
-  exact hz.2
+  have hzLow := physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof hz
+  change assemble edge (z.1.2, z.2) ∈
+    movingCoefficientHeightImage hRef upper hUpper a '' G.vertexConstraint at hzLow ⊢
+  exact hzLow
 
 /-- On the same original lower relative class, transport to the reference
 graph followed by coefficient inclusion agrees with original inclusion.
@@ -159,7 +162,8 @@ theorem frozenLowerGraphPairMap_coefficient_homology
       TopPair.ofSubsetMap (TopCat.ofHom (frozenGraphShear prof ref hprof href))
         (fun z hz ↦ physicalProfile_subset_movingCoefficientLower
           G edge hRef upper hUpper a ref (frozenGraphShear_graph Support prof ref hprof href hz)) := by
-    ext : 2 <;> rfl
+    dsimp only [f,j₁,frozenLowerGraphPairMap]
+    exact TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (Category.comp_id _)
   have H : TopPair.Homotopy j₀ (f ≫ j₁) := by
     rw [hComposite]
     exact TopPair.ofSubsetHomotopy (frozenGraphShearHomotopy prof ref hprof href)
@@ -168,7 +172,8 @@ theorem frozenLowerGraphPairMap_coefficient_homology
   rw [TopPair.singularHomologyMap_comp] at h
   exact (ConcreteCategory.congr_hom h c).symm
 
-variable {D : ContinuationData Form} {p : ℝ × ℝ}
+variable {D : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {p : ℝ × ℝ}
 
 /-- An explicit reference-graph representative of the same frozen class.
 The lower-disc term is the relative homology pushforward of the ORIGINAL
@@ -195,16 +200,26 @@ coefficient node class. The lower proof uses only its single-label pair;
 the upper brane is never required to be invariant under the shear. -/
 theorem frozenOutgoingGraphClass_coefficient_readback
     (b : NativeFrozenBubblePayload D p (Track prof) High) :
-    PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref)
+    PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro label z hz
+          change z ∈ Labels label
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s ref label hz)
         (frozenOutgoingGraphClass G edge hRef upper hUpper a hR s prof ref hprof href b) =
       (b.coefficientLabels
         (physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof)
         (Set.Subset.refl High)).frozenLabelledClass := by
   cases b with
   | sphere sphere hn ha =>
-      change PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref)
+      change PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro label z hz
+          change z ∈ Labels label
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s ref label hz)
         (PolygonClass.absolute (GraphLabels ref)
           (ContinuousMap.singularHomologyMap ℤ 2
             (⟨sphere.val, sphere.property.1.continuous⟩ : C(OnePoint ℂ, Target))
@@ -215,8 +230,13 @@ theorem frozenOutgoingGraphClass_coefficient_readback
   | disc top hp d hn ha =>
       cases top
       · have hMap := ConcreteCategory.congr_hom
-          (PolygonClass.map_disc (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-            (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref) false)
+          (PolygonClass.map_disc (X := TopCat.of Target) (Y := TopCat.of Target)
+            (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+            (by
+              intro label z hz
+              change z ∈ Labels label
+              exact physicalProfile_coefficientLabels_subset
+                G edge hRef upper hUpper a hR s ref label hz) false)
           (TopPair.singularHomologyMap
             (frozenLowerGraphPairMap G edge hRef upper hUpper a prof ref hprof href)
             Zₘ 2 d.val.relClass)
@@ -226,8 +246,13 @@ theorem frozenOutgoingGraphClass_coefficient_readback
             (physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof))
         exact hMap.trans (congrArg (PolygonClass.disc Labels false) hRel)
       · have hMap := ConcreteCategory.congr_hom
-          (PolygonClass.map_disc (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-            (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref) true)
+          (PolygonClass.map_disc (X := TopCat.of Target) (Y := TopCat.of Target)
+            (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+            (by
+              intro label z hz
+              change z ∈ Labels label
+              exact physicalProfile_coefficientLabels_subset
+                G edge hRef upper hUpper a hR s ref label hz) true)
           d.val.relClass
         exact hMap.trans (congrArg (PolygonClass.disc Labels true)
           (d.val.coefficientBoundary_relClass (Set.Subset.refl High)))
@@ -237,8 +262,13 @@ coefficient image, in both directions. No scalar evaluation is used. -/
 theorem frozenOutgoingGraphClass_eq_iff_coefficient
     (b : NativeFrozenBubblePayload D p (Track prof) High)
     (c : PolygonClass (TopCat.of Target) (GraphLabels ref)) :
-    PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref) c =
+    PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro label z hz
+          change z ∈ Labels label
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s ref label hz) c =
       (b.coefficientLabels
         (physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof)
         (Set.Subset.refl High)).frozenLabelledClass ↔
@@ -250,15 +280,21 @@ theorem frozenOutgoingGraphClass_eq_iff_coefficient
 
 section SameActualForest
 
-variable {ι : Type} {D₀ : ContinuationData Form}
-  {lower₀ upper₀ : ChordInterval → Set Target} {input₀ output₀ : C(ChordInterval, Target)}
+variable {ι : Type}
+  {D₀ : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lower₀ upper₀ : ChordInterval → Set (CylindricalTarget edge)}
+  {input₀ output₀ : C(ChordInterval, CylindricalTarget edge)}
   {u₀ : ℕ → ContinuationStrip D₀ lower₀ upper₀ input₀ output₀}
   {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u₀ δ N}
-  (data : ι → ContinuationData Form) (point : ι → ℝ × ℝ)
+  (data : ι → ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)))
+  (point : ι → ℝ × ℝ)
   (profiles : ι → ℝ → ℝ) (hProfiles : ∀ r, Continuous (profiles r))
-  (filled : ι → Target)
+  (filled : ι → CylindricalTarget edge)
   (T : OriginalRescaledMatchedBubbleTrees P
-    (fun r ↦ ⟨data r, point r, Track (profiles r), High, filled r⟩))
+    (fun r ↦ ⟨data r, point r,
+      cobordismFixedBoundaryLower (profiles r)
+        (compactSupport edge (originalMovedLower G hRef upper hUpper a)),
+      JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s), filled r⟩))
 
 /-- The exact same indexed original payload, now with its explicit
 reference-graph integral representative. The original forest and all
@@ -271,8 +307,13 @@ def originalOutgoingGraphNodeClass (i : Fin N) :
 /-- Read the representative back into the literal coefficientNodeClass
 already used in the finite surgery. This is the same T and same node i. -/
 theorem originalOutgoingGraphNodeClass_coefficient_readback (i : Fin N) :
-    PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref)
+    PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro label z hz
+          change z ∈ Labels label
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s ref label hz)
         (originalOutgoingGraphNodeClass G edge hRef upper hUpper a hR s ref href
           data point profiles hProfiles filled T i) =
       T.coefficientNodeClass
@@ -286,8 +327,13 @@ theorem originalOutgoingGraphNodeClass_coefficient_readback (i : Fin N) :
 literal coefficient identity, retaining arbitrary full polygon end data. -/
 theorem originalOutgoingGraphNodeClass_eq_iff_coefficient
     (i : Fin N) (c : PolygonClass (TopCat.of Target) (GraphLabels ref)) :
-    PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref) c =
+    PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro label z hz
+          change z ∈ Labels label
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s ref label hz) c =
       T.coefficientNodeClass
         (fun r ↦ physicalProfile_subset_movingCoefficientLower
           G edge hRef upper hUpper a (profiles r))

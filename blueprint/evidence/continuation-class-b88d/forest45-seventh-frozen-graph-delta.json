@@ -1,0 +1,297 @@
+{
+  "schema": "b88d-forest839-frozen-graph-compiler-repair-v1",
+  "status": "Immutable uncompiled candidate; intended full contracts preserved, no successful execution claim",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/FrozenGraphClassTransport.lean",
+  "old_blob": "54fed01b465a169acf3f42bd85df19e9dcc1c518",
+  "new_blob": "c961b9a16e12fe5bca612080c09714ab63b0db13",
+  "old_sha256": "5068ef194f4f94af2cdcb94cddc90bc54e2bf4cf8ef78c9d8ce8afc72a8fc10e",
+  "new_sha256": "de30ab9bb0599770a49c058e0b35af6f8b42329b1f5d6c6fdbe66add5a1cb782",
+  "source_commit": "839058b2df8f750af2e4aea37d41b98f0eaab5ca",
+  "source_tree": "ccb5df0b66fb0edb63f395454d82c3abdb6877fd",
+  "run_id": "48757037601",
+  "job_id": "149887032492",
+  "complete_diagnostic_packet": "2f3eb932b298ad050c054e08fe263cf5f1e283bd",
+  "raw": {
+    "utf16_code_units": 424604,
+    "utf8_bytes": 425808,
+    "split_lines": 3535,
+    "has_bom": true,
+    "sha256": "a417110089987e6e952420f7b890954d01916b5c95b3b30c96e57d293dd2ee52",
+    "computed_git_blob": "e0ea19dfae5a0b216af5dde5967be577fd5406dd"
+  },
+  "exact_reverse_substitutions": [
+    {
+      "label": "public shear: literal data, proof-local continuity",
+      "count": 1,
+      "old": "  ⟨verticalGraphShift prof ref 1,\n    (continuous_verticalGraphShift hprof href).comp\n      (continuous_const.prodMk continuous_id)⟩",
+      "new": "  ⟨fun z ↦ ((⟨z.1.1.re, z.1.1.im + 1 * (ref z.1.1.re - prof z.1.1.re)⟩,\n      z.1.2), z.2), by\n    exact (continuous_verticalGraphShift hprof href).comp\n      (continuous_const.prodMk continuous_id)⟩"
+    },
+    {
+      "label": "public pair map: proof-local private lemma",
+      "count": 1,
+      "old": "    (frozenGraphShear_graph Support prof ref hprof href)\n",
+      "new": "    (by exact frozenGraphShear_graph Support prof ref hprof href)\n"
+    },
+    {
+      "label": "same compact factors in coefficient homotopy",
+      "count": 1,
+      "old": "  change assemble edge (z.1.2, z.2) ∈ originalMovedLower G hRef upper hUpper a\n  exact hz.2",
+      "new": "  have hzLow := physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof hz\n  change assemble edge (z.1.2, z.2) ∈\n    movingCoefficientHeightImage hRef upper hUpper a '' G.vertexConstraint at hzLow ⊢\n  exact hzLow"
+    },
+    {
+      "label": "pair-map composite identity",
+      "count": 1,
+      "old": "    ext : 2 <;> rfl",
+      "new": "    dsimp only [f,j₁,frozenLowerGraphPairMap]\n    exact TopPair.ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (Category.comp_id _)"
+    },
+    {
+      "label": "literal current-edge datum binder",
+      "count": 1,
+      "old": "variable {D : ContinuationData Form} {p : ℝ × ℝ}",
+      "new": "variable {D : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}\n  {p : ℝ × ℝ}"
+    },
+    {
+      "label": "literal current actual-forest binder",
+      "count": 1,
+      "old": "variable {ι : Type} {D₀ : ContinuationData Form}\n  {lower₀ upper₀ : ChordInterval → Set Target} {input₀ output₀ : C(ChordInterval, Target)}\n  {u₀ : ℕ → ContinuationStrip D₀ lower₀ upper₀ input₀ output₀}\n  {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u₀ δ N}\n  (data : ι → ContinuationData Form) (point : ι → ℝ × ℝ)\n  (profiles : ι → ℝ → ℝ) (hProfiles : ∀ r, Continuous (profiles r))\n  (filled : ι → Target)\n  (T : OriginalRescaledMatchedBubbleTrees P\n    (fun r ↦ ⟨data r, point r, Track (profiles r), High, filled r⟩))",
+      "new": "variable {ι : Type}\n  {D₀ : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}\n  {lower₀ upper₀ : ChordInterval → Set (CylindricalTarget edge)}\n  {input₀ output₀ : C(ChordInterval, CylindricalTarget edge)}\n  {u₀ : ℕ → ContinuationStrip D₀ lower₀ upper₀ input₀ output₀}\n  {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u₀ δ N}\n  (data : ι → ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)))\n  (point : ι → ℝ × ℝ)\n  (profiles : ι → ℝ → ℝ) (hProfiles : ∀ r, Continuous (profiles r))\n  (filled : ι → CylindricalTarget edge)\n  (T : OriginalRescaledMatchedBubbleTrees P\n    (fun r ↦ ⟨data r, point r,\n      cobordismFixedBoundaryLower (profiles r)\n        (compactSupport edge (originalMovedLower G hRef upper hUpper a)),\n      JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s), filled r⟩))"
+    },
+    {
+      "label": "explicit ambient source and target of all class maps",
+      "count": 5,
+      "old": "PolygonClass.map (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id",
+      "new": "PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)\n      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id"
+    },
+    {
+      "label": "pointwise identity MapsTo on every class map and disc-map call",
+      "count": 7,
+      "old": "(physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s ref)",
+      "new": "(by\n          intro label z hz\n          change z ∈ Labels label\n          exact physicalProfile_coefficientLabels_subset\n            G edge hRef upper hUpper a hR s ref label hz)"
+    },
+    {
+      "label": "explicit ambient source and target for disc naturality",
+      "count": 2,
+      "old": "PolygonClass.map_disc (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id",
+      "new": "PolygonClass.map_disc (X := TopCat.of Target) (Y := TopCat.of Target)\n            (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id"
+    },
+    {
+      "label": "indent sphere identity-map continuation",
+      "count": 1,
+      "old": "      change PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)\n      (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id",
+      "new": "      change PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)\n        (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id"
+    },
+    {
+      "label": "indent both disc naturality proof blocks",
+      "count": 2,
+      "old": "            (by\n          intro label z hz\n          change z ∈ Labels label\n          exact physicalProfile_coefficientLabels_subset\n            G edge hRef upper hUpper a hR s ref label hz)",
+      "new": "            (by\n              intro label z hz\n              change z ∈ Labels label\n              exact physicalProfile_coefficientLabels_subset\n                G edge hRef upper hUpper a hR s ref label hz)"
+    }
+  ],
+  "reverse_whole_file_exact": true,
+  "new_blob_fetched_back_exact": true,
+  "headers": [
+    {
+      "name": "verticalGraphShift",
+      "kind": "def",
+      "private": true,
+      "byte_equal": true,
+      "old_sha256": "3a4bb5caac278db493f3d08c27ad324b15935c890bc288d67cfbf5ac54db8d8a",
+      "new_sha256": "3a4bb5caac278db493f3d08c27ad324b15935c890bc288d67cfbf5ac54db8d8a"
+    },
+    {
+      "name": "continuous_verticalGraphShift",
+      "kind": "theorem",
+      "private": true,
+      "byte_equal": true,
+      "old_sha256": "06b7f6e796ae00699aab2e792360d83a5023daa808ca452ffe8b7ff4a554f6bd",
+      "new_sha256": "06b7f6e796ae00699aab2e792360d83a5023daa808ca452ffe8b7ff4a554f6bd"
+    },
+    {
+      "name": "frozenGraphShear",
+      "kind": "def",
+      "private": false,
+      "byte_equal": true,
+      "old_sha256": "7ec76c02f75192c96f8a72733d8fa3c115fedff352c1be5cb244d3a185c10a93",
+      "new_sha256": "7ec76c02f75192c96f8a72733d8fa3c115fedff352c1be5cb244d3a185c10a93"
+    },
+    {
+      "name": "frozenGraphShear_graph",
+      "kind": "theorem",
+      "private": true,
+      "byte_equal": true,
+      "old_sha256": "b0f991c8bc16da0ed82f4dec68c9891fe8988a97d109ab54704a118489a8368b",
+      "new_sha256": "b0f991c8bc16da0ed82f4dec68c9891fe8988a97d109ab54704a118489a8368b"
+    },
+    {
+      "name": "frozenGraphShearHomotopy",
+      "kind": "def",
+      "private": true,
+      "byte_equal": true,
+      "old_sha256": "5b4ec2d97183d0a730de4610b15834da10aa0185a3022811c8ef102a9239b248",
+      "new_sha256": "5b4ec2d97183d0a730de4610b15834da10aa0185a3022811c8ef102a9239b248"
+    },
+    {
+      "name": "frozenLowerGraphPairMap",
+      "kind": "def",
+      "private": false,
+      "byte_equal": true,
+      "old_sha256": "9a3cb19c0fd3f561cc3846e714a758b3aab46b62a1bd261e9d76c9faaf7adf15",
+      "new_sha256": "9a3cb19c0fd3f561cc3846e714a758b3aab46b62a1bd261e9d76c9faaf7adf15"
+    },
+    {
+      "name": "frozenGraphShearHomotopy_coefficient",
+      "kind": "theorem",
+      "private": true,
+      "byte_equal": true,
+      "old_sha256": "ef4d66e5940ae5c37be94e1684acbbea767d34aebbfaa018f3a01db307f25c54",
+      "new_sha256": "ef4d66e5940ae5c37be94e1684acbbea767d34aebbfaa018f3a01db307f25c54"
+    },
+    {
+      "name": "frozenLowerGraphPairMap_coefficient_homology",
+      "kind": "theorem",
+      "private": false,
+      "byte_equal": true,
+      "old_sha256": "6b93edd8111f00cdc4cef4c0ceca9da2dfd99a4edcbaf012696e6c7b52ab1d18",
+      "new_sha256": "6b93edd8111f00cdc4cef4c0ceca9da2dfd99a4edcbaf012696e6c7b52ab1d18"
+    },
+    {
+      "name": "frozenOutgoingGraphClass",
+      "kind": "def",
+      "private": false,
+      "byte_equal": true,
+      "old_sha256": "b7fd0a87589bfbc3ab4fb378013120e41fc08d248ce011a64ed080c42151cd25",
+      "new_sha256": "b7fd0a87589bfbc3ab4fb378013120e41fc08d248ce011a64ed080c42151cd25"
+    },
+    {
+      "name": "frozenOutgoingGraphClass_coefficient_readback",
+      "kind": "theorem",
+      "private": false,
+      "byte_equal": false,
+      "old_sha256": "61a96fca38010c698f93c5e391e4880084cde8f9597bcfa941704c237376eb96",
+      "new_sha256": "6a08eb33763d787a8c349332fa6ee9f00263ff65ed7f4616e07cc3741074c125"
+    },
+    {
+      "name": "frozenOutgoingGraphClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "private": false,
+      "byte_equal": false,
+      "old_sha256": "de2c18b3d2408eea4749e4f834a7b66655288802b5e2859ad90cb6e6c05a7412",
+      "new_sha256": "0511709c52b537ff45abf2da56f98fbf2260702c0cb9ed29946691d68a5e4356"
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass",
+      "kind": "def",
+      "private": false,
+      "byte_equal": true,
+      "old_sha256": "a7b5dc4ba85ca73a5abd4c48883416602d72aba660b91f2d0ac9c96eea020416",
+      "new_sha256": "a7b5dc4ba85ca73a5abd4c48883416602d72aba660b91f2d0ac9c96eea020416"
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass_coefficient_readback",
+      "kind": "theorem",
+      "private": false,
+      "byte_equal": false,
+      "old_sha256": "ec6f30713c514e2246325698d2f053cca3c76355994a4cc3b067bc31eab49bcc",
+      "new_sha256": "c5fbe63229e001cda1890541b3c488e242213bdeb3233e98a90b2d271afa206e"
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "private": false,
+      "byte_equal": false,
+      "old_sha256": "a402660182434244b33b1ca00cbb76ad406513fa7bd1bdcd4c3238d46d03900c",
+      "new_sha256": "708c7797e613cedfd36e3959ad8f5361be8825083277249ed4b000378c868f42"
+    }
+  ],
+  "material": [
+    {
+      "name": "verticalGraphShift",
+      "byte_equal": true,
+      "old_source_sha256": "92604ccb86c073b99b2a916fa1953c2cca77433929dc6b3abc60da08a854a803",
+      "new_source_sha256": "92604ccb86c073b99b2a916fa1953c2cca77433929dc6b3abc60da08a854a803"
+    },
+    {
+      "name": "frozenGraphShear",
+      "byte_equal": false,
+      "old_source_sha256": "22d39e8c40ade4910d069ebdede78b4019ee34d265796286b9608b038b8149a6",
+      "new_source_sha256": "113fb8f7fb97b81a46b679655028da960931a1b88da620e4f06145b4593df426"
+    },
+    {
+      "name": "frozenGraphShearHomotopy",
+      "byte_equal": true,
+      "old_source_sha256": "0f36ebee03736a4adb3fccee789b22e63bea11971132c658cab286a31bdc2b5b",
+      "new_source_sha256": "0f36ebee03736a4adb3fccee789b22e63bea11971132c658cab286a31bdc2b5b"
+    },
+    {
+      "name": "frozenLowerGraphPairMap",
+      "byte_equal": false,
+      "old_source_sha256": "0560b5c69e7d021c4519bee08868261312299eee69db15426380f4d05eb3df63",
+      "new_source_sha256": "81dd967287e5b5a009f076e7d2d9c8b741b27d9ccfd3f45793feb9b5529ef769"
+    },
+    {
+      "name": "frozenOutgoingGraphClass",
+      "byte_equal": true,
+      "old_source_sha256": "c7b98886e0ab80d2636db4fc40aa49b027532951db2d08d594aa48dc0caec28e",
+      "new_source_sha256": "c7b98886e0ab80d2636db4fc40aa49b027532951db2d08d594aa48dc0caec28e"
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass",
+      "byte_equal": true,
+      "old_source_sha256": "596541a4210b8b8d4b89e519c190dc3302177b7c5e5c60a01e285c3387ea509e",
+      "new_source_sha256": "596541a4210b8b8d4b89e519c190dc3302177b7c5e5c60a01e285c3387ea509e"
+    }
+  ],
+  "scope": {
+    "public_theorems": 5,
+    "public_definitions": 4,
+    "private_theorems": 3,
+    "private_definitions": 2,
+    "added_or_removed_declarations": 0,
+    "changed_public_header_expressions": 4,
+    "changed_public_definition_expressions": 2,
+    "private_definition_bytes_unchanged": true,
+    "imports_options_prints_unchanged": true
+  },
+  "semantic_reasons": [
+    "The public frozenGraphShear data is the literal private verticalGraphShift expression at r=1, with all real and compact coordinates unchanged. Its continuity certificate is the same private theorem now used within a proof. This resolves the emitted private-in-exposed-definition error without making a new public helper.",
+    "The public lower pair map uses the same TopPair.ofSubsetMap and shear. Its unchanged private graph-membership theorem is invoked within a proof argument. Proof irrelevance preserves the map.",
+    "The private homotopy coefficient proof obtains the original point's actual coefficient membership from the public inclusion theorem, then explicitly exposes the same fixed compact-factor membership for both source and homotopy point. The interpolation never touches those factors.",
+    "The exact pinned TopPair composite lemma plus Category.comp_id proves the same composition equality, avoiding raw categorical map reduction.",
+    "The two variable blocks expand Form/Target/Track/High into their exact current-edge definitions. Same original moving datum, full lower/upper tracks, forest, root-index family and payload remain.",
+    "All PolygonClass.map/map_disc calls name the same ambient X/Y and supply the original label inclusion pointwise as identity MapsTo, the same proven normalization used in compiled MovingCoefficientClassInclusion67105. Four raw public proof-argument expressions therefore change, but their intended label functions, maps and propositions do not.",
+    "The original frozenOutgoingGraphClass and originalOutgoingGraphNodeClass definition expressions are byte-identical, as are both private material definitions. The lower-disc homology transport, original sphere and upper-disc payloads, exact coefficient readback and two-way equivalences are retained.",
+    "The reported unused b warning occurs below the failed stale-D binder; b remains explicitly scrutinized by the original match. It was not removed or silently omitted."
+  ],
+  "primaries": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/Geometry.lean",
+      "blob": "bf22e434455c728deb63a3d9aa366b6622031bad"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientLabelHomotopy.lean",
+      "blob": "9398c38b5401ac3adad4c4aa42512074fc8ca18b"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientClassInclusion.lean",
+      "blob": "67105a5b97d8c9cf3dfda8c79d4353456cc01148"
+    },
+    {
+      "path": "JainFirst/Floer/Cards/PolygonMapCore.lean",
+      "blob": "b24d2a28e22c9a354cccfceef9a2d8463409dd1e"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "revision": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Topology/Category/TopPair.lean",
+      "blob": "13891a648f691c15a67c6375fc618c86b2046489",
+      "signature": "ofSubsetMap_comp_ofSubsetMap_of_comp_eq (h : MapsTo g'' B B'') (hg : g ≫ g' = g'') : ofSubsetMap g hB ≫ ofSubsetMap g' hB' = ofSubsetMap g'' h"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "revision": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/AlgebraicTopology/Singular/Homotopy/Invariance.lean",
+      "blob": "0c76b6a8cc284230194abc41df7a48ac7009191d"
+    }
+  ],
+  "prohibitions": "No source-ref, workflow, auditor, pin, heartbeat or linter change. No local Lean build or action-status change."
+}

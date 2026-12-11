@@ -103,8 +103,14 @@ local notation "I" => (ModelWithCorners.prod
   (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
     (sphereProductModel ι))
 
-variable {form : SmoothTwoForm I M} {D : ContinuationData form}
-  {lo up : CI → Set M} {input output : C(CI, M)}
+variable {form : SmoothTwoForm
+    (ModelWithCorners.prod
+      (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+      (sphereProductModel ι))
+    (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {D : ContinuationData form}
+  {lo up : CI → Set (CobordismFixedBoundaryAmbient (ι → UnitSphere))}
+  {input output : C(CI, CobordismFixedBoundaryAmbient (ι → UnitSphere))}
   {clock : CI → ℝ} (hclock : Continuous clock)
   (u : ContinuationStrip D lo up input output)
   (L : Set ((UnitSphere × UnitSphere) × (ι → UnitSphere)))
@@ -202,12 +208,19 @@ local notation "Track" prof:max => cobordismFixedBoundaryLower prof Support
 local notation "Labels" => stripLabels Low High
 local notation "OriginalLabels" => stripLabels (Track W.outgoingProfile) High
 
-variable {D : ContinuationData Form} {lo : CI → Set Target}
-  {input output : C(CI, Target)} {clock : CI → ℝ} (hclock : Continuous clock)
-  (u : ContinuationStrip D lo (fun _ ↦ High) input output)
-  (hLower : ∀ c, lo c = Track
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)))
+variable {D : ContinuationData
+    (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}
+  {lo : CI → Set (CylindricalTarget edge)}
+  {input output : C(CI, CylindricalTarget edge)}
+  {clock : CI → ℝ} (hclock : Continuous clock)
+  (u : ContinuationStrip D lo
+    (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))
+    input output)
+  (hLower : ∀ c, lo c = cobordismFixedBoundaryLower
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c))
+    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
 
+include hLower in
 private theorem actualLowerCoefficientSubset : ∀ c, lo c ⊆ Low := by
   intro c
   rw [hLower c]
@@ -233,25 +246,43 @@ read as a signed square in the actual common coefficient labels. -/
 def actualCoefficientCollarEndCorrection (e : CI) :
     PolygonClass (TopCat.of Target) Labels :=
   signedSquareClass Labels false true
-    (squareHomotopyEnd (nativeCollarShrink W hclock u Support hLower).toContinuousMap e)
-    (fun τ ↦ actualCollarShrink_lower_mem G edge hRef upper hUpper a W s hclock u hLower τ e)
-    (fun τ ↦ actualCollarShrink_upper_mem G edge hRef upper hUpper a W s hclock u hLower τ e)
+    { toFun q := actualCollaredSquare W hclock u Support hLower
+        (e, ⟨(1 - (q.1 : ℝ)) * (q.2 : ℝ) +
+          (q.1 : ℝ) * ((q.2 : ℝ) + 1) / 2, by
+            exact (collarShrinkParameter q).property⟩)
+      continuous_toFun := by
+        exact (squareHomotopyEnd
+          (nativeCollarShrink W hclock u Support hLower).toContinuousMap e).continuous }
+    (by
+      intro τ
+      exact actualCollarShrink_lower_mem G edge hRef upper hUpper a W s hclock u hLower τ e)
+    (by
+      intro τ
+      exact actualCollarShrink_upper_mem G edge hRef upper hUpper a W s hclock u hLower τ e)
 
 /-- The literal original solution class equals the inclusion image of its
 original fixed-boundary collar, plus the two actual full-end corrections.
 No end correction or full path has been suppressed. -/
 theorem actual_coefficientClass_eq_collared_add_endCorrections :
-    (coefficientView (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
-      PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-          W.outgoingProfile)
+    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
+      PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro b z hz
+          change z ∈ Labels b
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
         (actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl)) +
       actualCoefficientCollarEndCorrection G edge hRef upper hUpper a W s hclock u hLower 1 -
       actualCoefficientCollarEndCorrection G edge hRef upper hUpper a W s hclock u hLower 0 := by
   have hPush :
-      PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-          W.outgoingProfile)
+      PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro b z hz
+          change z ∈ Labels b
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
         (actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl)) =
       signedSquareClass Labels false true (actualCollaredSquare W hclock u Support hLower)
         (fun c ↦ physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a
@@ -262,8 +293,11 @@ theorem actual_coefficientClass_eq_collared_add_endCorrections :
       (actualCollaredSquare_lower_mem W hclock u Support hLower)
       (actualCollaredSquare_upper_mem W hclock u Support High hLower (fun _ ↦ rfl))
       (𝟙 (TopCat.of Target)) id
-      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-        W.outgoingProfile)
+      (by
+        intro b z hz
+        change z ∈ Labels b
+        exact physicalProfile_coefficientLabels_subset
+          G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
   rw [coefficientView_class_readback, hPush]
   exact signedSquareClass_homotopy_end_correction Labels false true
     (actualCollaredSquare W hclock u Support hLower) u.map _ _ _ _
@@ -305,11 +339,15 @@ theorem actual_coefficientClass_sub_eq_collared_of_endClocks
       (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)))
     (hStart : clock chordStart = clock' chordStart)
     (hFinish : clock chordFinish = clock' chordFinish) :
-    (coefficientView (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass -
-        (coefficientView (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass =
-      PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-          W.outgoingProfile)
+    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass -
+        (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass =
+      PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro b z hz
+          change z ∈ Labels b
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
         (actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl) -
           actualCollaredClass W hclock' v Support High hLower' (fun _ ↦ rfl)) := by
   rw [actual_coefficientClass_eq_collared_add_endCorrections G edge hRef upper hUpper a W s
@@ -337,8 +375,8 @@ theorem actual_coefficientClass_eq_iff_collared_of_endClocks
       (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)))
     (hStart : clock chordStart = clock' chordStart)
     (hFinish : clock chordFinish = clock' chordFinish) :
-    (coefficientView (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
-        (coefficientView (actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔
+    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
+        (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔
       actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl) =
         actualCollaredClass W hclock' v Support High hLower' (fun _ ↦ rfl) := by
   have hDiff := actual_coefficientClass_sub_eq_collared_of_endClocks
@@ -370,20 +408,28 @@ theorem actual_coefficientClass_sum_eq_collared_of_matching_endClocks
     (hMatch : ∀ j : Fin n, inputs j.castSucc = outputs j.succ)
     (hClockMatch : ∀ j : Fin n, clocks j.castSucc chordFinish = clocks j.succ chordStart) :
     (∑ j, (coefficientView
-      (actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
+      (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
       (seq j)).polygonClass) =
-      PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-        (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-          W.outgoingProfile)
+      PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+        (by
+          intro b z hz
+          change z ∈ Labels b
+          exact physicalProfile_coefficientLabels_subset
+            G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
         (∑ j, actualCollaredClass W (hClocks j) (seq j) Support High
           (hLowerSeq j) (fun _ ↦ rfl)) +
       actualCoefficientCollarEndCorrection G edge hRef upper hUpper a W s
         (hClocks (Fin.last n)) (seq (Fin.last n)) (hLowerSeq (Fin.last n)) 1 -
       actualCoefficientCollarEndCorrection G edge hRef upper hUpper a W s
         (hClocks 0) (seq 0) (hLowerSeq 0) 0 := by
-  let inc := PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-    (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-      W.outgoingProfile)
+  let inc := PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+        OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+    (by
+      intro b z hz
+      change z ∈ Labels b
+      exact physicalProfile_coefficientLabels_subset
+        G edge hRef upper hUpper a hR s W.outgoingProfile b hz)
   let C (j : Fin (n + 1)) :=
     actualCollaredClass W (hClocks j) (seq j) Support High (hLowerSeq j) (fun _ ↦ rfl)
   let corr (j : Fin (n + 1)) (e : CI) :=
@@ -407,12 +453,12 @@ theorem actual_coefficientClass_sum_eq_collared_of_matching_endClocks
     Fin.sum_univ_succ (fun j ↦ corr j 0)
   have hEach (j : Fin (n + 1)) :
       (coefficientView
-        (actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
+        (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
         (seq j)).polygonClass = inc (C j) + corr j 1 - corr j 0 :=
     actual_coefficientClass_eq_collared_add_endCorrections
       G edge hRef upper hUpper a W s (hClocks j) (seq j) (hLowerSeq j)
   change (∑ j, (coefficientView
-      (actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
+      (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W (hLowerSeq j))
       (seq j)).polygonClass) = inc (∑ j, C j) + corr (Fin.last n) 1 - corr 0 0
   simp_rw [hEach]
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← map_sum, hEndSum, hStartSum]

@@ -135,6 +135,7 @@ theorem matchedLevelCoordinate_data :
     A.matchedLevelCoordinate C (Fin.last A.length) chordFinish = chordFinish := by
   refine ⟨?_,?_,?_,?_⟩
   · intro j
+    change Continuous (fun q : CI ↦ A.matchedLevelCoordinate C j q)
     by_cases hj : j = A.ordered.zeroIndex
     · simpa only [matchedLevelCoordinate,dite_eq_left hj] using
         (continuous_id : Continuous (fun q : CI ↦ q))
@@ -144,11 +145,19 @@ theorem matchedLevelCoordinate_data :
   · intro j
     rw [A.matchedLevelCoordinate_order_readback C,
       A.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    simp only [Fin.ext_iff,Fin.lt_def,Fin.val_castSucc,Fin.val_succ]
+    split_ifs <;> first | rfl | omega
   · rw [A.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    simp only [Fin.ext_iff,Fin.lt_def]
+    change (if (0:ℕ) = A.ordered.zeroIndex.val then chordStart
+      else if A.ordered.zeroIndex.val < 0 then chordFinish else chordStart) = chordStart
+    split_ifs <;> first | rfl | omega
   · rw [A.matchedLevelCoordinate_order_readback C]
-    split_ifs <;> first | rfl | (exfalso; omega)
+    have hBound : A.ordered.zeroIndex.val < A.length+1 := A.ordered.zeroIndex.isLt
+    simp only [Fin.ext_iff,Fin.lt_def]
+    change (if A.length = A.ordered.zeroIndex.val then chordFinish
+      else if A.ordered.zeroIndex.val < A.length then chordFinish else chordStart) = chordFinish
+    split_ifs <;> first | rfl | omega
 
 /-- These are precisely the continuous real clocks and the two outer
 and all inner clock equalities needed by the actual collar telescope. -/
@@ -194,15 +203,36 @@ def matchedLevelContinuationPiece (j : Fin (A.length+1)) :
     Σ D' : ContinuationData Ω, Σ lo : CI → Set Target,
       ContinuationStrip D' lo (fun _ ↦ Uret) (C.inPath j) (C.outPath j) :=
   if h : j = A.ordered.zeroIndex then
-    ⟨K.family.data c,Lret,sameFullPaths C.central.strip
-      (by simp only [MatchedLevelChain.inPath,dite_eq_left h])
-      (by simp only [MatchedLevelChain.outPath,dite_eq_left h])⟩
+    ⟨K.family.data c,Lret,{
+      map := C.central.strip.map
+      atOutput := by
+        intro t
+        simpa only [MatchedLevelChain.outPath,dite_eq_left h] using C.central.strip.atOutput t
+      atInput := by
+        intro t
+        simpa only [MatchedLevelChain.inPath,dite_eq_left h] using C.central.strip.atInput t
+      atLower := C.central.strip.atLower
+      atUpper := C.central.strip.atUpper
+      smooth := C.central.strip.smooth
+      equation := C.central.strip.equation
+      finiteEnergy := C.central.strip.finiteEnergy }⟩
   else
     ⟨ContinuationData.ofStripData Aret,
-      (fun _ ↦ SignedLower (C.level ⟨j,h⟩).sign),
-      sameFullPaths (C.level ⟨j,h⟩).strip.toContinuation
-        (by simp only [MatchedLevelChain.inPath,dite_eq_right h])
-        (by simp only [MatchedLevelChain.outPath,dite_eq_right h])⟩
+      (fun _ ↦ SignedLower (C.level ⟨j,h⟩).sign),{
+        map := (C.level ⟨j,h⟩).strip.toContinuation.map
+        atOutput := by
+          intro t
+          simpa only [MatchedLevelChain.outPath,dite_eq_right h] using
+            (C.level ⟨j,h⟩).strip.toContinuation.atOutput t
+        atInput := by
+          intro t
+          simpa only [MatchedLevelChain.inPath,dite_eq_right h] using
+            (C.level ⟨j,h⟩).strip.toContinuation.atInput t
+        atLower := (C.level ⟨j,h⟩).strip.toContinuation.atLower
+        atUpper := (C.level ⟨j,h⟩).strip.toContinuation.atUpper
+        smooth := (C.level ⟨j,h⟩).strip.toContinuation.smooth
+        equation := (C.level ⟨j,h⟩).strip.toContinuation.equation
+        finiteEnergy := (C.level ⟨j,h⟩).strip.toContinuation.finiteEnergy }⟩
 
 /-- The dependent native packaging has exactly the square already
 identified with A.filledLevel on the full physical strip. -/
@@ -210,16 +240,18 @@ theorem matchedLevelContinuationPiece_map (j : Fin (A.length+1)) :
     (A.matchedLevelContinuationPiece C j).2.2.map = A.matchedLevelSquare C j := by
   by_cases hj : j = A.ordered.zeroIndex
   · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_left hj,sameFullPaths_map]
+      dite_eq_left hj]
   · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_right hj,sameFullPaths_map,Strip.toContinuation_map]
+      dite_eq_right hj,Strip.toContinuation_map]
 
 /-- The analytic lower track of each same native piece is the literal
 graph determined by its actual smooth profile clock. -/
 theorem matchedLevelContinuationPiece_lower (j : Fin (A.length+1)) (q : CI) :
     (A.matchedLevelContinuationPiece C j).2.1 q =
       cobordismFixedBoundaryLower
-        (PlanarGraphContinuation.height WB.outgoingProfile WB.incomingProfile
+        (PlanarGraphContinuation.height
+          (NativeCylindricalAdmissible.bufferedWindow W).outgoingProfile
+          (NativeCylindricalAdmissible.bufferedWindow W).incomingProfile
           (A.matchedLevelProfileClock C j q))
         (compactSupport edge (originalMovedLower G hRef upper hUpper a)) := by
   by_cases hj : j = A.ordered.zeroIndex
