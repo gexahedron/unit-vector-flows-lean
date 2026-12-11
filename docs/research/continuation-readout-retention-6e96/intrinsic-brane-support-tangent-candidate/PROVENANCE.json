@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_UNCOMPILED",
+  "owned_action": "continuation-maps--breaking-sliced-inverse",
+  "parent": {
+    "commit": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+    "tree": "93f7b0163d5635e89d0774f9c13da42339227d14"
+  },
+  "source": {
+    "path": "JainFirst/NativeInterface/V2/BraneSupportTangent.lean",
+    "bytes": 4489,
+    "sha256": "390a0951f30f279ef5c9539d240c371d1106fbef9f02095c9ab478d7984fc91a",
+    "blob": "5a76035156d99a4d5aec8b06f1d3c19f36008b25"
+  },
+  "primary_sources": [
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/NativeInterface/V2/Data.lean",
+      "bytes": 3066,
+      "sha256": "3c18f7601d9a994607d2cec7db4dd2cc8b338a4b9569d99d261f78baa97e9df4",
+      "blob": "892debbd5d2d239c59f8b0adb28b7dbc04dc31dc"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialFiberBoundary.lean",
+      "bytes": 4855,
+      "sha256": "0881fc2983500e20a33e35e8b3f4376b1b98e0799307d930515021f15dbac8df",
+      "blob": "a22d9f777690253265047611ecdd575d721d15d5"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Floer/V4/PairExistence/ChordEndRealization.lean",
+      "bytes": 7120,
+      "sha256": "b9a9bb6519e87e6f4f3e808dcdbe0b37c7cab9c3c6278838c9fb74333eee966f",
+      "blob": "d24d15a1bf8dc6a2a8522522a3a4cf8295c70c4b"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+      "bytes": 38746,
+      "sha256": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee",
+      "blob": "211f77a8006aa61664a9e69bfe470d4b260bb789"
+    },
+    {
+      "ref": "dbff243b168ee8f94f9964bcc8647b0c804b9418",
+      "path": "lake-manifest.json",
+      "bytes": 3474,
+      "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "blob": "91cb985e775b02a98ea5f72c4c696893702c6e03"
+    }
+  ],
+  "external_primary_sources": [
+    {
+      "repo": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Extension.lean",
+      "bytes": 16974,
+      "sha256": "a2139e5d450ce7a2fd10097d92360c601178dbc2f0908cef0883c3ff7ff5f8d0",
+      "blob": "b425ad45f834cfa9300b7a602b70328ec120ab2d"
+    },
+    {
+      "repo": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "bytes": 15090,
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727",
+      "blob": "04571d35cba8bc9f993177653ebe555aba0345e6"
+    }
+  ],
+  "exact_scope": {
+    "input": "Two unchanged BraneData records, each with its own actual IsSmoothEmbedding proof; one physical point x and an open neighborhood U where the actual supports agree.",
+    "output": "The two BraneData.TangentAt predicates at that same x are equivalent.",
+    "not_identified": [
+      "BraneData records",
+      "carriers or manifold models",
+      "parameterizations",
+      "independently chosen tubes or charts"
+    ],
+    "no_extra_requirements": [
+      "compactness",
+      "dimension equality",
+      "boundaryless source",
+      "Fredholmness",
+      "inverse",
+      "trace transport"
+    ],
+    "global_specialization": "Global equality of the two supports gives the local result with U = univ."
+  },
+  "construction": [
+    "Take the preimage of x already witnessing the first TangentAt predicate.",
+    "Use the actual support inclusion on U to obtain a preimage in the second original embedding.",
+    "The first embedding is smooth at its original preimage and maps a neighborhood into the second embedded support.",
+    "Apply the pinned IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq to produce an auxiliary local factorization through the second original embedding.",
+    "Differentiate that exact germ and transport the displayed tangent vector using the unchanged actual tangentSpaceCast, which is the identity on the ambient model.",
+    "Repeat with the two original records reversed."
+  ],
+  "primary_fit": {
+    "lift": "TauCeti Extension explicitly omits the boundaryless hypothesis for this local factorization and allows any source manifold.",
+    "cast": "The explicit tangentSpaceCast-to-model normalization is the same one used by ChordEndRealization.tangentAt_iff_mem_tangent.",
+    "derivative": "SpatialFiberBoundary supplies the exact accepted lifting + mfderiv_comp proof pattern; here the lifted map is the first embedding itself.",
+    "visibility": "A direct import-all of BraneData's defining Data owner exposes only the actual support/tangent/TangentAt definitions needed for the proof."
+  },
+  "use_boundary": {
+    "needed_for_9e03_application": "Actual smooth-embedding certificates for the original current brane at the same source point, plus existing exact collar support equalities and the same recovered physical point.",
+    "not_stored": "FramedSectionAt stores support, fibre and tangent identities but does not itself store IsSmoothEmbedding of its BraneData. Its weak type cannot be retroactively strengthened.",
+    "concrete_suppliers": "Fixed compact factory uses original SmoothEmbedding j0/j1. The actual selected moving factory constructs lower/upper smooth embeddings via its literal gauge-image records. Its cylindrical target remains distinct from the sphere-product compact Gram theorem."
+  },
+  "census": {
+    "public_theorems": [
+      "JainFirst.NativeInterface.V2.BraneData.tangentAt_iff_of_support_eqOn",
+      "JainFirst.NativeInterface.V2.BraneData.tangentAt_iff_of_support_eq"
+    ],
+    "private_theorems": [
+      "tangentAt_imp_of_support_subsetOn"
+    ],
+    "definitions": [],
+    "named_instances": [],
+    "proof_local_instance_sites": 0,
+    "generated_origins": "Not predicted; actual fresh exhaustive audit is required."
+  },
+  "validation": {
+    "performed": "Full source, defining lift API, BraneData definitions, and accepted derivative/cast patterns read; V8 byte/hash computations; immutable source-only readback and bounded delta checks.",
+    "not_performed": [
+      "Lean elaboration/compilation",
+      "native execution",
+      "actual-origin audit"
+    ]
+  },
+  "output_boundary": "Authored research Lean and bounded documentation only. No original logs, archives, inventories or compiler workflows."
+}
