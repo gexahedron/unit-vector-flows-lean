@@ -129,6 +129,43 @@ private theorem withSmallerRadius_continuationCoefficients
   · simp only [SpatialStripTube.continuationZerothResidualInFrame,
       SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxT]
 
+/-- Radius restriction transfers the supplied original-frame bound on its
+literal smaller value ball. The same radius, physical map and frame are used. -/
+private theorem withSmallerRadius_frameNorm
+    {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+    (T : SpatialStripTube Model (M := Target) δ planes)
+    (r : ℝ) (hr : 0 < r) (hrT : r ≤ T.radius) (B : ℝ)
+    (hBounds : ∀ b, T.fullBoundedValue b ∈ ball 0 r →
+      ∀ z ∈ Floer.closedStrip, ∀ w : TangentSpace Model (stripMap (T.map b) z),
+        ‖T.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (T.map b) z) w‖ ∧
+          ‖tangentSpaceCastModel Model (stripMap (T.map b) z) w‖ ≤ B * ‖T.frame b z w‖) :
+    ∀ b ∈ (T.withSmallerRadius r hr hrT).region, ∀ z ∈ Floer.closedStrip,
+      ∀ w : TangentSpace Model (stripMap ((T.withSmallerRadius r hr hrT).map b) z),
+        ‖(T.withSmallerRadius r hr hrT).frame b z w‖ ≤
+            B * ‖tangentSpaceCastModel Model
+              (stripMap ((T.withSmallerRadius r hr hrT).map b) z) w‖ ∧
+          ‖tangentSpaceCastModel Model
+              (stripMap ((T.withSmallerRadius r hr hrT).map b) z) w‖ ≤
+            B * ‖(T.withSmallerRadius r hr hrT).frame b z w‖ := by
+  let S := T.withSmallerRadius r hr hrT
+  intro b hb z hz w
+  have hValue : T.fullBoundedValue b ∈ ball 0 r := by
+    have hValueS : S.fullBoundedValue b ∈ ball 0 S.radius :=
+      (congrArg (fun t ↦ b ∈ t) S.region_eq_fullBoundedValue_preimage).mp hb
+    exact hValueS
+  have hw := hBounds b hValue z hz (show Fibre from w)
+  have hFrame := T.withSmallerRadius_frame_eq r hr hrT hb hz
+  have hFrameNorm : ‖S.frame b z w‖ =
+      ‖T.frame b z (show Fibre from w)‖ :=
+    congrArg (fun e : Fibre ≃L[ℝ] Fibre ↦
+      ‖e (tangentSpaceCastModel Model (stripMap (S.map b) z) w)‖) hFrame
+  have hModelNorm :
+      ‖tangentSpaceCastModel Model (stripMap (T.map b) z)
+        (show Fibre from w)‖ =
+          ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ := rfl
+  rw [← hFrameNorm, hModelNorm] at hw
+  exact hw
+
 variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [NormedAddCommGroup B₀] [NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
   [NormedAddCommGroup B₁] [NormedSpace ℝ B₁] [FiniteDimensional ℝ B₁]
@@ -144,6 +181,104 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   {v : ContinuationStrip K (fun _ ↦ range j₀) (fun _ ↦ range j₁)
     input.val output.val}
   {δ R : ℝ}
+
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+/-- The original continuation coefficient identities yield the exact full
+Hamiltonian residual after restricting only this readout's radius. -/
+private theorem restrictedAutonomousResidual
+    (C : FixedSphereProductReadout j₀ j₁ v δ R)
+    (hK : K = ContinuationData.ofStripData A)
+    (G : Jet × Fibre → Fibre →L[ℝ] Fibre) (F : Jet × Fibre → Fibre)
+    (hG : ContDiffOn ℝ ∞ G (C.backgroundDomain ×ˢ ball 0 C.tube.radius))
+    (hF : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 C.tube.radius))
+    (hGnative : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 C.tube.radius,
+      G (C.background z, x) = C.tube.continuationPrincipalInFrame K z x)
+    (hFnative : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 C.tube.radius,
+      F (C.background z, x) = C.tube.continuationZerothResidualInFrame K z x)
+    (r : ℝ) (hr : 0 < r) (hrC : r ≤ C.tube.radius) :
+    let S := C.tube.withSmallerRadius r hr hrC
+    let hGs := hG.mono (prod_mono le_rfl (ball_subset_ball hrC))
+    let hFs := hF.mono (prod_mono le_rfl (ball_subset_ball hrC))
+    ∀ b ∈ S.core,
+      (S.spatialSection C.background C.backgroundDomain C.backgroundDomain_open
+        G F hGs hFs b : Point → Fibre) =ᵐ[volume.restrict Floer.openStrip]
+        fun z ↦ Real.exp (δ * |z.1|) • S.frame b z (stripResidual A (S.map b) z) := by
+  let S := C.tube.withSmallerRadius r hr hrC
+  have hGs : ContDiffOn ℝ ∞ G (C.backgroundDomain ×ˢ ball 0 S.radius) :=
+    hG.mono (prod_mono le_rfl (ball_subset_ball hrC))
+  have hFs : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 S.radius) :=
+    hF.mono (prod_mono le_rfl (ball_subset_ball hrC))
+  have hGnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+      G (C.background z, x) = S.continuationPrincipalInFrame K z x := by
+    intro z hz x hx
+    have hxr : x ∈ ball (0 : Fibre) r := hx
+    have hRestricted :=
+      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
+    exact (hGnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.1.symm
+  have hFnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+      F (C.background z, x) = S.continuationZerothResidualInFrame K z x := by
+    intro z hz x hx
+    have hxr : x ∈ ball (0 : Fibre) r := hx
+    have hRestricted :=
+      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
+    exact (hFnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.2.symm
+  have hMapZero : S.map 0 = v.map :=
+    (C.tube.withSmallerRadius_map_eq r hr hrC S.zero_mem_region).trans C.map_zero
+  have hCore := S.spatialSection_realized_of_continuationCoefficients K v hMapZero
+    C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs
+    C.background_mem hGnativeS hFnativeS
+  have hResidual : ∀ b ∈ S.core,
+      (S.spatialSection C.background C.backgroundDomain C.backgroundDomain_open
+        G F hGs hFs b : Point → Fibre) =ᵐ[volume.restrict Floer.openStrip]
+        fun z ↦ Real.exp (δ * |z.1|) • S.frame b z (stripResidual A (S.map b) z) := by
+    intro b hb
+    simpa only [hK, continuationResidual_ofStripData] using (hCore.2.2.1 b hb).2
+  exact hResidual
+
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+/-- The same restricted physical tube keeps both original brane tangent
+conditions on its smooth core. No replacement frame or brane is selected. -/
+private theorem restrictedAutonomousTangents
+    (C : FixedSphereProductReadout j₀ j₁ v δ R)
+    (low high : BraneData Model Target)
+    (hLowBrane : cobordismFixedBoundary_embeddingBrane j₀ = low)
+    (hHighBrane : cobordismFixedBoundary_embeddingBrane j₁ = high)
+    (r : ℝ) (hr : 0 < r) (hrC : r ≤ C.tube.radius) :
+    let S := C.tube.withSmallerRadius r hr hrC
+    (∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 0) w ∈ C.planes false s ↔
+        low.TangentAt (stripMap (S.map b) (s, 0)) w) ∧
+    (∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 1) w ∈ C.planes true s ↔
+        high.TangentAt (stripMap (S.map b) (s, 1)) w) := by
+  let S := C.tube.withSmallerRadius r hr hrC
+  have hLower : ∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 0) w ∈ C.planes false s ↔
+        low.TangentAt (stripMap (S.map b) (s, 0)) w := by
+    intro b hb s w
+    have hbS : b ∈ S.region := S.core_subset_region hb
+    have hbC : b ∈ C.tube.core := C.tube.withSmallerRadius_core_subset r hr hrC hb
+    have hMap := C.tube.withSmallerRadius_map_eq r hr hrC hbS
+    have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hbS
+      (z := (s, 0)) (by change (0 : ℝ) ∈ Icc 0 1; constructor <;> norm_num)
+    change ((S.frame b (s, 0) : Fibre ≃L[ℝ] Fibre) (w : Fibre) ∈ C.planes false s ↔
+      low.TangentAt (stripMap (S.map b) (s, 0)) (show Fibre from w))
+    rw [hFrame, hMap, ← hLowBrane]
+    exact C.lower_tangent b hbC s (show Fibre from w)
+  have hUpper : ∀ b ∈ S.core, ∀ s w,
+      S.frame b (s, 1) w ∈ C.planes true s ↔
+        high.TangentAt (stripMap (S.map b) (s, 1)) w := by
+    intro b hb s w
+    have hbS : b ∈ S.region := S.core_subset_region hb
+    have hbC : b ∈ C.tube.core := C.tube.withSmallerRadius_core_subset r hr hrC hb
+    have hMap := C.tube.withSmallerRadius_map_eq r hr hrC hbS
+    have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hbS
+      (z := (s, 1)) (by change (1 : ℝ) ∈ Icc 0 1; constructor <;> norm_num)
+    change ((S.frame b (s, 1) : Fibre ≃L[ℝ] Fibre) (w : Fibre) ∈ C.planes true s ↔
+      high.TangentAt (stripMap (S.map b) (s, 1)) (show Fibre from w))
+    rw [hFrame, hMap, ← hHighBrane]
+    exact C.upper_tangent b hbC s (show Fibre from w)
+  exact ⟨hLower, hUpper⟩
 
 omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Physical geometry and the actual finite coefficient identities supply
@@ -187,78 +322,14 @@ private theorem exists_restrictedAutonomousRealization
     hG.mono (prod_mono le_rfl (ball_subset_ball hrC))
   have hFs : ContDiffOn ℝ ∞ F (C.backgroundDomain ×ˢ ball 0 S.radius) :=
     hF.mono (prod_mono le_rfl (ball_subset_ball hrC))
-  have hGnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
-      G (C.background z, x) = S.continuationPrincipalInFrame K z x := by
-    intro z hz x hx
-    have hxr : x ∈ ball (0 : Fibre) r := hx
-    have hRestricted :=
-      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
-    exact (hGnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.1.symm
-  have hFnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
-      F (C.background z, x) = S.continuationZerothResidualInFrame K z x := by
-    intro z hz x hx
-    have hxr : x ∈ ball (0 : Fibre) r := hx
-    have hRestricted :=
-      withSmallerRadius_continuationCoefficients C.tube K r hr hrC z x hxr
-    exact (hFnative z hz x (ball_subset_ball hrC hxr)).trans hRestricted.2.symm
-  have hMapZero : S.map 0 = v.map :=
-    (C.tube.withSmallerRadius_map_eq r hr hrC S.zero_mem_region).trans C.map_zero
-  have hCore := S.spatialSection_realized_of_continuationCoefficients K v hMapZero
-    C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs
-    C.background_mem hGnativeS hFnativeS
-  have hResidual : ∀ b ∈ S.core,
-      (S.spatialSection C.background C.backgroundDomain C.backgroundDomain_open
-        G F hGs hFs b : Point → Fibre) =ᵐ[volume.restrict Floer.openStrip]
-        fun z ↦ Real.exp (δ * |z.1|) • S.frame b z (stripResidual A (S.map b) z) := by
-    intro b hb
-    simpa only [hK, continuationResidual_ofStripData] using (hCore.2.2.1 b hb).2
-  have hLower : ∀ b ∈ S.core, ∀ s w,
-      S.frame b (s, 0) w ∈ C.planes false s ↔
-        low.TangentAt (stripMap (S.map b) (s, 0)) w := by
-    intro b hb s w
-    have hbS : b ∈ S.region := S.core_subset_region hb
-    have hbC : b ∈ C.tube.core := C.tube.withSmallerRadius_core_subset r hr hrC hb
-    have hMap := C.tube.withSmallerRadius_map_eq r hr hrC hbS
-    have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hbS
-      (z := (s, 0)) (by change (0 : ℝ) ∈ Icc 0 1; constructor <;> norm_num)
-    change ((S.frame b (s, 0) : Fibre ≃L[ℝ] Fibre) (w : Fibre) ∈ C.planes false s ↔
-      low.TangentAt (stripMap (S.map b) (s, 0)) (show Fibre from w))
-    rw [hFrame, hMap, ← hLowBrane]
-    exact C.lower_tangent b hbC s (show Fibre from w)
-  have hUpper : ∀ b ∈ S.core, ∀ s w,
-      S.frame b (s, 1) w ∈ C.planes true s ↔
-        high.TangentAt (stripMap (S.map b) (s, 1)) w := by
-    intro b hb s w
-    have hbS : b ∈ S.region := S.core_subset_region hb
-    have hbC : b ∈ C.tube.core := C.tube.withSmallerRadius_core_subset r hr hrC hb
-    have hMap := C.tube.withSmallerRadius_map_eq r hr hrC hbS
-    have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hbS
-      (z := (s, 1)) (by change (1 : ℝ) ∈ Icc 0 1; constructor <;> norm_num)
-    change ((S.frame b (s, 1) : Fibre ≃L[ℝ] Fibre) (w : Fibre) ∈ C.planes true s ↔
-      high.TangentAt (stripMap (S.map b) (s, 1)) (show Fibre from w))
-    rw [hFrame, hMap, ← hHighBrane]
-    exact C.upper_tangent b hbC s (show Fibre from w)
+  have hResidual := restrictedAutonomousResidual C hK G F hG hF
+    hGnative hFnative r hr hrC
+  obtain ⟨hLower, hUpper⟩ :=
+    restrictedAutonomousTangents C low high hLowBrane hHighBrane r hr hrC
   have hNorm : ∃ B : ℝ, 0 < B ∧ ∀ b ∈ S.region, ∀ z ∈ Floer.closedStrip, ∀ w,
       ‖S.frame b z w‖ ≤ B * ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ∧
-        ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖ := by
-    refine ⟨B, hB, ?_⟩
-    intro b hb z hz w
-    have hValue : C.tube.fullBoundedValue b ∈ ball 0 r := by
-      have hValueS : S.fullBoundedValue b ∈ ball 0 S.radius :=
-        (congrArg (fun t ↦ b ∈ t) S.region_eq_fullBoundedValue_preimage).mp hb
-      exact hValueS
-    have hw := hBounds b hValue z hz (show Fibre from w)
-    have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hb hz
-    have hFrameNorm : ‖S.frame b z w‖ =
-        ‖C.tube.frame b z (show Fibre from w)‖ :=
-      congrArg (fun e : Fibre ≃L[ℝ] Fibre ↦
-        ‖e (tangentSpaceCastModel Model (stripMap (S.map b) z) w)‖) hFrame
-    have hModelNorm :
-        ‖tangentSpaceCastModel Model (stripMap (C.tube.map b) z)
-          (show Fibre from w)‖ =
-            ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ := rfl
-    rw [← hFrameNorm, hModelNorm] at hw
-    exact hw
+        ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ ≤ B * ‖S.frame b z w‖ :=
+    ⟨B, hB, withSmallerRadius_frameNorm C.tube r hr hrC B hBounds⟩
   exact ⟨r, hr, hrC, S.spatialSectionChart_realized_of_residual
     C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs
     A input output low high hL₀ hL₁ hδ C.background_mem hResidual hLower hUpper hNorm⟩
