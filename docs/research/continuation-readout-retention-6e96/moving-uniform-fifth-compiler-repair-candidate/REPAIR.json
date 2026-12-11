@@ -1,0 +1,258 @@
+{
+  "schema": "moving-uniform-fifth-compiler-repair/v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED",
+  "prepared_utc": "2026-12-11 12:59:50 UTC",
+  "candidate_parent": "56cc42e570acfd87dbc9defed142ab1ef31709e9",
+  "candidate_parent_tree": "d0a18e75d5da1b03ef74fb47034695c7e9caf62b",
+  "original_proof": {
+    "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+    "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverse.lean",
+    "bytes": 6786,
+    "sha256": "751e49edcbf7081add32dce084104adb56b1ce09f60cecb61963c93cf08170e5",
+    "git_blob": "69afeb7cb20258411d2757554decde4017f5371c"
+  },
+  "candidate": {
+    "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverse.lean",
+    "bytes": 7050,
+    "sha256": "5f6769c1756ea72f3397757c15cc079d8d9dbe47fdedecc0211635b0abe3e03a",
+    "git_blob": "883e600247283abd27071170d7db6388c6448176",
+    "lines": 130
+  },
+  "genuine_failure": {
+    "run": 48784371078,
+    "attempt": 1,
+    "job": 149980778415,
+    "producer": "eab2034a1b0febe43ed3c6b08aa0ff1211b5a1d0",
+    "source": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+    "actual_errors": 2,
+    "warnings": 0,
+    "selected_documents": [
+      {
+        "ref": "56cc42e570acfd87dbc9defed142ab1ef31709e9",
+        "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/failed-run-48784371078-attempt1/SELECTED-DIAGNOSTICS.md",
+        "bytes": 1697,
+        "sha256": "9babb9e3191a05abf110e5d10e9a87d4c0ae9c44bb33bf657841d1601a58e745",
+        "git_blob": "9739d6ff906bb3ec8f89e42ff1d61d447171a826"
+      },
+      {
+        "ref": "56cc42e570acfd87dbc9defed142ab1ef31709e9",
+        "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/failed-run-48784371078-attempt1/ORIGINAL-FAILURE-BINDING.json",
+        "bytes": 9357,
+        "sha256": "90f0caa8fd9b11aa2c0c496e2f26628cce5132b8d62739a562c0ef0806383d15",
+        "git_blob": "190b659f5ba7fcbb14a6b4fcef2a43d4bb680981"
+      }
+    ],
+    "first": "The downstream written conclusion cannot synthesize Norm of StripLp 4 ->L[real] StripW1p 0 (the original actual trace planes) 4.",
+    "second": "The same theorem reports a deterministic whnf timeout at the unchanged default 200000 heartbeats. The selected diagnostic establishes neither an independent mathematical failure nor that it will disappear after typeclass resolution.",
+    "upstream_progress": "Original lines971-972 report CompactRightInverseBound and StripDirectionalUniformRightInverse built. Those successes are incremental progress only. Neither upstream owner is changed by this candidate."
+  },
+  "change": {
+    "kind": "one local canonical-instance insertion",
+    "original_position": 3002,
+    "original_line": 65,
+    "inserted": "/-- The raw-jet completion uses its existing submodule normed-space structure. -/\nlocal instance (planes : Bool → ℝ → Submodule ℝ Fibre) :\n    NormedSpace ℝ (StripW1p 0 planes 4) :=\n  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (StripW1p 0 planes 4)\n\n",
+    "occurrences": 1,
+    "justification": "Supply NormedSpace real (StripW1p 0 planes 4) directly by Submodule.normedSpace, instantiated at the literal existing StripW1p submodule. ContinuousLinearMap.hasOpNorm needs domain and codomain NormedSpace structures. This avoids asking the final large moving-family statement to rediscover the codomain scalar-norm compatibility through its nested trace-plane expression.",
+    "mathematical_effect": "No Norm, NormedAddCommGroup, metric, topology, completion, plane, weight, exponent, Hamiltonian, selected datum, section or inverse is defined anew. Submodule.normedSpace uses the existing restricted norm and module. The instance is local, at exactly weight0/exponent4, and adds no hypothesis to the public theorem.",
+    "limit": "This is a diagnosed-instance source repair candidate. The compiler has not checked this insertion. The timeout is not claimed solved and no budget is raised."
+  },
+  "primary_pins": [
+    {
+      "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+      "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+      "bytes": 1849,
+      "sha256": "58f99553fd3f7d54ab8e19f0268226af9bcd304d338f5e953207a7741a7372d2",
+      "git_blob": "e90b27c98926f8815afe15662ff5900f24aa698d"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Module/Basic.lean",
+      "bytes": 38851,
+      "sha256": "baf2ee5eff94a393c746cd5694ec824bc337aa14c0600a39f98386c31363d0fd",
+      "git_blob": "0350660fc7cd3bf23a319af0ca91ca4dbbbafb32"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "bytes": 24694,
+      "sha256": "04aa2e67d3eaf133fe2b1048d719c079dbfc431ed38ec3ae6514abe1bdefe190",
+      "git_blob": "ee472dbc24591cc2192fd804db8c0f3ab1aa3511"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "bytes": 47587,
+      "sha256": "fa893bbca0d4862acb4ca5ab4cdc20a5cf5cc601b2921c1563aa4c806dd894bf",
+      "git_blob": "cd49e6cab74c8ed951e879c2121158b6cd16c40e"
+    },
+    {
+      "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+      "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointDirectional.lean",
+      "bytes": 16715,
+      "sha256": "1fdb9b317aca7abdf24e6a1107c7976fdd02faed4bf8985761041119f34a81a7",
+      "git_blob": "b58def507d39c1f55966536000e4907edb494f61"
+    },
+    {
+      "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+      "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverseAudit.lean",
+      "bytes": 23395,
+      "sha256": "f59586d5cec5f32eb92e0fc8198f96239d9e9bdfcfbf63fce762ab428922e752",
+      "git_blob": "434e5cb3567f4c326c434f40d7c013883687e5f3"
+    },
+    {
+      "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+      "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/source-promotion/verify_moving_uniform_right_inverse_audit_records.py",
+      "bytes": 16024,
+      "sha256": "68c40ca7c01fc4177488e8a5431f31ba7f2bfef9dbeba3e19e108d86d6d6eaf5",
+      "git_blob": "8a8dff9c9dcad50e798ebde7a91f61f00c926084"
+    },
+    {
+      "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+      "path": "lake-manifest.json",
+      "bytes": 3474,
+      "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "git_blob": "91cb985e775b02a98ea5f72c4c696893702c6e03"
+    }
+  ],
+  "primary_checks": [
+    {
+      "owner": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+      "lines": [
+        18,
+        39
+      ],
+      "facts": [
+        "StripW1p is literally a real submodule of the raw three-slot Lp completion.",
+        "StripLp is the same Lp target.",
+        "The exposed definitions retain the original weight, trace planes and exponent."
+      ]
+    },
+    {
+      "owner": "Mathlib/Analysis/Normed/Module/Basic.lean",
+      "lines": [
+        144,
+        168
+      ],
+      "facts": [
+        "Product/Pi normed spaces use the existing norms.",
+        "Submodule.normedSpace proves scalar norm compatibility in the restricted norm; its last argument is the actual submodule."
+      ]
+    },
+    {
+      "owner": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "lines": [
+        [
+          45,
+          52
+        ],
+        [
+          164,
+          176
+        ]
+      ],
+      "facts": [
+        "ContinuousLinearMap.hasOpNorm is under NormedSpace hypotheses for both source and target.",
+        "Its norm is the ordinary operator bound infimum, not a new norm selected here."
+      ]
+    },
+    {
+      "owner": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "lines": [
+        [
+          431,
+          439
+        ],
+        [
+          477,
+          509
+        ]
+      ],
+      "facts": [
+        "The fixed p4 Fact gives the existing Lp normed additive group and normed-space instances.",
+        "The subtype scalar tower and module are the existing canonical ones."
+      ]
+    },
+    {
+      "owner": "JainFirst/Pairwise/NativeSelectedMovingEndpointDirectional.lean",
+      "lines": [
+        263,
+        327
+      ],
+      "facts": [
+        "The unchanged Moving5 supplier gives same C/same planes/same centreSymbol pointwise Fredholmness and right inverses.",
+        "The new insertion neither replaces its supplied C nor strengthens any geometric input."
+      ]
+    },
+    {
+      "owner": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverseAudit.lean",
+      "lines": [
+        [
+          37,
+          58
+        ],
+        [
+          281,
+          310
+        ]
+      ],
+      "facts": [
+        "Four named public contracts and all three actual owner buckets remain unchanged.",
+        "Every actual-origin type/body is checked. The new anonymous local instance is covered by this exhaustive loop; no generated name/count is predicted."
+      ]
+    }
+  ],
+  "checks": {
+    "substitution_groups": 1,
+    "positions": 1,
+    "whole_forward": true,
+    "whole_position_inverse": true,
+    "complete_written_public_header": {
+      "bytes": 2855,
+      "sha256": "825d1e509da546c53befb38bd15929e7d67cc6de0a32dbedbf67b99ece2f31b8",
+      "git_blob": "6011c09bc8448f19b6577a7d6c7fc6e1192df5df",
+      "unchanged": true
+    },
+    "complete_public_theorem_and_EOF": {
+      "bytes": 3513,
+      "sha256": "259f744a4f6bc3463e31c710f522ae10756182fdaa09e476e706c18841d8681e",
+      "git_blob": "df20f453264cf8d2aabacd4948699865ca077e0f",
+      "unchanged": true
+    },
+    "all_original_source_bytes_preserved_after_removing_insertion": true,
+    "imports_unchanged": true,
+    "options_unchanged": true,
+    "local_instance_commands": {
+      "old": 3,
+      "new": 4,
+      "nature": "written command census only; no actual generated-declaration forecast"
+    },
+    "proof_local_completeness_binding_unchanged": true,
+    "new_named_public_or_private_contracts": 0,
+    "new_explicit_anonymous_local_data_instance": 1,
+    "no_sorry_or_axiom": true,
+    "no_native_execution": true,
+    "no_compiler_claim": true
+  },
+  "audit_consequences": {
+    "checker_and_parser": "Unchanged. Their actual-origin/safety/recursive-axiom/stored-body checks remain intact. Actual fresh records must include the added anonymous instance.",
+    "historical_comment": "The frozen audit descriptive header says three source-local instance commands; the repaired source has four. This is a nonoperative historical sentence. No inventory guard assumes that generated count, and this candidate does not edit the audit/parser.",
+    "emitted_contract": "The previous downstream theorem did not elaborate successfully. We claim exact written theorem preservation and use of its intended canonical norm, not identity of a nonexistent accepted emitted type. Independent review of the actual future full type remains required."
+  },
+  "scope": [
+    "No production/workflow/controller/trigger/ref of an existing branch is changed by this research candidate.",
+    "No warning, budget, axiom, kernel or acceptance gate is changed.",
+    "No original archive/job/index/incremental payload is copied or exported; the exact already-permitted selected packet is referenced.",
+    "All input file checks and transformations were done against immutable GitHub source. The native host is unavailable.",
+    "Original action remains Open. This source candidate provides no fresh acceptance or new current-neck/phase/splice conclusion."
+  ],
+  "rules": {
+    "ref": "534016f49e85620a8534bf38cb02e4cd636f5f15",
+    "path": "AGENTS.md",
+    "bytes": 4996,
+    "sha256": "3829664d8c6d430daa7bfb51b8d180152a37ced087015c3418fd5bd50b3f0951",
+    "git_blob": "a8036760936e5fe6947bde3efeb742a02bde4b90"
+  }
+}
