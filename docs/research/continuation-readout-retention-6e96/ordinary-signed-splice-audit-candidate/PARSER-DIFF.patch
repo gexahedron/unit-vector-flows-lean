@@ -1,0 +1,61 @@
+--- accepted/verify_original_component_audit_records.py
++++ candidate/verify_ordinary_signed_splice_audit_records.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
++"""Read-only consistency review of the frozen fourteen-owner ORDINARY_SIGNED_SPLICE audit.
+-"""Read-only consistency review of the frozen three-owner ORIGINAL_COMPONENT audit.
+ 
+ No Lean/Lake process is run. This checks original emitted records against the
+ reviewed source inventory. It is not a compiler receipt verifier or a substitute
+@@ -12,9 +12,9 @@
+ import json
+ import re
+ 
++AUDIT_SHA256 = 'fb44a97a4cf7a000daab3be3c972b3a728407732c121ddc5fa5d66633e265dfc'
+-AUDIT_SHA256 = '1ca9feddc0c5b5ec7b53e8d3c83aaf9b909ac4f35f96fa2c7bb19462c3da5746'
+ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
++PREFIX = 'ORDINARY_SIGNED_SPLICE_'
+-PREFIX = 'ORIGINAL_COMPONENT_'
+ TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
+         'STRUCTURE_FIELD', 'AXIOMS', 'ORIGIN', 'TOTAL']
+ NAME = r'[A-Za-z_0-9.]+'
+@@ -67,17 +67,35 @@
+     require(source.count('  let privateContractDefinitions : Array Name := #[]\n') == 1 and
+             source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
+             'Unexpected private-definition or structure contract inventory')
++    require(len(owners) == len(set(owners)) == 14 and len(public) == 49 and len(private) == 18,
+-    require(len(owners) == len(set(owners)) == 3 and len(public) == 4 and len(private) == 0,
+             'Explicit source inventory size differs')
++    require(Counter(r['kind'] for r in public.values()) == {'theorem': 49},
+-    require(Counter(r['kind'] for r in public.values()) == {'theorem': 4},
+             'Public source kinds differ')
++    require(Counter(r['kind'] for r in private.values()) == {'theorem': 18},
+-    require(Counter(r['kind'] for r in private.values()) == {},
+             'Private source kinds differ')
+     require(public_bodies == [] and private_bodies == [],
+             'Unexpected definition contract inventory')
+     require({r['module'] for r in public.values()} == set(owners) and
+             all(r['module'] in owners for r in private.values()), 'Unexpected contract origin')
++    expected_private = {
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.recoveryFrame_stripMap_continuous': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryRecoveryFrameLocal', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.recoveryBoundary_linearEquiv_planes': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryRecoveryBoundaryFrame', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCutoffPair_of_local_frames': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCutoffMaps', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCutoff_actualAmbient_contDiffAt': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCutoffMaps', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCutoff_unweighted_norms': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryUnweightedCutoffMaps', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCompleted_weightedDefects_le': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCompletedCoefficient', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCutoff_canonical_longitudinal': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCutoffCommutators', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCutoff_closedFrames_of_recovery': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCutoffCommutators', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinary_centre_domain': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutFrame', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinary_centre_geometry': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutFrame', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinary_vertical_atCentre': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutFrame', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinary_reader_atCentre': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutFrame', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryCollar_boundary_closed': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutCollars', 'kind': 'theorem'},
++        'JainFirst.Unconditional.ContinuationBreakingSlicedInverse.referenceMoment_error_le': {'module': 'JainFirst.Unconditional.ContinuationBreakingSlicedInverse.ReferencePhaseColumn', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinaryRecoveryCoordinates_zero_of_ambient_zero': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueOrdinaryPhasePatch', 'kind': 'theorem'},
++        'JainFirst.Unconditional.ContinuationBreakingSlicedInverse.eventually_ratio_le': {'module': 'JainFirst.Unconditional.ContinuationBreakingSlicedInverse.OrdinaryAssembly', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.ordinarySplice_originalCoefficient': {'module': 'JainFirst.Pairwise.NativeContinuationPreglueNegativeOrdinarySplice', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.positiveOrdinarySplice_originalCoefficient': {'module': 'JainFirst.Pairwise.NativeContinuationPregluePositiveOrdinarySplice', 'kind': 'theorem'}}
+-    expected_private = {}
+     require(private == expected_private, 'Private contract escapes its reviewed origin')
+     for owner in owners:
+         require(source.count('public import ' + owner + '\n') == 1 and
