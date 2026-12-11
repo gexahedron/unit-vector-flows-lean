@@ -38,8 +38,8 @@ local notation "IS" => 𝓘(ℝ, Pt)
 local notation "Sq" => (ChordInterval × ChordInterval)
 local notation "ν" => ((volume : Measure Pt).restrict openStrip)
 local notation "Width" => Icc (0 : ℝ) 1
-local notation "Buffer" => (Icc (-2 : ℝ) 2 ×ˢ Width)
-local notation "Core" => (Icc (-1 : ℝ) 1 ×ˢ Ioo (0 : ℝ) 1)
+local notation "Buffer" => (Set.prod (Set.Icc (-2 : ℝ) 2) (Set.Icc (0 : ℝ) 1))
+local notation "Core" => (Set.prod (Set.Icc (-1 : ℝ) 1) (Set.Ioo (0 : ℝ) 1))
 
 variable {E H M V : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

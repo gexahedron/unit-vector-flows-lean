@@ -95,7 +95,8 @@ private theorem window_fourth {δ T a k : ℝ} {R B : Pt → V}
   constructor
   · exact (((shift_preserving a).restrict_image_emb
       (shift_embedding a) referenceWindow).integrable_comp_emb (shift_embedding a)).mp hInt
-  · rw [(shift_preserving a).setIntegral_image_emb (shift_embedding a)
+  · change (∫ z in shift a '' referenceWindow, weightedFourth δ R z) = _
+    rw [(shift_preserving a).setIntegral_image_emb (shift_embedding a)
         (weightedFourth δ R) referenceWindow]
     rw [setIntegral_congr_fun referenceWindow_measurable hEq, integral_const_mul]
 
@@ -308,7 +309,7 @@ theorem original_composition_two_windows_weighted_fourths
   change (∫ z, weightedFourth δ R z
       ∂((volume.restrict openStrip).restrict (physicalWindow (-T) ∪ physicalWindow T))) = _
   rw [Measure.restrict_restrict_of_subset (union_subset (window_open (-T)) (window_open T))]
-  rw [setIntegral_union hdis hmeas hIL hIR, hEL, hER, mul_add] <;> rfl
+  rw [setIntegral_union hdis hmeas hIL hIR, hEL, hER, mul_add]
 
 end JainFirst.Validation.CompositionWindowFourths
 
