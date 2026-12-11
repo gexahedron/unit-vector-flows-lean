@@ -1,0 +1,13 @@
+# Offline reconstruction of reviewed evidence readback frames
+
+This small pure-JavaScript decoder reconstructs the exact bytes emitted by the reviewed exporter at `01dbf67fd829a42d4cc73a33e9241d8b45a38ee9`. It performs no network, filesystem, Lean, publication or mathematical-acceptance operation. It is separate from the unchanged proof producer and evidence verification algorithms.
+
+Load the full trusted UTF-8/SHA256 helper from immutable commit `dd9b7baf6de208c77a4c7f8bb02ad607566ca54f`, followed by `decode-readback.js`. The helper SHA256 is `7796b60866b5e965f7adb796a90e8ac5ceb081b6a14c933b80d0ce6f7d432b4b`. The test source can then be loaded and `runReadbackDecoderTests()` evaluated. All23 transport tests passed in code-mode V8, as bound in test-results.json. No native exporter or receiver test has been represented as executed by these tests.
+
+The decoder accepts the exporter's canonical sorted ASCII JSON framing, optionally prefixed by GitHub's exact timestamp format. Native receiver paths are ASCII; binary content, including Unicode text, is carried intact in base64. It rejects noncanonical or duplicate-key frame JSON, multiple sessions, missing/extra/reordered chunks, unsafe or duplicate file paths, inconsistent manifests, hashes, sizes, bounds, whole-file flags, external request/metadata bindings, invalid base64 and invalid UTF-8. Chunk boundaries and hashes are checked exactly. Complete-file hashes are independently recomputed.
+
+A partial range remains explicitly partial. Its bytes are not decoded as text until fragments cover the entire original file contiguously with no overlaps or gaps and the whole-file SHA256 matches. This also handles Unicode sequences split across range boundaries. A frame END only confirms a complete transport interval, never mathematical review.
+
+Before parsing actual evidence, authenticate the exact successful receiver provider, reviewed source/request and complete decoded job log. Pass known request and metadata pins whenever they already exist. The initial bootstrap's observed metadata hashes must be checked against the complete reconstructed verification and evidence-file inventory; they are not independent acceptance claims. Each later file/range must match that authenticated original inventory and source/run binding. Keep the original body hashes and interval receipts.
+
+The existing limits remain4MiB raw export,64 rows,90MiB per original file and8,192-byte chunks. The decoder also bounds decoded-log text to16MiB. These are fail-closed transport limits; exceeding one requires an explicitly bounded new request, not truncated acceptance. Complete origin/axiom/type/body review is still mandatory after reconstruction.
