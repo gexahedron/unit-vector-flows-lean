@@ -1,0 +1,52 @@
+--- a/accepted/verify_original_component_audit_records.py
++++ b/verify_autonomous_retained_target_audit_records.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Read-only consistency review of the frozen three-owner ORIGINAL_COMPONENT audit.
++"""Read-only consistency review of the frozen four-owner AUTONOMOUS_RETAINED_TARGET audit.
+ 
+ No Lean/Lake process is run. This checks original emitted records against the
+ reviewed source inventory. It is not a compiler receipt verifier or a substitute
+@@ -12,9 +12,9 @@
+ import json
+ import re
+ 
+-AUDIT_SHA256 = '1ca9feddc0c5b5ec7b53e8d3c83aaf9b909ac4f35f96fa2c7bb19462c3da5746'
++AUDIT_SHA256 = 'f4a76fecb0a961883f949248298f6fce75ee653c15646ea61f58653e245f5c97'
+ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+-PREFIX = 'ORIGINAL_COMPONENT_'
++PREFIX = 'AUTONOMOUS_RETAINED_TARGET_'
+ TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
+         'STRUCTURE_FIELD', 'AXIOMS', 'ORIGIN', 'TOTAL']
+ NAME = r'[A-Za-z_0-9.]+'
+@@ -67,17 +67,25 @@
+     require(source.count('  let privateContractDefinitions : Array Name := #[]\n') == 1 and
+             source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
+             'Unexpected private-definition or structure contract inventory')
+-    require(len(owners) == len(set(owners)) == 3 and len(public) == 4 and len(private) == 0,
++    require(len(owners) == len(set(owners)) == 4 and len(public) == 18 and len(private) == 3,
+             'Explicit source inventory size differs')
+-    require(Counter(r['kind'] for r in public.values()) == {'theorem': 4},
++    require(Counter(r['kind'] for r in public.values()) == {'theorem': 15, 'definition': 3},
+             'Public source kinds differ')
+-    require(Counter(r['kind'] for r in private.values()) == {},
++    require(Counter(r['kind'] for r in private.values()) == {'theorem': 3},
+             'Private source kinds differ')
+-    require(public_bodies == [] and private_bodies == [],
++    require(public_bodies == [
++        'JainFirst.NativeInterface.V2.SpatialStripTube.withSmallerRadius',
++        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousTargetAt',
++        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousOntoTargetAt'
++    ] and private_bodies == [],
+             'Unexpected definition contract inventory')
+     require({r['module'] for r in public.values()} == set(owners) and
+             all(r['module'] in owners for r in private.values()), 'Unexpected contract origin')
+-    expected_private = {}
++    expected_private = {
++        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.continuationResidual_ofStripData': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
++        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'theorem'}
++    }
+     require(private == expected_private, 'Private contract escapes its reviewed origin')
+     for owner in owners:
+         require(source.count('public import ' + owner + '\n') == 1 and
