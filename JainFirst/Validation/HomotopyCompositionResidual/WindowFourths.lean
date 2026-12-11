@@ -80,7 +80,7 @@ private theorem window_fourth {δ T a k : ℝ} {R B : Pt → V}
         (↑(4 : ℕ) : ℝ) * (δ * |(shift a q).1| + -T) =
           4 * (δ - 1) * T + 4 * δ * (k * q.1) := by
       rw [hs q hq]
-      norm_num <;> ring
+      norm_num; ring
     unfold weightedFourth referenceFourth c
     rw [hR q hq, smul_smul, ← Real.exp_add, norm_smul,
       Real.norm_of_nonneg (Real.exp_nonneg _), mul_pow, ← Real.exp_nat_mul,

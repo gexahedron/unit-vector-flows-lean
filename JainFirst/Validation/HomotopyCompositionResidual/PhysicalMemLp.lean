@@ -36,7 +36,7 @@ set_option maxHeartbeats 3200000
 local notation "Pt" => (ℝ × ℝ)
 local notation "IS" => 𝓘(ℝ, Pt)
 local notation "Sq" => (ChordInterval × ChordInterval)
-local notation "ν" => ((volume : Measure Pt).restrict openStrip)
+local notation "ν" => (Measure.restrict (volume : Measure Pt) openStrip)
 local notation "Width" => Icc (0 : ℝ) 1
 local notation "Buffer" => (Set.prod (Set.Icc (-2 : ℝ) 2) (Set.Icc (0 : ℝ) 1))
 local notation "Core" => (Set.prod (Set.Icc (-1 : ℝ) 1) (Set.Ioo (0 : ℝ) 1))
