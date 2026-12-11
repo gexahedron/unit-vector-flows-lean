@@ -1,3 +1,11 @@
+# Accepted original equation continuity
+
+The full original finite-neck equation-continuity result has passed its 57-root fresh build, exhaustive actual-origin audit, complete public-type review and current-main original-contract/source-closure review. The user explicitly approved publication of the exact original compiler archive after the earlier rejection. That unchanged archive is now published at immutable commit f6356430f0e99885c020ed31cb8843c26b03d90c; its public readback matches all29,499,366 original bytes and SHA2568db05124dc0728c3e11c62868eb9bbb6d7bded7151f653d616c0022421de4482. The unchanged evidence verifier passed again on those read-back bytes. See [publication receipt](integration-20261211/publication-plan.json), [actual replay](integration-20261211/published-byte-replay.json), and [current original-contract review](../../../blueprint/evidence/continuation-equation-continuity-830f/integration-20261211/current-contract-review.md). Only the equation-continuity node is Formalized; downstream inverse, correction, phase and coverage actions keep their independent obligations.
+
+## Historical source/publication checkpoints
+
+The following material preserves earlier states, including the resolved publication rejection.
+
 # Continuation equation continuity: partial build evidence
 
 Action: `continuation-maps--breaking-equation-continuity`. Branch: `codex/continuation-equation-continuity-20261209-830f`. PR: #134. The action remains **Open** and the PR remains a draft.
