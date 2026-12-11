@@ -66,7 +66,7 @@ theorem exists_trineFibreDisc_immersed_in_core
   have hmNorm : ‖m‖ = 1 := mem_sphere_zero_iff_norm.1 (fibreDisc b).mark.property
   have hm : m ≠ 0 := by
     intro hzero
-    simpa [hzero] using hmNorm
+    simp [hzero] at hmNorm
   let q₀ : ℂ := sideCoordinate side node p₀ / (ε : ℂ)
   have hq₀ : 0 < q₀.im := by
     change 0 < (sideCoordinate side node p₀ / (ε : ℂ)).im
@@ -104,11 +104,12 @@ theorem exists_trineFibreDisc_immersed_in_core
     hQuotient.eventually (isOpen_compl_singleton.mem_nhds hz₀Pole)
   have hImN : ∀ᶠ z in 𝓝 z₀, 0 < (inverse z).im := by
     apply (Complex.continuous_im.continuousAt.comp hInverse).eventually
-    exact isOpen_Ioi.mem_nhds (by simpa only [hInverse₀] using hq₀)
+    exact isOpen_Ioi.mem_nhds (by
+      simpa only [Function.comp_apply, hInverse₀, mem_Ioi] using hq₀)
   have hPointN : ∀ᶠ z in 𝓝 z₀, rescaledPoint side node ε (inverse z) ∈ U := by
     apply ((continuous_rescaledPoint side node ε).continuousAt.comp hInverse).eventually
-    exact hU.mem_nhds (by simpa only [hInverse₀, hRescale₀] using hp₀)
-  obtain ⟨V, hVsub, hV, hz₀V⟩ := mem_nhds_iff.1
+    exact hU.mem_nhds (by simpa only [Function.comp_apply, hInverse₀, hRescale₀] using hp₀)
+  obtain ⟨V, hVsub, hV, hz₀V⟩ := _root_.mem_nhds_iff.1
     (hDiscN.and (hPoleN.and (hImN.and hPointN)))
   have hVD : V ⊆ openDisc := fun z hz ↦ (hVsub hz).1
   have hHol := fibreDisc_holomorphic b

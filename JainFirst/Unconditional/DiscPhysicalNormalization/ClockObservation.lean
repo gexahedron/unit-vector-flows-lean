@@ -80,8 +80,8 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (x : HamiltonianChord (F.data aL) globalTrine globalEquators) (side : Bool)
   (b : RetainedOriginalTrineFaceFibre F aL x side) (node : ℝ)
 
-local notation "Q" a => W.trineMeasured x side b node a.val a.property
-local notation "X" a => FaceConformalW1p side node a.val δ (Q a).native.chart.planes
+local notation "Q" a:max => W.trineMeasured x side b node a.val a.property
+local notation "X" a:max => FaceConformalW1p side node a.val δ (Q a).native.chart.planes
 
 /-- The retained physical observation for the literal original W row. -/
 def trineObservation (a : Pos) : C₀(ClosedStripDomain, Fibre) →L[ℝ] (ℝ × ℝ) :=

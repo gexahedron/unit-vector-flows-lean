@@ -79,6 +79,7 @@ theorem continuous_clockMoment (J : E →L[ℝ] H)
   change boundedObservationIntegral μ
     ((BoundedContinuousFunction.applyCLM (bounded a)) (restriction v)) = clockMoment J (A a) v
   rw [boundedObservationIntegral_apply, clockMoment_apply]
+  simp only [BoundedContinuousFunction.applyCLM_apply]
   let f : Point → ℝ := fun z ↦
     inner ℝ (J ((A a).field z)) (J (v (closedStripValuePoint z)))
   change (∫ z : K, f z.val ∂μ) = ∫ z in openStrip, f z

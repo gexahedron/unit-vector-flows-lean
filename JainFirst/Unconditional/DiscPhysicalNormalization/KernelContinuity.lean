@@ -2,6 +2,8 @@ module
 
 public import JainFirst.GluingNativeSlices
 public import JainFirst.Floer.V5.Native.Gluing2Parameters
+import all JainFirst.GluingNativeSlices
+import all JainFirst.Floer.V5.Native.Gluing2Parameters
 
 /-!
 # Continuous projections onto the actual physical normalization kernels

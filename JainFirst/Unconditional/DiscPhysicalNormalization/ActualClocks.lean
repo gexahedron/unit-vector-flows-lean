@@ -243,7 +243,8 @@ theorem discClockRead_actual_leftInverse (hεL : 0 < εL) (hπ : εL < Real.pi)
       (fderiv ℝ (fun w : Fibre ↦ trineSpatialInclusion (S.tube (p, w))) 0 v) = v := by
   rw [← discClock_fibreDerivative_eq_actual R node ε hε S hTube hεL hπ p
     (Ioo_subset_Icc_self hp)]
-  exact discClockRead_leftInverse R hεL hπ ⟨⟨mem_univ _, hε⟩, hp⟩ v
+  exact discClockRead_leftInverse R hεL hπ
+    (show ((node, ε), p) ∈ discClockDomain from ⟨⟨mem_univ _, hε⟩, hp⟩) v
 
 end OriginalTube
 

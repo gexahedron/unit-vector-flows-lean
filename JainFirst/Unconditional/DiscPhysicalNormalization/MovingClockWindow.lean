@@ -106,8 +106,7 @@ theorem discClockCore_subset_windowBound (side : Bool) (node : ℝ) :
   have hr := Complex.abs_re_le_norm (sideCoordinate side node p)
   have hx : |p.1 - node| < 1 := by
     have h := hr.trans_lt hp.2
-    cases side <;> simp only [sideCoordinate_re, Bool.false_eq_true, Bool.true_eq_true,
-      ↓reduceIte, abs_neg] at h <;> linarith
+    cases side <;> simp [sideCoordinate_re] at h <;> linarith
   refine ⟨?_, hp.1.1.le, hp.1.2.le⟩
   have hh := abs_lt.mp hx
   constructor <;> linarith
