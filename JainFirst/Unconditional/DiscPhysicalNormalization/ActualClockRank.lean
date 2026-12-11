@@ -52,16 +52,19 @@ private theorem hasFDerivAt_original_clock_parameters (node ε : ℝ) :
   let X := ContinuousLinearMap.fst ℝ ℝ ℝ
   let Y := ContinuousLinearMap.snd ℝ ℝ ℝ
   have hNode : HasFDerivAt (fun u : ℝ × ℝ ↦ node + ε * u.1) (ε • X) 0 := by
-    simpa only [X, ContinuousLinearMap.fst_apply, smul_eq_mul] using
+    simpa only [X, ContinuousLinearMap.coe_fst', Pi.smul_def, smul_eq_mul] using
       (X.hasFDerivAt.const_smul ε).const_add node
   have hExp : HasFDerivAt (fun u : ℝ × ℝ ↦ Real.exp u.2) Y 0 := by
-    simpa only [Real.exp_zero, one_smul, Y, ContinuousLinearMap.snd_apply] using
+    simpa only [Real.exp_zero, one_smul, Y, ContinuousLinearMap.coe_snd',
+      Function.comp_def] using
       (Real.hasDerivAt_exp 0).comp_hasFDerivAt_of_eq (0 : ℝ × ℝ)
         Y.hasFDerivAt (by simp [Y])
   have hScale : HasFDerivAt (fun u : ℝ × ℝ ↦ ε * Real.exp u.2) (ε • Y) 0 := by
-    simpa only [smul_eq_mul] using hExp.const_smul ε
+    simpa only [Pi.smul_def, smul_eq_mul] using hExp.const_smul ε
   have hColumns : (ε • X).prod (ε • Y) = ε • ContinuousLinearMap.id ℝ (ℝ × ℝ) := by
-    ext u <;> rfl
+    apply ContinuousLinearMap.ext
+    intro u
+    rfl
   simpa only [hColumns] using hNode.prodMk hScale
 
 /-- At an immersed original-disc point in the unchanged insertion core,
@@ -86,7 +89,7 @@ theorem discClockAmbientOperator_injective_at_regular_core
     rw [sideCoordinate_rescaledPoint]
     linarith
   have hg : HasFDerivAt g B 0 := by
-    simpa only [g, B, κ, p, smul_eq_mul] using
+    simpa only [g, B, κ, p, Pi.smul_def, smul_eq_mul] using
       (hasFDerivAt_discCoordinate_rescaledPoint_clock side node hε q hq hcore).const_smul
         (d.mark : ℂ)
   have hg0 : g 0 = (d.mark : ℂ) * standardCayley q := by
@@ -123,12 +126,17 @@ theorem discClockAmbientOperator_injective_at_regular_core
     (trineSpatialInclusion_derivative_injective _).comp
       ((φ.isInvertible_mfderiv (x := d.disc (g 0)) (by simp)).injective.comp
         (hRank'.comp hB))
+  have hFlow : MDifferentiableAt I₃ I₃ φ (d.disc (g 0)) :=
+    φ.contMDiff.mdifferentiableAt (by simp)
+  have hInclusion : MDifferentiableAt I₃ 𝓘(ℝ, Ambient) trineSpatialInclusion
+      (φ (d.disc (g 0))) :=
+    contMDiff_trineSpatialInclusion.mdifferentiableAt (by simp)
   have hGeom : HasFDerivAt
-      (fun u : ℝ × ℝ ↦ trineSpatialInclusion (φ (d.disc (g u)))) L 0 :=
-    ((contMDiff_trineSpatialInclusion.mdifferentiableAt (by simp)
-        (x := φ (d.disc (g 0)))).hasMFDerivAt.comp (0 : ℝ × ℝ)
-      ((φ.contMDiff.mdifferentiableAt (by simp) (x := d.disc (g 0))).hasMFDerivAt.comp
-        (0 : ℝ × ℝ) (hDisc.hasMFDerivAt.comp (0 : ℝ × ℝ) hg.hasMFDerivAt))).hasFDerivAt
+      (fun u : ℝ × ℝ ↦ trineSpatialInclusion (φ (d.disc (g u)))) L 0 := by
+    simpa only [L, Function.comp_def] using
+      (hInclusion.hasMFDerivAt.comp (0 : ℝ × ℝ)
+        (hFlow.hasMFDerivAt.comp (0 : ℝ × ℝ)
+          (hDisc.hasMFDerivAt.comp (0 : ℝ × ℝ) hg.hasMFDerivAt))).hasFDerivAt
   have hEq : (fun u : ℝ × ℝ ↦ discClockAmbientCentre R (κ u, p)) =
       (fun u : ℝ × ℝ ↦ trineSpatialInclusion (φ (d.disc (g u)))) := by
     funext u
@@ -144,7 +152,7 @@ theorem discClockAmbientOperator_injective_at_regular_core
   have hBase : ((node, ε), p) ∈ discClockDomain := ⟨⟨mem_univ _, hε⟩, hp⟩
   have hCentre : HasFDerivAt (fun a : ℝ × ℝ ↦ discClockAmbientCentre R (a, p))
       (discClockAmbientOperator R ((node, ε), p)) (κ 0) := by
-    simpa only [κ, Prod.fst_zero, Prod.snd_zero, mul_zero, add_zero,
+    simpa only [discClockAmbientOperator, κ, Prod.fst_zero, Prod.snd_zero, mul_zero, add_zero,
       Real.exp_zero, mul_one] using discClockAmbientCentre_hasFDerivAt_parameters R hBase
   have hParameters : HasFDerivAt κ K 0 := hasFDerivAt_original_clock_parameters node ε
   have hSame : (discClockAmbientOperator R ((node, ε), p)).comp K = L :=
@@ -155,7 +163,7 @@ theorem discClockAmbientOperator_injective_at_regular_core
   have hK : Surjective K := by
     intro u
     refine ⟨ε⁻¹ • u, ?_⟩
-    simp only [K, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    simp only [K, smul_apply, ContinuousLinearMap.id_apply,
       smul_smul, mul_inv_cancel₀ hε.ne', one_smul]
   intro u v huv
   obtain ⟨u₀, rfl⟩ := hK u

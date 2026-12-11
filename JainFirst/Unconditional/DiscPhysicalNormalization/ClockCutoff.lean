@@ -153,13 +153,16 @@ theorem continuous_localizedDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j 
   by_cases hp : p.2 ∈ tsupport (C.bump : Point → ℝ)
   · have hDomain : ((node, p.1.val), p.2) ∈ discClockDomain :=
       ⟨⟨mem_univ _, p.1.property⟩, C.tsupport_interior hp⟩
-    have hClock := (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
-      (isOpen_discClockDomain.mem_nhds hDomain)
-    exact (C.bump.contDiff.continuous.continuousAt.comp continuousAt_snd).smul
-      (hClock.comp
+    have hClock : ContinuousAt (discClockField R j) ((node, p.1.val), p.2) :=
+      (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
+        (isOpen_discClockDomain.mem_nhds hDomain)
+    have hJoint : ContinuousAt
+        (fun q : {ε : ℝ // 0 < ε} × Point ↦ discClockField R j ((node, q.1.val), q.2)) p :=
+      hClock.comp (x := p) (f := fun q : {ε : ℝ // 0 < ε} × Point ↦ ((node, q.1.val), q.2))
         ((continuousAt_const.prodMk
-          (continuous_subtype_val.continuousAt.comp continuousAt_fst)).prodMk
-          continuousAt_snd))
+          (continuous_subtype_val.continuousAt.comp (x := p) continuousAt_fst)).prodMk
+          continuousAt_snd)
+    exact (C.bump.contDiff.continuous.comp continuous_snd).continuousAt.smul hJoint
   · have he : ∀ᶠ q : {ε : ℝ // 0 < ε} × Point in 𝓝 p,
         q.2 ∉ tsupport (C.bump : Point → ℝ) :=
       continuousAt_snd.eventually

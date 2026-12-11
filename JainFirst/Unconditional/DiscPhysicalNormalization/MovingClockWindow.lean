@@ -87,7 +87,8 @@ theorem discClockDilation_mem_core (side : Bool) (node r : ℝ) (hr : 0 < r)
           (by simpa using hr₁)
       have hpos := mul_pos hr (show 0 < 1 - p.2 by linarith)
       constructor <;> nlinarith
-  · rw [sideCoordinate_discClockDilation, norm_mul, Complex.norm_real,
+  · change ‖sideCoordinate side node (discClockDilation side node r hr p)‖ < 1 / 8
+    rw [sideCoordinate_discClockDilation, norm_mul, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hr]
     exact (mul_le_of_le_one_left (norm_nonneg _) hr₁).trans_lt hp.2
 
@@ -243,15 +244,22 @@ theorem continuous_movingDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j : F
     have hpStrip : p.2 ∈ openStrip := by simpa only [D.apply_symm_apply] using hpCore.1
     have hDomain : ((node, p.1.val), p.2) ∈ discClockDomain :=
       ⟨⟨mem_univ _, p.1.property⟩, hpStrip⟩
-    have hClock := (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
-      (isOpen_discClockDomain.mem_nhds hDomain)
-    exact (continuous_movingDiscCutoff C).continuousAt.smul
-      ((continuous_subtype_val.continuousAt.comp continuousAt_fst).smul (hClock.comp
+    have hClock : ContinuousAt (discClockField R j) ((node, p.1.val), p.2) :=
+      (contDiffOn_discClockField R hεL hπ j).continuousOn.continuousAt
+        (isOpen_discClockDomain.mem_nhds hDomain)
+    have hJoint : ContinuousAt
+        (fun q : Pos × Point ↦ discClockField R j ((node, q.1.val), q.2)) p :=
+      hClock.comp (x := p) (f := fun q : Pos × Point ↦ ((node, q.1.val), q.2))
         ((continuousAt_const.prodMk
-          (continuous_subtype_val.continuousAt.comp continuousAt_fst)).prodMk
-          continuousAt_snd)))
-  · have he := continuous_discClockWindowInverse.continuousAt.eventually
-      ((isClosed_tsupport (C.bump : Point → ℝ)).isOpen_compl.mem_nhds hp)
+          (continuous_subtype_val.continuousAt.comp (x := p) continuousAt_fst)).prodMk
+          continuousAt_snd)
+    exact (continuous_movingDiscCutoff C).continuousAt.smul
+      ((continuous_subtype_val.comp continuous_fst).continuousAt.smul hJoint)
+  · have he : ∀ᶠ q : Pos × Point in 𝓝 p,
+        (discClockDilation side node (discClockWindowScale q.1)
+          (discClockWindowScale_pos q.1)).symm q.2 ∉ tsupport (C.bump : Point → ℝ) :=
+      (continuous_discClockWindowInverse (side := side) (node := node)).continuousAt.eventually
+        ((isClosed_tsupport (C.bump : Point → ℝ)).isOpen_compl.mem_nhds hp)
     apply (show ContinuousAt (fun _ : Pos × Point ↦ (0 : Fibre)) p from
       continuousAt_const).congr_of_eventuallyEq
     filter_upwards [he] with q hq

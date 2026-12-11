@@ -121,7 +121,7 @@ theorem exists_trineFibreDisc_immersed_in_core
     have hC : standardCayley (inverse z) = z / m :=
       (sub_I_div_add_I_inverse hz.2.1).2
     rw [hC]
-    field_simp [hm] <;> ring
+    field_simp [hm]
   refine ⟨inverse z, hz.2.2.1, hz.2.2.2, ?_, ?_⟩
   · rw [← sideCoordinate_rescaledPoint side node ε (inverse z)]
     exact hCore _ hz.2.2.2

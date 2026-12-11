@@ -71,6 +71,9 @@ theorem exists_discClockFields_independent_mem_open_core
         u.2 • discClockField R 1 ((node, ε), p)) := by
   obtain ⟨p, hp, hRank⟩ := exists_discClockOperator_injective_mem_open_core R node ε hε
     S hTube hεL hπ U hU hne hStrip hCore
-  exact ⟨p, hp, by simpa only [discClockOperator_apply] using hRank⟩
+  refine ⟨p, hp, ?_⟩
+  intro u v huv
+  apply hRank
+  simpa only [discClockOperator_apply] using huv
 
 end JainFirst.Unconditional.DiscPhysicalNormalization
