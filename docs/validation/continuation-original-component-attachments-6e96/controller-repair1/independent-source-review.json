@@ -1,0 +1,116 @@
+{
+  "schema": "component-repair1-independent-source-review/v1",
+  "status": "PASS-bounded-source-API-and-immutable-scope-review; UNCOMPILED",
+  "reviewer": "compile_monitor",
+  "author_of_repair": "root",
+  "source_commit": "745c8dcd80e1ab9e9275b49405a585a6bd108c92",
+  "source_tree": "aa92bc4a8788976316bdec2dfabdf350ae05aef0",
+  "parent": "875a3bbcc95bdcffddf80827fa4b7b04c6acc480",
+  "owner": "JainFirst/Pairwise/NativeRetainedContinuationIndexZeroInverse.lean",
+  "previous": {
+    "bytes": 7780,
+    "sha256": "388eaec8c1944977b0ac09a83ec05c40b2920e1d2b12bf6aac2d7bd8f2c6d4ee",
+    "blob": "7ff1d7f9ed1f9aeb4e3b53312b68720f72f6fd36"
+  },
+  "candidate": {
+    "bytes": 7888,
+    "sha256": "bed49b19c58af395c3eac782803baf6cdb4318ff71e0a3953ac9adf7b7dde6a0",
+    "blob": "11647ff268a4b2f11212147a600dedb5beb63068"
+  },
+  "exact_delta": {
+    "groups": 3,
+    "occurrences": 3,
+    "forward_matches_entire_public_source": true,
+    "inverse_recovers_entire_original_source": true,
+    "replacements": [
+      {
+        "old": "public import JainFirst.Native.StripAnalysis.StripSmoothWeightSplice\n",
+        "new": "public import JainFirst.Native.StripAnalysis.StripSmoothWeightSplice\npublic import JainFirst.Native.BlockF2WeightGauge\n",
+        "positions": [
+          84
+        ],
+        "count": 1
+      },
+      {
+        "old": "  let G := stripWeightGauge δ 0 C.planes 4\n",
+        "new": "  let G := JainFirst.Native.Slice.Block.stripWeightGauge δ 0 C.planes 4\n",
+        "positions": [
+          4109
+        ],
+        "count": 1
+      },
+      {
+        "old": "  let T := stripWeightTargetGauge (V := E) δ 4\n",
+        "new": "  let T := JainFirst.Native.Slice.Block.stripWeightTargetGauge (V := E) δ 4\n",
+        "positions": [
+          4152
+        ],
+        "count": 1
+      }
+    ]
+  },
+  "immutable_compare": {
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      {
+        "path": "JainFirst/Pairwise/NativeRetainedContinuationIndexZeroInverse.lean",
+        "status": "modified",
+        "blob": "11647ff268a4b2f11212147a600dedb5beb63068"
+      },
+      {
+        "path": "docs/validation/continuation-original-component-attachments-6e96/source-promotion/first-compiler-repair.json",
+        "status": "added",
+        "blob": "53d479a7f17e6e325a002530211e5bf450bd7452"
+      }
+    ],
+    "no_other_changed_files": true
+  },
+  "original_diagnostic": {
+    "run": 48682001723,
+    "attempt": 1,
+    "job": 149635023264,
+    "producer": "9bddd3e314a6794301ccfb49ae54e599c94e2d5a",
+    "full_job_bytes": 159769,
+    "full_job_sha256": "55a30bf8860ee00c2bde86ac79f5918b9e5af84f7e85c32b044805a034634cf2",
+    "incremental_bytes": 12790,
+    "incremental_sha256": "605bceb6add3354626d69b60e95c65209d404abb831ed02990a7a83d438d3201",
+    "observed": "Unknown stripWeightGauge at original88:11; remaining81:88 invertibility goal. Original completed log and exact timestamp-stripped indexed record were independently obtained before the latest tool-state reset. No failed-run verifier invocation."
+  },
+  "api_sources": [
+    {
+      "commit": "875a3bbcc95bdcffddf80827fa4b7b04c6acc480",
+      "path": "JainFirst/Native/BlockF2WeightGauge.lean",
+      "bytes": 20703,
+      "sha256": "a79358d0a9bbb45e59c41417e550f826b61971c4242a09131fbb0ab5034e4df4",
+      "blob": "36730a2403d0408b5456501a45c979ae789fa3a3",
+      "reviewed": "public noncomputable section; namespace JainFirst.Native.Slice.Block; domain gauge248-252; target gauge315-319"
+    },
+    {
+      "commit": "875a3bbcc95bdcffddf80827fa4b7b04c6acc480",
+      "path": "JainFirst/Native/StripAnalysis/StripSmoothWeightSplice.lean",
+      "bytes": 8753,
+      "sha256": "813115e12820c9bf0be5850f2691661a7f8afac186b9ebacd83419a895dad48c",
+      "blob": "4ee931071076c2054c4aed0f689faf581bc42d43",
+      "reviewed": "non-public import-all of BlockF2WeightGauge, local Block opening, exact gauge theorem71-78 and existing same-orientation inverse proof120-144"
+    }
+  ],
+  "findings": [
+    "The added direct public import identifies the existing defining owner. Both fully qualified names resolve to its public constants; a namespace opening local to StripSmoothWeightSplice does not open that namespace in this consumer.",
+    "The domain gauge retains the same delta, zero target weight, C.planes, exponent4 and E carrier. Its direction is StripW1p delta C.planes4 to StripW1p0 C.planes4. The target gauge at delta is an equivalence of the same StripLp4.",
+    "The existing gauge equation Dzero composed with G equals T composed with D therefore has the same orientation as G.symm.trans(e.trans T). Neither the coefficient N nor the original derivative, C, x, a, delta, or boundary planes is replaced.",
+    "Both complete theorem headers, assumptions, instances, options, and every other proof byte are unchanged. The second existential theorem still obtains the coefficient from the same retained readout and its actual derivative, and keeps its original index-zero/Fredholm/onto hypotheses.",
+    "All other implementation owners, the4-root manifest, audit1ca9fedd, parser30ff08e5 and controllers remain unchanged in the exact Git comparison. No new public theorem or predicted generated audit count is introduced.",
+    "Adding the direct import does not introduce a new mathematical dependency: BlockF2WeightGauge was already imported by StripSmoothWeightSplice. This is source-level dependency/visibility reasoning, not a new compiler result."
+  ],
+  "limits": {
+    "native_host_unavailable": true,
+    "lean_or_lake_executed": false,
+    "python_or_ast_executed": false,
+    "fresh_receipts_reviewed_for_repair": false,
+    "mathematical_acceptance_claim": false,
+    "original_binary_rehash_or_replay": false,
+    "full_action_status": "Open",
+    "required_next": "Reviewed exact controller retry, genuine fresh4/audit results, unchanged receipt verification and full actual-contract independent review."
+  }
+}
