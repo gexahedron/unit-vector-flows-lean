@@ -162,7 +162,7 @@ theorem continuous_localizedDiscClock (hεL : 0 < εL) (hπ : εL < Real.pi) (j 
         ((continuousAt_const.prodMk
           (continuous_subtype_val.continuousAt.comp (x := p) continuousAt_fst)).prodMk
           continuousAt_snd)
-    exact (C.bump.contDiff.continuous.comp continuous_snd).continuousAt.smul hJoint
+    exact ((C.bump.contDiff (n := ∞)).continuous.comp continuous_snd).continuousAt.smul hJoint
   · have he : ∀ᶠ q : {ε : ℝ // 0 < ε} × Point in 𝓝 p,
         q.2 ∉ tsupport (C.bump : Point → ℝ) :=
       continuousAt_snd.eventually

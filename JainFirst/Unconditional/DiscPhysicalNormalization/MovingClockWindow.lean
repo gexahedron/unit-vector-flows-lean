@@ -181,7 +181,7 @@ theorem continuous_discClockWindowInverse :
 
 theorem continuous_movingDiscCutoff :
     Continuous (fun p : Pos × Point ↦ movingDiscCutoff C p.1 p.2) :=
-  C.bump.contDiff.continuous.comp continuous_discClockWindowInverse
+  (C.bump.contDiff (n := ∞)).continuous.comp continuous_discClockWindowInverse
 
 variable {εL : ℝ} {F : TrineKleinHilbertHeightFamily εL} {aL : HilbertParameters}
   {x : HamiltonianChord (F.data aL) globalTrine globalEquators}
