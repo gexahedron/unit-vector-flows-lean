@@ -55,6 +55,7 @@ local notation "Track" prof:max => cobordismFixedBoundaryLower prof Support
 local notation "Labels" => stripLabels Low High
 local notation "OriginalLabels" => stripLabels (Track W.outgoingProfile) High
 
+omit [Fact (R < 1 / 8)] in
 private theorem forestTransferLowerSubset
     (clock : CI → ℝ) {lo : CI → Set Target}
     (hLower : ∀ c, lo c = Track
@@ -64,28 +65,32 @@ private theorem forestTransferLowerSubset
   rw [hLower c]
   exact physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a _
 
-variable {D : ContinuationData Form} {lo : CI → Set Target}
-  {input output : C(CI, Target)}
+variable {D : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))} {lo : CI → Set (CylindricalTarget edge)}
+  {input output : C(CI, CylindricalTarget edge)}
   (clock : CI → ℝ) (hClock : Continuous clock)
-  (hLower : ∀ c, lo c = Track
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c)))
-  (u : ℕ → ContinuationStrip D lo (fun _ ↦ High) input output)
+  (hLower : ∀ c, lo c = cobordismFixedBoundaryLower
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock c))
+    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
+  (u : ℕ → ContinuationStrip D lo (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)) input output)
   {δ : ℝ} {N : ℕ} {P : PhysicalAffinePacking u δ N}
   {Root : Type}
-  (nodeData : Root → ContinuationData Form) (nodePoint : Root → ℝ × ℝ)
+  (nodeData : Root → ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))) (nodePoint : Root → ℝ × ℝ)
   (profiles : Root → ℝ → ℝ) (hProfiles : ∀ r, Continuous (profiles r))
-  (nodeFilled : Root → Target)
+  (nodeFilled : Root → CylindricalTarget edge)
   (T : OriginalRescaledMatchedBubbleTrees P
-    (fun r ↦ ⟨nodeData r, nodePoint r, Track (profiles r), High, nodeFilled r⟩))
-  (n : ℕ) (levelData : Fin (n + 1) → ContinuationData Form)
-  (levelLower : Fin (n + 1) → CI → Set Target)
-  (inputs outputs : Fin (n + 1) → C(CI, Target))
+    (fun r ↦ ⟨nodeData r, nodePoint r, cobordismFixedBoundaryLower (profiles r)
+      (compactSupport edge (originalMovedLower G hRef upper hUpper a)),
+      JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s), nodeFilled r⟩))
+  (n : ℕ) (levelData : Fin (n + 1) → ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)))
+  (levelLower : Fin (n + 1) → CI → Set (CylindricalTarget edge))
+  (inputs outputs : Fin (n + 1) → C(CI, CylindricalTarget edge))
   (clocks : Fin (n + 1) → CI → ℝ)
   (hClocks : ∀ j, Continuous (clocks j))
   (levels : ∀ j, ContinuationStrip (levelData j) (levelLower j)
-    (fun _ ↦ High) (inputs j) (outputs j))
-  (hLevelLower : ∀ j c, levelLower j c = Track
-    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clocks j c)))
+    (fun _ ↦ JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)) (inputs j) (outputs j))
+  (hLevelLower : ∀ j c, levelLower j c = cobordismFixedBoundaryLower
+    (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clocks j c))
+    (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
   (hMatch : ∀ j : Fin n, inputs j.castSucc = outputs j.succ)
   (hClockMatch : ∀ j : Fin n, clocks j.castSucc chordFinish = clocks j.succ chordStart)
   (hOutput : output = outputs 0)

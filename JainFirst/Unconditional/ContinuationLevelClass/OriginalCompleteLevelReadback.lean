@@ -120,6 +120,11 @@ theorem filled_level_values_off_after_refinement
         (x+(A.ordered.centre j (P.τ (P.retains.select (σ n))),0)))
       (A.filledLevel j) atTop
       (Floer.closedStrip \ (A.punctures j : Set R2)) := by
+  have hWindow (seq : ℕ → ℕ) (center : ℕ → ℝ) :
+      selectedBubbleWindowMap u seq center =
+        fun n x ↦ stripMap (u (seq n)).map (x+(center n,0)) := by
+    funext n x
+    exact selectedBubbleWindowMap_eq u seq center n x
   by_cases hj : j = A.ordered.zeroIndex
   · have hCont := A.centralRemoval.smooth.continuousOn
     have hValues := (P.central_window_exact.refine hσ).values_off.congr_right
@@ -129,7 +134,7 @@ theorem filled_level_values_off_after_refinement
         using hCont
     · simpa only [CylindricalBubbleAllSiteLevelReadback.filledLevel,
         CylindricalBubbleAllSiteLevelReadback.punctures,orderedRootPunctures,
-        hj,dite_true,selectedBubbleWindowMap_eq,Function.comp_apply,
+        hj,dite_true,hWindow,Function.comp_apply,
         A.ordered.literal_zero,Prod.mk_zero_zero,add_zero] using hValues
   · let j' : {j : Fin (A.length+1) // j ≠ A.ordered.zeroIndex} := ⟨j,hj⟩
     have hCont := (A.endPackets j').2.1.smooth.continuousOn
@@ -140,11 +145,11 @@ theorem filled_level_values_off_after_refinement
         using hCont
     · simpa only [CylindricalBubbleAllSiteLevelReadback.filledLevel,
         CylindricalBubbleAllSiteLevelReadback.punctures,orderedRootPunctures,
-        hj,dite_false,j',selectedBubbleWindowMap_eq,Function.comp_apply] using hValues
+        hj,dite_false,j',hWindow,Function.comp_apply] using hValues
 
 variable
   {T : OriginalRescaledMatchedBubbleTrees P.packing A.roots}
-  {lo hi : Set Target}
+  {lo hi : Set (CobordismFixedBoundaryAmbient (RemainingDart edge → UnitSphere))}
   {hLo : ∀ r,(A.roots r).lower ⊆ lo} {hHi : ∀ r,(A.roots r).upper ⊆ hi}
   {hOriginalLo : ∀ n x,(u n).map (x,0) ∈ lo}
   {hOriginalHi : ∀ n x,(u n).map (x,1) ∈ hi}
@@ -188,10 +193,10 @@ theorem complete_state_other_level_cuts_avoid_bounded_test
         obtain hlt | hlt := lt_or_gt_of_ne hLevel
         · have h := tendsto_abs_atTop_atTop.comp
             ((hOrder _ _ hlt).comp hSelect.tendsto_atTop)
-          simpa only [Function.comp_apply,abs_sub_comm] using h
+          simpa only [Function.comp_def,abs_sub_comm] using h
         · have h := tendsto_abs_atTop_atTop.comp
             ((hOrder _ _ hlt).comp hSelect.tendsto_atTop)
-          simpa only [Function.comp_apply] using h
+          simpa only [Function.comp_def] using h
       filter_upwards [hGap.eventually_gt_atTop (R₀+B₀),hWindows R₀ le_rfl]
         with n hFar hWin _ _ x hx hCut
       have hw := hWin k hRoot _ hCut
@@ -220,7 +225,7 @@ theorem complete_state_root_cut_shrinks_in_level
   have hAt : Tendsto (fun n ↦
       (P.packing.center k (σ n)-(shift j n:ℂ))/(1:ℂ))
       atTop (𝓝 (LInv (P.payload.root k).2.val)) := by
-    simpa only [Function.comp_apply,hLevel,div_one] using
+    simpa only [Function.comp_def,hLevel,div_one] using
       (P.actual.shapes.anchors.anchor k).1.comp S.clock_strict.tendsto_atTop
   have hWidth : Tendsto (fun n ↦
       ((2*S.radius k n)*|P.packing.scale k (σ n)|)/|(1:ℝ)|)
