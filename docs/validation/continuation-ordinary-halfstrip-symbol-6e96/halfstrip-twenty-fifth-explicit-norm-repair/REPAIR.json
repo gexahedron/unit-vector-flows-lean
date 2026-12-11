@@ -1,0 +1,121 @@
+{
+  "schema": "ordinary-halfstrip25-explicit-derivative-norm-repair/v1",
+  "author": "root",
+  "status": "Uncompiled prospective proof-only repair of the two authenticated HALF24 application mismatches.",
+  "parent": {
+    "commit": "845467aaed3c4914935bd5e161bb617ae340d8fa",
+    "tree": "531c83118b1952a00e0463290ac7fc49b3f5e136"
+  },
+  "logical_source": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryHalfStripSymbol.lean",
+  "old_source": {
+    "bytes": 27183,
+    "sha256": "79fa6e0e3a1e86b468ad3a05990eeea7ae7e7e9980d0488257de2eaa4fc54cc6",
+    "git_blob": "73d5ab1fbef4d2fda5b735951a9e4635761e225d"
+  },
+  "new_source": {
+    "bytes": 27213,
+    "sha256": "6b7376905becddd93cc6c69941bb0ff067e23aafdc5666acaa9743f1a9f10d87"
+  },
+  "original_failure": {
+    "checkpoint": "b3a605fa014aa377b6d373b9fc229f6044ca4e6f",
+    "run": 48784544033,
+    "attempt": 1,
+    "job": 149981376734,
+    "controller": "d9dbf2d0186e18734aa68adfc2a32d24a26d27dd",
+    "source": "845467aaed3c4914935bd5e161bb617ae340d8fa",
+    "boundary": "Incremental build and scoped fresh checks step14 failed; readable collection/upload15–16 and checkpoint preservation/package/upload17–19 succeeded.",
+    "full_job": {
+      "bytes": 193224,
+      "sha256": "2ef26cc1b6d5b2673d44bca2180385d45393deb269fdc8b3e882ef1a74c08f29"
+    },
+    "incremental": {
+      "bytes": 3742,
+      "sha256": "382b40cbbe52646e3ffa570e705f1de6db15eb9a74e4411b485c3b3742c68b03"
+    },
+    "selected": {
+      "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48784544033-attempt1/SELECTED-DIAGNOSTICS.md",
+      "bytes": 2472,
+      "sha256": "16bc9620e99a1930c5a8e36be2c5e3c7eff659f2b39aec64153d9cd0b87a6f17"
+    },
+    "binding": {
+      "path": "docs/validation/continuation-ordinary-halfstrip-symbol-6e96/failed-run-48784544033-attempt1/ORIGINAL-FAILURE-BINDING.json",
+      "bytes": 11430,
+      "sha256": "06841f5bab2f54b5c8753c881061e04be80e07ed8f858c6b7e1efd1cc18a2263"
+    },
+    "errors": 2,
+    "warnings": 0,
+    "source_lines": [
+      280,
+      440
+    ]
+  },
+  "exact_change": {
+    "id": "type the actual derivative before norm instance synthesis",
+    "before": "    (le_add_of_nonneg_right (norm_nonneg _)).trans hMSize",
+    "after": "    (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ M z))).trans hMSize",
+    "count": 2,
+    "positions": 2,
+    "whole_forward": true,
+    "whole_inverse": true,
+    "groups": 1,
+    "group_checks": [
+      {
+        "id": "type the actual derivative before norm instance synthesis",
+        "count": 2,
+        "input_positions": [
+          14501,
+          23591
+        ],
+        "output_positions": [
+          14501,
+          23604
+        ]
+      }
+    ],
+    "old_sha256": "79fa6e0e3a1e86b468ad3a05990eeea7ae7e7e9980d0488257de2eaa4fc54cc6",
+    "new_sha256": "6b7376905becddd93cc6c69941bb0ff067e23aafdc5666acaa9743f1a9f10d87"
+  },
+  "complete_public_headers": [
+    {
+      "name": "exists_negative_originalOrdinary_halfStrip_symbol_small",
+      "bytes": 1964,
+      "sha256": "0e9933253e2def7237690188d9a39d62cbc49cd3a3c5c509d04607c3f9a9a6de",
+      "unchanged": true
+    },
+    {
+      "name": "exists_positive_originalOrdinary_halfStrip_symbol_small",
+      "bytes": 1974,
+      "sha256": "b59ce41b1230d92b6295a7036af5d815745244f25d511cd91258176ba5d52f48",
+      "unchanged": true
+    }
+  ],
+  "analysis": {
+    "observed": "Both hMValue failures show an unresolved norm_nonneg argument: its carrier/value remain metavariables with SeminormedAddGroup.toNorm, while hMSize contains ContinuousLinearMap.hasOpNorm on the actual fderiv ℝ M z.",
+    "proposed": "Supply that same concrete derivative to norm_nonneg before composing with hMSize, allowing norm instance synthesis to see its actual continuous-linear-map type.",
+    "mathematics": "The proof still uses norm(M z) <= norm(M z)+norm(fderiv ℝ M z) <= B and the same hMSize. No mathematical estimate or sign changes.",
+    "qualification": "Actual Lean elaboration must verify the repair. These are the two observed application mismatches; no later error or successful compiler run is asserted."
+  },
+  "unchanged": {
+    "all_other_source_bytes": true,
+    "imports": true,
+    "namespace_and_section_parameters": true,
+    "full_signed_public_headers": true,
+    "new_hypotheses": false,
+    "new_lemmas": false,
+    "new_instances": false,
+    "options_and_budgets": true,
+    "audit_parser_manifest": true,
+    "mandatory_fresh_roots": 12,
+    "original_C_Q_delta_recovery_full_branes": true,
+    "original_bounds_signed_domains_and_norms": true
+  },
+  "verification": {
+    "JavaScript_whole_forward_and_position_bound_inverse": true,
+    "native_Lean": false,
+    "Python_AST": false,
+    "receipt": false,
+    "compiler_acceptance": false
+  },
+  "action_213": "Open",
+  "publication": "Authored source/report/diff with bounded diagnostic references only; no full original job, index, audit, archive or inherited inventory is copied."
+}

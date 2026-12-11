@@ -277,7 +277,7 @@ theorem exists_negative_originalOrdinary_halfStrip_symbol_small
   have hMSize : ‖M z‖ + ‖fderiv ℝ M z‖ ≤ B := hMb.trans hFactor
   have hNSize : ‖N z‖ + ‖fderiv ℝ N z‖ ≤ B := hNb.trans hFactor
   have hMValue : ‖M z‖ ≤ B :=
-    (le_add_of_nonneg_right (norm_nonneg _)).trans hMSize
+    (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ M z))).trans hMSize
   have hNValue : ‖N z‖ ≤ B :=
     (le_add_of_nonneg_right (norm_nonneg _)).trans hNSize
   have hJM : ‖stripFibreJetField M z‖ ≤ B := (norm_stripFibreJetField_le M z).trans hMSize
@@ -437,7 +437,7 @@ theorem exists_positive_originalOrdinary_halfStrip_symbol_small
   have hMSize : ‖M z‖ + ‖fderiv ℝ M z‖ ≤ B := hMb.trans hFactor
   have hNSize : ‖N z‖ + ‖fderiv ℝ N z‖ ≤ B := hNb.trans hFactor
   have hMValue : ‖M z‖ ≤ B :=
-    (le_add_of_nonneg_right (norm_nonneg _)).trans hMSize
+    (le_add_of_nonneg_right (norm_nonneg (fderiv ℝ M z))).trans hMSize
   have hNValue : ‖N z‖ ≤ B :=
     (le_add_of_nonneg_right (norm_nonneg _)).trans hNSize
   have hJM : ‖stripFibreJetField M z‖ ≤ B := (norm_stripFibreJetField_le M z).trans hMSize
