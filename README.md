@@ -8,7 +8,11 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The active blueprint has **688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional**. The full theorem remains Open, and the manuscript now states a conditional implication.
+The [blueprint](blueprint/index.html) has **69 Open, 3 Conditional and 608 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) states a conditional reduction.
+
+The [energy and end-counting argument](blueprint/evidence/energy-and-ends-20261211/README.md) reduces the vertex calculation to one diagonal, excludes energy loss in low-index continuation problems by an even index difference and counts ends by cutting off tails. The two weaker disc estimates and the remaining comparison constructions are unproved. The change from 76 to 69 Open actions includes the new obligations. No new Lean acceptance is claimed.
+
+## Previous reconciliation
 
 The [11 December reconciliation](blueprint/evidence/finish-reconciliation-20261211/README.md) exposes the remaining compact-relative and nonlinear obligations, separates disc normalization, inverse growth and quantitative coverage, and replaces unnecessary strictification with the existing four-retraction endpoint. It preserves all existing Lean results and their acceptance boundaries. The higher action count corrects earlier hidden work; it is not a reduction in remaining workload.
 

@@ -28,7 +28,11 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional**. The full theorem remains Open. The [reconciliation record](evidence/finish-reconciliation-20261211/README.md) distinguishes the strictification requirement removed from the unfinished compact-relative, moving nonlinear and disc-gluing work made explicit. The manuscript is conditional on the retained geometric constructions and the stated same-family inverse-growth and quantitative-entry hypotheses.
+Both views contain **680 actions and 1,689 arrows**, with **608 Formalized, 69 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/energy-and-ends-20261211/README.md) explains the reduction from 76 Open actions, the two weaker disc estimates and the outstanding steps. One Formalized extraction result for continuation bubbles is now outside the active proof. Its source and earlier record are preserved.
+
+## Previous reconciliation
+
+The [reconciliation record](evidence/finish-reconciliation-20261211/README.md) describes the preceding inventory and its disc and compact-comparison hypotheses.
 
 Shared fixed-K compact/moving analysis and existing compact data/section/Fredholm results are reused. The subsequent [requested visual correction](evidence/layout-integration-20261211/README.md) integrates the new actions into existing related panels and removes the detached area. The former strict comparison and all affected original contracts remain preserved outside the active proof. No status promotion or fresh Lean execution is claimed.
 

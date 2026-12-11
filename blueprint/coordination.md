@@ -1,4 +1,4 @@
-Reconciliation, 11 Dec 2026: current selected-proof inventory is 688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional. The full theorem remains Open. The compact-relative and original moving nonlinear prerequisites are explicit; the disc route now separates normalization, admissible inverse growth and quantitative same-family entry. The accepted four-retraction endpoint removes strictification only. This lane changes no Lean source, controller or workflow. See [the reconciliation record](evidence/finish-reconciliation-20261211/README.md).
+The 11 December 2026 [energy and end-counting revision](evidence/energy-and-ends-20261211/README.md) has **69 Open, 3 Conditional and 608 Formalized** actions. Check the [contract changes](evidence/energy-and-ends-20261211/migration.json) for the scope of any current work on disc estimates, continuation bubbles, class identities or parameter spaces. The full theorem remains Open. The [preceding reconciliation](evidence/finish-reconciliation-20261211/README.md) had 76 Open actions. Existing Lean sources and prior claims are preserved.
 
 ## Current coordination after the complete source audit
 

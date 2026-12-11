@@ -1,5 +1,11 @@
 # Remaining work on the manuscript proof
 
+The [active blueprint](blueprint/index.html) has **69 Open and 3 Conditional** actions. The [current proof note](blueprint/evidence/energy-and-ends-20261211/README.md) gives the single-diagonal calculation, the weaker inverse and remainder tests, the low-index energy comparison and the cut argument. The geometric steps still require the original selected data. The [ledger](blueprint/evidence/energy-and-ends-20261211/migration.json) distinguishes new obligations from deductions.
+
+## Earlier checkpoints
+
+Counts and references to current work below describe their respective checkpoints.
+
 The [same-family raw disc convergence deduction](docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
 
 The [further eleven-obligation reduction](blueprint/evidence/further-proof-reduction-7257/README.md) removes **11 additional Open actions: 108 → 97**, and reduces all unfinished actions **120 → 109**. The active blueprint has **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. That pruning added no action and promoted none. All surviving prerequisite closures, selected witnesses and Conditional records are preserved; three explicit common-domain continuity/source-gauge corrections remain Open. The revised manuscript and all 88 manuscript reference searches are checked. The [preceding fifteen-action reduction](blueprint/evidence/proof-reduction-abd9/reconciled-summary.md) and parallel progress are preserved without duplicate credit.

@@ -704,13 +704,14 @@
       ]
     },
     {
-      "id": "face-pregluing--disc-slice-inverse",
-      "title": "Bound normalized disc inverses with admissible scale growth",
+      "id": "face-pregluing--disc-newton-bound",
+      "title": "Bound the first disc Newton step",
       "group": "Nonlinear gluing",
       "needs": [
         "face-pregluing--disc-physical-normalization",
-        "face-pregluing--disc-scale-continuous-frames",
-        "uniform-right-inverse--trine-disc-nodal-inverse"
+        "uniform-right-inverse--trine-disc-nodal-inverse",
+        "nonlinear-estimates",
+        "face-pregluing--disc-centre-residual"
       ]
     },
     {
@@ -4485,18 +4486,18 @@
         "continuation-homotopies--parameter-small-energy",
         "cylindrical-continuation-energy",
         "cylindrical-comparison--actual-index-attachment",
-        "continuation-analysis--parameter-sections"
+        "continuation-analysis--parameter-sections",
+        "continuation-analysis--parameter-regularity"
       ]
     },
     {
-      "id": "continuation-homotopies--parameter-limit-classes",
-      "title": "Conserve the relative class in homotopy limits",
-      "group": "Replacing one edge",
+      "id": "vertex-zero--reversal-transport",
+      "title": "Transport counts by reversal",
+      "group": "The four vertex generators",
       "needs": [
-        "continuation-homotopies--parameter-ordered-levels",
-        "continuation-maps--central-removable-singularities",
-        "continuation-maps--central-level-chord-ends",
-        "capped-weights--continuation-moving-track-labels"
+        "native-reversal-quotient",
+        "strip-reversal--weight-scalar",
+        "varying-vertex-data--selected-whole-fibres"
       ]
     },
     {
@@ -4512,12 +4513,14 @@
       ]
     },
     {
-      "id": "continuation-homotopies--parameter-limit-energy",
-      "title": "Conserve energy in the retained homotopy limits",
+      "id": "continuation-homotopies--moving-transition-integral",
+      "title": "Pass the moving correction to the limit",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--parameter-limit-classes",
-        "continuation-homotopies--bubble-negative-index"
+        "continuation-homotopies--parameter-ordered-levels",
+        "continuation-maps--central-removable-singularities",
+        "continuation-maps--central-level-chord-ends",
+        "capped-weights--continuation-moving-track-labels"
       ]
     },
     {
@@ -4535,14 +4538,14 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--end-breaking-preglue",
-        "continuation-homotopies--parameter-limit-classes",
         "continuation-homotopies--parameter-chain-index-identity",
-        "continuation-homotopies--bubble-negative-index",
         "continuation-homotopies--parameter-ordered-levels",
         "continuation-maps--central-removable-singularities",
         "continuation-maps--central-level-chord-ends",
         "continuation-analysis--end-jets",
-        "continuation-analysis--parameter-sections"
+        "continuation-analysis--parameter-sections",
+        "continuation-homotopies--moving-transition-integral",
+        "continuation-maps--energy-tightness"
       ]
     },
     {
@@ -4590,36 +4593,15 @@
         "face-pregluing--disc-centre-residual",
         "face-pregluing--disc-equation-continuity",
         "nonlinear-estimates",
-        "face-pregluing--disc-slice-inverse",
         "collar-coverage--disc-quantitative-entry"
       ]
     },
     {
-      "id": "continuation-homotopies--bubble-negative-index",
-      "title": "The actual homotopy bubble remainder has negative index",
+      "id": "generic-topology--cut-weighted-ends",
+      "title": "Sum the weights by cutting off tails",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-analysis--parameter-fredholm",
-        "cylindrical-comparison--actual-index-attachment",
-        "trace-maslov",
-        "trace-maslov--image-even-integers",
-        "degree-energy-bound--vertex-maslov-degree",
-        "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area",
-        "continuation-analysis--parameter-sections"
-      ]
-    },
-    {
-      "id": "continuation-maps--bubble-negative-index",
-      "title": "The fixed continuation bubble remainder has negative index",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--actual-index-attachment",
-        "trace-maslov",
-        "trace-maslov--image-even-integers",
-        "degree-energy-bound--vertex-maslov-degree",
-        "degree-energy-bound--stage-maslov-degree",
-        "degree-energy-bound--compact-stage-class-area"
+        "generic-topology--proper-ray"
       ]
     },
     {
@@ -5394,7 +5376,7 @@
     },
     {
       "id": "pair-square--local-height-curvature",
-      "title": "Prove the local height curvature identity",
+      "title": "Count the diagonal at M₊",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "ordinary-low-dimensional-compactification--trine-index-two-breaking",
@@ -5406,7 +5388,8 @@
         "face-list--breaking-limits",
         "face-list--face-building-injectivity",
         "collar-coverage--disc-coverage",
-        "strip-gluing--broken-end-acceptance"
+        "strip-gluing--broken-end-acceptance",
+        "generic-topology--cut-weighted-ends"
       ]
     },
     {
@@ -5475,27 +5458,21 @@
       ]
     },
     {
-      "id": "continuation-maps--bubble-extraction",
-      "title": "Extract actual bubbles at continuation concentration points",
+      "id": "continuation-maps--energy-tightness",
+      "title": "Exclude residual mass by the index bound",
       "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--ordered-levels",
-        "continuation-maps--small-energy",
-        "continuation-analysis--end-window-passage",
-        "cylindrical-window"
-      ]
+      "needs": []
     },
     {
-      "id": "continuation-maps--level-class-conservation",
-      "title": "Conserve the class in continuation limits",
+      "id": "continuation-maps--fixed-transition-integral",
+      "title": "Pass the fixed correction to the limit",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-maps--level-chord-matching",
-        "continuation-maps--bubble-extraction",
-        "signed-classes",
-        "native-labelled-square",
-        "capped-weights--continuation-moving-track-labels",
-        "cylindrical-continuation-energy--class-identification"
+        "continuation-energy-identity",
+        "long-neck-collar-bound",
+        "cylindrical-continuation-energy--class-identification",
+        "capped-weights--continuation-moving-track-labels"
       ]
     },
     {
@@ -5584,15 +5561,15 @@
         "continuation-homotopies--composition-uniform-frames",
         "continuation-homotopies--end-breaking-uniform-inverse",
         "continuation-homotopies--end-breaking-preglue",
-        "continuation-homotopies--parameter-limit-classes",
         "continuation-homotopies--parameter-chain-index-identity",
-        "continuation-homotopies--bubble-negative-index",
         "continuation-homotopies--parameter-ordered-levels",
         "continuation-maps--central-removable-singularities",
         "continuation-maps--central-level-chord-ends",
         "continuation-analysis--end-jets",
         "continuation-analysis--parameter-sections",
-        "continuation-homotopies--end-breaking-uniform-frames"
+        "continuation-homotopies--end-breaking-uniform-frames",
+        "continuation-homotopies--composition-nonlinear-remainder",
+        "continuation-homotopies--end-breaking-nonlinear-remainder"
       ]
     },
     {
@@ -5603,7 +5580,6 @@
         "capped-weights--continuation-parameter-class-addition",
         "generic-topology--proper-ray",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy",
         "continuation-homotopies--end-breaking-nonlinear-remainder"
       ]
     },
@@ -5614,29 +5590,17 @@
       "needs": [
         "capped-weights--continuation-parameter-class-addition",
         "transverse-test-image--continuation-weight",
-        "continuation-homotopies--parameter-limit-energy",
         "continuation-homotopies--composition-nonlinear-remainder"
       ]
     },
     {
-      "id": "continuation-homotopies--parameter-boundary-topology",
-      "title": "Make the compactified homotopy fibres one-manifolds with boundary",
+      "id": "continuation-homotopies--separate-ends",
+      "title": "Separate the moving homotopy ends",
       "group": "Replacing one edge",
       "needs": [
+        "continuation-homotopies--end-breaking-coverage",
         "continuation-homotopies--composition-coverage",
-        "continuation-homotopies--end-breaking-coverage"
-      ]
-    },
-    {
-      "id": "continuation-homotopies--weighted-boundary",
-      "title": "The continuation homotopy boundary has the required weights",
-      "group": "Replacing one edge",
-      "needs": [
-        "transverse-test-image--continuation-sewing-weight",
-        "capped-weights--continuation-coherent-class-addition",
-        "continuation-homotopies--identity-face-count",
-        "cylindrical-comparison--autonomous-continuation-weights",
-        "continuation-homotopies--parameter-boundary-topology"
+        "continuation-homotopies--identity-face-count"
       ]
     },
     {
@@ -5644,7 +5608,10 @@
       "title": "Prove the required total-complex homotopy",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-homotopies--weighted-boundary"
+        "transverse-test-image--continuation-sewing-weight",
+        "capped-weights--continuation-coherent-class-addition",
+        "continuation-homotopies--separate-ends",
+        "generic-topology--cut-weighted-ends"
       ]
     },
     {
@@ -5661,7 +5628,7 @@
     },
     {
       "id": "vertex-zero",
-      "title": "Cancel the selected finite native count",
+      "title": "Cancel the four-chord count",
       "group": "The four vertex generators",
       "needs": [
         "vertex-shape",
@@ -5672,7 +5639,8 @@
         "weights--characteristic-two",
         "weights--cubic-sum",
         "native-hemisphere-weight-calibration",
-        "semilinear-vertex-cancellation--scalar-pair"
+        "semilinear-vertex-cancellation--scalar-pair",
+        "vertex-zero--reversal-transport"
       ]
     },
     {
@@ -5872,10 +5840,11 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-analysis--endpoint-compactness",
-        "continuation-maps--level-class-conservation",
+        "continuation-maps--fixed-transition-integral",
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
-        "continuation-maps--bubble-negative-index"
+        "continuation-maps--energy-tightness",
+        "continuation-analysis--parameter-regularity"
       ]
     },
     {
@@ -5892,19 +5861,6 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-homotopies--composition-uniform-frames"
-      ]
-    },
-    {
-      "id": "continuation-maps--index-one-broken-convergence",
-      "title": "Converge broken index-one continuation sequences to their breaking",
-      "group": "Ordinary strips and minimal discs",
-      "needs": [
-        "continuation-maps--level-class-conservation",
-        "continuation-maps--chain-index-identity",
-        "continuation-maps--fixed-index-energy",
-        "strip-compactness--regular-quotient-isolation",
-        "strip-compactness--isolated-index-one",
-        "continuation-maps--bubble-negative-index"
       ]
     },
     {
@@ -5977,12 +5933,12 @@
       "needs": [
         "continuation-maps--breaking-equation-continuity",
         "continuation-analysis--endpoint-compactness",
-        "continuation-maps--level-class-conservation",
+        "continuation-maps--fixed-transition-integral",
         "continuation-maps--chain-index-identity",
         "continuation-maps--fixed-index-energy",
         "strip-compactness--isolated-index-one",
         "mixed-regularity--hamiltonian-chart-transfer",
-        "continuation-maps--bubble-negative-index"
+        "continuation-maps--energy-tightness"
       ]
     },
     {
@@ -6032,14 +5988,13 @@
         "capped-weights--continuation-coherent-class-addition",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits",
-        "continuation-maps--index-one-broken-convergence",
         "continuation-maps--breaking-nearby-coordinates",
         "continuation-maps--breaking-native-zero-readback"
       ]
     },
     {
-      "id": "continuation-maps--one-dimensional-compactification",
-      "title": "Compactify the actual continuation chain-map fibres",
+      "id": "continuation-maps--separate-breakings",
+      "title": "Separate the fixed continuation ends",
       "group": "Ordinary strips and minimal discs",
       "needs": [
         "continuation-maps--breaking-coverage"
@@ -6054,7 +6009,8 @@
         "transverse-test-image--continuation-sewing-weight",
         "cylindrical-comparison--autonomous-continuation-weights",
         "end-blocks--triangular-order",
-        "continuation-maps--one-dimensional-compactification"
+        "continuation-maps--separate-breakings",
+        "generic-topology--cut-weighted-ends"
       ]
     },
     {
@@ -6186,38 +6142,6 @@
       ]
     },
     {
-      "id": "compact-comparisons--parameter-bubble-extraction",
-      "title": "Extract bubbles of compact relative sequences",
-      "group": "Replacing one edge",
-      "needs": [
-        "compact-comparisons--parameter-small-energy",
-        "compact-comparisons--parameter-equation-passage",
-        "compact-comparisons--parameter-ordered-levels",
-        "continuation-maps--central-removable-singularities"
-      ]
-    },
-    {
-      "id": "compact-comparisons--parameter-level-chord-matching",
-      "title": "Match compact homotopy levels at their full chords",
-      "group": "Replacing one edge",
-      "needs": [
-        "compact-comparisons--parameter-ordered-levels",
-        "continuation-maps--central-removable-singularities",
-        "continuation-maps--central-level-chord-ends",
-        "continuation-maps--level-chord-matching"
-      ]
-    },
-    {
-      "id": "compact-comparisons--parameter-limit-classes",
-      "title": "Conserve classes in compact homotopy limits",
-      "group": "Replacing one edge",
-      "needs": [
-        "compact-comparisons--parameter-level-chord-matching",
-        "compact-comparisons--parameter-bubble-extraction",
-        "signed-classes"
-      ]
-    },
-    {
       "id": "compact-comparisons--parameter-chain-index-identity",
       "title": "Add state indices along compact homotopy chains",
       "group": "Replacing one edge",
@@ -6230,39 +6154,13 @@
       ]
     },
     {
-      "id": "compact-comparisons--parameter-bubble-negative-index",
-      "title": "Exclude low-dimensional compact homotopy bubble remainders",
+      "id": "compact-comparisons--compact-transition-integral",
+      "title": "Limit the compact correction",
       "group": "Replacing one edge",
       "needs": [
-        "compact-comparisons--parameter-chain-index-identity",
-        "degree-energy-bound--compact-stage-class-area",
-        "compact-comparisons--parameter-regularity",
-        "compact-comparisons--parameter-limit-classes"
-      ]
-    },
-    {
-      "id": "compact-comparisons--parameter-limit-energy",
-      "title": "Conserve energy in compact homotopy limits",
-      "group": "Replacing one edge",
-      "needs": [
-        "compact-comparisons--parameter-limit-classes",
-        "compact-comparisons--parameter-bubble-negative-index",
-        "compact-comparisons--parameter-fixed-index-energy"
-      ]
-    },
-    {
-      "id": "compact-homotopies--parameter-count-finiteness",
-      "title": "Make the compact homotopy counts finite",
-      "group": "Replacing one edge",
-      "needs": [
-        "compact-comparisons--parameter-regularity",
-        "compact-comparisons--parameter-local-zeros",
         "compact-comparisons--parameter-ordered-levels",
-        "compact-comparisons--parameter-limit-classes",
-        "compact-comparisons--parameter-chain-index-identity",
-        "compact-comparisons--parameter-bubble-negative-index",
-        "compact-comparisons--parameter-limit-energy",
-        "compact-comparisons--parameter-fixed-index-energy"
+        "continuation-maps--level-chord-matching",
+        "continuation-energy-identity"
       ]
     },
     {
@@ -6271,8 +6169,11 @@
       "group": "Replacing one edge",
       "needs": [
         "continuation-analysis--end-jets",
-        "continuation-maps--one-dimensional-compactification",
-        "compact-comparisons--parameter-regularity"
+        "compact-comparisons--parameter-regularity",
+        "continuation-maps--fixed-transition-integral",
+        "continuation-maps--chain-index-identity",
+        "continuation-maps--fixed-index-energy",
+        "continuation-maps--energy-tightness"
       ]
     },
     {
@@ -6314,8 +6215,10 @@
       "title": "Bound the compact end-breaking residual",
       "group": "Replacing one edge",
       "needs": [
-        "compact-homotopies--parameter-count-finiteness",
-        "continuation-analysis--end-jets"
+        "continuation-analysis--end-jets",
+        "compact-comparisons--compact-transition-integral",
+        "compact-comparisons--parameter-chain-index-identity",
+        "continuation-maps--energy-tightness"
       ]
     },
     {
@@ -6342,7 +6245,6 @@
       "needs": [
         "compact-homotopies--end-breaking-uniform-frames",
         "compact-homotopies--end-breaking-physical-phase",
-        "compact-homotopies--parameter-count-finiteness",
         "compact-comparisons--parameter-regularity",
         "compact-comparisons--identity-face-regularity"
       ]
@@ -6373,8 +6275,7 @@
         "compact-homotopies--composition-nonlinear-remainder",
         "compact-homotopies--end-breaking-preglue-error",
         "compact-homotopies--end-breaking-uniform-inverse",
-        "compact-homotopies--end-breaking-nonlinear-remainder",
-        "compact-comparisons--parameter-limit-classes"
+        "compact-homotopies--end-breaking-nonlinear-remainder"
       ]
     },
     {
@@ -6384,7 +6285,6 @@
       "needs": [
         "compact-homotopies--parameter-class-addition",
         "compact-homotopies--composition-value-remainder",
-        "compact-comparisons--parameter-limit-energy",
         "compact-comparisons--parameter-local-zeros",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits"
@@ -6398,25 +6298,18 @@
         "compact-homotopies--parameter-class-addition",
         "compact-homotopies--end-breaking-value-remainder",
         "compact-homotopies--end-breaking-physical-phase",
-        "compact-comparisons--parameter-limit-energy",
         "compact-comparisons--parameter-local-zeros",
         "generic-topology--proper-ray",
         "generic-topology--escape-from-unique-limits"
       ]
     },
     {
-      "id": "compact-homotopies--parameter-boundary-topology",
-      "title": "Give the compact homotopy fibres boundary charts",
+      "id": "compact-homotopies--separate-ends",
+      "title": "Separate compact ends",
       "group": "Replacing one edge",
       "needs": [
         "compact-homotopies--composition-coverage",
-        "compact-homotopies--end-breaking-coverage",
-        "compact-homotopies--parameter-count-finiteness",
-        "compact-comparisons--parameter-local-zeros",
-        "compact-comparisons--parameter-regularity",
-        "compact-comparisons--identity-face-regularity",
-        "compact-comparisons--parameter-ordered-levels",
-        "compact-comparisons--parameter-limit-energy"
+        "compact-homotopies--end-breaking-coverage"
       ]
     },
     {
@@ -6424,11 +6317,12 @@
       "title": "Intertwine the six compact comparison counts",
       "group": "Replacing one edge",
       "needs": [
-        "continuation-maps--one-dimensional-compactification",
+        "continuation-maps--separate-breakings",
         "capped-weights--continuation-coherent-class-addition",
         "transverse-test-image--continuation-sewing-weight",
         "transverse-test-image--continuation-class-local-constancy",
-        "compact-comparisons--autonomous-weights"
+        "compact-comparisons--autonomous-weights",
+        "generic-topology--cut-weighted-ends"
       ]
     },
     {
@@ -6436,9 +6330,8 @@
       "title": "Prove the three required compact based homotopies",
       "group": "Replacing one edge",
       "needs": [
-        "compact-homotopies--parameter-boundary-topology",
+        "compact-homotopies--separate-ends",
         "compact-homotopies--parameter-class-addition",
-        "compact-homotopies--parameter-count-finiteness",
         "compact-comparisons--chain-map-identities",
         "transverse-test-image--continuation-sewing-weight",
         "compact-comparisons--autonomous-weights",
@@ -6477,10 +6370,10 @@
     },
     {
       "id": "collar-coverage--disc-quantitative-entry",
-      "title": "Control normalized disc coordinate values at the inverse scale",
+      "title": "Control the projected disc remainder",
       "group": "Nonlinear gluing",
       "needs": [
-        "face-pregluing--disc-slice-inverse",
+        "face-pregluing--disc-newton-bound",
         "collar-coverage--disc-slice-normalization",
         "collar-coverage--disc-slice-preglue-closeness",
         "collar-coverage--disc-slice-coordinates"
