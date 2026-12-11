@@ -124,6 +124,7 @@ theorem movingEndpoint_lowerBrane_eq (W : NativeCylindricalTestWindow hR)
     · exact movingLowerBrane_finish_eq (G := G) (φ := φ) (edge := edge) (a := a)
         hRef Up hUp (NativeCylindricalAdmissible.bufferedWindow W) true
 
+omit [Fintype V] in
 /-- The actual moving lower support uses that same canonical profile. -/
 theorem movingEndpoint_track_eq (W : NativeCylindricalTestWindow hR)
     (forward positive : Bool) :

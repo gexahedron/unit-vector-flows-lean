@@ -72,6 +72,7 @@ variable
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
   (W : NativeCylindricalTestWindow hR) (forward : Bool)
 
+omit [Fact (R < 1 / 8)] in
 /-- Complete lower-brane identity at the negative endpoint, including the
 same native embedding and all the tangent data carried by BraneData. -/
 theorem movingLowerBrane_start_eq :
@@ -100,6 +101,7 @@ theorem movingLowerBrane_start_eq :
       (contDiff_movingProfile_at_boundary W true chordStart)
       (contDiff_cylindricalTestProfile W.H (W.C + 1)) hProfile)
 
+omit [Fact (R < 1 / 8)] in
 /-- Complete lower-brane identity at the positive endpoint, with the same
 original datum and the reversed incoming/outgoing profile assignment. -/
 theorem movingLowerBrane_finish_eq :
