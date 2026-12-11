@@ -46,6 +46,11 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             README.md
+      - name: Canonicalize the exact allowed publication remote
+        run: |
+          test "$(git -C publication-repo remote get-url --all origin)" = "https://github.com/gexahedron/unit-vector-flows-lean"
+          test "$(git -C publication-repo remote get-url --push --all origin)" = "https://github.com/gexahedron/unit-vector-flows-lean"
+          git -C publication-repo remote set-url origin https://github.com/gexahedron/unit-vector-flows-lean.git
       - name: Authenticate and preserve the complete already-reviewed evidence
         env:
           GH_TOKEN: ${{ github.token }}
