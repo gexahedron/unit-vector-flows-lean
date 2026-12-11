@@ -1,0 +1,257 @@
+{
+  "schema": "prescribed-transport-geometry5-source-repair/v1",
+  "status": "UNCOMPILED source candidate; independent review and hosted fresh compiler result still required",
+  "action": {
+    "issue": 213,
+    "name": "continuation-maps--breaking-sliced-inverse",
+    "status": "Open"
+  },
+  "baseline": {
+    "proof": "39cb731d29430de67108e8991aab37f0f5827302",
+    "tree": "2476c78ab03e6c553dd343b6fef158b3370cc3bf",
+    "controller": "85baed594dcc1031637ef63a97754009d04a16a2",
+    "run": 48795775749,
+    "attempt": 1,
+    "job": 150020417055,
+    "conclusion": "failure"
+  },
+  "original_diagnostics": {
+    "commit": "8210a945bf6579ac4f68111c6007ae85853903f2",
+    "directory": "docs/validation/continuation-prescribed-transport-geometry-6e96/failed-run-48795775749-attempt1",
+    "selected": {
+      "file": "SELECTED-DIAGNOSTICS.md",
+      "bytes": 3503,
+      "sha256": "ac20f3f1cfab029d36649519ad6dc4aacb02554987665d6741ad8e5088807eee"
+    },
+    "binding": {
+      "file": "ORIGINAL-FAILURE-BINDING.json",
+      "bytes": 15977,
+      "sha256": "0b16288259db02775e4efb03a79deecfc65329ba89461faa3ca4bc71dbccd306"
+    },
+    "original_job_sha256": "3eb496de70061298ae0b8739bb9ba995a78cf5f572b519214bff9071e83ffd67",
+    "incremental_sha256": "295410455612784dc9043c5a8953d94fa50768ac9fd2741ee091e8735dbf1be6"
+  },
+  "repairs": [
+    {
+      "owner": "JainFirst/Pairwise/NativePrescribedTransportNeckAlignment.lean",
+      "original_lines": [
+        362,
+        543
+      ],
+      "sites": 2,
+      "change": "Add ContinuousMap.coe_mk to the two existing simp-only lists after unfolding RotationField.matrixMap.",
+      "reason": "The original compiler reports the expected left side as a bundled continuous-map constructor applied to the source point and dart, while frame_beyond has the matrix function applied directly. The pinned matrixMap definition is exactly that constructor. The pinned public coe_mk theorem reduces its coercion to the supplied function.",
+      "positive_side": "The positive-side Real.instAdd visibility note is retained in the original diagnostic. This repair changes no arithmetic or import; its final elaboration must be determined by the fresh compiler."
+    },
+    {
+      "owner": "JainFirst/Pairwise/NativePrescribedTransportCompletedOperator.lean",
+      "original_lines": [
+        196
+      ],
+      "sites": 1,
+      "change": "Replace Set.mem_setOf_eq by Set.mem_ofPred_eq in the existing simp-only proof of original background admissibility.",
+      "reason": "The exact pinned Mathlib source defines mem_ofPred_eq by rfl and declares mem_setOf_eq a deprecated alias of it. The original build rejects the alias warning under its existing --wfail policy."
+    }
+  ],
+  "reviewed_primary_sources": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/RotationFrame.lean",
+      "bytes": 10687,
+      "sha256": "cc9647c3887ba5f718a99120e1684353a88a28db633da6cf7782da306cedcc1d",
+      "git_blob": "7150e388a277a0df4f2d9abf76f1a72da8f174b7"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Assembly.lean",
+      "bytes": 54697,
+      "sha256": "fa5dbcd6e1a93374f5f7664812c373a58fa21cab3411d5c410490e56580496e5",
+      "git_blob": "37a47cf84ae19f056ea10f42585a3921ef0038a6"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/ContinuousMap/Defs.lean",
+      "bytes": 5182,
+      "sha256": "a0a62837ec226df5203b9028219e5e277b9e2a441331e363fa5ba79b3e2235fd",
+      "git_blob": "38df02580f77791beb448c4c5494399a1f764ea2"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Data/Set/Operations.lean",
+      "bytes": 14743,
+      "sha256": "8986ebf6702e65dd691cda58f22d6fac4d3381c67869a447e657dbd58aafb2ca",
+      "git_blob": "215012cd2d414e7fd69626cd9805800997581247"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "production_path": "JainFirst/Pairwise/NativePrescribedTransportNeckAlignment.lean",
+      "candidate_path": "docs/research/continuation-readout-retention-6e96/prescribed-transport-geometry-fifth-compiler-repair-candidate/source/JainFirst/Pairwise/NativePrescribedTransportNeckAlignment.lean",
+      "bytes": 31243,
+      "sha256": "19475507e2d1feb04b4718cbbbf9b7f065d7b8b56fda55e8e59b6590b83feb95",
+      "baseline_bytes": 31199,
+      "baseline_sha256": "8132962ed640713ae9ce38e66e11e9f33d9ec5c7fa30470dec1bbc061abfbbe7",
+      "exact_forward": true,
+      "position_bound_inverse": true
+    },
+    {
+      "production_path": "JainFirst/Pairwise/NativePrescribedTransportCompletedOperator.lean",
+      "candidate_path": "docs/research/continuation-readout-retention-6e96/prescribed-transport-geometry-fifth-compiler-repair-candidate/source/JainFirst/Pairwise/NativePrescribedTransportCompletedOperator.lean",
+      "bytes": 20158,
+      "sha256": "2a743e38d0dbdc8164ebf63ba86d7e16ddd12e246d450ac0078f227a3c81eb0b",
+      "baseline_bytes": 20157,
+      "baseline_sha256": "658a3473183b5e003c66f2fa3c69adaf3340ca257f8acdb79ed24341dbef7731",
+      "exact_forward": true,
+      "position_bound_inverse": true
+    }
+  ],
+  "invariants": {
+    "group_count": 2,
+    "position_count": 3,
+    "changed_source_owners": 2,
+    "statement_changes": 0,
+    "new_declarations": 0,
+    "new_instances": 0,
+    "new_imports": 0,
+    "option_changes": 0,
+    "budget_changes": 0,
+    "unchanged_audit": {
+      "public_contracts": 25,
+      "public_theorems": 21,
+      "public_definitions": 4,
+      "required_private_contracts": 11,
+      "private_theorems": 8,
+      "private_definitions": 3,
+      "definition_body_records": 7,
+      "fresh_roots": 8
+    },
+    "note": "All changes are inside the three displayed proof-body rewrite lists. Exact whole-file forward and position-bound inverse replay verifies every other source byte is unchanged, including theorem headers, complete definitions, instance visibility, imports and options. Expected audit requirements are unchanged; actual generated record counts are not predicted."
+  },
+  "unchanged_proof_inputs": [
+    {
+      "path": "JainFirst/Native/StripAnalysis/ExactFibreGaugeFredholm.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 3495,
+      "sha256": "9a7fe8819c4d06f659052a51ae10adcba4e9ac4f2cbaf70b85e5506372abf4a7",
+      "git_blob": "65443b7e7fac591f563cf9aa079bbc11e37d5906"
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/FibreGaugeTransportedSymbol.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 5388,
+      "sha256": "bc26072bebb91c7327668de460a2a74618e893bf4ad5a36c55d18eb5da7b1442",
+      "git_blob": "689a455c074bb82d852392706ce42d045e9e1d8a"
+    },
+    {
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 13859,
+      "sha256": "7862349259c0503447b151aa907e290e24a7121e3882490ce7e50f416221d051",
+      "git_blob": "6148c3024001a7d706f3e30e961ba1e674a43eaa"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportFrameGauge.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 15436,
+      "sha256": "d19e36851f62512480863397348562874d2c5deba16f228d6c890a871af6ae25",
+      "git_blob": "bbf65a1c2715a4122804f77445696e77a2abe63b"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportGeometryAudit.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 30382,
+      "sha256": "95818c99e456a69a9743cdf0312c29787c7f0ac4db30f9250e96600e00714bd1",
+      "git_blob": "c06d44e6025002bb856477234a4d97db44589f38"
+    },
+    {
+      "path": "JainFirst/Pairwise/NativePrescribedTransportHamiltonianGauge.lean",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 15141,
+      "sha256": "b29677a2cad8dbef14df3805e65f87c8d2aa81b2ca3821bab237a4d2e8a7e7f2",
+      "git_blob": "fb757dccc4576f74440b4ef83c06dc9df50fcfcf"
+    },
+    {
+      "path": "ci/lean/contributions/continuation-prescribed-transport-geometry-20261211-6e96.json",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 689,
+      "sha256": "a8adffd7147f03ae3c744b9d9a1586b4d58dffc25fb788ed2c810f446cac8396",
+      "git_blob": "0001976651f15fef20f0d76601ddc5ec3ffd4bc9"
+    },
+    {
+      "path": "docs/validation/continuation-prescribed-transport-geometry-6e96/source-promotion/verify_prescribed_transport_geometry_audit_records.py",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 18997,
+      "sha256": "5538188eaa9123be05bcfc391436c7b236dc1874f49352c09c6c51405f844544",
+      "git_blob": "a184471914f7cd921f820ae4eb9efc5816caa73b"
+    },
+    {
+      "path": "tools/lean/ci.py",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 29604,
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "git_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5"
+    },
+    {
+      "path": "tools/lean/local_ci.py",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 2577,
+      "sha256": "860f0aad1ddbd02554b12c5e6e2a49aa8452995cf1857aec63a7f77666a2ab28",
+      "git_blob": "528600442d775a845dffb9cb97cd7526f4c868c1"
+    },
+    {
+      "path": "tools/lean/lean_gate.py",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 1401,
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+      "git_blob": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b"
+    },
+    {
+      "path": "lake-manifest.json",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 3474,
+      "sha256": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+      "git_blob": "91cb985e775b02a98ea5f72c4c696893702c6e03"
+    },
+    {
+      "path": "lean-toolchain",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "git_blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+    },
+    {
+      "path": "lakefile.toml",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 342,
+      "sha256": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+      "git_blob": "8ca984471b85e5b56644f7aa12d55f988beb7f58"
+    },
+    {
+      "path": ".github/workflows/lean-ci.yml",
+      "ref": "39cb731d29430de67108e8991aab37f0f5827302",
+      "bytes": 10160,
+      "sha256": "e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599",
+      "git_blob": "9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d"
+    }
+  ],
+  "scope": "The original prescribed physical transports, retained packet, preglue family, delta, radius, full branes, chords, completed operator and original alignment parameters are unchanged. This fixes elaboration of previously authored proofs; it introduces no target Fredholmness, index, inverse, covariance or regularity assumption.",
+  "validation": {
+    "performed": [
+      "Read both bounded original diagnostic files at their immutable failure commit and checked bytes/hashes.",
+      "Read relevant complete defining APIs at the immutable proof and exact pinned Mathlib revision.",
+      "Performed whole-source exact forward and position-bound inverse replay for two groups at three positions."
+    ],
+    "not_performed": [
+      "No local Lean or Python execution while the native execution host is offline.",
+      "No hosted retry result yet.",
+      "No original-archive receipt checker invoked for the failed run.",
+      "No source, audit, parser, budget, compiler or donor acceptance gate weakened."
+    ]
+  },
+  "next": "After independent source/API review, promote only the two exact candidate files on the immutable failed proof, bind an inactive controller with unchanged eight-root manifest/audit/parser and donor gates, independently review that controller and run the existing fresh build.",
+  "publication": "Only authored source copies and bounded repair/replay metadata are published here. Original complete job, complete incremental records, archives and inherited inventories stay internal."
+}
