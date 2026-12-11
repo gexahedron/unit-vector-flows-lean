@@ -28463,23 +28463,41 @@
       ]
     },
     {
-      "status": "open",
+      "status": "conditional",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
       "paperLabel": "§3",
       "id": "continuation-maps--breaking-phase-normalization",
       "title": "Normalize the autonomous phase near a continuation breaking",
-      "statement": "For every native index-one sequence converging at strip level to an allowed breaking b with end centres a_n, there are necks R_n→∞ with R_n-|a_n|→0 such that the retained physical phase of u vanishes on the end readback of v_n, namely v_n(s-R_n,t) for a negative breaking and v_n(s+R_n,t) for a positive breaking.",
+      "statement": "For every native index-one sequence converging at strip level to an allowed breaking b with end centres a_n, there are necks R_n→∞ with R_n-|a_n|→0 such that, for all sufficiently large n, the retained physical phase of u vanishes on the end readback of v_n, namely v_n(s-R_n,t) for a negative breaking and v_n(s+R_n,t) for a positive breaking.",
       "needs": [
         "continuation-maps--breaking-equation-continuity",
         "continuation-maps--index-one-broken-convergence"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeOrdinaryPhysicalPhaseSlices.lean"
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/Core.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/SequenceRoots.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/PhaseReturn.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceDerivative.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/Audit.lean",
+        "JainFirst/Unconditional/ContinuationPhaseNormalization/AuditScan.lean"
       ],
-      "evidence": "Open. OriginalPairPhysicalPhaseSlices supplies the ordinary two-phase template, not this one-phase continuation normalization. Exact deductions on the original supplied objects replace the retired applications: continuation-maps--breaking-phase-slice. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts.",
-      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The phase is the one fixed in breaking-phase-slice and the limiting autonomous representative is unchanged. The central continuation map is not translated."
+      "evidence": "Conditional application. The same retained physical phase is normalized on the supplied continuation sequence. Its positive-translation derivative is proved to be one from the original inverse-chart frame law and normalized compact covector. Local continuity and the intermediate value theorem construct shifts tending to zero on that full sequence. The signed necks tend to positive infinity, differ from the original centre magnitudes by a quantity tending to zero, and give eventual membership in the original phase domain and exact phase zero with the same autonomous limit. The central continuation reading remains at centre zero. The current equation-continuity input retains the complete original same-family certificate inherited in proof-reduction-7cbd and supplies the fixed phase through the accepted same-data deduction. The current broken-convergence input supplies the original end and central smooth readings. Evidence: PR216 provider run 48483137875 attempt 1, accepted source e94b1060a25f02977f00693383b10668372a151a; compiled-geometric-review and generic-compiled-contract-review under docs/validation/continuation-phase-normalization-5e363. Current-graph projection is recorded separately; the retired phase-slice action is not reintroduced.",
+      "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The phase is the single fixed normalized physical phase of that same retained family, obtained through the accepted physical-phase deduction from its equation-continuity certificate; that phase and the limiting autonomous representative are unchanged. The central continuation map is not translated.",
+      "conditionalOn": [
+        {
+          "node": "continuation-maps--breaking-equation-continuity",
+          "hypothesis": "For the same required paper continuation problem, every stored member and allowed breaking, supply the retained admissible tube and section family at the original weight, full endpoint paths, boundary tracks, trace planes and tube radius. Retain its original full-fibre physical readout law together with the equation-continuity construction's local weighted source gauges at every base neck. The phase deduction uses the native C0 projection of that same family's native/C1 certificate, preserving the gauge, positive fixed-source-ball radius, base neighborhood, ball-to-region inclusion and native compactified-map continuity. These are certificates about the same retained family, as recorded by PaperRetainedIsContinuous and mapped to PaperPhasePredecessor; no phase conclusion or feature-continuity premise is supplied. The checked deduction constructs the fixed normalized physical phase and every later-neck conclusion for that family. Construction and acceptance of the predecessor remain separate. For normalization use the one already fixed OriginalReferencePhase of that same family and unchanged autonomous representative u: its retained full-radius tube and augmented inverse chart, original offset, smooth compact interior cutoff and covector, centre equality and normalization integral. These fields are supplied by the accepted physical-phase deduction on this exact retained value. Thread this single phase output through all consumers; do not replace the retained value by a separately selected continuousRetainedPaperFrames family. No continuous-return selector, phase derivative or already normalized sequence is a new premise."
+        },
+        {
+          "node": "continuation-maps--index-one-broken-convergence",
+          "hypothesis": "For the same supplied native index-one sequence and allowed breaking, retain the original continuation datum, selected stored member, full endpoint paths and boundary tracks, autonomous representative u, and original end centres a_n tending to negative infinity for a negative breaking or positive infinity for a positive breaking. Supply its SmoothReading at those centres converging to that same u and the central SmoothReading of the same sequence at centre zero. If broken compactness originally extracted a subsequence, this supplied sequence is that already selected subsequence; normalization takes no further subsequence. The energy convergence obligation of the original predecessor remains unchanged, although the normalization argument uses only the value component of its end reading and returns its central smooth reading literally."
+        }
+      ]
     },
     {
       "status": "conditional",
@@ -45225,6 +45243,82 @@
           "sourceSha256": "0eebc2e39553f268f2bc09e8c65195b98b57a4bf10129b5d96f8ff64fceb9979",
           "activeSupport": [
             "continuation-maps--breaking-equation-continuity"
+          ]
+        }
+      ]
+    },
+    "continuationPhaseNormalization5e363": {
+      "action": "continuation-maps--breaking-phase-normalization",
+      "status": "conditional",
+      "current": true,
+      "proofSourceCommit": "e94b1060a25f02977f00693383b10668372a151a",
+      "run": 48483137875,
+      "attempt": 1,
+      "originalProviderArtifact": 16372695988,
+      "contractReview": "blueprint/evidence/continuation-phase-normalization-5e363/integration-20261211/current-contract-review.md",
+      "publicationPlan": "docs/validation/continuation-phase-normalization-5e363/integration-20261211/publication-plan.json",
+      "records": [
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Core.lean",
+          "sourceSha256": "7c2510b3fd68133a3f69ad032774368f91fd7f333bdd2e5a57e29e3043615c01",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/SequenceRoots.lean",
+          "sourceSha256": "b08d10cac57d67e0a61c9a59439241613061e8caa027bd6469a0cc68b387fe48",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/PhaseReturn.lean",
+          "sourceSha256": "5477cafab33b16faa95bbdf8493fb02b7b32c11da83ac4960d33852fc1e12980",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Domain.lean",
+          "sourceSha256": "2d520d7a521e34e3c3b7c5ea4ca9224aeb593a05c8dd844c9264de9381a3b007",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceDerivative.lean",
+          "sourceSha256": "39679f5a5a0bb344c01f2d45d8ed9b1179439b12f0545d5c10692f4fd8651af6",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/ReferenceIntegral.lean",
+          "sourceSha256": "3af3724ec4e1c027ad45e129fbd36c2d2c0ca90cf424928eb6b65df6f877f90b",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Native.lean",
+          "sourceSha256": "6426896c363cc9e0f0369b8c3c47f058b0cebab5aa84128ae5332319c0a378ea",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/Audit.lean",
+          "sourceSha256": "0a7c8197ab4eecab66743c6f17b5166426303125b1a819fb1f8c411a577c4fd9",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
+          ]
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationPhaseNormalization/AuditScan.lean",
+          "sourceSha256": "0294a4816385642aed5dd39a232d3cf0e54a9b648f3662f69f5902bec8985811",
+          "activeSupport": [
+            "continuation-maps--breaking-phase-normalization"
           ]
         }
       ]
