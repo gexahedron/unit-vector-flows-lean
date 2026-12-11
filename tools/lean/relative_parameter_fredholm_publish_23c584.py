@@ -268,7 +268,7 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(bodies[name])
             destination.chmod(0o644)
-        git(candidate, "add", "--", *sorted(files))
+        git(candidate, "add", "-f", "--", *sorted(files))
         tree = git(candidate, "write-tree").decode().strip()
         expected_changes = sorted((row["status"], name) for name, row in files.items())
         need(sorted(changes(candidate, before_tree, tree)) == expected_changes
