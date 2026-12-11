@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          proof = "11a4b0c44ba38ada09f101cf0ef44fc33e3836d3"
+          proof = "6981dc64d001d2857ffabc593d29d13805b4cf4b"
           expected = {
               ".github/workflows/lean-ci.yml": "9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d",
               "JainFirst/Pairwise/NativeRelativeContinuationDensity.lean": "17b3d63ddb6f942d075cf1536f20ee5ad7216ebe",
@@ -37,7 +37,7 @@ jobs:
               "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeSupport.lean": "77083c79b99d7d94d2720dd27566a99dae640bf4",
               "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCapEndJets.lean": "eb4eb60f58288f2a5b4cd260365ca3e5061dd906",
               "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedEnds.lean": "0803f3147a5c940e05298cbf1747a2053899253d",
-              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedFredholm.lean": "22198661944208ee419d80d07e668d2674c8b6a0",
+              "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedFredholm.lean": "f946d07c79900a8bfc0389119e8d83bff8f51640",
               "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCertifiedReference.lean": "d4f83789ad8a6fa645520bb1ab5f2faf985ec513",
               "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCoefficientTail.lean": "8df1458106dcdf73fa3ca20496997b25d550cb08",
               "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactCompletedFredholm.lean": "43a1b489694c209c356230c728ed3dd04b13b5f0",
@@ -69,7 +69,7 @@ jobs:
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrame.lean": "96e6b9e5c4eb2b3ba224fda6aa7dd26403d3d4ae",
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingFrameEnds.lean": "704dc3432c389982a2f98c9c955475c1c50b8de1",
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean": "09681ae5c57e9c86f4b0e8044dbb962ddc6355d8",
-              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean": "7b6a28f902429dfc6323959d23a0d3fe9464c081",
+              "JainFirst/Unconditional/RelativeContinuationFredholm/MovingProduction.lean": "2a4327731c358a1a226aae84944c8d6320a0ed20",
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingReference.lean": "5ae9c8653b0b40213088c61a9176fa33c909e6fe",
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean": "5d3c22d6eb3e30f464e7197402c373213b156e30",
               "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachmentAudit.lean": "d3b4d9121db4514dc3fee6b9e372cea3a49c0360",
@@ -238,29 +238,29 @@ jobs:
           # an unrelated Actions cache first could conflict with recipe metadata.
           cache = Path('.lean-ci/cache')
           assert not cache.exists() or not any(cache.iterdir())
-          artifact_id = 16455588948
+          artifact_id = 16487372162
           api = f"repos/gexahedron/unit-vector-flows-lean/actions/artifacts/{artifact_id}"
-          zip_sha = "890040ff541037077e3e2b7b55c91bbad287760c3f0a23428c68d08d1d607e12"
+          zip_sha = "2a32580c2eed1b1ffeccae4b1043267ef2a9210fa33918ebd1a5a2d696d612a9"
           meta = json.loads(subprocess.check_output(["gh", "api", api], text=True))
-          assert meta["id"] == artifact_id and meta["size_in_bytes"] == 3915293851
+          assert meta["id"] == artifact_id and meta["size_in_bytes"] == 3925633736
           assert meta["digest"] == "sha256:" + zip_sha and not meta["expired"]
-          assert meta["workflow_run"]["id"] == 48641018339
-          assert meta["workflow_run"]["head_sha"] == "03c5ab97503f55cf6ec44ed09fef7db81dfd77dd"
-          producer_source = "03c5ab97503f55cf6ec44ed09fef7db81dfd77dd"
+          assert meta["workflow_run"]["id"] == 48708865927
+          assert meta["workflow_run"]["head_sha"] == "9b062853c1b98757f0d9f4b0b3777593cd1e710f"
+          producer_source = "9b062853c1b98757f0d9f4b0b3777593cd1e710f"
           producer_run = json.loads(subprocess.check_output([
-              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48641018339/attempts/1"], text=True))
-          assert producer_run["id"] == 48641018339 and producer_run["run_attempt"] == 1
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48708865927/attempts/1"], text=True))
+          assert producer_run["id"] == 48708865927 and producer_run["run_attempt"] == 1
           assert producer_run["head_sha"] == producer_source
           assert producer_run["event"] == "push"
-          assert producer_run["path"] == ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-          assert producer_run["workflow_id"] == 448439328
-          assert producer_run["head_branch"] == "codex/23c584-parameter-fredholm-validation43"
+          assert producer_run["path"] == ".github/workflows/pr256-same-packet-validation-20261211.yml"
+          assert producer_run["workflow_id"] == 449305865
+          assert producer_run["head_branch"] == "codex/pr256-same-packet-validation-20261211-codex"
           assert producer_run["status"] == "completed" and producer_run["conclusion"] == "failure"
           producer_jobs = json.loads(subprocess.check_output([
-              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48641018339/attempts/1/jobs?per_page=100"], text=True))
+              "gh", "api", "repos/gexahedron/unit-vector-flows-lean/actions/runs/48708865927/attempts/1/jobs?per_page=100"], text=True))
           assert producer_jobs["total_count"] == 1
           producer_job = producer_jobs["jobs"][0]
-          assert producer_job["id"] == 149490253983 and producer_job["run_id"] == 48641018339
+          assert producer_job["id"] == 149726831556 and producer_job["run_id"] == 48708865927
           assert producer_job["name"] == "lean" and producer_job["status"] == "completed"
           assert producer_job["conclusion"] == "failure"
           producer_steps = {step["name"]: step["conclusion"] for step in producer_job["steps"]}
@@ -268,11 +268,13 @@ jobs:
           assert producer_steps["Plan exactly the owned contribution"] == "success"
           assert producer_steps["Restore authenticated failed-build dependency progress"] == "success"
           assert producer_steps["Incremental build and scoped fresh checks"] == "failure"
+          assert producer_steps["Refuse cold inherited proof inputs before the bounded build"] == "success"
+          assert producer_steps["Verify the full source boundary after the owned build"] == "success"
           assert producer_steps["Collect bounded current receipts, errors, and warnings"] == "success"
           assert producer_steps["Upload current diagnostic receipts before checkpoint packaging"] == "success"
           assert producer_steps["Package a portable checkpoint and complete logs"] == "success"
           assert producer_steps["Upload checkpoint"] == "success"
-          producer_blobs = {"lean-toolchain":"00f848359b1cdaf7c12cd6b7acc5b4364752e154","lakefile.toml":"8ca984471b85e5b56644f7aa12d55f988beb7f58","lake-manifest.json":"91cb985e775b02a98ea5f72c4c696893702c6e03","tools/lean/ci.py":"e54aab6a61d786c96d0ea94301f92240e4296ae5","tools/lean/lean_gate.py":"6ca3bf0ddf9629f721a4c1c494534d33da641d4b",".github/workflows/lean-ci.yml":"e0b977163e7c0807ed16a601cce58e8fb57b4c06",".github/workflows/relative-parameter-fredholm-validation-23c584.yml":"13eae82b505d504bf91a677fe98f10c56a80ddca"}
+          producer_blobs = {"lean-toolchain":"00f848359b1cdaf7c12cd6b7acc5b4364752e154","lakefile.toml":"8ca984471b85e5b56644f7aa12d55f988beb7f58","lake-manifest.json":"91cb985e775b02a98ea5f72c4c696893702c6e03","tools/lean/ci.py":"e54aab6a61d786c96d0ea94301f92240e4296ae5","tools/lean/lean_gate.py":"6ca3bf0ddf9629f721a4c1c494534d33da641d4b",".github/workflows/lean-ci.yml":"9e81e5fcfde86b1f6cfe5fe24a2a33f241cc1e3d",".github/workflows/pr256-same-packet-validation-20261211.yml":"953e072faf51b8a44a211d6187931cd15d157336"}
           for path, expected_blob in producer_blobs.items():
               body = json.loads(subprocess.check_output([
                   "gh", "api", "repos/gexahedron/unit-vector-flows-lean/contents/" + path +
@@ -283,7 +285,7 @@ jobs:
               checkpoint = Path(directory) / "checkpoint.tar.gz"
               with outer.open("xb") as output:
                   subprocess.run(["gh", "api", "--method", "GET", api + "/zip"], stdout=output, check=True)
-              assert outer.stat().st_size == 3915293851
+              assert outer.stat().st_size == 3925633736
               with outer.open("rb") as source:
                   assert hashlib.file_digest(source, "sha256").hexdigest() == zip_sha
               with zipfile.ZipFile(outer) as archive:
@@ -293,11 +295,11 @@ jobs:
                   fields = archive.read("checkpoint.sha256").decode("ascii").split()
                   assert len(fields) == 2 and fields[1] == "checkpoint.tar.gz"
                   checkpoint_sha = fields[0]
-                  assert checkpoint_sha == "fb4a63db8f51e0380e54c2847d117b4280fc39923dbd7d36ebf5669e886b14fe"
+                  assert checkpoint_sha == "7f8966dc08c9659a0de63f601ec47a8c4b7aa66dfbcae9aacf0b226573134092"
                   assert len(checkpoint_sha) == 64 and all(c in "0123456789abcdef" for c in checkpoint_sha)
                   with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:
                       shutil.copyfileobj(source, output, length=1024 * 1024)
-              assert checkpoint.stat().st_size == 3915293493
+              assert checkpoint.stat().st_size == 3925633378
               outer.unlink()
               with checkpoint.open("rb") as source:
                   assert hashlib.file_digest(source, "sha256").hexdigest() == checkpoint_sha
@@ -307,12 +309,12 @@ jobs:
                   assert entry.size <= 64 * 1024**2
                   marker = json.load(archive.extractfile(entry))
               assert marker["producer"]["GITHUB_REPOSITORY"] == "gexahedron/unit-vector-flows-lean"
-              assert marker["producer"]["GITHUB_RUN_ID"] == "48641018339"
+              assert marker["producer"]["GITHUB_RUN_ID"] == "48708865927"
               assert marker["producer"]["GITHUB_RUN_ATTEMPT"] == "1"
               assert marker["producer"]["GITHUB_SHA"] == marker["source_commit"] == producer_source
               assert marker["producer"]["GITHUB_WORKFLOW_SHA"] == producer_source
               assert marker["producer"]["GITHUB_EVENT_NAME"] == "push"
-              assert len(marker["files_sha256"]) == 107421
+              assert len(marker["files_sha256"]) == 107523
               # The unchanged controller authenticates every file body and identity
               # before admitting any dependency-cache or progress file.
               subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
@@ -326,7 +328,7 @@ jobs:
           binding["producer_attempt"] = producer_run
           binding["producer_job"] = producer_job
           binding["producer_source_blobs"] = producer_blobs
-          binding["checkpoint_bytes"] = 3915293493
+          binding["checkpoint_bytes"] = 3925633378
           binding["oversized_prior_receipts"] = []
           run_tags = {name.split("/")[1] for name in marker["files_sha256"] if name.startswith("runs/")}
           assert len(run_tags) == 1
@@ -394,7 +396,7 @@ jobs:
         id: bounded-preflight
         timeout-minutes: 15
         run: |
-          python3 - preflight ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          python3 - preflight ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 6981dc64d001d2857ffabc593d29d13805b4cf4b <<'PY'
           #!/usr/bin/env python3
           """Draft separately reviewed PR256 inherited-boundary preflight.
 
@@ -746,7 +748,7 @@ jobs:
         if: always() && steps.bounded-preflight.outcome == 'success' && steps.build.outcome != 'skipped'
         timeout-minutes: 5
         run: |
-          python3 - postcheck ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          python3 - postcheck ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 6981dc64d001d2857ffabc593d29d13805b4cf4b <<'PY'
           #!/usr/bin/env python3
           """Draft separately reviewed PR256 inherited-boundary preflight.
 
@@ -1198,7 +1200,7 @@ jobs:
         env:
           BUILD_OUTCOME: ${{ steps.build.outcome }}
         run: |
-          python3 - ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 11a4b0c44ba38ada09f101cf0ef44fc33e3836d3 <<'PY'
+          python3 - ci/lean/contributions/relative-parameter-fredholm-same-packet-20261211.json --proof 6981dc64d001d2857ffabc593d29d13805b4cf4b <<'PY'
           #!/usr/bin/env python3
           """Copy exact current owned stdout/receipts and six owned native facets.
 
