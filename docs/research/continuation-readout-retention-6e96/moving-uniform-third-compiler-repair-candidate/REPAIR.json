@@ -1,0 +1,212 @@
+{
+  "schema": "moving-uniform-third-compiler-repair-author-report/v1",
+  "status": "Authored proof-only candidate; independent review and genuine compilation remain pending.",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "production_parent": {
+    "commit": "f0bef01a68f509152b781e1b9826283654b05157",
+    "tree": "60cf06b1aa8872866a452f63bd957005e6d75ae9",
+    "direct_parent": "d65120251860f4da9a3be376275d965146510b55"
+  },
+  "logical_source": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+  "old_source": {
+    "bytes": 3150,
+    "sha256": "45fdbc8a3a6e7bf81e58bc71ca04243d49c9084f9a1cd694cf9c2ef018a74afc",
+    "blob": "2841823af6c1e93b9d9d0cb849de9fb26167f13c"
+  },
+  "new_source": {
+    "bytes": 3641,
+    "sha256": "17b67a0a582bdc5478795531c033cb2654e9a213db81c7bc666fced48b5d9149",
+    "blob": "9dde4c792b359263a113b24856c70c8320a4c204"
+  },
+  "actual_failure": {
+    "selected_checkpoint": "e55e2fac80d2bbd174f16f512cf0a7e384f7be0d",
+    "selected_prefix": "docs/validation/continuation-moving-uniform-right-inverse-6e96/failed-run-48772307226-attempt1/",
+    "run": {
+      "id": 48772307226,
+      "attempt": 1,
+      "job": 149939288586,
+      "status": "completed",
+      "conclusion": "failure",
+      "producer": "eea28fc7d71a95dacc767dea8e51394fe4c9ea34",
+      "branch": "validation/continuation-moving-uniform-right-inverse-repair2-6e96",
+      "workflow": ".github/workflows/moving-uniform-right-inverse-reviewed-cache-6e96.yml",
+      "event": "push"
+    },
+    "source_error_count": 2,
+    "source_warning_count": 0,
+    "contexts": [
+      "ContinuousNeg synthesis at 46:48 in hSlope.neg.",
+      "ContinuousAdd synthesis at 46:38 in hBase.add."
+    ],
+    "selected_diagnostics": {
+      "bytes": 1622,
+      "sha256": "841335b3f27fe91f6ea67505ce5dd1b1369dee6448b4d255028251661510c631",
+      "blob": "45975c6224ecb571c8783620994ccc2ead3b1ce1"
+    },
+    "original_binding": {
+      "bytes": 6880,
+      "sha256": "0c0b8c65084817e15a96c80ffe5e59137402dc407253db49f2a64222ca435ec6",
+      "blob": "1dddaeab983d29026a1d04ce7e57d5545ce3f239"
+    },
+    "whole_job_reacquired_by_author": false,
+    "authentication": "The compile_monitor-authenticated selected diagnostics and binding were fetched completely from their immutable checkpoint and SHA256/Git-blob checked. Full original records remain internal.",
+    "observation_limit": "The existing typed IsTopologicalAddGroup term is not reported as an error. This does not by itself establish why automatic parent-instance search failed."
+  },
+  "exact_change": {
+    "groups": 1,
+    "positions": 1,
+    "old": "    let _ : IsTopologicalAddGroup\n        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) :=\n      ContinuousLinearMap.isTopologicalAddGroup\n    simpa only [sub_eq_add_neg] using hBase.add hSlope.neg",
+    "new": "    have hTop : IsTopologicalAddGroup\n        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) :=\n      ContinuousLinearMap.isTopologicalAddGroup\n    have hAdd : Continuous (fun q :\n        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) ×\n          (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) ↦ q.1 + q.2) :=\n      @ContinuousAdd.continuous_add _ _ _\n        (@IsTopologicalAddGroup.toContinuousAdd _ _ _ hTop)\n    have hNeg : Continuous (fun Q :\n        StripW1p 0 P p →L[ℝ] StripLp (E := E) p ↦ -Q) :=\n      @ContinuousNeg.continuous_neg _ _ _\n        (@IsTopologicalAddGroup.toContinuousNeg _ _ _ hTop)\n    simpa only [sub_eq_add_neg] using hAdd.comp₂ hBase (hNeg.comp hSlope)",
+    "old_block": {
+      "bytes": 197,
+      "sha256": "c3e66d16bdde36e6455488d8f526364f22292b7bc807ede46c3203b11bd50aed",
+      "blob": "bcf3c9dc621308ff402a5c16b147fc8a958e5218"
+    },
+    "new_block": {
+      "bytes": 688,
+      "sha256": "b6d183d9bf61c85c257637d61c4715c065556511bd76ba21f9570cec5800571b",
+      "blob": "eabd9131ba70f95e4d24782bf57cd339b2a0f136"
+    },
+    "whole_forward_equal": true,
+    "whole_inverse_equal": true,
+    "diff": {
+      "bytes": 1261,
+      "sha256": "f5dbdd98c6de6293000da4e00f86dbe9ce000ff0ea3132d11d448823b6d6be34",
+      "blob": "dc90e4e58e6b2e3bfb76abad017fa579c47abced"
+    }
+  },
+  "mechanism": [
+    "Use the same ContinuousLinearMap.isTopologicalAddGroup term at the exact original StripW1p 0 P p ->L[real] StripLp p type, now as an explicit proof hTop.",
+    "Project IsTopologicalAddGroup.toContinuousAdd explicitly from hTop and then its ContinuousAdd.continuous_add field into a fully typed joint-continuity proof hAdd.",
+    "Project IsTopologicalAddGroup.toContinuousNeg explicitly from hTop and then its ContinuousNeg.continuous_neg field into a fully typed continuity proof hNeg.",
+    "Compose hNeg with the existing hSlope, and compose hAdd with the existing hBase and that result using ordinary Continuous.comp/comp2.",
+    "Use the unchanged sub_eq_add_neg simplification to identify the resulting pointwise sum with the original affine family. The exact production directional affine rewrite remains unchanged."
+  ],
+  "primary_contracts": [
+    {
+      "path": "Mathlib/Topology/Algebra/Group/Defs.lean",
+      "claim": "ContinuousNeg stores exactly continuity of negation; IsTopologicalAddGroup explicitly extends ContinuousAdd and ContinuousNeg."
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/Monoid/Defs.lean",
+      "claim": "ContinuousAdd stores exactly continuity of addition on the product. The original Continuous.add wrapper follows the same comp2 construction after instance search."
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/Group/Basic.lean",
+      "claim": "The pinned multiplicative parent projections are used with explicit type, topology, group and structure arguments; the additive class in Group/Defs supplies the corresponding direct projections."
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+      "claim": "The original CLM IsTopologicalAddGroup instance is for the existing bounded-convergence topology; its statement does not add finite-dimensionality or completeness."
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "claim": "The normed operator structure keeps the existing bounded-convergence uniformity via replaceUniformity. No substitute topology is defined by the candidate."
+    },
+    {
+      "path": "JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean",
+      "claim": "The same fixed-plane, fixed-weight affine identity is used after the repaired continuity subproof; the identity omits finite-dimensionality."
+    }
+  ],
+  "preserved": {
+    "complete_headers": [
+      {
+        "name": "continuous_stripJetOperator_directional_slope",
+        "header": "theorem continuous_stripJetOperator_directional_slope\n    (P : Planes) (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Symbol) :\n    Continuous (fun α : ℝ ↦ stripJetOperator 0 P p (stripDirectionalSymbol A α))",
+        "bytes": 206,
+        "sha256": "c4254dc7d9f4b9776fb7680a921a6ed18727761f9f13df6c5da5b0f4e4a05ac7",
+        "blob": "90c75ec7dd1b125ff8f8912db4e2c0234f7c225b",
+        "unchanged": true
+      },
+      {
+        "name": "exists_uniform_stripDirectional_rightInverse",
+        "header": "theorem exists_uniform_stripDirectional_rightInverse [CompleteSpace E]\n    (δ : ℝ) (P : Planes) (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Symbol)\n    (hRight : ∀ α : ℝ, |α| ≤ δ →\n      ∃ Q : StripLp (E := E) p →L[ℝ] StripW1p 0 P p,\n        (stripJetOperator 0 P p (stripDirectionalSymbol A α)).comp Q =\n          ContinuousLinearMap.id ℝ _) :\n    ∃ M > (0 : ℝ), ∀ α : ℝ, |α| ≤ δ →\n      ∃ Q : StripLp (E := E) p →L[ℝ] StripW1p 0 P p,\n        (stripJetOperator 0 P p (stripDirectionalSymbol A α)).comp Q =\n          ContinuousLinearMap.id ℝ _ ∧ ‖Q‖ ≤ M",
+        "bytes": 603,
+        "sha256": "a3533f596a0a4aa663c1d589515bba68cd2e0f43e6aa944215ce5a91899eb21a",
+        "blob": "2351febe06be35ec43ff4c9558f9f75c61e0926a",
+        "unchanged": true
+      }
+    ],
+    "unchanged_segments": {
+      "prefix": {
+        "bytes": 1664,
+        "sha256": "a6ed1d2c80691fb0ba8bbdaf936d80e49750e3a2babf5aeb8a4b7b73832d1bbd",
+        "blob": "901c016947a275ef43ddc6fe93c7cbe663d3a334"
+      },
+      "suffix": {
+        "bytes": 1289,
+        "sha256": "3016c7928b34979d042ae5d2fd370bb0d4f89aabf98e516ad278359645d2d546",
+        "blob": "bc389f77a6a22ccf8364c02ff83ca6e3acbd0c16"
+      },
+      "prefix_equal": true,
+      "suffix_equal": true,
+      "entire_second_theorem": {
+        "bytes": 1013,
+        "sha256": "b7e6f2c50540320972310f94841b673801f8a63ced7efbd70a3a52dfcfe33490",
+        "blob": "f3451927b6e1016effdc2eccc10018aa94f327bd"
+      },
+      "entire_second_theorem_equal": true
+    },
+    "imports_options_notations_and_section_binders": true,
+    "original_norm_and_topology": true,
+    "original_E_P_p_A_delta_and_directional_operator": true,
+    "hBase_hGrowing_hSlope": true,
+    "original_affine_rewrite": true,
+    "entire_second_theorem": true,
+    "second_theorem_existing_CompleteSpace_E_only": true,
+    "no_new_theorem_premise": true,
+    "no_finite_dimensional_premise": true,
+    "no_completeness_added_to_continuity_theorem": true,
+    "no_new_weight_or_reduced_interval": true,
+    "pointwise_right_inverse_premise_not_strengthened": true,
+    "no_uniform_bound_assumed": true,
+    "no_linter_or_acceptance_option_change": true,
+    "no_controller_audit_parser_manifest_change": true
+  },
+  "inventory_scope": {
+    "public_theorems": 2,
+    "explicit_private_declarations": 0,
+    "public_definitions": 0,
+    "proof_local_delta": "The anonymous local class instance is replaced by the proof hTop, and two ordinary continuity proofs hAdd/hNeg are written. The existing exhaustive actual-origin/body engine must inspect any elaborator-generated declarations; no generated count is forecast.",
+    "package_roots_unchanged": 4,
+    "parser": {
+      "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/source-promotion/verify_moving_uniform_right_inverse_audit_records.py",
+      "bytes": 16024,
+      "sha256": "68c40ca7c01fc4177488e8a5431f31ba7f2bfef9dbeba3e19e108d86d6d6eaf5",
+      "blob": "8a8dff9c9dcad50e798ebde7a91f61f00c926084"
+    },
+    "manifest": {
+      "path": "ci/lean/contributions/continuation-moving-uniform-right-inverse-20261211-6e96.json",
+      "bytes": 443,
+      "sha256": "5bbd35626ca0f94c108fa9ece3ab75872e34947c22c2c618e0688a6b376bec85",
+      "blob": "34c0d3ee455ab06689645a815c21ce2482e406c2"
+    },
+    "existing_audit": {
+      "path": "JainFirst/Pairwise/NativeSelectedMovingEndpointUniformRightInverseAudit.lean",
+      "bytes": 23395,
+      "sha256": "f59586d5cec5f32eb92e0fc8198f96239d9e9bdfcfbf63fce762ab428922e752",
+      "blob": "434e5cb3567f4c326c434f40d7c013883687e5f3"
+    }
+  },
+  "primary_inputs": {
+    "path": "PRIMARY-INPUTS.json",
+    "bytes": 4770,
+    "sha256": "2e17fd2a3bfb404a8c2be173ba5d67d875872bd9b96b0a738ea5824d5c0e8274",
+    "blob": "ebebfb76da43f3b272c91d82227711240365037c",
+    "count": 8
+  },
+  "verification": {
+    "executed": "V8 string/hash/Git-blob calculations, exact once-only forward/inverse transformation, complete header and second-theorem equality, full immutable primary readbacks.",
+    "not_executed": [
+      "Native commands",
+      "Lean compiler",
+      "Python/AST parsing",
+      "Receipt checker",
+      "Build or fresh audit",
+      "Controller activation"
+    ],
+    "remaining": "The source must be independently reviewed and then elaborated through the unchanged genuine four-root build/fresh/audit gates. In particular the explicit projections must elaborate at the exact existing operator data and topology; no claim is inferred from source inspection."
+  },
+  "publication_scope": "Only authored source/diff/report/primary pins/README and the two already-public bounded failure documents. No complete original job/incremental/index/archive/audit/inherited inventory/checker output.",
+  "action_status": "Open"
+}

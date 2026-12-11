@@ -1,0 +1,24 @@
+--- JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean
++++ JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean
+@@ -40,10 +40,19 @@
+     continuous_id.smul hGrowing
+   have hAffine : Continuous (fun α : ℝ ↦
+       stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) := by
+-    let _ : IsTopologicalAddGroup
++    have hTop : IsTopologicalAddGroup
+         (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) :=
+       ContinuousLinearMap.isTopologicalAddGroup
+-    simpa only [sub_eq_add_neg] using hBase.add hSlope.neg
++    have hAdd : Continuous (fun q :
++        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) ×
++          (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) ↦ q.1 + q.2) :=
++      @ContinuousAdd.continuous_add _ _ _
++        (@IsTopologicalAddGroup.toContinuousAdd _ _ _ hTop)
++    have hNeg : Continuous (fun Q :
++        StripW1p 0 P p →L[ℝ] StripLp (E := E) p ↦ -Q) :=
++      @ContinuousNeg.continuous_neg _ _ _
++        (@IsTopologicalAddGroup.toContinuousNeg _ _ _ hTop)
++    simpa only [sub_eq_add_neg] using hAdd.comp₂ hBase (hNeg.comp hSlope)
+   simpa only [stripJetOperator_directional_eq_sub] using hAffine
+ 
+ /-- One bound works at every slope in the unchanged interval, for the
