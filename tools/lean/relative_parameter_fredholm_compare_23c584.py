@@ -13,11 +13,14 @@ from collections import Counter
 import copy
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
+from decimal import Decimal
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 TARGET = "continuation-analysis--parameter-fredholm"
@@ -33,9 +36,43 @@ AUDIT = "blueprint/evidence/complete-source-audit.json"
 SVG = "blueprint/dependency_graph.svg"
 PAGE = "blueprint/index.html"
 LAYOUT_AUDIT = "blueprint/layout-audit.json"
-CORE = {MILESTONES, CATALOGUE, AUDIT, SVG, PAGE, LAYOUT_AUDIT}
-FROZEN = {"blueprint/frozen.json", "blueprint/frozen_layout.json",
-          "blueprint/frozen.lock.json", "blueprint/layout_areas.json"}
+METADATA = {MILESTONES, CATALOGUE, AUDIT, SVG, PAGE, LAYOUT_AUDIT}
+REVISED_FROZEN = {"blueprint/frozen.json", "blueprint/frozen_layout.json", "blueprint/frozen.lock.json"}
+CORE = METADATA | REVISED_FROZEN
+FROZEN = REVISED_FROZEN | {"blueprint/layout_areas.json"}
+SECTIONS = "continuation-analysis--parameter-sections"
+DATA = "continuation-analysis--parameter-data"
+CONSUMERS = (
+    "continuation-homotopies--parameter-ordered-levels",
+    "continuation-homotopies--parameter-bubble-extraction",
+    "continuation-homotopies--bubble-negative-index",
+)
+DEPENDENCY_ACTIONS = frozenset((SECTIONS, *CONSUMERS))
+REVISED_ACTIONS = DEPENDENCY_ACTIONS | {TARGET}
+ADDED_EDGES = ((DATA, TARGET), (TARGET, SECTIONS),
+               *((SECTIONS, key) for key in CONSUMERS))
+REMOVED_EDGE = (SECTIONS, TARGET)
+Y_REVISION = {TARGET: ("-3418.19", "-3526.44"), SECTIONS: ("-3526.44", "-3418.19")}
+LAYOUT_HELPERS = {"blueprint/geometry.py", "blueprint/route_layout.py", "blueprint/arrow_geometry.py"}
+REVISION_REASON = ("Reviewed 23c584 local-section dependency factorization: preserve all downstream "
+                   "atlas prerequisites; exchange only the two continuation-panel y ranks; preserve "
+                   "all other nodes, panels, areas and nonincident arrows.")
+RESULT = "accepted_exact_local_section_dependency_revision_and_complete_rendered_delta"
+MUTATION_POLICY = {
+    "only_action_status_change": TARGET,
+    "exact_dependency_revision": "relative-fredholm-local-section-first/v1",
+    "exact_revised_actions": sorted(REVISED_ACTIONS),
+    "preserve_all_statements_hypotheses_titles_and_peer_statuses": True,
+    "preserve_all_prior_ancestors_except_target": True,
+    "exact_node_y_revision": {key: list(value) for key, value in Y_REVISION.items()},
+    "preserve_all_other_nodes_panels_areas_and_nonincident_arrows": True,
+    "allow_derived_ready_border_recalculation": True,
+    "run_unchanged_builder_after_reviewed_structural_refreeze": True,
+    "require_current_main_again_before_push": True,
+    "force_push": False, "main_branch_push": False,
+    "mcp_upload_generated_html_or_svg": False,
+    "publication_requires_separate_independent_review": True,
+}
 GENERATED = {"sources", "mathReferences", "mathContext", "mathReferenceNote"}
 SVG_NS = "http://www.w3.org/2000/svg"
 XLINK_NS = "http://www.w3.org/1999/xlink"
@@ -130,6 +167,109 @@ def replace_target(data, target):
     return result
 
 
+def edges(data):
+    return {(parent, node["id"]) for node in data["nodes"] for parent in node["needs"]}
+
+
+def ancestors(data):
+    by_id, found, active = nodes(data), {}, set()
+    def visit(key):
+        need(key in by_id and key not in active, "Missing dependency or dependency cycle")
+        if key not in found:
+            active.add(key)
+            parents = by_id[key]["needs"]
+            need(len(parents) == len(set(parents)), "Duplicate dependency")
+            found[key] = set(parents)
+            for parent in parents:
+                found[key].update(visit(parent))
+            active.remove(key)
+        return found[key]
+    for key in by_id:
+        visit(key)
+    return found
+
+
+def revised_actions(before, approved):
+    """The one reviewed five-record factorization; no general graph editor."""
+    need(set(approved) == {"target", "targetReview", "catalogueEvidence", "auditEvidence",
+                          "evidenceFiles", "dependencyActions", "dependencyReviews"},
+         "Unexpected approved-delta schema")
+    need(set(approved["dependencyActions"]) == set(approved["dependencyReviews"]) == DEPENDENCY_ACTIONS,
+         "Dependency revision has the wrong four peer records")
+    old = nodes(before)
+    actions = dict(approved["dependencyActions"], **{TARGET: approved["target"]})
+    need(REVISED_ACTIONS <= old.keys() and DATA in old
+         and len(old) == 670 and len(edges(before)) == 1620, "Original active graph scope differs")
+    need(old[TARGET]["status"] == old[SECTIONS]["status"] == "open"
+         and old[TARGET]["needs"] == [SECTIONS] and old[SECTIONS]["needs"] == [DATA]
+         and old[DATA]["status"] == "proved", "Original local-section inputs differ")
+    need({key for key, node in old.items() if TARGET in node["needs"]} == set(CONSUMERS),
+         "The original three immediate consumers differ")
+    witness_ids = {TARGET, SECTIONS, CONSUMERS[2]}
+    need({key for key, node in old.items()
+          if "homotopySection" in node.get("witnesses", {})} == witness_ids,
+         "The original three homotopy-section witness bindings differ")
+    for key, new in actions.items():
+        prior = old[key]
+        expected_needs = [DATA] if key == TARGET else prior["needs"] + [TARGET if key == SECTIONS else SECTIONS]
+        expected_witnesses = copy.deepcopy(prior.get("witnesses", {}))
+        if key in witness_ids:
+            need(expected_witnesses.get("homotopySection") == SECTIONS, "Original witness supplier differs")
+            expected_witnesses["homotopySection"] = TARGET
+        allowed = {"needs", "witnesses", "evidence"} | ({"status", "files"} if key == TARGET else set())
+        need(set(new) == set(prior)
+             and {k: v for k, v in prior.items() if k not in allowed}
+             == {k: v for k, v in new.items() if k not in allowed}
+             and new["id"] == key and new["needs"] == expected_needs
+             and new.get("witnesses", {}) == expected_witnesses
+             and new["status"] == ("proved" if key == TARGET else prior["status"]),
+             "Unapproved statement, hypothesis, witness, dependency or peer status change")
+        need(isinstance(new["evidence"], str) and new["evidence"].strip(),
+             "Missing reviewed dependency evidence")
+        if key != TARGET:
+            need(new["evidence"].startswith(prior["evidence"]), "Prior peer evidence was removed")
+        else:
+            need(new["files"][:len(prior["files"])] == prior["files"]
+                 and len(new["files"]) == len(set(new["files"])), "Original citations changed or duplicated")
+    result = copy.deepcopy(before)
+    result["nodes"] = [copy.deepcopy(actions.get(node["id"], node)) for node in before["nodes"]]
+    prior_edges, new_edges = edges(before), edges(result)
+    need(prior_edges - new_edges == {REMOVED_EDGE}
+         and new_edges - prior_edges == set(ADDED_EDGES)
+         and len(new_edges) == 1624, "Not exactly five added and one removed arrows")
+    prior_ancestors, new_ancestors = ancestors(before), ancestors(result)
+    need(new_ancestors[TARGET] == prior_ancestors[TARGET] - {SECTIONS}
+         and new_ancestors[SECTIONS] == prior_ancestors[SECTIONS] | {TARGET}
+         and all(new_ancestors[key] == prior_ancestors[key]
+                 for key in old if key not in {TARGET, SECTIONS}),
+         "An unrelated prior dependency or atlas prerequisite was lost")
+    return result
+
+
+def replace_revised_actions(data, approved):
+    replacements = dict(approved["dependencyActions"], **{TARGET: approved["target"]})
+    need(REVISED_ACTIONS <= nodes(data).keys(), "Missing revised catalogue action")
+    result = copy.deepcopy(data)
+    result["nodes"] = [copy.deepcopy(replacements.get(node["id"], node)) for node in data["nodes"]]
+    return result
+
+
+def revised_reviews(old_audit, after, approved, owned):
+    reviews = dict(approved["dependencyReviews"], **{TARGET: approved["targetReview"]})
+    result = copy.deepcopy(old_audit["activeContracts"])
+    for key, row in reviews.items():
+        prior = result[key]
+        need(set(row) == set(prior) and row["nodeSha256"] == node_digest(nodes(after)[key]),
+             "Revised source review does not bind the exact contract")
+        for field in ("reviewBasis", "sourceChecks"):
+            need(row[field][:len(prior[field])] == prior[field]
+                 and len(row[field]) > len(prior[field]), "Original review information was removed")
+        for check in row["sourceChecks"][len(prior["sourceChecks"]):]:
+            need(check["path"] in owned and check.get("declaration") and check.get("materialHypotheses"),
+                 "New source check lacks an accepted declaration or its hypotheses")
+        result[key] = copy.deepcopy(row)
+    return result
+
 def rebind_current_source_records(repo, catalogue, updates, inventory, base):
     """Rebind only approved current identities; retain every historical field."""
     need(isinstance(updates, dict) and set(updates) <= CHANGED_EXISTING_SOURCES,
@@ -185,7 +325,7 @@ def admit_request(repo, request_path, request_sha):
     need(re.fullmatch(r"[0-9a-f]{64}", request_sha or "") and sha(raw) == request_sha,
          "Request is not independently pinned")
     request = parse(raw)
-    need(request.get("schema") == "relative-parameter-fredholm-publication-request-23c584/v1"
+    need(request.get("schema") == "relative-parameter-fredholm-publication-request-23c584/v2"
          and request.get("enabled") is True and request.get("action") == TARGET
          and request.get("target_status") == "proved", "Request is disabled or has wrong scope")
     accepted, metadata = request["accepted"], request["metadata"]
@@ -262,21 +402,212 @@ def admit_request(repo, request_path, request_sha):
     need(metadata["builder"]["path"] == "blueprint/build.py"
          and blob(builder) == metadata["builder"]["git_blob"], "Wrong unchanged builder")
     need(set(metadata["frozen_preimage_sha256"]) == FROZEN
-         and set(metadata["metadata_preimage_sha256"]) == CORE, "Incomplete preimage scope")
+         and set(metadata["metadata_preimage_sha256"]) == METADATA, "Incomplete preimage scope")
     policy = request["mutation_policy"]
-    need(policy == {
-        "only_action_status_change": TARGET,
-        "preserve_target_statement_hypotheses_needs_and_witnesses": True,
-        "preserve_all_peer_nodes_and_contract_reviews": True,
-        "preserve_frozen_positions_and_all_arrow_subtrees": True,
-        "allow_derived_ready_border_recalculation": True,
-        "run_unchanged_builder_without_freeze_or_relayout": True,
-        "require_current_main_again_before_push": True,
-        "force_push": False, "main_branch_push": False,
-        "mcp_upload_generated_html_or_svg": False,
-        "publication_requires_separate_independent_review": True}, "Mutation policy changed")
+    need(policy == MUTATION_POLICY, "Mutation policy changed")
     return request, owned, inventory
 
+
+def load_blueprint_apis(repo, base, metadata):
+    """Import only the unchanged, explicitly pinned native layout APIs."""
+    need(set(metadata["layout_helpers"]) == LAYOUT_HELPERS, "Incomplete native layout helper pins")
+    paths = dict(metadata["layout_helpers"], **{"blueprint/build.py": metadata["builder"]})
+    for name, row in paths.items():
+        raw = checked_reference(repo, row)
+        need(row["path"] == name and blob(raw) == row["git_blob"]
+             and raw == git(repo, "show", base + ":" + name), "Native layout API changed: " + name)
+    result, previous = {}, {}
+    missing = object()
+    try:
+        for name in ("arrow_geometry", "route_layout", "geometry", "build"):
+            path = repo / ("blueprint/" + name + ".py")
+            spec = importlib.util.spec_from_file_location(name, path)
+            need(spec is not None and spec.loader is not None, "Native layout module is missing")
+            module = importlib.util.module_from_spec(spec)
+            previous[name] = sys.modules.get(name, missing)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+            result[name] = module
+    finally:
+        for name, prior in previous.items():
+            if prior is missing:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = prior
+    return result
+
+
+def edge_groups(svg):
+    graph = svg.find("{" + SVG_NS + "}g")
+    need(graph is not None and graph.get("class") == "graph", "Missing unique frozen graph")
+    rows = [group for group in graph if group.get("class") == "edge"]
+    result = {}
+    for group in rows:
+        titles = group.findall("{" + SVG_NS + "}title")
+        need(len(titles) == 1 and titles[0].text not in result, "Duplicate or missing arrow relation")
+        result[titles[0].text] = group
+    return graph, result
+
+
+def arrow_coordinates(group):
+    paths, heads = group.findall("{" + SVG_NS + "}path"), group.findall("{" + SVG_NS + "}polygon")
+    need(len(paths) == len(heads) == 1, "Arrow must have one complete path and head")
+    return paths[0], heads[0]
+
+
+def layout_revision_skeleton(old_svg, classification):
+    """Translate exactly two y ranks and change exactly six edge relations."""
+    result = copy.deepcopy(old_svg)
+    graph, before_edges = edge_groups(result)
+    panel_of = {key: panel["id"] for area in classification["areas"]
+                for panel in area["panels"] for key in panel["nodeIds"]}
+    area_of = {key: area["id"] for area in classification["areas"]
+               for panel in area["panels"] for key in panel["nodeIds"]}
+    need(panel_of.get(TARGET) == panel_of.get(SECTIONS) == "edge-continuation",
+         "The two revised nodes no longer share their original panel")
+    raw_nodes = [g for g in graph if g.get("class") == "node"]
+    by_id = {g.get("id", "").removeprefix("node-"): g for g in raw_nodes}
+    need(len(raw_nodes) == len(by_id) == 670, "Frozen node inventory differs")
+    for key, (old_y, new_y) in Y_REVISION.items():
+        group = by_id[key]
+        ellipses = list(group.iter("{" + SVG_NS + "}ellipse"))
+        need(not group.get("transform") and len(ellipses) == 1
+             and ellipses[0].get("cy") == old_y, "Original two-node y preimage differs")
+        delta = Decimal(new_y) - Decimal(old_y)
+        ellipses[0].set("cy", new_y)
+        for text in group.iter("{" + SVG_NS + "}text"):
+            need(text.get("y") is not None, "Missing retained node label position")
+            text.set("y", format(Decimal(text.get("y")) + delta, ".2f"))
+    removed = "->".join(REMOVED_EDGE)
+    need(removed in before_edges and len(before_edges) == 1620, "Frozen edge preimage differs")
+    template = before_edges[removed]
+    index = list(graph).index(template)
+    graph.remove(template)
+    for offset, (source, target) in enumerate(ADDED_EDGES):
+        relation = source + "->" + target
+        need(relation not in before_edges, "New relation already existed")
+        group = copy.deepcopy(template)
+        group.set("id", "edge-23c584-" + sha(relation.encode())[:20])
+        group.find("{" + SVG_NS + "}title").text = relation
+        group.set("opacity", ".72" if panel_of[source] == panel_of[target] else ".28")
+        for field, value in (("data-cross-area", area_of[source] != area_of[target]),
+                             ("data-cross-panel", panel_of[source] != panel_of[target])):
+            if field in group.attrib:
+                group.set(field, str(value).lower())
+        graph.insert(index + offset, group)
+    _, new_edges = edge_groups(result)
+    mutable = {name for name in new_edges if {TARGET, SECTIONS} & set(name.split("->"))}
+    need(len(new_edges) == 1624 and len(mutable) == 12, "Unexpected mutable-arrow inventory")
+    need(len({group.get("id") for group in new_edges.values()}) == 1624, "Duplicate SVG arrow ID")
+    return result, mutable
+
+
+def validate_layout_revision(old_svg, candidate, classification):
+    """Compare every retained attribute/text/order, allowing only the exact paths."""
+    expected, mutable = layout_revision_skeleton(old_svg, classification)
+    _, expected_edges = edge_groups(expected)
+    _, candidate_edges = edge_groups(candidate)
+    need(set(expected_edges) == set(candidate_edges), "Candidate arrow relations differ")
+    for key in mutable:
+        expected_path, expected_head = arrow_coordinates(expected_edges[key])
+        actual_path, actual_head = arrow_coordinates(candidate_edges[key])
+        need(actual_path.get("d") and actual_head.get("points"), "Truncated mutable arrow")
+        expected_path.set("d", actual_path.get("d"))
+        expected_head.set("points", actual_head.get("points"))
+    need(ET.tostring(expected) == ET.tostring(candidate),
+         "Frozen layout changed outside two y translations and twelve incident arrows")
+    return sorted(mutable)
+
+
+def revised_lock(old_lock, after, frozen_bytes, classification_raw, revision):
+    need(set(revision) == {"freeze_date", "freeze_reason"}
+         and revision["freeze_reason"] == REVISION_REASON
+         and datetime.date.fromisoformat(revision["freeze_date"]).isoformat() == revision["freeze_date"],
+         "Structural refreeze provenance is not explicit")
+    need(set(old_lock) == {"date", "reason", "nodes", "edges", "files"}
+         and old_lock["nodes"] == 670 and old_lock["edges"] == 1620
+         and set(old_lock["files"]) == {"frozen.json", "frozen_layout.json", "layout_areas.json"},
+         "Frozen lock preimage scope differs")
+    result = copy.deepcopy(old_lock)
+    result.update(date=revision["freeze_date"], reason=revision["freeze_reason"],
+                  nodes=len(after["nodes"]), edges=len(edges(after)))
+    result["files"] = {"frozen.json": sha(frozen_bytes["blueprint/frozen.json"]),
+                       "frozen_layout.json": sha(frozen_bytes["blueprint/frozen_layout.json"]),
+                       "layout_areas.json": sha(classification_raw)}
+    return result
+
+
+def materialize_frozen_revision(apis, originals, before, after, revision):
+    """Use the native router as a proposal, preserving every nonincident arrow."""
+    builder = apis["build"]
+    classification_raw = originals["blueprint/layout_areas.json"]
+    classification = parse(classification_raw)
+    need(parse(originals["blueprint/frozen.json"]) == builder.structure(before),
+         "Original frozen structure differs from the active graph")
+    old_svg = builder.layout_element(parse(originals["blueprint/frozen_layout.json"]))
+    candidate, mutable = layout_revision_skeleton(old_svg, classification)
+    graph, proposed_edges = edge_groups(candidate)
+    routed = copy.deepcopy(candidate)
+    routed_graph, routed_edges = edge_groups(routed)
+    transform = re.fullmatch(r"translate\(0 ([\d.]+)\)", graph.get("transform", ""))
+    need(transform is not None, "Unexpected frozen graph transform")
+    width, height = float(candidate.get("viewBox").split()[2]), float(transform.group(1))
+    apis["route_layout"].route_edges(routed_graph, classification["areas"], width, height)
+    for key in mutable:
+        destination_path, destination_head = arrow_coordinates(proposed_edges[key])
+        source_path, source_head = arrow_coordinates(routed_edges[key])
+        destination_path.set("d", source_path.get("d"))
+        destination_head.set("points", source_head.get("points"))
+    validate_layout_revision(old_svg, candidate, classification)
+    # No automatic widening or alternative layout on collision or opposing lanes.
+    apis["geometry"].assert_geometry(candidate, after, classification)
+    result = {"blueprint/frozen.json": encoded(builder.structure(after)),
+              "blueprint/frozen_layout.json": encoded(builder.layout_data(candidate))}
+    result["blueprint/frozen.lock.json"] = encoded(revised_lock(
+        parse(originals["blueprint/frozen.lock.json"]), after, result, classification_raw, revision))
+    return result
+
+
+def compare_frozen_revision(repo, old, before, after, metadata, apis):
+    builder = apis["build"]
+    classification_raw = read(repo, "blueprint/layout_areas.json")
+    need(classification_raw == old("blueprint/layout_areas.json"), "Visual classification changed")
+    classification = parse(classification_raw)
+    need(parse(old("blueprint/frozen.json")) == builder.structure(before), "Original frozen structure differs")
+    old_report = parse(old(LAYOUT_AUDIT))
+    need(old_report.get("files") == {name: sha(old("blueprint/" + name))
+         for name in ("milestones.json", "layout_areas.json", "dependency_graph.svg")},
+         "Original layout audit does not bind the exact baseline files")
+    old_frozen = builder.layout_element(parse(old("blueprint/frozen_layout.json")))
+    frozen_raw = read(repo, "blueprint/frozen_layout.json")
+    candidate = builder.layout_element(parse(frozen_raw))
+    mutable = validate_layout_revision(old_frozen, candidate, classification)
+    need(encoded(builder.layout_data(candidate)) == frozen_raw, "Frozen layout is not canonically complete")
+    expected = {"blueprint/frozen.json": encoded(builder.structure(after)),
+                "blueprint/frozen_layout.json": frozen_raw}
+    expected["blueprint/frozen.lock.json"] = encoded(revised_lock(
+        parse(old("blueprint/frozen.lock.json")), after, expected, classification_raw,
+        metadata["structural_revision"]))
+    for path, raw in expected.items():
+        need(read(repo, path) == raw, "Revised frozen structure or lock differs: " + path)
+    # Old rendered status paint stays intact until the existing exact style pass.
+    styled, _ = layout_revision_skeleton(ET.fromstring(old(SVG)), classification)
+    _, styled_edges = edge_groups(styled)
+    _, candidate_edges = edge_groups(candidate)
+    for key in mutable:
+        path, head = arrow_coordinates(styled_edges[key])
+        source_path, source_head = arrow_coordinates(candidate_edges[key])
+        path.set("d", source_path.get("d"))
+        head.set("points", source_head.get("points"))
+    styled_raw = (ET.tostring(styled, encoding="unicode") + "\n").encode()
+    svg, changed_styles = expected_svg(styled_raw, before, after)
+    need(read(repo, SVG) == svg, "Complete SVG changed beyond the exact dependency and geometry revision")
+    report = apis["geometry"].assert_geometry(ET.fromstring(svg), after, classification)
+    report["files"] = {"milestones.json": sha(read(repo, MILESTONES)),
+                       "layout_areas.json": sha(classification_raw), "dependency_graph.svg": sha(svg)}
+    layout_audit = (json.dumps(report, indent=2) + "\n").encode()
+    need(read(repo, LAYOUT_AUDIT) == layout_audit, "Layout audit differs from the complete native geometry result")
+    return svg, changed_styles, layout_audit, mutable
 
 def ready(node, by_id):
     return node["status"] == "open" and all(by_id[n]["status"] == "proved" for n in node["needs"])
@@ -378,43 +709,32 @@ def compare(repo, request_path, request_sha):
     preimages = dict(metadata["frozen_preimage_sha256"], **metadata["metadata_preimage_sha256"])
     for name, expected in preimages.items():
         need(sha(old(name)) == expected, "Baseline preimage changed: " + name)
-    for name in FROZEN:
-        need(read(repo, name) == old(name), "Frozen layout or structure changed: " + name)
+    need(read(repo, "blueprint/layout_areas.json") == old("blueprint/layout_areas.json"),
+         "Visual classification changed")
     need(read(repo, "blueprint/build.py") == old("blueprint/build.py"), "Builder changed")
+    apis = load_blueprint_apis(repo, base, metadata)
     approved = parse(checked_reference(repo, metadata["approved_target_delta"]))
-    need(set(approved) == {"target", "targetReview", "catalogueEvidence", "auditEvidence", "evidenceFiles"},
-         "Unexpected approved-delta schema")
     before_raw, after_raw = old(MILESTONES), read(repo, MILESTONES)
     before, after = parse(before_raw), parse(after_raw)
     original, target = nodes(before)[TARGET], approved["target"]
     need(original["status"] == "open" and node_digest(original) == metadata["target_before_reviewed_action_digest"],
          "Original action changed or was already closed")
-    need(set(original) == set(target)
-         and {k: v for k, v in original.items() if k not in {"status", "files", "evidence"}}
-         == {k: v for k, v in target.items() if k not in {"status", "files", "evidence"}}
-         and target["status"] == "proved", "Target statement, hypotheses, witnesses or needs changed")
-    need(isinstance(target["evidence"], str) and target["evidence"].strip(), "Missing target evidence")
-    need(target["files"][:len(original["files"])] == original["files"]
-         and len(target["files"]) == len(set(target["files"])), "Original citations changed or duplicated")
-    need(after == replace_target(before, target), "Unrelated milestone or metadata changed")
+    need(after == revised_actions(before, approved), "Unrelated milestone or metadata changed")
     counts_before, counts_after = Counter(n["status"] for n in before["nodes"]), Counter(n["status"] for n in after["nodes"])
     expected_counts = counts_before.copy()
     expected_counts["open"] -= 1
     expected_counts["proved"] += 1
     need(counts_after == expected_counts, "Not exactly one Open-to-Formalized transition")
     catalogue = parse(old(CATALOGUE))
-    need(nodes(catalogue)[TARGET] == original and OWN_KEY not in catalogue["sourceEvidence"], "Catalogue precondition differs")
-    catalogue = replace_target(catalogue, target)
+    need(all(nodes(catalogue)[key] == nodes(before)[key] for key in REVISED_ACTIONS)
+         and OWN_KEY not in catalogue["sourceEvidence"], "Catalogue precondition differs")
+    catalogue = replace_revised_actions(catalogue, approved)
     catalogue = rebind_current_source_records(
         repo, catalogue, metadata["approved_existing_source_fingerprint_updates"], inventory, base)
     catalogue["sourceEvidence"][OWN_KEY] = approved["catalogueEvidence"]
     need(parse(read(repo, CATALOGUE)) == catalogue, "Peer catalogue data changed")
     old_audit, audit = parse(old(AUDIT)), parse(read(repo, AUDIT))
-    review, prior_review = approved["targetReview"], old_audit["activeContracts"][TARGET]
-    need(set(review) == set(prior_review) and review["nodeSha256"] == node_digest(target), "Target review does not bind the exact contract")
-    for field in ("reviewBasis", "sourceChecks"):
-        need(review[field][:len(prior_review[field])] == prior_review[field]
-             and len(review[field]) > len(prior_review[field]), "Original review information was removed")
+    reviews = revised_reviews(old_audit, after, approved, owned)
     additions, updates = metadata["approved_new_source_fingerprints"], metadata["approved_existing_source_fingerprint_updates"]
     need(isinstance(additions, dict) and isinstance(updates, dict)
          and not (set(additions) & set(old_audit["sourceSha256"]))
@@ -427,7 +747,7 @@ def compare(repo, request_path, request_sha):
     for name, expected in additions.items():
         need(sha(read(repo, name)) == expected, "New fingerprint does not match actual bytes")
     expected_audit = copy.deepcopy(old_audit)
-    expected_audit["activeContracts"][TARGET] = review
+    expected_audit["activeContracts"] = reviews
     expected_audit["sourceSha256"].update(additions)
     for name, row in updates.items():
         need(set(row) == {"before", "after"} and old_audit["sourceSha256"].get(name) == row["before"]
@@ -441,18 +761,8 @@ def compare(repo, request_path, request_sha):
     for name, expected in audit["sourceSha256"].items():
         need(sha(read(repo, name)) == expected, "Retained source-audit bytes are stale: " + name)
     need(set(target["files"]) <= set(original["files"]) | owned | set(evidence), "New citation leaves accepted scope")
-    for row in review["sourceChecks"][len(prior_review["sourceChecks"]):]:
-        need(row["path"] in owned and row.get("declaration") and row.get("materialHypotheses"),
-             "New source check lacks an accepted declaration or its hypotheses")
-    svg, changed_styles = expected_svg(old(SVG), before, after)
-    need(read(repo, SVG) == svg, "Complete SVG changed beyond the target and derived ready borders")
-    layout_audit = expected_layout_audit(old(LAYOUT_AUDIT),
-        {"milestones.json": before_raw, "layout_areas.json": old("blueprint/layout_areas.json"),
-         "dependency_graph.svg": old(SVG)},
-        {"milestones.json": after_raw, "layout_areas.json": read(repo, "blueprint/layout_areas.json"),
-         "dependency_graph.svg": svg})
-    need(read(repo, LAYOUT_AUDIT) == layout_audit,
-         "Layout audit changed beyond the exact derived file hashes")
+    svg, changed_styles, layout_audit, mutable_edges = compare_frozen_revision(
+        repo, old, before, after, metadata, apis)
     old_page, new_page = old(PAGE), read(repo, PAGE)
     old_payload, new_payload = payload(old_page), payload(new_page)
     need(old_payload["meta"]["source_digest"] == sha(before_raw), "Original page has a stale milestone digest")
@@ -510,8 +820,8 @@ def compare(repo, request_path, request_sha):
     need(git(repo, "rev-parse", "HEAD").decode().strip() == head
          and sha(regular(request_path)) == request_sha, "Inputs changed during comparison")
     return {
-        "schema": "relative-parameter-fredholm-render-review-23c584/v1",
-        "result": "accepted_target_only_metadata_and_complete_rendered_delta",
+        "schema": "relative-parameter-fredholm-render-review-23c584/v2",
+        "result": RESULT,
         "baseline_commit": base, "checkout_commit": head,
         "proof_commit": accepted["proof_source_commit"], "request_sha256": request_sha,
         "comparison_source_sha256": sha(regular(Path(__file__))),
@@ -520,11 +830,18 @@ def compare(repo, request_path, request_sha):
         "changed_svg_node_styles": changed_styles,
         "approved_existing_source_updates": sorted(updates),
         "complete_html_compared": True, "complete_svg_compared": True,
-        "all_peer_contracts_and_statuses_preserved": True,
-        "all_frozen_geometry_and_arrows_preserved": True,
+        "all_statements_hypotheses_titles_and_peer_statuses_preserved": True,
+        "exact_revised_records": sorted(REVISED_ACTIONS),
+        "added_arrows": [list(edge) for edge in ADDED_EDGES],
+        "removed_arrows": [list(REMOVED_EDGE)],
+        "all_prior_ancestors_preserved_except_target": True,
+        "exact_node_y_revision": {key: list(value) for key, value in Y_REVISION.items()},
+        "mutable_incident_arrows": mutable_edges,
+        "other_node_panel_area_and_nonincident_arrow_subtrees_preserved": True,
         "candidate_page_sha256": sha(new_page), "candidate_svg_sha256": sha(svg),
         "candidate_layout_audit_sha256": sha(layout_audit),
-        "layout_audit_preserved_except_exact_file_hashes": True,
+        "complete_native_geometry_audit_recomputed": True,
+        "revised_frozen_files": {name: sha(read(repo, name)) for name in sorted(REVISED_FROZEN)},
         "actual_generated_utc": new_payload["meta"]["generated"],
         "source_fingerprints_checked": len(audit["sourceSha256"]),
         "owned_root_count": len(owned), "mathematical_acceptance_granted": False,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare complete target-only blueprint bytes for independent review.
+"""Prepare the complete reviewed structural blueprint revision for independent review.
 
 Run the separately pinned materializer in an isolated seed checkout, then
 package its actual generated files and complete receipts. This program does
@@ -124,7 +124,7 @@ def main():
          and receipt["request_sha256"] == args.request_sha256
          and receipt["comparison_receipt_sha256"] == sha(compare_raw)
          and receipt["builder"]["exit_code"] == receipt["comparison"]["exit_code"] == 0
-         and comparison["result"] == "accepted_target_only_metadata_and_complete_rendered_delta"
+         and comparison["result"] == "accepted_exact_local_section_dependency_revision_and_complete_rendered_delta"
          and comparison["complete_html_compared"] is True and comparison["complete_svg_compared"] is True,
          "Materialization result is incomplete or inconsistent")
     payload = output / "artifact"

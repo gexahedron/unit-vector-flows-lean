@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Materialize an independently accepted, target-only Fredholm metadata delta.
+"""Materialize the independently reviewed five-action dependency revision.
 
 No Lean, network request, Git index, commit, ref update, or push is performed.
 The immutable request must be enabled and fully pinned before any write. The
@@ -109,25 +109,21 @@ def main():
     need(review.read(repo, "blueprint/build.py") == review.git(repo, "show", base + ":blueprint/build.py"),
          "Blueprint builder changed")
     approved = review.parse(review.checked_reference(repo, metadata["approved_target_delta"]))
-    milestones = review.parse(originals[review.MILESTONES])
-    target, original = approved["target"], review.nodes(milestones)[review.TARGET]
-    need(original["status"] == "open" and target["status"] == "proved"
-         and review.node_digest(original) == metadata["target_before_reviewed_action_digest"]
-         and set(original) == set(target)
-         and {k: v for k, v in original.items() if k not in {"status", "files", "evidence"}}
-         == {k: v for k, v in target.items() if k not in {"status", "files", "evidence"}},
-         "Original target contract or intended single status transition changed")
-    milestones = review.replace_target(milestones, target)
+    before = review.parse(originals[review.MILESTONES])
+    target, original = approved["target"], review.nodes(before)[review.TARGET]
+    need(review.node_digest(original) == metadata["target_before_reviewed_action_digest"],
+         "Original reviewed target preimage differs")
+    milestones = review.revised_actions(before, approved)
     catalogue = review.parse(originals[review.CATALOGUE])
-    need(review.nodes(catalogue)[review.TARGET] == original
+    need(all(review.nodes(catalogue)[key] == review.nodes(before)[key] for key in review.REVISED_ACTIONS)
          and review.OWN_KEY not in catalogue["sourceEvidence"], "Catalogue precondition differs")
-    catalogue = review.replace_target(catalogue, target)
+    catalogue = review.replace_revised_actions(catalogue, approved)
     catalogue = review.rebind_current_source_records(
         repo, catalogue, metadata["approved_existing_source_fingerprint_updates"], inventory, base)
     catalogue["sourceEvidence"][review.OWN_KEY] = copy.deepcopy(approved["catalogueEvidence"])
     audit = review.parse(originals[review.AUDIT])
     need(review.OWN_KEY not in audit, "Owned source evidence already exists")
-    audit["activeContracts"][review.TARGET] = copy.deepcopy(approved["targetReview"])
+    audit["activeContracts"] = review.revised_reviews(audit, milestones, approved, owned)
     additions, updates = metadata["approved_new_source_fingerprints"], metadata["approved_existing_source_fingerprint_updates"]
     need(not (set(additions) & set(audit["sourceSha256"]))
          and set(updates) <= review.CHANGED_EXISTING_SOURCES, "Unapproved fingerprint replacement")
@@ -137,8 +133,12 @@ def main():
         audit["sourceSha256"][name] = row["after"]
     audit["statusCounts"] = dict(Counter(n["status"] for n in milestones["nodes"]))
     audit[review.OWN_KEY] = copy.deepcopy(approved["auditEvidence"])
+    apis = review.load_blueprint_apis(repo, base, metadata)
+    frozen = review.materialize_frozen_revision(
+        apis, originals, before, milestones, metadata["structural_revision"])
     replacements = {review.MILESTONES: review.encoded(milestones),
                     review.CATALOGUE: review.encoded(catalogue), review.AUDIT: review.encoded(audit)}
+    replacements.update(frozen)
     for row in metadata["approved_document_count_spans"]:
         name, prior, replacement = row["path"], row["before"].encode(), row["after"].encode()
         need(name in {"README.md", "blueprint/README.md", "leftover_plan.md"} and name not in replacements,
@@ -172,7 +172,7 @@ def main():
     need(comparison["exit_code"] == 0, "Separately pinned complete-page comparison failed")
     comparison_raw = regular(output / "complete-render-review.json")
     result = review.parse(comparison_raw)
-    need(result["result"] == "accepted_target_only_metadata_and_complete_rendered_delta"
+    need(result["result"] == review.RESULT
          and result["request_sha256"] == args.request_sha256
          and result["comparison_source_sha256"] == comparator_row["sha256"], "Unexpected comparison receipt")
     paths = review.CORE | (set(replacements) - review.CORE)
