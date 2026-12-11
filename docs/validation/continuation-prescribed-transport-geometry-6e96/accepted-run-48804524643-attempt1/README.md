@@ -1,0 +1,13 @@
+# Accepted prescribed-transport geometry
+
+This package integrates the exact eight fresh Lean roots from original proof `65a868c217cfc0bad6a0fb945d2672be57663787`, compiled by run 48804524643, attempt 1. It supplies the original ambient frame change, full first-jet Hamiltonian covariance, prescribed signed neck alignment and exact completed-operator conjugacy, with the original physical data, weight, trace planes and hypotheses retained.
+
+Root reviewed every actual public/private contract and definition body: 25 public contracts, 11 private contracts, 7 bodies and 201 declarations. The exported/private flags overlap in six generated equations; they are not a partition. All actual types/bodies are closed, stored, safe and use only the standard three axioms. The independent original-receipt checker then passed on the authenticated original small ZIP and all copied text: 8 fresh roots, 27 copied files, 366 distinct import receipts and 39,884 inherited mappings. That is one genuine read-only hosted execution, not a binary replay or another Lean build.
+
+The full original Geometry tree and main b9ccb share 11,265 identical project blobs plus the identical top-level JainFirst.lean. Only the eight owned roots are absent from main. All six compiler/package/driver controls agree. Historical e192 and current d8dd default workflows are separately pinned; current workflow and peer blueprint changes are preserved. The exact complete-tree comparison and workflow difference are under `compatibility/`. The final integration targets compatible successor `047f7b81`: all eight source/control objects are unchanged, while every one of its eleven blueprint-only peer changes is retained. The action's clarified reference to the retired phase-slice construction is preserved.
+
+The reviewed integration is 21 additions:8 Lean files, one contribution manifest, one exact audit parser and 11 bounded evidence files. SOURCE-BINDING.json maps each unchanged source/review/result copy to its immutable origin. ACCEPTANCE.json records the genuine build, root mathematical review, single receipt execution and source compatibility. Historical reviews retain their original pending-gate wording; the later result records discharge those gates without rewriting history.
+
+The exact alignment is limited to the stated far tails beyond R/2+1; Fredholm/index transfer remains conditional on the original hypothesis. This does not construct the full uniform one-phase sliced inverse or close issue 213. The owned action stays Open, and general repository CI success is not claimed.
+
+No original raw audit, full job, index, archive, inherited graph or full checker output is published. Root owns the final expected-head integration review and merge.
