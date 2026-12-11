@@ -1,0 +1,156 @@
+--- a/compact3-import-closure-6e96.yml
++++ b/cylindrical3-import-closure-6e96.yml
+@@ -1,55 +1,55 @@
+-name: Exact compact3 import closure against pinned integration 6e96
++name: Exact cylindrical3 import closure against pinned main 6e96
+ on:
+   push:
+-    branches: ['validation/continuation-compact3-import-closure-6e96']
++    branches: ['validation/continuation-cylindrical3-main-import-closure-6e96']
+ permissions:
+   contents: read
+ concurrency:
+-  group: compact3-import-closure-6e96
++  group: cylindrical3-main-import-closure-6e96
+   cancel-in-progress: false
+ jobs:
+   compare:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 15
+     steps:
+-      - name: Checkout pinned integration base
++      - name: Checkout pinned main
+         uses: actions/checkout@v4
+         with:
+-          ref: '4cb5c0d062ff5aca9cf4b7af47997e186e397d11'
++          ref: 'b5cb59147d861ab9f8d6bf99dbfcee63080e464b'
+           fetch-depth: 1
+           persist-credentials: false
+-      - name: Fetch exact accepted proof objects
+-        run: git fetch --no-tags --depth=1 origin 69e7afd9cc635ec3411f6b3fe0b6ab0407fcef7f
++      - name: Fetch exact proof objects
++        run: git fetch --no-tags --depth=1 origin 6540fc04d579afebb498ac37bb09cf26bb2c489b
+       - name: Compare complete reachable project sources and compiler configuration
+         shell: bash
+         run: |
+           python3 - <<'PYCOMPARE'
+           #!/usr/bin/env python3
+-          """Compare compact3 actual project imports with a pinned integration tree."""
++          """Compare cylindrical3 actual project imports with pinned main."""
+           import hashlib
+           import json
+           import re
+           import subprocess
+           
+-          PROOF = "69e7afd9cc635ec3411f6b3fe0b6ab0407fcef7f"
+-          MAIN = "4cb5c0d062ff5aca9cf4b7af47997e186e397d11"
++          PROOF = "6540fc04d579afebb498ac37bb09cf26bb2c489b"
++          MAIN = "b5cb59147d861ab9f8d6bf99dbfcee63080e464b"
+           ROOTS = [
+-              "JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit",
+-              "JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional",
+-              "JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional",
+-              "JainFirst.Pairwise.NativeNamedBraneCompactOriginalStateDirectional",
+-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy"
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit",
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm",
++              "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds",
++              "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness",
++              "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional"
+           ]
+           SOURCE_SHA256 = {
+-              "JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit": "7343caa13114cd2251981c3ade3b5ada9b5bf368ad7f7fca8c6c071fe0f40750",
+-              "JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional": "69c56a9af2c72847d0beca5d60f88d6bad3d23153549c6cbb5a869f66b83833d",
+-              "JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional": "444b0045a51b1c360618bc43be6d218d149f71cb24f043f31da3be45c1636826",
+-              "JainFirst.Pairwise.NativeNamedBraneCompactOriginalStateDirectional": "9e775c1c3840b4550079a1da633f5cdde57d4e512df5e8b57604ca3e1713edf7",
+-              "JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy": "259db697f857bca73f2f44c7aa155f63b3d27e25d2057cb1cf7408d830a99f15"
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalAudit": "29f9b720433b445488e76c242f1cd8c33c156d35c57debe3e48140c6e2e497b6",
++              "JainFirst.Pairwise.NativeCylindricalOriginalDirectionalFredholm": "628e94044217d4937f8d9a9071b1ea03145f74ae8d42a3a0f369251e0a98f9a7",
++              "JainFirst.Pairwise.NativeCylindricalOriginalSpectralEnds": "d64f227a71d4214165ad95f7847dd16ca9bc21cae5415c1d924e598100eba730",
++              "JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness": "07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d",
++              "JainFirst.Pairwise.NativeSelectedCylindricalOriginalDirectional": "e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6"
+           }
+           EXISTING_OWNED = set()
+-          PROOF_TREE = "b28e5f87076065264f4202b8ffb8134940bb8171"
+-          MAIN_TREE = "5346edac6b255c428673b7e0948efbe48f6ea231"
++          PROOF_TREE = "b99b23a8867c8ac981ef5f427ca42bbee8b13e5a"
++          MAIN_TREE = "85d7f0827ea1e9b4db1b8822cca007f2d764cbf8"
+           CONTROLS = [
+               "tools/lean/ci.py", "tools/lean/local_ci.py", "tools/lean/lean_gate.py",
+               "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+@@ -80,42 +80,18 @@
+                   "main": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d"
+               },
+               ".github/workflows/lean-ci.yml": {
+-                  "proof": "1810ad87399d2b1814c2b6eed86401532c14db881e8d9961d6db48a500982c45",
++                  "proof": "e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599",
+                   "main": "e192af5936d91b85dcf5ac3ff03b3aa3d5a708ebc39da7f63db4900d5a357599"
+               }
+           }
+           KNOWN_CHANGED_INHERITED = {
+-              "JainFirst/Pairwise/NativeContinuationPreglueCentralCoefficientCovariance.lean": {
+-                  "proof": "14c7a6488ca2b098a95b04085898e49122ba8730",
+-                  "main": "fe1ae2e2543d01e47d352a8bc170659c7cc5b8cd"
+-              },
+-              "JainFirst/Pairwise/NativeContinuationPreglueCentralCoefficientOperators.lean": {
+-                  "proof": "870a365820ead0506f38cdaea0b76e5829343781",
+-                  "main": "ed58a0a701ccaebeb0603611fe200a876a83be68"
+-              },
+-              "JainFirst/Pairwise/NativeContinuationPreglueReadoutActualCollars.lean": {
+-                  "proof": "46a9b53efe8a40021e0b68fc6620d8cd53f530d1",
+-                  "main": "9ea19efc7398169c7b68a929b99c06c71acea020"
+-              },
+-              "JainFirst/Pairwise/NativeContinuationPreglueReadoutRegionalFrame.lean": {
+-                  "proof": "1f733a58f77982bf2f86b575008a1b689e192d23",
+-                  "main": "37d0270109af86020481ef33327f41971bbf4c32"
+-              },
+-              "JainFirst/Unconditional/ContinuationLevelClass/InteriorActualForestSphericalLeaf.lean": {
+-                  "proof": "dcb945708b4bccb533ad850d24b2d95729737c94",
+-                  "main": "cb7b4afbce378e61cb14a1db5972c1a231b830c3"
+-              },
+-              "JainFirst/Unconditional/ContinuationLevelClass/InteriorFixedSphericalLeaf.lean": {
+-                  "proof": "d908176aa4563f31c4f55d866ed22e2672c0b113",
+-                  "main": "4828c0682e741dd59a223a185197656f4e285439"
+-              },
+-              "JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafActualSurgery.lean": {
+-                  "proof": "7e35a4b0da2c237705e54cd54ecc3deff57d5ab7",
+-                  "main": "b50138467234c73af91b59a3e180e3a50f2a53a9"
++              "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean": {
++                  "proof": "54e2109ce9aceb7494219047463b81a0c3f0c6c0",
++                  "main": "5e260612522b652c2383ad5a0e034b57f4d3771d"
+               },
+-              "JainFirst/Unconditional/ContinuationLevelClass/InteriorLeafHomotopy.lean": {
+-                  "proof": "ee794dbe6fa2101a00a9113f06c8e406c4e35311",
+-                  "main": "11de49c1d4047469a1731484024d384ed7fda7e5"
++              "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean": {
++                  "proof": "e38317e53f797d12a52703c36b9f9da8dd2e1af3",
++                  "main": "6277c8c484c2daef37df704d92ce4118f86fb28a"
+               }
+           }
+           MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_.]*")
+@@ -218,7 +194,7 @@
+               if path in CONTROLS:
+                   require(before == after, "Compiler configuration or shared driver changed: " + path)
+               else:
+-                  require(before != after, "Expected separately reviewed workflow difference is absent")
++                  require(before == after, "Shared default workflow differs from the reviewed common pin")
+               control_records.append({"path": path, "proof_sha256": pins["proof"], "main_sha256": pins["main"],
+                                       "identical": before == after})
+           seen, external, records, pending = set(), set(), [], list(ROOTS)
+@@ -261,13 +237,13 @@
+               "closure_record_bytes": len(closure_bytes),
+               "closure_record_sha256": hashlib.sha256(closure_bytes).hexdigest(),
+               "external_import_count": len(external),
+-              "controls_equal": CONTROLS,
++              "controls_equal": sorted(CONTROL_PINS),
+               "controls": control_records,
+               "existing_owned_identical": sorted(EXISTING_OWNED),
+               "new_owned_roots": sorted(set(ROOTS) - EXISTING_OWNED),
+               "changed_inherited_paths_outside_closure": sorted(KNOWN_CHANGED_INHERITED),
+               "proof_tree": PROOF_TREE, "main_tree": MAIN_TREE,
+-              "shared_workflow_qualification": "The separately pinned lean-ci.yml differs; it is not executed by this source-only job. Its original/current SHA256 values are explicitly recorded. The other six compiler/package/driver controls are byte-identical.",
+-              "qualification": "Source closure comparison only against the exact PR300 integration tree. Acceptance on main additionally requires that main has this tree or an independently verified compatible successor. External packages are pinned by identical lake-manifest, toolchain and lakefile. This is not a new Lean compiler execution."
++              "shared_workflow_qualification": "All seven explicitly pinned compiler/package/driver/default-workflow controls are byte-identical. The shared lean-ci.yml is not executed by this source-only job; its common original/current SHA256 is explicitly recorded.",
++              "qualification": "Source closure comparison only against the exact pinned main tree. Acceptance on a later main requires independent successor compatibility. Original receipt and mathematical acceptance remain separate. External packages are pinned by identical lake-manifest, toolchain and lakefile. This is not a new Lean compiler execution."
+           }, indent=2, sort_keys=True))
+           PYCOMPARE
