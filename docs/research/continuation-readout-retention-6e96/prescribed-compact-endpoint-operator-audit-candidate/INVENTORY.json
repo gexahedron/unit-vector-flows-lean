@@ -1,0 +1,167 @@
+{
+  "schema": "prescribed-compact-endpoint-written-inventory/v1",
+  "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+  "source_commit": "71b41ea8720f158d6a4f4d7276c98a796dd69900",
+  "source_sha256": "c006cbe3eae35424e6af9f9eb07535a50af23e534a14468829f1862fa19d3598",
+  "contracts": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedEndpointFactFour",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "instance",
+      "line": 62,
+      "header": "private local instance prescribedEndpointFactFour : Fact ((1 : ℝ≥0∞) ≤ 4)",
+      "header_sha256": "a47a258df1e598104e515aaf4d10bb8de025a70319ed89044867de1c8ef1403a",
+      "command_sha256": "53d28be21cff0971a4d77723081a319dfd706e28ac162eb7efc88b0140cf7247"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedEndpointJetNormedSpace",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "definition",
+      "private": true,
+      "source_command_kind": "instance",
+      "line": 66,
+      "header": "private local instance prescribedEndpointJetNormedSpace\n    (index : Type) [Fintype index] : NormedSpace ℝ (CompactReadoutJet index)",
+      "header_sha256": "7a650afd8d890d35c963f714e950445f58949adae145ef85e6e307cdbfb6a157",
+      "command_sha256": "5fd50f509456b234c09bd724607c692d3304fcea78bda5b1e4bea2a0b7ccf129"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedEndpointJetFibreNormedSpace",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "definition",
+      "private": true,
+      "source_command_kind": "instance",
+      "line": 79,
+      "header": "private local instance prescribedEndpointJetFibreNormedSpace\n    (index : Type) [Fintype index] :\n    NormedSpace ℝ (CompactReadoutJet index × (index → R²))",
+      "header_sha256": "8bb684ffbdc97417d0232f4591e8b5393b8816dff885a2db73e745ac891e5843",
+      "command_sha256": "e46ed9d1ba07dee46926418d7ed95c3b3de3b4cc7f1743e4b09c42256cac62e6"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedEndpointStateNormedSpace",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "definition",
+      "private": true,
+      "source_command_kind": "instance",
+      "line": 84,
+      "header": "private local instance prescribedEndpointStateNormedSpace\n    (index : Type) [Fintype index] (weight : ℝ)\n    (planes : Bool → ℝ → Submodule ℝ (index → R²)) :\n    NormedSpace ℝ (StripW1p weight planes 4)",
+      "header_sha256": "289a74a4778c7ec01822cb327cb3d7bb9f2ac2d149deb20bbf24c4c8cf3e3c08",
+      "command_sha256": "f0d0777d99a26c36910411a0c96c9e9ddc05b2f18afada05ce82d7b7e3e21b7c"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.prescribedTransport_cast",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "theorem",
+      "line": 101,
+      "header": "private theorem prescribedTransport_cast\n    {A : StripData (sphereProductForm (Dart Edge))}\n    {L₀ L₁ : Set Target} {γ : C(ChordInterval, Target)}\n    {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    {coordinates : ChordFlowCoordinates A L₀ L₁ γ Z}\n    (flow : ChordRotationFlow coordinates)\n    {m n : C(Square, Target)} (h : m = n)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC m) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC m) d) (Tu d).matrix) :\n    let Tn : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC n) d) :=\n      h ▸ Tu\n    (∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC n) d) (Tn d).matrix) ∧\n    (flow.prescribedPhysicalRotationField n Tn).ambientFrame.matrix =\n      (flow.prescribedPhysicalRotationField m Tu).ambientFrame.matrix ∧\n    (∀ q v, ((flow.prescribedPhysicalRotationField n Tn).ambientFrame.frame q v : Fibre) =\n      ((flow.prescribedPhysicalRotationField m Tu).ambientFrame.frame q v : Fibre))",
+      "header_sha256": "68d4bdac871d9749a954b03d822d92cf7e33ae08436d8be35ae713bf3c629a8a",
+      "command_sha256": "5e5df0ef756e87618ae8a75f09926679eeca316193cbe486228d929434041753"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPrescribedAutonomousOperatorAt",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "definition",
+      "private": false,
+      "source_command_kind": "def",
+      "line": 126,
+      "header": "def RetainedPrescribedAutonomousOperatorAt\n    (low high : BraneData (sphereProductModel (Dart Edge)) Target)\n    {A B : StripData (sphereProductForm (Dart Edge))}\n    (Qf : CompactContinuationFamily (E",
+      "header_sha256": "3300ea65bf718c7be49c9fa7ad9f029af96039b79a1b94f3380083eb9d2b31d2",
+      "command_sha256": "d1e976f9c7030d7cdf6490f6c870c047b1a8caf7a70f5393ab4610f7e42c56bb"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.retainedPrescribedOperator_of_target",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "theorem",
+      "private": true,
+      "source_command_kind": "theorem",
+      "line": 213,
+      "header": "private theorem retainedPrescribedOperator_of_target\n    (low high : BraneData (sphereProductModel (Dart Edge)) Target)\n    [low.model.Boundaryless] [high.model.Boundaryless]\n    [IsManifold low.model ∞ low.carrier] [IsManifold high.model ∞ high.carrier]\n    {A B : StripData (sphereProductForm (Dart Edge))}\n    (Qf : CompactContinuationFamily (E := Edge) A B)\n    (Qr : CompactContinuationFamily (E := Edge) B A)\n    (bf br c : HilbertParameters)\n    {L₀ L₁ : Set Target} {input output : HamiltonianChord A L₀ L₁}\n    (u : Strip A input output) {δ : ℝ} (hδ : 0 ≤ δ)\n    (hEndpoint : EndpointEndJets A L₀ L₁ δ)\n    {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    {γ : C(ChordInterval, Target)}\n    {coordinates : ChordFlowCoordinates A L₀ L₁ γ Z}\n    (flow : ChordRotationFlow coordinates)\n    (Tu : ∀ d, SphereStripTransport (stripSphereCoordinate (coordinates.straightC u.map) d))\n    (hTu : ∀ d, SphereStripCertifiedTails\n      (stripSphereCoordinate (coordinates.straightC u.map) d) (Tu d).matrix)\n    (hTarget : RetainedAutonomousOntoTargetAt low high Qf Qr bf br c u δ) :\n    RetainedPrescribedAutonomousOperatorAt low high Qf Qr bf br c u δ flow Tu",
+      "header_sha256": "b1b02d3e31e480dc70ea3e1abaf908acab0a2a8c8cfd9ab76ba875960be3700b",
+      "command_sha256": "f16717348c7829a7e1c6c97adda7be83983a69663826081fcdb1d5d8a5ae261e"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.NegativeCompactFrames.exists_selectedCompact_prescribedEndpoint_operator",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "line": 289,
+      "header": "theorem NegativeCompactFrames.exists_selectedCompact_prescribedEndpoint_operator\n    (edge : E) {R₀ : ℝ} {hR₀ : 0 < R₀} [Fact (R₀ < 1 / 8)]\n    {a : D → Vec3} {U : Set Target}\n    {Q : EndFamily (Native.Slice.Block.productStructure_compatible D)\n      (manuscriptUpper hR₀ edge) (manuscriptUpper_compatible hR₀ edge) a U}\n    {δ : ℝ}\n    (hSpec : CompactMemberSpectralWeight (G := G) (φ := φ) (edge := edge) (hR := hR₀) Q δ)\n    (hRate : CompactMemberRateWeight (G := G) (φ := φ) (edge := edge) (hR := hR₀) Q δ)\n    (p : HilbertParameters) (i : Finset E × Bool)\n    {B : StripData (sphereProductForm D)}\n    (Qf : CompactContinuationFamily (E := E) (Q.data p i) B)\n    (Qr : CompactContinuationFamily (E := E) B (Q.data p i))\n    (bf br c : HilbertParameters)\n    {input output : nativeTraceEndFamilyChord G hR₀ (Fact.out (p := R₀ < 1 / 8)) edge\n      (Q.data p i) i}\n    (u : Strip (Q.data p i) input output)\n    (C : StripSectionChart (Q.data p i) input output 4 δ)\n    (x : StripW1p δ C.planes 4)\n    (hC : C.SectionRealized (Q.data p i) input output Vertex\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i))\n    (hx : x ∈ C.core) (hMap : C.map x = u.map) (hZero : C.sectionMap x = 0)\n    (hOnto : Surjective (fderiv ℝ C.sectionMap x))\n    {K : ContinuationData (sphereProductForm D)}\n    {lower upper : ChordInterval → Set Target}\n    {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) Target}\n    {wInput : C(ChordInterval, Target)}\n    {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    {coordinates : ChordFlowCoordinates (Q.data p i) G.vertexConstraint\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).support input.val Z}\n    {w : ContinuationStrip K lower upper wInput input.val}\n    (T : NegativeCompactFrames lowerBrane upperBrane δ coordinates w u) :\n    RetainedPrescribedAutonomousOperatorAt Vertex\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i)\n      Qf Qr bf br c u δ T.flow T.spliced.Tu",
+      "header_sha256": "a3f1034f2b6221cb9457bdfcb73a2102f33c7a798eb35708c815904ad1868e67",
+      "command_sha256": "dcd17b2c21ae356296c0754d60e044b67125898dd6fb3d1f73caa59249742f69"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationBreakingFrames.PositiveCompactFrames.exists_selectedCompact_prescribedEndpoint_operator",
+      "owner": "JainFirst.Pairwise.NativeSelectedCompactPrescribedEndpointOperator",
+      "kind": "theorem",
+      "private": false,
+      "source_command_kind": "theorem",
+      "line": 341,
+      "header": "theorem PositiveCompactFrames.exists_selectedCompact_prescribedEndpoint_operator\n    (edge : E) {R₀ : ℝ} {hR₀ : 0 < R₀} [Fact (R₀ < 1 / 8)]\n    {a : D → Vec3} {U : Set Target}\n    {Q : EndFamily (Native.Slice.Block.productStructure_compatible D)\n      (manuscriptUpper hR₀ edge) (manuscriptUpper_compatible hR₀ edge) a U}\n    {δ : ℝ}\n    (hSpec : CompactMemberSpectralWeight (G := G) (φ := φ) (edge := edge) (hR := hR₀) Q δ)\n    (hRate : CompactMemberRateWeight (G := G) (φ := φ) (edge := edge) (hR := hR₀) Q δ)\n    (p : HilbertParameters) (i : Finset E × Bool)\n    {B : StripData (sphereProductForm D)}\n    (Qf : CompactContinuationFamily (E := E) (Q.data p i) B)\n    (Qr : CompactContinuationFamily (E := E) B (Q.data p i))\n    (bf br c : HilbertParameters)\n    {input output : nativeTraceEndFamilyChord G hR₀ (Fact.out (p := R₀ < 1 / 8)) edge\n      (Q.data p i) i}\n    (u : Strip (Q.data p i) input output)\n    (C : StripSectionChart (Q.data p i) input output 4 δ)\n    (x : StripW1p δ C.planes 4)\n    (hC : C.SectionRealized (Q.data p i) input output Vertex\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i))\n    (hx : x ∈ C.core) (hMap : C.map x = u.map) (hZero : C.sectionMap x = 0)\n    (hOnto : Surjective (fderiv ℝ C.sectionMap x))\n    {K : ContinuationData (sphereProductForm D)}\n    {lower upper : ChordInterval → Set Target}\n    {lowerBrane upperBrane : ChordInterval → BraneData (sphereProductModel D) Target}\n    {wOutput : C(ChordInterval, Target)}\n    {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    {coordinates : ChordFlowCoordinates (Q.data p i) G.vertexConstraint\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).support output.val Z}\n    {w : ContinuationStrip K lower upper output.val wOutput}\n    (T : PositiveCompactFrames lowerBrane upperBrane δ coordinates w u) :\n    RetainedPrescribedAutonomousOperatorAt Vertex\n      (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i)\n      Qf Qr bf br c u δ T.flow T.spliced.Tu",
+      "header_sha256": "94c427a3c086fed999d8d07e1866076709568337eb46060400b9f6e0b8e88df0",
+      "command_sha256": "1c44263b8de767386c89e7cb1566d64da0fcc06b7d45d326c3f458c99d75b284"
+    }
+  ],
+  "proof_local_bindings": [
+    {
+      "line": 68,
+      "text": "  let _ : NormedSpace ℝ (CompactReadoutFeature index) := by"
+    },
+    {
+      "line": 71,
+      "text": "  let _ : SMulCommClass ℝ ℝ (CompactReadoutFeature index) :="
+    },
+    {
+      "line": 73,
+      "text": "  let _ : Module ℝ (Point →L[ℝ] CompactReadoutFeature index) :="
+    },
+    {
+      "line": 75,
+      "text": "  let _ : NormedSpace ℝ (Point →L[ℝ] CompactReadoutFeature index) :="
+    },
+    {
+      "line": 323,
+      "text": "  let _ : (Vertex).model.Boundaryless := inferInstanceAs (VertexModel).Boundaryless"
+    },
+    {
+      "line": 324,
+      "text": "  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (Floer.V4.graphBranes_valid G φ _).1"
+    },
+    {
+      "line": 325,
+      "text": "  let _ : (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model.Boundaryless :="
+    },
+    {
+      "line": 327,
+      "text": "  let _ : IsManifold (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model ∞"
+    },
+    {
+      "line": 375,
+      "text": "  let _ : (Vertex).model.Boundaryless := inferInstanceAs (VertexModel).Boundaryless"
+    },
+    {
+      "line": 376,
+      "text": "  let _ : IsManifold (Vertex).model ∞ (Vertex).carrier := (Floer.V4.graphBranes_valid G φ _).1"
+    },
+    {
+      "line": 377,
+      "text": "  let _ : (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model.Boundaryless :="
+    },
+    {
+      "line": 379,
+      "text": "  let _ : IsManifold (nativeTraceEndStageBrane hR₀ (Fact.out (p := R₀ < 1 / 8)) edge i).model ∞"
+    }
+  ],
+  "counts": {
+    "public_theorems": 2,
+    "public_definitions": 1,
+    "private_theorems": 3,
+    "private_definitions": 3,
+    "named_private_instances": 4,
+    "proof_local_bindings": 12,
+    "definition_bodies": 4
+  },
+  "qualification": "Source-written census and pinned Lean instance-kind interpretation only; compiler-generated names and counts remain exhaustive actual-origin checks."
+}
