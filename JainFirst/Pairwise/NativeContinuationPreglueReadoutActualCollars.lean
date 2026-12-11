@@ -75,8 +75,8 @@ local instance actualCollarJetXProper : ProperSpace (X × (Point →L[ℝ] X)) :
   exact FiniteDimensional.proper ℝ (X × (Point →L[ℝ] X))
 
 private theorem actualCollar_boundary_mem_closedStrip (s : ℝ) (side : Bool) :
-    (s, if side then (1 : ℝ) else 0) ∈ closedStrip := by
-  cases side <;> norm_num [closedStrip]
+    (s, if side then (1 : ℝ) else 0) ∈ JainFirst.Floer.closedStrip := by
+  cases side <;> norm_num [JainFirst.Floer.closedStrip]
 
 section Negative
 
@@ -91,7 +91,7 @@ variable {input : C(ChordInterval, M)} {middle outer : HamiltonianChord P L₀ L
 
 private theorem negative_componentPoint_from_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
     stripMap (C.tube.map x) z =
       stripMap (negativeBreakingPreglue coordinates w u R) z := by
   rw [hMap]
@@ -101,7 +101,7 @@ private theorem negative_componentPoint_from_central
 component on the literal negative central region. The component is not shifted. -/
 theorem negative_framedCentre_eq_component_on_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
     stripMap ((T.frames R hR).tube.map 0) z = stripMap (C.tube.map x) z := by
   rw [(T.frames R hR).centre_map]
   exact (negative_componentPoint_from_central T hMap R hR hz hCentral).symm
@@ -110,7 +110,7 @@ theorem negative_framedCentre_eq_component_on_central
 ordinary component, with exactly the production shift and region. -/
 theorem negative_framedCentre_eq_ordinary_beyond
     (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hBeyond : z.1 ≤ -(R / 2) - 1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hBeyond : z.1 ≤ -(R / 2) - 1) :
     stripMap ((T.frames R hR).tube.map 0) z = stripMap u.map (z + (R, 0)) := by
   rw [(T.frames R hR).centre_map]
   exact (T.preglue_at.at_length R hR).beyond z hz hBeyond
@@ -121,7 +121,7 @@ from the original preglue certificate rather than supplied as a premise. -/
 theorem negative_central_readout_eq_frames
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z =
         ((T.frames R hR).tube.frame 0 z : E ≃L[ℝ] E).toContinuousLinearMap.comp
           (C.tube.frame x z : E ≃L[ℝ] E).symm.toContinuousLinearMap ∧
@@ -141,7 +141,7 @@ region, with the original chart/state and the literal retained preglue frame. -/
 theorem negative_central_readout_inverse
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) (v : E) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) (v : E) :
     preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z
       (componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z v) = v ∧
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z
@@ -218,6 +218,7 @@ theorem negative_central_ambient_derivative_eq_component
 
 /-- Zero residual is derived only on the strict central region from the
 original off-splice theorem. No equation is assumed for the global preglue. -/
+omit [FiniteDimensional ℝ Amb] in
 theorem negative_central_framedCentre_residual_zero
     (R : ℝ) (hR : T.start ≤ R)
     {z : Point} (hz : z ∈ openStrip) (hCentral : -(R / 2) + 1 < z.1) :
@@ -242,7 +243,7 @@ variable {output : C(ChordInterval, M)} {middle outer : HamiltonianChord P L₀ 
 
 private theorem positive_componentPoint_from_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
     stripMap (C.tube.map x) z =
       stripMap (positiveBreakingPreglue coordinates w u R) z := by
   rw [hMap]
@@ -252,7 +253,7 @@ private theorem positive_componentPoint_from_central
 component on the literal positive central region. The component is not shifted. -/
 theorem positive_framedCentre_eq_component_on_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
     stripMap ((T.frames R hR).tube.map 0) z = stripMap (C.tube.map x) z := by
   rw [(T.frames R hR).centre_map]
   exact (positive_componentPoint_from_central T hMap R hR hz hCentral).symm
@@ -261,7 +262,7 @@ theorem positive_framedCentre_eq_component_on_central
 ordinary component, with exactly the production shift and region. -/
 theorem positive_framedCentre_eq_ordinary_beyond
     (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hBeyond : R / 2 + 1 ≤ z.1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hBeyond : R / 2 + 1 ≤ z.1) :
     stripMap ((T.frames R hR).tube.map 0) z = stripMap u.map (z - (R, 0)) := by
   rw [(T.frames R hR).centre_map]
   exact (T.preglue_at.at_length R hR).beyond z hz hBeyond
@@ -272,7 +273,7 @@ from the original preglue certificate rather than supplied as a premise. -/
 theorem positive_central_readout_eq_frames
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z =
         ((T.frames R hR).tube.frame 0 z : E ≃L[ℝ] E).toContinuousLinearMap.comp
           (C.tube.frame x z : E ≃L[ℝ] E).symm.toContinuousLinearMap ∧
@@ -292,7 +293,7 @@ region, with the original chart/state and the literal retained preglue frame. -/
 theorem positive_central_readout_inverse
     (g : ChartReadoutGeometry incl C) (hx : x ∈ C.tube.region)
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
-    {z : Point} (hz : z ∈ closedStrip) (hCentral : z.1 ≤ R / 2 - 1) (v : E) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : z.1 ≤ R / 2 - 1) (v : E) :
     preglueToComponentReadout T.coefficients g (T.frames R hR) x 0 z
       (componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z v) = v ∧
     componentToPreglueReadout T.coefficients g (T.frames R hR) x 0 z
@@ -369,6 +370,7 @@ theorem positive_central_ambient_derivative_eq_component
 
 /-- Zero residual is derived only on the strict central region from the
 original off-splice theorem. No equation is assumed for the global preglue. -/
+omit [FiniteDimensional ℝ Amb] in
 theorem positive_central_framedCentre_residual_zero
     (R : ℝ) (hR : T.start ≤ R)
     {z : Point} (hz : z ∈ openStrip) (hCentral : z.1 < R / 2 - 1) :
