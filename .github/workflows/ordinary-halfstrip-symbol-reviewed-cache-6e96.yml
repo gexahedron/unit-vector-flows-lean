@@ -9,7 +9,7 @@ name: Ordinary whole-halfstrip symbol validation from authenticated portable pro
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-ordinary-halfstrip-symbol-repair5-6e96']
+    branches: ['validation/continuation-ordinary-halfstrip-symbol-repair6-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'ff308621b4923f963bbd1be81687f78144fae7ff'
-          fetch-depth: 7
+          ref: '1f58a32fb77597b31529036883582e2ab554e406'
+          fetch-depth: 8
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'ff308621b4923f963bbd1be81687f78144fae7ff'
-          test "$(git rev-parse HEAD^)" = 'c9e91740ee7d8ba7255d7e2e293b13a9de96ba6c'
+          test "$(git rev-parse HEAD)" = '1f58a32fb77597b31529036883582e2ab554e406'
+          test "$(git rev-parse HEAD^)" = 'ff308621b4923f963bbd1be81687f78144fae7ff'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -274,7 +274,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"c9e91740ee7d8ba7255d7e2e293b13a9de96ba6c"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "ff308621b4923f963bbd1be81687f78144fae7ff"
+          assert plan["source_commit"] == "1f58a32fb77597b31529036883582e2ab554e406"
           assert plan["roots"] == ["JainFirst.Analysis.TubeHamiltonianResidualCovariance","JainFirst.Floer.V4.PairExistence.SpatialTubeAmbientPairJet","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryAmbientJet","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform","JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance","JainFirst.Pairwise.NativeContinuationPreglueReadoutUniformJets","JainFirst.Unconditional.ContinuationPreglueResidual.AmbientGlobal"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit"]
           print("Restored exact portable producer and twelve-root consumer plan verified.")
@@ -310,7 +310,7 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "ff308621b4923f963bbd1be81687f78144fae7ff"
+          source = "1f58a32fb77597b31529036883582e2ab554e406"
           audit = "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit"
           expected = {
               "JainFirst.Analysis.TubeHamiltonianResidualCovariance": "242ad38d8819bd08b29f512d6d323e5a7f30173b1161f6da01d3034f7b63aae1",
@@ -319,7 +319,7 @@ jobs:
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryCentreCovariance": "c494be513ba13c7c3bc130ec3018701a7a27b3b077f3d774f4ce0581ad2699b5",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbol": "a09470ac09e06a28483209d3e31dc3f16ce59f33d9eae1125ade0f969814a04e",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryHalfStripSymbolAudit": "01b5a9df32c2ec3d20db47afc2a19fa12124c1511523e4ba0bf8a320cdc65f30",
-              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "a3aae641e9d369f4c94a9ad95da21604daede1e35726bab173c58df081fa8396",
+              "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryOffCentreReadout": "58b77fa2831f7c446deb861a098dd7d7182868f7ec19b408059bfff1fc619b2a",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReaderCorrectionBound": "0d925b1975903fea8d54fff1f5eea8d1a0d3e19a33286939812f7a8f3a4f00b6",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryReadoutUniform": "c7fe8307bd250d161b04c49a017face758eea276e02e064be6d07bc490fc68ed",
               "JainFirst.Pairwise.NativeContinuationPreglueOrdinaryResidualCovariance": "8ff5e22e0d3f8a7f3cf92eeebf5600f7eebd9740e130f87340afbf15f90d00d7",
