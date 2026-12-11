@@ -80,7 +80,7 @@ theorem matchedLevelCoordinate_data :
     change Continuous (fun q : CI ↦ W.matchedLevelCoordinate C j q)
     by_cases hj : j = W.ordered.zeroIndex
     · simpa only [matchedLevelCoordinate,dite_eq_left hj] using
-        (continuous_id : Continuous (fun q : CI ↦ q))
+        (continuous_id' : Continuous (fun q : CI ↦ q))
     · simpa only [matchedLevelCoordinate,dite_eq_right hj] using
         (continuous_const : Continuous (fun _ : CI ↦
           if (C.level ⟨j,hj⟩).sign then chordFinish else chordStart))
@@ -169,10 +169,12 @@ def matchedLevelContinuationPiece (j : Fin (W.length+1)) :
 theorem matchedLevelContinuationPiece_map (j : Fin (W.length+1)) :
     (W.matchedLevelContinuationPiece C j).2.map = W.matchedLevelSquare C j := by
   by_cases hj : j = W.ordered.zeroIndex
-  · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_left hj]
-  · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_right hj,Strip.toContinuation_map]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_left hj]
+    simp only [matchedLevelSquare,dite_eq_left hj]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_right hj]
+    simp only [matchedLevelSquare,dite_eq_right hj,Strip.toContinuation_map]
 
 /-- Its class is exactly the original completed central or autonomous
 strip class in the unchanged compact pair. -/
