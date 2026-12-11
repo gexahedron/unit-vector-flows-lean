@@ -7,6 +7,7 @@ public import JainFirst.Unconditional.ContinuationLevelClass.OriginalForestNeare
 public import JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedRays
 public import JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundaryActual
 import all JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrdered
+import all JainFirst.StripCompactnessRescaling
 
 /-! Below-clearance and above-clearance actual root probes. These
 consumers retain the supplied middle value and clearance readout.
