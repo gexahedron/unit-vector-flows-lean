@@ -1,0 +1,399 @@
+[
+  {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-level-chord-matching",
+    "title": "Match the chords of the homotopy limit levels",
+    "statement": "Along the retained subsequence of continuation-homotopies--parameter-ordered-levels, complete every extracted level using continuation-maps--central-removable-singularities and continuation-maps--central-level-chord-ends, with the exact recentering of continuation-homotopies--parameter-equation-passage. These same levels form a matched chain between the original complete outer chords: consecutive levels share the identical full chord of their common retained datum.",
+    "needs": [
+      "continuation-homotopies--parameter-ordered-levels",
+      "continuation-maps--central-removable-singularities",
+      "continuation-maps--central-level-chord-ends"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean"
+    ],
+    "evidence": "Open. The levels are ContinuationStrip (JainFirst/Floer/ContinuationCore.lean). The template is ordered-levels--chord-matching for autonomous selected profiles. Missing: matching across the moving windows of the round trip.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). The limit data are H_{τ_∞} (τ_∞ < ∞, bounded shifts), K₁ or K₂ (τ_∞ = ∞, shifts at bounded distance from the left or right window), the intermediate datum A′ = A over the other test curve (τ_∞ = ∞, shifts between the windows at diverging distance from both) and A (shifts beyond the tails at diverging distance). Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-unbroken-convergence",
+    "title": "Converge unbroken homotopy limits in the parametric moduli",
+    "statement": "If the retained extraction subsequence has one central native level (τ∞,u), with τ∞ finite, and no bubbles or additional levels, then along that subsequence τ_k tends to τ∞ and the original unshifted maps u_k tend uniformly on the compactified square to u.",
+    "needs": [
+      "continuation-homotopies--parameter-ordered-levels",
+      "continuation-homotopies--parameter-level-chord-matching",
+      "continuation-maps--central-level-chord-ends",
+      "continuation-analysis--end-jets",
+      "continuation-analysis--parameter-sections"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The autonomous template is strip-compactness--index-one-sequential-compactness. Missing: uniform end decay along a convergent homotopy sequence.",
+    "assumptions": "Use the original family, complete endpoints and the canonical unshifted central level. The conclusion concerns the extracted subsequence, not an arbitrary sequence merely possessing that subsequential limit. Uniform control of its two tails must be derived from exact tail attachment, nondegenerate ends and the retained extraction; solution-dependent end-jet constants alone are insufficient."
+  },
+  {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-ordered-levels",
+    "title": "Order the levels of bounded-energy homotopy sequences",
+    "statement": "For every energy bound B, every sequence of native solutions of the retained H_{τ,c*} with fixed complete endpoints and fixed state index in {-1,0}, energies at most B and τ_k converging in [0,∞], has one subsequence with a finite ordered extraction of levels: the unshifted central level at finite limiting τ, or the two canonically recentered comparison-window levels at infinite τ, together with nonstationary autonomous levels. The autonomous centres are ordered along the strip and their mutual distances and distances from retained transition windows tend to infinity. Each autonomous level has a positive energy cost χ independent of k, so there are at most B/χ such levels. Each level has finitely many concentration points, local convergence away from those points as in continuation-homotopies--parameter-equation-passage, and the extraction exhausts all remaining unit-scale energy concentrations.",
+    "needs": [
+      "continuation-homotopies--parameter-equation-passage",
+      "cylindrical-continuation-energy",
+      "cylindrical-comparison--actual-index-attachment",
+      "continuation-analysis--parameter-fredholm",
+      "continuation-analysis--parameter-sections"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Unconditional/OrderedLevels/Interfaces.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean",
+      "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedRelativeApplication.lean",
+      "JainFirst/Unconditional/ContinuationCollaredAreaDegree/SelectedRelativeApplication.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. Available: the template for autonomous strips (LevelsOrdered, LevelsExhaust, JainFirst/Unconditional/OrderedLevels/Interfaces.lean, action ordered-levels); blow-up centres (exists_continuation_blowup_centers_of_concentrated_mass, JainFirst/Pairwise/HamiltonianImageContinuationConcentration.lean). Missing: the ordered extraction for homotopy strips with a central level or two window levels and an escaping neck. Same-witness direct deductions and unchanged unfinished producers: blueprint/evidence/native-proof-simplification-round2-20261210/mathematics.md. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. Exact deductions on the original supplied objects replace the retired applications: continuation-analysis--parameter-universal-onto, continuation-analysis--identity-face-regularity. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts.The original zero-centred identity packet and positive-centred retained coefficient packet are used only in their respective local chart roles. Surjectivity applies to the actual derivative of each same local section; its full native atlas and same-section geometric Fredholm work remain Open.",
+    "assumptions": "Use the same selected family, compact window, chords and original weight as continuation-analysis--parameter-data. Choose the subsequence, centres and limit maps together and retain them in all subsequent matching, class and index statements. Omit stationary autonomous repetitions, but retain the prescribed central or comparison-window levels even when their maps are stationary. Unit-scale exhaustion does not assert vanishing total energy on an increasingly long neck; that is supplied by continuation-homotopies--parameter-limit-energy."
+  },
+  {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-equation-passage",
+    "title": "Pass the homotopy equation to its limits",
+    "statement": "For every sequence (τ_k, u_k) of native solutions of H_τ between fixed complete chords with bounded energy, every sequence of shifts a_k along which the shifted data H_{τ_k}(· + a_k) converge to a limit datum, and every finite set Z ⊂ ℂ off which the shifted maps eventually have energy below ħ on some disc around every point: some subsequence of the shifted maps converges locally uniformly on the closed strip minus Z, and every such limit is smooth there up to both boundary lines, satisfies the Floer equation and the boundary conditions of the limit datum off Z, and is the limit in all chart derivatives locally uniformly off Z.",
+    "needs": [
+      "continuation-homotopies--parameter-small-energy",
+      "continuation-homotopies--parameter-confinement",
+      "continuation-analysis--parameter-data",
+      "continuation-regularity"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: uniform convergence of all local Hamiltonian jets on both translated windows to the selected members (translatedData_left_uniform_jets, translatedData_right_uniform_jets, JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean); the exact autonomous middle and tails (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean); interior chart subsequences for one fixed datum (exists_continuationChart_subseq_off_finset, JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean); exact ordinary middle windows of the baseline round trip (eventually_cylindricalContinuationRoundTrip_ordinary_middle_window, JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean). Missing: the passage for the varying data H_{τ_k} up to the moving boundary.",
+    "assumptions": "Retain the selected H_{τ,c*}, its full tracks, endpoints and compact confinement window. Convergence of shifted data means local smooth convergence of the equation coefficients and the actual boundary slices, with their local straightening charts. If τ_k tends to a finite τ∞ and a_k tends to a finite a, the shifted limit datum is H_{τ∞}(s+a,t), with the correspondingly shifted track. At infinite neck, bounded offsets from the two windows give the correspondingly translated selected K₁ or K₂. Recenter these limit maps by the same offsets before calling them native H_{τ∞}, K₁ or K₂ strips. Shifts diverging from both transition windows give the exact intermediate or exterior autonomous datum. Use the extracted subsequence throughout; no whole-sequence convergence or replacement datum is asserted."
+  },
+  {
+    "status": "proved",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-confinement",
+    "title": "Confine the homotopy strips to one planar window",
+    "statement": "There is one compact planar window, fixed before the neck, the relative parameter and the strip, which contains the planar projection of every native solution of H_{τ,c}, for every τ ≥ 0, every relative parameter c and every ordered pair of complete chords of A.",
+    "needs": [
+      "continuation-analysis--parameter-data",
+      "cylindrical-window",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "files": [
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelativeGeometry.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingConfinement.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean"
+    ],
+    "evidence": "The same supplied constructors and their existing accepted proofs apply after the explicit identity-face contract correction. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md and source-bindings.json. The original record and earlier qualification are preserved at blueprint/atomic/history/open-obligation-reduction-20261210-before.json. No new source, compiler receipt, regular selection, compactification or gluing acceptance is claimed.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The window may be the enlarged target rectangle of cylindrical-test-curves--selected-comparison-endpoints; it is not the window of cylindrical-window, which concerns members and continuations within one family without the auxiliary Hamiltonians. No energy bound or compactness is asserted. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  {
+    "status": "proved",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-small-energy",
+    "title": "Bound homotopy strip derivatives by small energy",
+    "statement": "There are one threshold ħ > 0 and one constant C ≥ 0 such that for every τ ≥ 0, every native solution v of H_τ between complete chords of A, every point z of the closed strip and every 0 < r ≤ 1/4, with m = r² + the H_τ-energy of v on the disc of radius r about z within the closed strip: if m < ħ then r²·|d(ι ∘ v)(z)|² ≤ C·m, ι the fixed ambient embedding of the cylindrical comparison ambient.",
+    "needs": [
+      "continuation-homotopies--parameter-confinement",
+      "continuation-analysis--parameter-data",
+      "strip-small-energy"
+    ],
+    "files": [
+      "JainFirst/Unconditional/ContinuationHomotopySmallEnergy/SelectedGradient.lean",
+      "JainFirst/Unconditional/ContinuationHomotopySmallEnergy/TranslatedGradient.lean",
+      "JainFirst/Unconditional/ContinuationHomotopySmallEnergy/FamilyCentral.lean",
+      "JainFirst/Unconditional/ContinuationHomotopySmallEnergy/Audit.lean"
+    ],
+    "evidence": "Proved by retained_homotopy_small_energy in SelectedGradient.lean. For the fixed selected relative parameter, it constructs positive delta and nonnegative C before quantifying over every T >= 0, every original ContinuationStrip between complete original HamiltonianChord endpoints, every closed-strip point and 0 < r <= 1/4. The mass uses the original translatedData continuationDensity; the derivative is that of the original ambient embedding of the strip. Compact graph families, uniform taming, exact moving-boundary straightening, graph-energy domination and ambient derivative readback are derived; no extra analytic estimate or index/class restriction is assumed. The selected confinement prerequisite supplies the compact target window. Source 0993efcbd2c0ee1918477c676b6c6db4fd7bb5b6 passed fresh warnings-as-errors verification of all 22 owned roots in GitHub run 48515535073. The exhaustive compiled audit checks 21 implementation origins, 135 required public heads, 433 actual-origin declarations including 234 private declarations, and only propext, Classical.choice and Quot.sound recursively. Independent source, native-receipt and complete compiled-type review: docs/validation/continuation-homotopy-small-energy-f15f/accepted-s2/acceptance.json. Lean's product-domain balls use the max norm; the documented inclusion of the max-norm ball of radius r/sqrt(2) in the Euclidean radius-r disc yields the Euclidean-disc formulation with 2*C when the target norm is kept fixed (the Euclidean-domain operator norm is no larger). Changing the target norm or using another derivative norm introduces its fixed norm-equivalence factor. That norm conversion is documented mathematical reasoning, not a separately compiled corollary.",
+    "assumptions": "Retain the selected H_{τ,c*}, its exact moving Lagrangian slices, fixed upper brane, complete endpoints and the compact target window of continuation-homotopies--parameter-confinement. The constants must be proved uniform over τ ≥ 0 using the translated data and track geometry of continuation-analysis--parameter-data. Uniform local chart, taming and boundary-straightening bounds are part of proving this estimate, not additional assumed conclusions. No uniformity over unbounded relative parameters is claimed."
+  },
+  {
+    "id": "continuation-analysis--parameter-data",
+    "title": "Construct the relative continuation homotopies",
+    "statement": "Construct the relative inverse homotopy H_{T,c} on every nonnegative neck, with the literal original identity datum at T=0 and the same two selected comparisons at the broken T→∞ end.",
+    "status": "proved",
+    "needs": [
+      "continuation-regularity"
+    ],
+    "files": [
+      "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationData.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean"
+    ],
+    "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Let H_tau,c denote this retained candidate family, where tau is the geometric homotopy/neck parameter and c is the permitted relative perturbation parameter. The regularity action chooses one c* and thereafter H_tau means H_tau,c*. Include every required neck length. Its finite geometric boundary is the literal identity datum at T=0. Its infinite-neck limits are the ordered broken buildings of the same already selected forward and reverse comparison members. No additional finite comparison-map face is required. The relative perturbation vanishes at zero neck and in the broken limit; the original endpoint data and both selected comparison parameters remain fixed. Every candidate is relative to these faces and retains the same full endpoints, tracks and admissible family K_b; later selection of c* must not reselect the original selected comparison limits.",
+    "evidence": "The same supplied constructors and their existing accepted proofs apply after the explicit identity-face contract correction. See blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md and source-bindings.json. The original record and earlier qualification are preserved at blueprint/atomic/history/open-obligation-reduction-20261210-before.json. No new source, compiler receipt, regular selection, compactification or gluing acceptance is claimed.",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "witnesses": {
+      "continuationData": "continuation-data",
+      "continuationWeight": "continuation-analysis--common-weight",
+      "continuationSection": "continuation-analysis--sections",
+      "continuationMember": "continuation-regularity",
+      "homotopyData": "continuation-analysis--parameter-data"
+    }
+  },
+  {
+    "id": "continuation-analysis--parameter-sections",
+    "title": "Realize the parameterized continuation section",
+    "statement": "The full native residual of H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative perturbation parameter.",
+    "status": "open",
+    "needs": [
+      "continuation-analysis--parameter-data",
+      "continuation-analysis--parameter-fredholm"
+    ],
+    "files": [
+      "JainFirst/Pairwise/HamiltonianImageContinuationWeightedParameter.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationTrineParameterSection.lean"
+    ],
+    "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use the identical H_tau,c and actual parameter-dependent boundary tracks. Construct the parameter tangent term in the same frame and completion and retain local native zero correspondence, including relative boundary charts. The parameter is not an ordinary strip translation.",
+    "evidence": "Open actual homotopy application. TrineParameterSection:179 concerns finite Hamiltonian variations on fixed trine/equator boundaries, not all required full-product moving-boundary homotopies. Exact existing premise inherited from the retired checked application continuation-analysis--identity-face-regularity: The full native residual of the identical retained H_tau,c is jointly smooth in the original state, geometric homotopy parameter and permitted relative parameter, on its actual parameter-dependent tracks, with the parameter tangent in the same frame/completion and local native zero correspondence including relative boundary charts, as required by this original predecessor. Exact existing premise inherited from the retired checked application continuation-analysis--parameter-universal-onto: The joint native section is the literal spatialRelativeSection formed from one retained tube, finite background/domain and coefficient pair, with the original weighted completion, central native solution and principal/zeroth native readbacks on the moving tube. These same selected objects must supply the native zero-chart/atlas attachment; generic smoothness or an independently selected existential section is insufficient. The retained-coefficient consumer constructs and retains one reference/coefficient tuple from the original endpoint spectral-rate certificates, keeping its section fixed in all conclusions.  The complete original conditional interface from continuation-analysis--identity-face-regularity remains binding here.  The complete original conditional interface from continuation-analysis--parameter-universal-onto remains binding here. For the required cylindrical local charts centered at p0.1=0, retain P := retainedMovingSection_at_regularMember at each supplied original native centre, complete chord pair and relative parameter, with the original selected member, comparison members and weight. This is the exact local packet already adopted by the original identity application; all nine native blocks and its actual derivative concern this identical P.sectionMap. At a positive-neck centre retain once the literal RetainedMovingCoefficientPacket.sectionMap already prescribed by the original universal conditional, with C=P.reference, G=P.principal and F=P.zeroth. Existing moving_section_realizes, moving_section_jointAtCenter, moving_stateDerivative_native, moving_coefficient_freeze and the original core-zero/weak-equation theorems give all nine blocks for those same fields. A positive-centred chart may be restricted to positive necks. Full completed native and relative-boundary atlas/zero-correspondence, including overlaps, remains Open for these local packets. No global section, continuous chart-selector choice or equality between independently selected positive-neck packets is inferred.",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "witnesses": {
+      "continuationData": "continuation-data",
+      "continuationWeight": "continuation-analysis--common-weight",
+      "continuationSection": "continuation-analysis--sections",
+      "continuationMember": "continuation-regularity",
+      "homotopyData": "continuation-analysis--parameter-data",
+      "homotopySection": "continuation-analysis--parameter-fredholm"
+    }
+  },
+  {
+    "id": "continuation-analysis--end-jets",
+    "title": "Control the actual continuation end jets",
+    "statement": "Every full native solution for K_b has the weighted end jets required by its original continuation charts at the retained weight.",
+    "status": "proved",
+    "needs": [
+      "continuation-data",
+      "continuation-analysis--common-weight"
+    ],
+    "files": [
+      "JainFirst/Unconditional/ContinuationEndJets/ZeroHTailEngine.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/FinalFrameTailBridge.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/CompactContinuation.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/CylindricalContinuation.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/Main.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/ConsumerFit.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/Audit.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationTrineNativeSection.lean"
+    ],
+    "assumptions": "For each fixed graph instance retain the exact required ordered endpoint data, full chord paths, original boundary labels or prescribed moving tracks, coefficient field and characters. K_b denotes one retained admissible family; K is its one selected regular member. Never replace an endpoint or reselect the datum independently in a downstream action. Use exact H,J and boundary attachment at each end, actual asymptotic chord paths and the same weight. Establish the geometric first-jet bounds needed for finite-feature coefficients and the higher tails used in Fredholm/gluing. Bounds here may depend on the solution; uniform estimates for compactness and neck gluing remain separate obligations.",
+    "evidence": "continuationEndJets and continuationCommonWeight_and_endJets_below_cap (ContinuationEndJets/Main.lean) prove ContinuationEndJetsAction (Interfaces.lean) from continuation-data and continuation-analysis--common-weight. ZeroHTailEngine.lean proves all-order Darboux-chart, smooth ambient readout, and native extChartAt exponential end jets at the pre-chosen rate W.rate > δ for any raw smooth map solving the zero-H CR equation, Lagrangian boundary conditions, and finite symplectic area only on a half-strip tail ray (compact or noncompact M), plus global uniform k-th and first-jet closed-strip bounds from two-ended exponential decay (exists_zeroHTail_allOrders_of_witness, exists_zeroHTail_readoutJets_of_witness, exists_zeroHTail_extChartJets_of_witness, exists_globalClosedStrip_jetBound_of_twoEndExpDecay, exists_globalClosedStrip_firstJetBound_of_twoEndExpDecay). FinalFrameTailBridge.lean straightens compact continuation collars via chordToFinalMap and transports all-order jets back through (t, y) ↦ chordFlow P 1 t (ψ.symm y) to the original unstraightened map stripMap u.map toward the actual parametrized end chord (exists_finalFrameFlow_transportJets, exists_compactContinuation_endJets_of_witness). CompactContinuation.lean proves exists_zeroHContinuation_endJets_of_witness (parametric over any compact or noncompact zero-H end datum A), continuationGlobalClosedStripJets_of_twoEnds, ordinaryContinuationEndJets (all stages s₁, s₂ including base stage ∅), and ordinaryToCylindricalContinuationEndJets (physical and final-time pairs in both directions). CylindricalContinuation.lean proves cylindricalMovingContinuationEndJets for both moving-boundary directions at every proper stage edge ∉ s over actualSharedData, movingLowerTrack, and upperBrane. ConsumerFit.lean compiles weighted_tail_decay_of_continuationStripFullEndJets (surplus decay rate η > 0 at weight δ), global_firstJet_bound_of_continuationStripFullEndJets (map-side global first-jet bound for every smooth readout ι, feeding together with exponential end jets for StripProductTransport into feature-map hB bounds), and integrableOn_exp_tail_rpow (tail L^p integrability for all p ≥ 1). The generic zero-H engine carries over directly to A*-collared comparison families once cylindrical-test-curves--selected-comparison-endpoints is formalized. Strict local Lean 4.36 builds (leanq.py build, warnings as errors) with matching current-SHA receipts for all eight modules under JainFirst/Unconditional/ContinuationEndJets; zero missing oleans; zero forbidden tokens; 19 enforced three-axiom #guard_msgs checks covering all public theorems (Audit.lean); independent full-contract referee review: blueprint/evidence/continuation-end-jets-referee.md and blueprint/evidence/continuation-end-jets.json.",
+    "legacyId": "continuation-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "witnesses": {
+      "continuationData": "continuation-data",
+      "continuationWeight": "continuation-analysis--common-weight"
+    }
+  },
+  {
+    "status": "proved",
+    "legacyId": "continuation-regularity",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "id": "continuation-analysis--end-window-passage",
+    "title": "Pass the end equations to escaping continuation windows",
+    "statement": "For a required retained endpoint datum P, let v_n be continuation solutions of uniformly bounded energy whose images lie in one compact subset of the actual target. Suppose that after shifts a_n every compact subset of the closed strip eventually lies in a region where both the shifted equation and the two boundary tracks equal those of P exactly. If Z is a finite concentration set and every point outside Z has a small-energy neighbourhood, then a subsequence converges in C^∞ on compact subsets of the closed strip minus Z to a solution of the P equation with its original boundary conditions.",
+    "needs": [
+      "continuation-data",
+      "small-energy",
+      "strip-small-energy",
+      "cylindrical-window",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "files": [
+      "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean",
+      "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+      "JainFirst/Unconditional/ContinuationData/ConsumerFit.lean",
+      "JainFirst/Pairwise/OrdinaryStageSmallEnergy.lean",
+      "JainFirst/Unconditional/Extraction/SmallEnergy/StripSmallEnergy.lean",
+      "JainFirst/Unconditional/EquationPassage/Interfaces.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ClosedWindowEquation.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/CompactLimit.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/CompactValues.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ComplexFlow.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ConfinedGradient.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/EdgeBounds.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/Estimate.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/EventualEdgeJets.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ExactWindow.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/GradientReadout.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/HomogeneousUpgrade.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/InteriorBounds.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/InteriorJets.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/LimitEquation.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/LocalReading.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/NativeEdge.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/PaperInterface.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/RawFlow.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/Readout.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/SelectedTargets.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/WindowGradient.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ZeroHamiltonian.lean",
+      "JainFirst/Unconditional/ContinuationEndWindowPassage/ZeroLimit.lean"
+    ],
+    "evidence": "Exact coefficient and side-label equality is read on every compact escaping source window. Confined small-energy estimates use the actual target and both selected Lagrangian labels; they furnish one locally uniform subsequence on the complement of the supplied finite concentration set. The interior and the two physical edge bootstraps, applied only to the tails already in each local window, upgrade the same subsequence to convergence of all canonical target-chart jets up to the closed edges. The exact limiting equation is read in the original endpoint coordinates. The cylindrical case retains its own zero Hamiltonian; the compact case straightens and restores its own complete Hamiltonian flow and original labels. SelectedTargets supplies the literal sphere-product and cylindrical ambient geometries. No regular datum is replaced and no endpoint compactification is asserted. Exact strict Lean verification: evidence/native-continuation-end-window-passage.json.",
+    "assumptions": "Fix only the finite selected comparison problems used by the chosen proof: the required regular ordinary endpoints and their exact final-time transports, the used selected compact endpoints Q(p*), and the moving endpoints A*_s. Retain the selected K, the common weight δ, full chord paths, actual branes or tracks, and original coefficient characters. Seed constructors of PaperContinuation are not additional counted problems. For fixed K, the shifts escape its fixed collars; for H_tau,n they must also escape the moving transition windows. Keep the same subsequence and concentration set when constructing subsequent levels. This is a local passage theorem, not an endpoint compactification. For fixed K, P_- and P_+ denote its exact output and input end data on s≤0 and s≥1 respectively."
+  },
+  {
+    "status": "proved",
+    "legacyId": "continuation-maps",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "id": "continuation-maps--central-removable-singularities",
+    "title": "Remove punctures of retained continuation limit equations",
+    "statement": "Let D be a retained autonomous, fixed-continuation or finite-neck homotopy limit datum, with its actual smooth Lagrangian boundary slices. Every finite-energy solution on the closed strip minus finitely many points, whose image has compact closure, extends smoothly across those points as a solution of the same equation and boundary conditions.",
+    "needs": [],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationRescaling.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryFixed.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryFixedGeometry.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingAffine.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingCylindrical.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingGraphCore.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingLabels.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingOpenGraph.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingRead.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/BoundaryMovingWindow.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CompactLimitInput.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CompactLimitInputWindow.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevels.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsGerms.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsPaper.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CylindricalLimitInput.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CylindricalLimitInputCore.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevels.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevelsBoundary.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/CylindricalRemovedLevelsCore.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckBoundary.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckGauge.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckLimitInput.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckLimitInputGerm.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckSelected.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FiniteNeckTame.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/FinitePunctureAssembly.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/InteriorEnergy.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/InteriorGerm.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/InteriorGraph.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/InteriorNative.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/MovingBoundaryGerms.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/MovingSelectedBoundaryGerms.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/NativeRemovalAssembly.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/RemovalBoundaryJet.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/RemovalEnergy.lean",
+      "JainFirst/Unconditional/ContinuationRemovable/RemovalOutcome.lean"
+    ],
+    "evidence": "Every genuine interior or boundary puncture in the required retained autonomous, fixed-continuation and finite-neck equations has a smooth local physical filling. The compact graph neighborhood, signed affine source reading and actual fixed or tapered Lagrangian graph traces are used to derive the missing value from finite original energy and compact confinement, not to assume it. The global filling agrees off the original finite set in all native chart jets, preserves the exact Hamiltonian equation up to both edges and both actual traces, and stays in the same compact carrier. The original density is unchanged almost everywhere, and the same-map finite energy is unchanged on every native window. The required compact and moving cylindrical central and autonomous levels reuse the original selected subsequence. The retained finite-neck branch uses its actual round-trip clock at fixed parameter and keeps the actual upper brane. This fills the limit map; it does not discard or account for concentrated bubble energy of the approximating sequence. Exact strict Lean verification: evidence/native-continuation-removable-punctures.json.",
+    "assumptions": "Use smooth Hamiltonian and almost-complex coefficients with the retained compatible symplectic geometry, and smooth embedded Lagrangian boundary slices admitting local straightening. Include both interior and boundary punctures. This theorem concerns a fixed limit datum at a time; it requires neither regularity nor uniform estimates over an unbounded parameter family. The compact-image and smooth-boundary hypotheses are supplied by the extraction and confinement actions at each application. At each application use the same extracted map and subsequence of the required selected comparison problems. Removal fills punctures and does not discard concentrated bubble classes."
+  },
+  {
+    "status": "proved",
+    "legacyId": "continuation-maps",
+    "group": "Ordinary strips and minimal discs",
+    "paper": "s3",
+    "paperLabel": "§3",
+    "id": "continuation-maps--central-level-chord-ends",
+    "title": "Complete finite-energy limit levels at their chord ends",
+    "statement": "Every smooth finite-energy solution with compact image closure of a retained limit equation which agrees exactly, together with its boundary slices, with the retained autonomous endpoint problems outside a finite source interval converges at both ends to complete chords of those identical endpoint problems and determines a native ContinuationStrip with those chords.",
+    "needs": [
+      "continuation-analysis--common-weight",
+      "continuation-data",
+      "continuation-regularity",
+      "continuation-analysis--end-window-passage",
+      "continuation-maps--small-energy",
+      "ordered-levels",
+      "cylindrical-test-curves--end-nondegeneracy",
+      "cylindrical-test-curves--label-transversality",
+      "cylindrical-test-curves--selected-comparison-endpoints"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Unconditional/ContinuationWeight/Interfaces.lean",
+      "JainFirst/Unconditional/ContinuationEndJets/Interfaces.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Compactify.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Reading.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/TailGradient.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Domination.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/SliceWidth.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/ZeroHEnd.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/FinalFrame.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Main.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Families.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Paper.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/Audit.lean",
+      "JainFirst/Unconditional/ContinuationChordEnds/AuditScan.lean"
+    ],
+    "evidence": "Formalized on 8 Dec 2026 in JainFirst/Unconditional/ContinuationChordEnds/. exists_continuationStrip_of_limitLevel (Main.lean:158): for every ContinuationData K exact with A₋ and A₊ outside [−R, R], with fixed endpoint labels and endpoints in EndpointRegime (Main.lean:63), and every smooth closed-strip solution v with compact image closure and integrable density, there are complete chords x₋ of A₋ and x₊ of A₊, uniform convergence of v to x₋ at −∞ and to x₊ at +∞, and a ContinuationStrip K lower upper x₊ x₋ (input at +∞, output at −∞) whose strip map is v, with the same density and energy. The equation and density are read in the producers' intrinsic form (ContinuationEquationAt (Reading.lean:49), continuationRawDensity (Reading.lean:60), continuationDensity_eq_continuationRawDensity (Reading.lean:184)). No chord, end convergence, tail estimate or end jet is assumed. Zero-Hamiltonian ends on possibly noncompact targets: exists_tendsto_atTop_of_zeroH (ZeroHEnd.lean:264) and exists_tendsto_atBot_of_zeroH (ZeroHEnd.lean:316) — vanishing tail energy, a first-jet bound from exists_localGradientEstimate of continuation-analysis--end-window-passage on localized squares, domination of ∂ₜ by the density through exists_uniform_tangent_quadratic_domination of continuation-maps--small-energy, Euclidean averaging, isolated chords (isDiscrete_of_nondegeneratePair_id (ZeroHEnd.lean:60)) and the slice-width limit lemma. A Hamiltonian on a compact target is handled in the final-time frame (isDiscrete_finalFrame_of_nondegeneratePair (FinalFrame.lean:87), nondegeneratePair_chordFinalFrame of continuation-analysis--common-weight). The native square with non-constant end chords: exists_square_of_chords (Compactify.lean:136). Collar and autonomous forms: exists_continuationStrip_of_collars (Families.lean:84), limitLevelsComplete_of_collars (Families.lean:190) and exists_continuationStrip_of_autonomous (Families.lean:133). Endpoint families: ordinaryStage_endpointRegime (Families.lean:260) (stageNondegenerate of ordered-levels, every stage), cylindricalCompactEnd_endpointRegime (Families.lean:285) (the end certificate through nondegeneratePair_chordFlow), finalFrame_endpointRegime (Families.lean:234), cylindricalEdgeOutgoing_endpointRegime (Families.lean:338) and cylindricalEdgeIncoming_endpointRegime (Families.lean:377) (retained_outgoing/incoming_tangent_isCompl). The selected fixed continuations: paperLimitLevelsComplete (Paper.lean:398) proves PaperLimitLevelsComplete (Paper.lean:361) for all nine PaperContinuation constructors at every member of each stored family, with no hypothesis beyond the problem's own parameters and the clauses on the limit map. Recentered window limits are of the same two forms. Finite-neck H_τ is covered by the generic theorem only, because the selected H_{τ,c*} is not constructed; for the published candidate translatedData the exact tails are translatedData_exact_tails and the collar values of the round-trip track follow from lowerTrack_left/right/chordStart/chordFinish. The hypotheses on the map are literally those of CentralContinuationLimits; from the outcome of continuation-maps--central-removable-singularities (NativePunctureRemovalOutcome) a consumer applies a short adapter: the equation by J² = −1, re-indexed traces, closure in the compact carrier and equal densities (compiled by the referee, not part of this lane). continuation-analysis--end-jets is not used. Builds: twelve leanq receipts of 8 Dec 2026, all exit 0; check_receipts.py: all match. Audit.lean (119 guards, every public declaration) and AuditScan.lean (267 constants) find only propext, Classical.choice and Quot.sound. Independent statement review: referee cceref with its own compiled check (five constructors, the autonomous form, the adapter): evidence/continuation-chord-ends-referee.md.",
+    "assumptions": "The limit equation is any native ContinuationData K with boundary slice families lower, upper that agrees exactly (ContinuationData.ExactOnStripData) with the endpoint strip data A₋ on (−∞, −R] and A₊ on [R, ∞), where R may depend on the datum; its slices equal the supports of the fixed endpoint branes there and at the two compactified ends. Each endpoint datum has the retained nondegenerate asymptotic operators (NativeInterface.V2.NondegeneratePair) in one of the two retained regimes: zero Hamiltonian with the identity flow on a possibly noncompact target, or a compact target with the actual flow chordFlow A 0. Every required endpoint datum is in one of them (stages and compact cylindrical ends: compact; final frames and the retained moving ends: zero Hamiltonian); a noncompact target with a nonzero endpoint Hamiltonian is not covered and not required. The endpoint branes have closed supports, and the target carries a smooth topological embedding into a complete normed space (the sphere-product inclusion or the cylindrical ambient inclusion). The input is one map on the whole closed strip, the output of continuation-maps--central-removable-singularities: smooth, solving K's intrinsic equation, with the two tracks, compact image closure and integrable density. That same map is completed, so no map or subsequence is reselected. Endpoint existence is proved before and independently of any end-jet estimate, and every constant depends on the one map; no common tail constant over a sequence is asserted. Included cases: autonomous data; the selected fixed continuations — every problem of the type PaperContinuation, every member of its family; canonically recentered window limits, which are of those two forms. Finite-neck H_τ is included only through the generic theorem: its exact tails and track clauses are properties of the datum constructed by the Open action continuation-analysis--parameter-data. At each application use the same extracted map and subsequence of the required selected comparison problems."
+  },
+  {
+    "id": "cylindrical-test-curves--selected-comparison-endpoints",
+    "title": "Join the selected cylindrical datum by the comparison families",
+    "statement": "For every stage s and every supplied member A_s = retainedData hQ W p s b of the SAME retained admissible family over the supplied end paths Q(p), in particular the regular selected member A*_s = F(p*, s)(b*_s), construct in both directions an admissible moving-boundary continuation family with exact negative and positive collars equal to A_s. The family retains the entire selected complex structure, with its exterior planar splitting and the original lower and full end-fibre complex structures, and the same two test-curve graphs with joint C-infinity moving profile and exact cylindricalTestComplexShear. With WB = bufferedWindow W, one fixed rectangle window (WB.C + 3) (WB.H + 1), equivalently window (W.C + 4) (W.H + 2), confines every full native comparison strip. Every such strip visits a nonempty open free region inside sourceCore. The family has dense localized Hamiltonian directions and nonnegative B0, B1 preceding every auxiliary parameter c, full chord pair and strip, bounding the absolute curvature integral by B0 + B1 * norm(c); every fixed bounded parameter ball has one uniform allowance.",
+    "status": "proved",
+    "needs": [
+      "continuation-data",
+      "cylindrical-test-curves--all-strip-regularity",
+      "cylindrical-test-curves--perturbation-end-readback",
+      "cylindrical-test-curves--perturbation-lower-readback"
+    ],
+    "files": [
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonAudit.lean",
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonBoundary.lean",
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonConstruction.lean",
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean",
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonInterfaces.lean",
+      "JainFirst/Pairwise/NativeCylindricalSelectedComparisonRetained.lean"
+    ],
+    "evidence": "NativeCylindricalSelectedComparison.exists_retained_families constructs both directions at the literal retainedData hQ W p s b, for arbitrary original p and b, without regularity or a replacement baseline. The generic exists_family consumes only zero Hamiltonian and ExteriorSplit, both proved for this exact member by retainedData_hamiltonian_zero and retained_exteriorSplit. Family.family is an actual AdmissibleContinuationFamily over ContinuationData.ofStripData A_s with both full collars equal to A_s and its entire complex structure unchanged. The exterior barrier proves uniform confinement; under avoidance of the free target region on sourceCore, source/target support kills the auxiliary Hamiltonian along the entire map, the tighter exterior barrier forces an interior visit, and gives a contradiction. Joint smoothness, the literal shear and moving lower/upper carriers are proved. retained_family_lower_structure and the open-neighbourhood/exact-fibre readbacks use the same Q(p) final frames. retained_family_curvature_bound and its bounded-ball corollary quantify before all native solutions and derive confinement from the constructed family. Six fresh strict roots and an exhaustive five-origin standard-three axiom audit, exact input/artifact receipts, the independent construction/retained/manuscript review and its disclosed helper-author boundary are recorded in evidence/selected-cylindrical-comparisons.json and the adjacent report/referee. The previous global-split interpretation and too-small printed continuation rectangle are corrected explicitly; no downstream analytic or homotopy action is promoted.",
+    "legacyId": "cylindrical-test-curves",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "assumptions": "Finite graph/incidence data, fixed edge and 0 < R < 1/8; the SAME retained height a, reference and upper structures, collar U, actual end family Q and EndMembers hQ, and the SAME retained admissible family retainedFamily hQ W p s built on WB = bufferedWindow W. The original p, b, full endpoint paths and any retained positive weight are supplied unchanged. The theorem holds for every p and b and therefore requires no new regular-parameter or height selection. The moving lower support is the original height-translated vertex support and the upper support is the original cylindrical brane. Auxiliary Hamiltonians are supported in the interior source core and the one enlarged target rectangle fixed before all parameters; they vanish on endpoint collars and near the two time boundaries. The selected complex structure is preserved globally, but only exterior planar splitting is asserted. Interior end-neighbourhood readbacks concern the complex structure, not an identically zero perturbed Hamiltonian. For an energy bound, the geometric area limit remains a separate input. Uniform curvature for a family of arbitrarily long-neck comparison homotopies remains a separate obligation. The identification of chord end operators and the common-weight Fredholm attachment belong to continuation-analysis--sections, not this construction."
+  }
+]
