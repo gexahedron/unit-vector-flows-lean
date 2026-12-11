@@ -1,0 +1,146 @@
+{
+  "schema": "prescribed-geometry-first-compiler-repair/v1",
+  "status": "SOURCE_ONLY; independent review and genuine fresh compilation remain required",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "parent": "90be4f2c8c478dc259e01433093b26e623fa2bbf",
+  "baseline": {
+    "commit": "a297c7e01b829da7e8dd852ad5779bed25a5e444",
+    "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean",
+    "bytes": 13593,
+    "sha256": "998559ce3da7745f27c219c707cb0915a90b0d563d56b1755d9bd69115f6bc80"
+  },
+  "candidate": {
+    "path": "docs/research/continuation-readout-retention-6e96/prescribed-geometry-first-compiler-repair-candidate/JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean",
+    "logical_path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrameGauge.lean",
+    "bytes": 13859,
+    "sha256": "7862349259c0503447b151aa907e290e24a7121e3882490ce7e50f416221d051"
+  },
+  "original_failure": {
+    "run": 48759007595,
+    "attempt": 1,
+    "job": 149893780131,
+    "producer": "28c71cb10718e1e7a64dacaf3765d8d6f04c74d2",
+    "full_job_bytes": 175277,
+    "full_job_sha256": "d4e7b9c2fab76bc0e44169ea67d5f420ef44d9ceb43d656484dd41ee592d3130",
+    "full_job_published": false,
+    "source_and_thirteen_selected_contexts_independently_retrieved_and_matched": true,
+    "selected_binding_commit": "90be4f2c8c478dc259e01433093b26e623fa2bbf",
+    "selected_binding_path": "docs/validation/continuation-prescribed-transport-geometry-6e96/failed-run-48759007595-attempt1/ORIGINAL-FAILURE-BINDING.json",
+    "selected_binding_sha256": "6d7fbd047e31cb2fc41357036e5e345036c8e8f5ea6ceef448259954ceb6b799"
+  },
+  "edits": [
+    {
+      "id": "finite-dimensional-proof-local-instance",
+      "from": "  letI : FiniteDimensional ℝ (E →L[ℝ] W) := ContinuousLinearMap.finiteDimensional\n",
+      "to": "  let _ : FiniteDimensional ℝ (E →L[ℝ] W) := ContinuousLinearMap.finiteDimensional\n",
+      "positions": [
+        5376
+      ],
+      "after_positions": [
+        5376
+      ],
+      "count": 1
+    },
+    {
+      "id": "first-injectivity-membership",
+      "from": "    simpa only [R, ambientFrameEvaluation_fiberDerivative] using F.matrix_injective q\n",
+      "to": "    change Injective (fiberDerivative R (F.matrix q, v))\n    simpa only [R, ambientFrameEvaluation_fiberDerivative] using F.matrix_injective q\n",
+      "positions": [
+        5976
+      ],
+      "after_positions": [
+        5976
+      ],
+      "count": 1
+    },
+    {
+      "id": "second-injectivity-membership",
+      "from": "    simpa only [R, ambientFrameEvaluation_fiberDerivative] using G.matrix_injective q\n",
+      "to": "    change Injective (fiberDerivative R (G.matrix q, v))\n    simpa only [R, ambientFrameEvaluation_fiberDerivative] using G.matrix_injective q\n",
+      "positions": [
+        6213
+      ],
+      "after_positions": [
+        6213
+      ],
+      "count": 1
+    },
+    {
+      "id": "higher-order-frame-change-identification",
+      "from": "  simpa only [ambientFrameChange, R, ambientFrameEvaluation_fiberDerivative] using h\n",
+      "to": "  have hChange : ambientFrameChange F G =\n      (fun z : Point ↦\n        (cobordismFixedBoundary_smoothLeftInverse (stripMap G.matrix z)).comp\n          (stripMap F.matrix z)) := rfl\n  rw [hChange]\n  simpa only [R, ambientFrameEvaluation_fiberDerivative] using h\n",
+      "positions": [
+        7543
+      ],
+      "after_positions": [
+        7543
+      ],
+      "count": 1
+    },
+    {
+      "id": "initial-dependent-frame-rewrite",
+      "from": "    rw [ambientFrameChange_apply]\n    simp only [hStart, ContinuousLinearEquiv.apply_symm_apply]\n",
+      "to": "    rw [ambientFrameChange_apply, hStart, ContinuousLinearEquiv.apply_symm_apply]\n",
+      "positions": [
+        9243
+      ],
+      "after_positions": [
+        9243
+      ],
+      "count": 1
+    },
+    {
+      "id": "final-dependent-frame-rewrite",
+      "from": "    rw [ambientFrameChange_apply]\n    simp only [hFinish, ContinuousLinearEquiv.apply_symm_apply]\n",
+      "to": "    rw [ambientFrameChange_apply, hFinish, ContinuousLinearEquiv.apply_symm_apply]\n",
+      "positions": [
+        9590
+      ],
+      "after_positions": [
+        9590
+      ],
+      "count": 1
+    },
+    {
+      "id": "complete-space-proof-local-instance",
+      "from": "  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E\n",
+      "to": "  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E\n",
+      "positions": [
+        12394
+      ],
+      "after_positions": [
+        12394
+      ],
+      "count": 1
+    }
+  ],
+  "change_count": 7,
+  "position_count": 7,
+  "whole_forward_and_inverse_exact": true,
+  "scope": {
+    "proof_bodies_only": true,
+    "public_and_private_written_headers_unchanged": true,
+    "both_definition_bodies_unchanged": true,
+    "original_hypotheses_and_two_frames_and_weight_and_full_branes_preserved": true,
+    "no_new_import_or_option_or_instance_hypothesis": true,
+    "no_sorry_or_new_axiom": true,
+    "named_declaration_inventory_unchanged": true,
+    "proof_local_classes_unchanged": true,
+    "other_six_implementation_owners_audit_parser_manifest_unchanged": true,
+    "explanation": [
+      "Turn the two injectivity-set membership goals explicitly into their predicate before reusing the original matrix injectivity proof.",
+      "Identify the complete higher-order ambient frame-change function by its defining equality before transporting regularity and both L-infinity conclusions.",
+      "Rewrite the endpoint parameter equality across the whole dependent frame expression before cancelling a frame with its inverse; no support-only boundary identification.",
+      "Use ordinary proof-local let instances in the two original proposition proofs, preserving their exact types and values and the strict warning policy."
+    ]
+  },
+  "validation": {
+    "javascript_literal_forward_inverse": true,
+    "original_diagnostics_binding": true,
+    "native_execution": false,
+    "lean_compilation": false,
+    "python_ast": false,
+    "receipt_acceptance": false,
+    "whole_action": "Open"
+  }
+}
