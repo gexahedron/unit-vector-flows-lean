@@ -1,0 +1,36 @@
+{
+  "schema": "exact-source-substitutions-v1",
+  "original_sha256": "5dcd1368c9c342c6c821bd5047d325f41c2f9552a0fbbc3e39f3ad6c2e4a8cdd",
+  "revised_sha256": "22c709019ead6447c8f8338f3932cffe67804ecdb08c694838d371a2a04097b3",
+  "substitutions": [
+    {
+      "occurrences": 2,
+      "old": "      ContinuousLinearMap.id_apply, map_sum,\n      ContinuousLinearEquiv.symm_apply_apply] using h",
+      "new": "      ContinuousLinearMap.id_apply, ContinuousLinearEquiv.coe_coe, map_sum,\n      ContinuousLinearEquiv.symm_apply_apply] using h"
+    },
+    {
+      "occurrences": 1,
+      "old": "  refine ⟨?_, ?_, ?_, ?_⟩\n  · simpa only [sub_zero] using norm_stripWeightGauge_le δ 0 P p\n  · change ‖(stripWeightGauge 0 δ P p).toContinuousLinearMap‖ ≤ _\n    simpa only [zero_sub, abs_neg] using norm_stripWeightGauge_le 0 δ P p\n  · exact norm_stripWeightTargetGauge_le δ p\n  · change ‖(stripWeightTargetGauge (V := V) (-δ) p).toContinuousLinearMap‖ ≤ _\n    simpa only [abs_neg] using norm_stripWeightTargetGauge_le (-δ) p",
+      "new": "  have hSourceInverse :\n      (stripWeightGauge δ 0 P p).symm.toContinuousLinearMap =\n        (stripWeightGauge 0 δ P p).toContinuousLinearMap := by\n    simp only [stripWeightGauge, ContinuousLinearEquiv.symm_equivOfInverse,\n      ContinuousLinearEquiv.toContinuousLinearMap_equivOfInverse]\n  have hTargetInverse :\n      (stripWeightTargetGauge (V := V) δ p).symm.toContinuousLinearMap =\n        (stripWeightTargetGauge (V := V) (-δ) p).toContinuousLinearMap := by\n    simp only [stripWeightTargetGauge, ContinuousLinearEquiv.symm_equivOfInverse,\n      ContinuousLinearEquiv.toContinuousLinearMap_equivOfInverse]\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · simpa only [sub_zero] using norm_stripWeightGauge_le δ 0 P p\n  · rw [hSourceInverse]\n    simpa only [zero_sub, abs_neg] using norm_stripWeightGauge_le 0 δ P p\n  · exact norm_stripWeightTargetGauge_le δ p\n  · rw [hTargetInverse]\n    simpa only [abs_neg] using norm_stripWeightTargetGauge_le (-δ) p"
+    }
+  ],
+  "exact_reversal": {
+    "source_reverse_exact": true,
+    "theorem_names": [
+      "component_cuts_gauge_transport",
+      "native_component_cut_gauge_norms",
+      "native_component_cuts_smoothWeightGauge_transport"
+    ],
+    "theorem_headers_unchanged": true,
+    "private_declarations_unchanged": true,
+    "options_unchanged": true,
+    "imports_unchanged": true,
+    "incremental": {
+      "bytes": 3145,
+      "sha256": "8f9c0af81d82409d39f2a3a6f1b40d96135f3d4f5b6fc97a7e1e9a108df828e8",
+      "start_line": 838,
+      "end_line": 855,
+      "timestamp_only_removed": true
+    }
+  }
+}
