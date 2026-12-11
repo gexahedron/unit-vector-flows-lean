@@ -166,7 +166,7 @@ theorem outgoing_originalSection_directional
               ContinuousLinearMap.id ℝ _ := by
   exact originalSection_directional_of_retainedLevelRegular hQ W hWeight s bEnd bCyl
     (contDiff_cylindricalTestProfile (NativeCylindricalAdmissible.bufferedWindow W).H ((NativeCylindricalAdmissible.bufferedWindow W).C + 1))
-    (Or.inl rfl) (S.outSelect s bCyl) u hRegular.1
+    (Or.inl rfl) (S.outSelect s bCyl) u (hRegular.1.2.2 u)
 
 /-- The actual incoming component of the original stage-parameter
 regularity witness yields directional operators on every supplied section
@@ -213,6 +213,6 @@ theorem incoming_originalSection_directional
               ContinuousLinearMap.id ℝ _ := by
   exact originalSection_directional_of_retainedLevelRegular hQ W hWeight s bEnd bCyl
     (contDiff_cylindricalTestProfile (NativeCylindricalAdmissible.bufferedWindow W).H (-(NativeCylindricalAdmissible.bufferedWindow W).C - 2))
-    (Or.inr ⟨rfl, he⟩) (S.inSelect s he bCyl) u (hRegular.2 he)
+    (Or.inr ⟨rfl, he⟩) (S.inSelect s he bCyl) u ((hRegular.2 he).2.2 u)
 
 end JainFirst.Pairwise.NativeSelectedCylindricalDirectionalWitness

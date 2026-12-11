@@ -6,6 +6,28 @@ roots and one exhaustive actual-origin audit root for a later contribution.
 There is no workflow or controller in this checkpoint and no new build has
 been activated.
 
+The fourth owner is the separately frozen two-site proof correction at
+`a02f5fbd20ad5f5c1394a7ba473f2b2019e3d921`. The outgoing and incoming callers now extract
+regularity for the original strip from the existing all-strip conjunction.
+All three public theorem headers are unchanged. The preceding bundle
+`ba52b1596a45169fdeceb68b318e42e35716a048` and original caller
+`d292ee2bf31a11125e62b75bb0913118f08ab328` remain immutable.
+See `CALLER-PROJECTION-REPAIR.json` and `CALLER-PROJECTION-DIFF.patch`.
+This was a source/API finding, not a reproduced compiler diagnostic.
+
+**Historical check records are retained without relabelling.**
+`STATIC-CHECKS.json` and `closure/dependency-summary.json` are the exact
+successful records for the preceding ba52 bundle. The repair changes no
+imports, public types, owner names or audit/parser/manifest bytes. A new
+native closure replay completed successfully for the repaired source and
+reported the same module counts, with graph SHA256
+`da818166dc8ac916695809d0df2458218e2841bb13a1a95f55328e8166904fce`.
+The host disconnected before the final metadata/static replay. Its
+source-only observed summary and exact two-site reversal are recorded in
+`PROJECTION-REPAIR-CHECKS.json`; no final static replay is claimed. Run both
+verification commands below, in order, to regenerate the full current
+closure and static records after recovery.
+
 The controlled production base is
 `5ceb6c9142e135eea4224b002142c639a39c1206`, tree
 `eb9bf51e66a11ca875727f281a661ea73103bd29`. The original component audit was
@@ -19,7 +41,7 @@ the audit-engine baseline.
 | `NativeCylindricalOriginalSpectralEnds` | `4d481341d46a9820b878b977370f1173f2bacc70` | 9536 | `f0b19b300eed90a4614078cb8f23814bbef0408c8936a861acc3bb2a2b04f99b` |
 | `NativeCylindricalOriginalDirectionalFredholm` | `59cbf50ddf89006ef07a3864a7d5fa43a5c29929` | 17936 | `2cee9fe7dc3d757078eb21884a38b37fca3e1175d6b116f538cec94bd71efd4a` |
 | `NativeSelectedCylindricalOriginalDirectional` | `551cb82a87ec6178b5e49f7507a0c38205c7b2f9` | 9710 | `e8a90273ccfbdbd5dd3388c2bbc8b0ded4461d7d9b0cde71e72fa20a44fe0cf6` |
-| `NativeSelectedCylindricalDirectionalWitness` | `d292ee2bf31a11125e62b75bb0913118f08ab328` | 13089 | `53128520891b4d61568faaa50fa8581c3d6371aab26b87e3bcc37476095bee0e` |
+| `NativeSelectedCylindricalDirectionalWitness` | `a02f5fbd20ad5f5c1394a7ba473f2b2019e3d921` | 13105 | `07f1c7623df775555a8f6ef80a4910efa43e51bf04a58f2d9fc858501064c25d` |
 
 The original source paths and full Git blob IDs are in `SOURCE-PINS.json`.
 Native/public copies live under `source/JainFirst/Pairwise/`. The new caller
@@ -103,7 +125,7 @@ source-table agreement, all original source hashes, four public/import-all
 pairs, and rejection of an empty log or altered audit bytes. Those checks
 are not execution of the Lean audit.
 
-## Complete accepted-base source closure
+## Preserved accepted-base source closure and repair replay
 
 The read-only traversal covered **2,896 implementation-closure modules:
 four new owners and 2,892 inherited repository modules**. The prospective
@@ -112,7 +134,7 @@ was read from the exact accepted base and rehashed to its Git object ID.
 There are no unresolved project imports, cycles, owned source-path collisions,
 or source-written declaration-name collisions in the inherited closure.
 
-The full derived graph is 1,354,985 bytes with SHA256
+The preserved ba52 derived graph is 1,354,985 bytes with SHA256
 `ac24e1f21416a7979446d7693dc6bcc605637b2c56c8794b6f1234d66b62fe89`.
 It is retained natively at `closure/project-source-closure.jsonl`; the small
 summary and reproducible helper are included here. The helper uses the exact
