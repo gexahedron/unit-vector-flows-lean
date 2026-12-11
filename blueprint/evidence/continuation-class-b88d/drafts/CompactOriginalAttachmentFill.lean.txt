@@ -113,12 +113,15 @@ theorem CompactActualForestPacking.values_away_from_represented_sites
       cases top
       · exact hLower
       · exact hUpper
-    have h := compact_identity_selected_disc_closure (W.datum root.1)
-      (K := univ) isCompact_univ (q := L (LInv root.2.val)) top hBrane
+    have h : SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
+        (L (LInv root.2.val)) univ top (if top then L₁ else L₀) (if top then L₁ else L₀) :=
+      compact_identity_selected_disc_closure (W.datum root.1)
+        (K := univ) isCompact_univ (q := L (LInv root.2.val)) top hBrane
     change SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
       (L (LInv root.2.val)) univ top
       (if top then Br₁.support else Br₀.support) (if top then L₁ else L₀)
-    simpa only [hRange₀,hRange₁] using h
+    intro Γ
+    simpa only [hRange₀,hRange₁] using (h (Γ := Γ))
   cases hEdge : (A.actual.shapes.shape parent).edge with
   | none =>
       exact frozen_actual_plane_values_away_from_represented_sites hΩ

@@ -1,0 +1,49 @@
+{
+  "schema": "b88d-geometry-fourth-boundary-root-repair-owner-v1",
+  "status": "Proof-source repair prepared; compiler acceptance pending",
+  "executed_source": "a3fb77fa74f8debf7c4d2b6d035d280539d351a2",
+  "run": 48782896665,
+  "job": 149975689697,
+  "complete_primary_diagnostics": "bef461104d08b46b2823b25d91f816f6114dbb58",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalBoundaryRootJunction",
+  "old_blob": "e3e8bd3048ccc781b12a8c282979927799eee209",
+  "new_blob": "ff7bd8c86388db9c642625a72cb66c7381bc9020",
+  "old_sha256": "b612103fa167046c4851b73b324848de1ca0e3120abd89b33fb80e0662886d7f",
+  "new_sha256": "9aa1f3949764520ab132258763c5d0aa6d9ee1bf9043e64fbf3ae39af3cba372",
+  "old_utf8_bytes": 16120,
+  "new_utf8_bytes": 16255,
+  "old_split_lines": 277,
+  "new_split_lines": 279,
+  "header": {
+    "name": "JainFirst.Unconditional.ContinuationBubbles.compact_original_signed_root_junction_of_actual_maximality",
+    "complete_statement_sha256": "ea2575a0989b9ef422fb40855557dff2f4eea53506aa4192c734ff40fef81cee",
+    "unchanged": true
+  },
+  "edits": [
+    {
+      "before": "    simpa only [C.last,base,Function.comp_def] using hCenter.comp C.strict.tendsto_atTop",
+      "after": "    simpa only [C.last,base,shift,q,root,Function.comp_def] using\n      hCenter.comp C.strict.tendsto_atTop",
+      "reason": "The failed hCenterB goal retained local lets shift, q and root, while hCenter already used their definitions. Explicit unfolding exposes the identical original shift, puncture and retained subsequence; the limit and denominator are unchanged."
+    },
+    {
+      "before": "    change |P.scale inner (sel (ψ n))|/distance n = C.width 0 (τ (ψ n))/distance n\n    rw [hn]",
+      "after": "    change |P.scale inner (sel (ψ n))|/distance n = C.width 0 (τ (ψ n))/distance n\n    change C.width 0 (τ (ψ n)) = |P.scale inner (sel (ψ n))| at hn\n    exact congrArg (fun r : ℝ ↦ r/distance n) hn.symm",
+      "reason": "The pulled-back first-width equality is stated using composed clocks. Explicitly exposing the same sel = base composed with tau and tau composed with psi aligns the equality, then congruence under division proves the required orientation. No width estimate or denominator assumption is introduced."
+    }
+  ],
+  "checks": {
+    "exact_forward_and_reverse_whole_file": true,
+    "complete_public_header_exact": true,
+    "imports_options_axiom_guard_exact": true,
+    "no_new_declarations_or_assumptions": true,
+    "no_material_definition_changes": true
+  },
+  "retained_contract": [
+    "Same original sequence and strict retained clock",
+    "Same actual finite forest and nearest-root comparisons",
+    "Same filled-level value w(p(Q.root inner))",
+    "Every later original probe outside its full signed growing cut",
+    "No probe-to-outer-width premise"
+  ],
+  "compiler_acceptance_claimed": false
+}
