@@ -197,18 +197,22 @@ theorem exists_actualRelativeMovingSection_fredholm
               (continuationNativeResidual
                 (translatedData Kplus Kminus bplus bminus p.1 p.2)
                 ((relativeMovingTube W forward C.tube p₀.1 p.1).map x) z)) := by
+  trace "PR256-MP-D01 reference:begin"
   obtain ⟨C,hRotation,c,hc,hFeature,hClock,hReadout⟩ :=
     exists_movingReferenceReadout_withTransport W forward j₀ j₁ K₀ hj₀ p₀.1 u
       hWeightPlus.1.le hEnd
+  trace "PR256-MP-D02 reference:end coefficients:begin"
   obtain ⟨G,F,hG,hF,⟨hGformula,hFformula⟩,hGn,hFn⟩ :=
     moving_coefficients_of_retained_readout_withFormulas W forward hω.isNondegenerate
       Kplus Kminus bplus bminus C.tube p₀.1 C.readout C.readout_smooth C.clock
       C.clock_smooth C.feature C.feature_smooth C.clock_eq C.readout_eq
       C.background C.backgroundDomain C.background_mem C.background_jet C.coefficientDomain
+  trace "PR256-MP-D03 coefficients:end background:begin"
   have hBgSmooth : ContDiffOn ℝ ∞ (fun z ↦ C.background z) Sclosed :=
     (C.feature_smooth.prodMk
       (C.feature_smooth.fderivWithin (m := ∞) uniqueDiffOn_closedStrip (by simp))).congr
         C.background_jet
+  trace "PR256-MP-D04 background:end sections-meta:begin"
   -- Name the literal public section and frozen state operator before
   -- converting the auxiliary coefficient record.  Their definitions keep
   -- the original retained C, G, F and all original completed-space data.
@@ -231,6 +235,7 @@ theorem exists_actualRelativeMovingSection_fredholm
       zeroth_smooth := contDiffOn_coeff_freeze p₀ hF }
   have hp₀ : p₀ ∈ movingNeckNeighborhood p₀.1 :=
     mem_of_mem_nhds (movingNeckNeighborhood_mem_nhds p₀)
+  trace "PR256-MP-D05 sections-meta:end fredholm:begin"
   have hFredMeta : Meta.stateOperator.IsFredholm :=
     actualRelativeMovingState_isFredholm W forward hω Kplus Kminus bplus bminus p₀
       j₀ j₁ K₀ hLower hUpper hLag₀ hLag₁ hZero input output u
@@ -243,28 +248,34 @@ theorem exists_actualRelativeMovingSection_fredholm
       (by
         change (fun x ↦ F (p₀,x)) = _
         exact congrArg (fun H ↦ fun x ↦ H (p₀,x)) hFformula)
+  trace "PR256-MP-D06 fredholm:end operator-equality:begin"
   -- Reduce only the auxiliary record and its operator once; in particular,
   -- do not unfold the retained physical background while comparing them.
   have hMetaOperator : Meta.stateOperator = L := by
     dsimp only [SpatialCoefficients.stateOperator, Meta, L]
   have hFred : L.IsFredholm := hMetaOperator ▸ hFredMeta
+  trace "PR256-MP-D07 operator-equality:end realizes:begin"
   obtain ⟨hSmooth,hL,hCore,_,_⟩ :=
     moving_section_realizes W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+  trace "PR256-MP-D08 realizes:end joint:begin"
   obtain ⟨hZeroSection,Bparam,hTotal,hParam⟩ :=
     moving_section_jointAtCenter W forward Kplus Kminus bplus bminus C.tube p₀ u C.map_zero
       C.background C.backgroundDomain C.backgroundDomain_open G F hG hF C.background_mem hGn hFn
+  trace "PR256-MP-D09 joint:end derivative-aliases:begin"
   have hStateDerivative :
       HasFDerivAt (fun x : StripW1p δ C.planes 4 ↦ Ψ (x,p₀)) L 0 := hL
   have hCenterZero : Ψ ((0 : StripW1p δ C.planes 4),p₀) = 0 := hZeroSection
   have hJointDerivative :
       HasFDerivAt Ψ (L.coprod Bparam) ((0 : StripW1p δ C.planes 4),p₀) := hTotal
+  trace "PR256-MP-D10 derivative-aliases:end geometry:begin"
   have hGeom :
       (fderiv ℝ (fun q : StripW1p δ C.planes 4 × ℝ ↦ Ψ (q.1,(q.2,p₀.2)))
         ((0 : StripW1p δ C.planes 4),p₀.1)).IsFredholm :=
     moving_geometricDerivative_isFredholm W forward Kplus Kminus bplus bminus
       C.tube p₀ u C.map_zero C.background C.backgroundDomain C.backgroundDomain_open
       G F hG hF C.background_mem hGn hFn hFred
+  trace "PR256-MP-D11 geometry:end tuple:begin"
   refine ⟨C,G,F,hG,hF,hGn,hFn,?_,?_,?_,?_,?_,Bparam,?_,?_,?_⟩
   · exact hSmooth
   · exact hCenterZero
@@ -274,5 +285,6 @@ theorem exists_actualRelativeMovingSection_fredholm
   · exact hJointDerivative
   · exact hParam
   · exact hCore
+  trace "PR256-MP-D12 tuple:end"
 
 end JainFirst.Unconditional.RelativeContinuationFredholm

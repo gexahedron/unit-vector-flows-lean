@@ -73,12 +73,12 @@ theorem exists_retainedCompactSection_geometricFredholm
     (output : HamiltonianChord A (range j₀) (range j₁))
     (u : ContinuationStrip (selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
       (fun _ ↦ range j₀) (fun _ ↦ range j₁) input.val output.val)
-    (hWeightPlus : AdmissibleWeight δ gapPlus)
-    (hWeightMinus : AdmissibleWeight δ gapMinus)
-    (hSpecPlus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
-      (cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) input gapPlus)
-    (hSpecMinus : EndSpectralRealization A (cobordismFixedBoundary_embeddingBrane j₀)
-      (cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) output gapMinus)
+    (hWeightPlus : JainFirst.NativeInterface.AdmissibleWeight δ gapPlus)
+    (hWeightMinus : JainFirst.NativeInterface.AdmissibleWeight δ gapMinus)
+    (hSpecPlus : EndSpectralRealization A (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₀)
+      (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) input gapPlus)
+    (hSpecMinus : EndSpectralRealization A (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₀)
+      (JainFirst.Pairwise.cobordismFixedBoundary_embeddingBrane j₁) (chordFlow A 0) output gapMinus)
     (hEnd : ContinuationStripFullEndJets u δ) :
     ∃ C : CertifiedFixedSphereProductReadout j₀ j₁ u δ (|p₀.1| + 2),
       ∃ P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ,
