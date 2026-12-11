@@ -270,3 +270,42 @@ Decomposition of the bundled Open actions (owner's order of 7 Dec 2026): 175 new
 `collar-coverage--disc-native-convergence` is Formalized: twelve additive modules under `JainFirst/Unconditional/DiscNativeConvergence/` read native convergence to a designated minimal-disc face building at strip level (`StripDiscReading`: nodes, scales, convergence off the node, convergence of the rescalings to the face's own disc, energies → 2π) for every stage, the base stage and the local datum (`stageCarrier_stripDiscConverges`, `trineCarrier_stripDiscConverges`). Inputs added: `collar-coverage--native-strip-convergence`, `ordinary-low-dimensional-compactification--disc-vertex-map-clauses`, `ordinary-low-dimensional-compactification--disc-gauge-clauses`, `equation-convergence--punctured-level-clauses`, `round-minimal-disc-charts`, `face-pregluing--disc-residual`. No action is added; statement and title are unchanged. Review basis: an independent statement referee with a compiled check and strict local builds; see `discNativeConvergence` in the receipt, `evidence/disc-native-convergence-referee.md` and `atomic/history/disc-native-convergence-before.json`. The graph has 791 nodes and 2332 arrows (6 added): 598 Formalized, 189 Open and 4 Conditional.
 
 `continuation-maps--breaking-boundary-traces` is Formalized: eight additive modules under `JainFirst/Unconditional/ContinuationBreakingTraces/` prove that, for the retained frames of every selected continuation problem, within a radius independent of the neck and beyond a neck threshold, a point of either boundary tube slice lies on the actual K boundary brane at its source position if and only if its tube coordinate lies in the retained trace plane (`paperBoundaryTraces`, `retainedPaperBoundaryTraces`). Inputs completed to the proof: added `continuation-maps--breaking-preglue`, `continuation-maps--central-level-chord-ends`, `mixed-regularity--base-completed-sections`, `continuation-analysis--sections`, `cylindrical-test-curves--actual-brane-attachment`, `cylindrical-test-curves`. No action is added; statement and title are unchanged. Review basis: an independent statement referee with a compiled check and strict local builds; see `continuationBoundaryTraces` in the receipt, `evidence/continuation-boundary-traces-referee.md` and `atomic/history/continuation-boundary-traces-before.json`. The graph has 791 nodes and 2338 arrows (6 added): 600 Formalized, 186 Open and 5 Conditional.
+
+## Single-statement restoration, 11 December 2026
+
+On the owner's explicit yes (11 Dec 2026), twelve actions that the proof-reduction campaigns of 10–11 Dec had retired
+as reviewed deductions are active again, each with its preserved statement, assumptions and status: `collar-coverage--disc-coverage`, `pair-square--local-height-curvature`, `vertex-zero`, `continuation-maps--breaking-coverage`, `continuation-maps--one-dimensional-compactification`, `cylindrical-comparison--comparison-chain-maps`, `continuation-analysis--parameter-regularity`, `continuation-homotopies--composition-coverage`, `continuation-homotopies--end-breaking-coverage`, `continuation-homotopies--parameter-boundary-topology`, `continuation-homotopies--weighted-boundary`, `continuation-homotopies`. Eleven are Open; `vertex-zero` is Conditional on
+`pair-square--local-height-curvature`, as it was. No status is promoted and no Lean source changes. `target`,
+`cylindrical-comparison--identify-end-complexes` and `joint--edge-comparison` gave back the scope paragraphs and the
+inherited arrows they carried for these actions. Pointers to actions that stay retired, and the stale sentence
+calling `continuation-analysis--parameter-data` Open, are repaired in five further Open records. The active graph
+has 645 actions and 1564 arrows (+6 arrows): 609 Formalized, 35 Open and 1
+Conditional. Previous records: `blueprint/atomic/history/single-statement-restoration-20261211-before.json`.
+
+## Fixed-map split, 11 December 2026
+
+On the owner's yes (11 Dec 2026), `continuation-homotopies--bubble-negative-index` and
+`cylindrical-comparison--actual-index-attachment` are now their homotopy halves, and the fixed-map halves are the new
+Open actions `continuation-maps--bubble-negative-index` and `continuation-maps--actual-index-attachment`. The
+fixed-map consumers `continuation-maps--fixed-index-energy`, `continuation-maps--chain-index-identity`,
+`continuation-maps--index-one-broken-convergence`, `continuation-maps--breaking-sliced-inverse` and
+`continuation-homotopies--composition-preglue-error` point at the fixed-map halves;
+`continuation-homotopies--parameter-chain-index-identity` uses both index attachments. The fixed-map chain no longer
+has the homotopy-only parameter sections among its prerequisites. No status and no Lean source changes. The active
+graph has 647 actions and 1576 arrows (+12 arrows): 609 Formalized, 37 Open and 1
+Conditional. Previous records: `blueprint/atomic/history/fixed-map-split-20261211-before.json`.
+
+## Statement sharpening, 11 December 2026
+
+On the owner's order (11 Dec 2026). `continuation-maps--fixed-index-energy` now states the bound: for every required
+fixed-K problem, every ordered pair of complete endpoint chords and every index k there is a constant E_k bounding
+the energy of every native solution of that index. `continuation-analysis--parameter-sections` is unbundled: it
+states the joint smoothness of the section of the relative family, in the wording of the Formalized
+`continuation-analysis--sections`; the checked deductions `continuation-analysis--identity-face-regularity` and
+`continuation-analysis--parameter-universal-onto` are active again as Conditional actions with their preserved
+records; the native zero correspondence is the new Open action `continuation-analysis--parameter-local-zeros`.
+`continuation-analysis--parameter-regularity` has its preserved inputs again, and
+`continuation-homotopies--end-breaking-uniform-inverse` has the identity-face regularity as an input. No status and
+no Lean source changes. The active graph has 650 actions and 1591 arrows (+15 arrows): 609
+Formalized, 38 Open and 3 Conditional. Previous records:
+`blueprint/atomic/history/statement-sharpening-20261211-before.json`.

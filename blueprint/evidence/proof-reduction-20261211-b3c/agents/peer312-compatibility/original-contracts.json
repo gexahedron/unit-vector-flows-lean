@@ -1,0 +1,51 @@
+{
+  "continuation-homotopies--composition-preglue": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--composition-preglue",
+    "title": "Construct the composition preglue",
+    "statement": "For every composition pair b = (u₁, u₂) and every neck τ ≥ τ₀ (τ₀ ≥ 1 fixed before b), construct the literal physical preglue U_{b,τ}: a smooth map of the closed strip with the outer complete chords of b as ends, satisfying the boundary conditions of H_τ (round-trip lower track at neck τ, fixed upper brane), equal to the translate of u₁ on the left window and of u₂ on the right window of H_τ, and spliced in the autonomous middle region through a chart centred on the common chord z. Use the specified chart cut-and-paste representative: U_{b,τ}(s,t)=u₁(s+τ,t) for s≤−1 and U_{b,τ}(s,t)=u₂(s−τ,t) for s≥1, with the common-chord chart splice only in −1<s<1. Increase the already available τ₀ once, before b, so this compact neck lies in the autonomous middle.",
+    "needs": [
+      "continuation-analysis--endpoint-compactness",
+      "continuation-maps--level-class-conservation",
+      "continuation-maps--chain-index-identity",
+      "continuation-maps--fixed-index-energy",
+      "continuation-homotopies--bubble-negative-index"
+    ],
+    "files": [
+      "JainFirst/StripGluingPreglue.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean"
+    ],
+    "evidence": "Open. The relative family H_{τ,c} is supplied by the Proved action continuation-analysis--parameter-data; its retained moving constructor is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: the generic chart splice and its boundary membership (chartPreglue_boundary, JainFirst/StripGluingPreglue.lean); exact autonomous middle and tails of the candidate (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean). Missing: the splice of two continuation solutions at the round-trip windows on the moving track. The reconciled direct deduction preserves every current same-data prerequisite and every surviving contract, including PR233's checked-application interfaces. See evidence/proof-reduction-abd9/reconciled-summary.md. The exterior equalities specify the already intended literal chartPreglue constructor (chartPreglue_left/right), whose middle formula alone uses the common-chord chart. They are not inferred from endpoint limits. See blueprint/evidence/proof-reduction-963e/composition-energy-review.md. Exact deductions on the original supplied objects replace the retired applications: continuation-maps--unbroken-limit-convergence. Every original unproved supplier remains; no witness, weight, norm, full chord carrier or actual operator is replaced. See evidence/proof-reduction-7cbd/README.md and the archived complete original contracts. Use the exact original finite index budget: central index is nonnegative, every retained nonstationary autonomous level has positive index, and the unchanged original bubble-exclusion/class/index inputs force a single index-zero central level. The original extraction, actual-index attachment, full collared class conservation and energy suppliers remain. See blueprint/evidence/proof-reduction-0afad/direct-review.md. The relative data referenced in this record are already supplied by the Proved parameter-data action. This corrects the stale status wording only; its original preglue, inputs, selected witnesses and analytic estimates remain unchanged.",
+    "assumptions": "Finite graph G with incidence enumeration φ, the fixed edge and the trace radius ϱ ∈ (0, 1/8); every proper stage s (edge ∉ s, the base stage ∅ included — one statement covers all of them, the published objects being the same retainedData hQ W p s b at every such stage, so there is no separate base-stage child); the retained cylindrical witnesses of cylindrical-test-curves--all-strip-regularity (height a, end paths Q(p*), families F(p*, s), member selections) and the selected member A = A*_s = F(p*, s)(b*_s) with its complete chord carriers over both test curves; the two selected moving comparison members K₁ and K₂ at A of continuation-regularity (members of the two opposite comparison families of cylindrical-test-curves--selected-comparison-endpoints, occupying the left and right windows of the round trip); the relative homotopy family H_{τ,c} of continuation-analysis--parameter-data (τ ≥ 0 the neck, c the relative parameter; H_{0,c} = ofStripData A for every c, and for τ ≥ 1 the two windows carry K₁ and K₂ at their selected parameters shifted by relativeScale(τ)·c), with its round-trip lower track and the fixed upper brane; the retained continuation weight δ of continuation-analysis--common-weight. The one relative parameter c* of continuation-analysis--parameter-regularity is used throughout, H_τ = H_{τ,c*}; the round trip is the one based at the test curve whose complex is the triangular complex (the homotopy of continuation-homotopies). A composition pair b = (u₁, u₂) consists of a native solution u₁ of K₁ and a native solution u₂ of K₂, each of fixed index zero at the weight δ, whose common end is one complete chord z of the intermediate datum (A over the other test curve) and whose outer ends are the ends x, y of the fibre; the set of composition pairs is finite (continuation-maps--finite-counts). The components are continuation strips without translation symmetry: their positions are fixed by the two windows of H_τ, so the neck τ — the homotopy parameter itself — is the only gluing parameter; no phase slice and no translation are used. The preglue is built from the selected members' solutions; the relative addition relativeScale(τ)c* enters only its residual. It is not a solution. Nothing is reselected: no endpoint, chord path, member, comparison family, relative parameter, weight or coefficient. "
+  },
+  "continuation-homotopies--parameter-equation-passage": {
+    "status": "open",
+    "legacyId": "continuation-homotopies",
+    "group": "Replacing one edge",
+    "paper": "s31",
+    "paperLabel": "§3.1",
+    "id": "continuation-homotopies--parameter-equation-passage",
+    "title": "Pass the homotopy equation to its limits",
+    "statement": "For every sequence (τ_k, u_k) of native solutions of H_τ between fixed complete chords with bounded energy, every sequence of shifts a_k along which the shifted data H_{τ_k}(· + a_k) converge to a limit datum, and every finite set Z ⊂ ℂ off which the shifted maps eventually have energy below ħ on some disc around every point: some subsequence of the shifted maps converges locally uniformly on the closed strip minus Z, and every such limit is smooth there up to both boundary lines, satisfies the Floer equation and the boundary conditions of the limit datum off Z, and is the limit in all chart derivatives locally uniformly off Z.",
+    "needs": [
+      "continuation-homotopies--parameter-small-energy",
+      "continuation-homotopies--parameter-confinement",
+      "continuation-analysis--parameter-data",
+      "continuation-regularity"
+    ],
+    "files": [
+      "JainFirst/Floer/ContinuationCore.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean",
+      "JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean",
+      "JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean"
+    ],
+    "evidence": "Open. Formed with ContinuationStrip (JainFirst/Floer/ContinuationCore.lean) of H_τ. The family H_{τ,c} is the Open action continuation-analysis--parameter-data (held by another session); its published candidate is NativeRelativeContinuationMoving.translatedData (JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean) with the track lowerTrack (JainFirst/Pairwise/NativeRelativeContinuationMovingTracks.lean). Available: uniform convergence of all local Hamiltonian jets on both translated windows to the selected members (translatedData_left_uniform_jets, translatedData_right_uniform_jets, JainFirst/Pairwise/NativeRelativeContinuationMovingJets.lean); the exact autonomous middle and tails (translatedData_exact_middle, translatedData_exact_tails, JainFirst/Pairwise/NativeRelativeContinuationMovingRelative.lean); interior chart subsequences for one fixed datum (exists_continuationChart_subseq_off_finset, JainFirst/Pairwise/HamiltonianImageContinuationChartCompactness.lean); exact ordinary middle windows of the baseline round trip (eventually_cylindricalContinuationRoundTrip_ordinary_middle_window, JainFirst/Pairwise/HamiltonianImageContinuationEndWindows.lean). Missing: the passage for the varying data H_{τ_k} up to the moving boundary.",
+    "assumptions": "Retain the selected H_{τ,c*}, its full tracks, endpoints and compact confinement window. Convergence of shifted data means local smooth convergence of the equation coefficients and the actual boundary slices, with their local straightening charts. If τ_k tends to a finite τ∞ and a_k tends to a finite a, the shifted limit datum is H_{τ∞}(s+a,t), with the correspondingly shifted track. At infinite neck, bounded offsets from the two windows give the correspondingly translated selected K₁ or K₂. Recenter these limit maps by the same offsets before calling them native H_{τ∞}, K₁ or K₂ strips. Shifts diverging from both transition windows give the exact intermediate or exterior autonomous datum. Use the extracted subsequence throughout; no whole-sequence convergence or replacement datum is asserted."
+  }
+}

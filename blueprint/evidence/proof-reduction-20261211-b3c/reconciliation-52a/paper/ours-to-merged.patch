@@ -1,0 +1,286 @@
+--- 3326-reviewed.tex
++++ merged.tex
+@@ -2069,6 +2069,12 @@
+ integral is bounded by $B_0+B_1\lVert b\rVert$ on the common target
+ window. Thus a fixed bounded ball of auxiliary Hilbert parameters gives
+ one curvature allowance, which is added to the geometric area bound.
++Choose the common exponential weight initially with $0<\delta<1$,
++as well as below all endpoint spectral gaps and decay bounds, before
++selecting the comparison members and their auxiliary parameters.
++The endpoint admissibility conditions hold for every positive weight
++below a common cap, so imposing this extra bound preserves the same
++selection order. Keep that one weight throughout the argument.
+ \paragraph{Uniform curvature along the relative homotopies.}
+ Fix the two selected comparison parameters $b_+$ and $b_-$, and
+ write $P^\pm_b$ for their original auxiliary Hamiltonian families.
+@@ -2095,6 +2101,14 @@
+ this Hamiltonian is zero for every $c$. For each fixed relative
+ parameter $c$, the two translated limits as $T\to\infty$ are
+ exactly the selected comparisons $P^\pm_{b_\pm}$.
++On either translated window, whose width is fixed, $|s|\le T+C$.
++Thus the chosen scale satisfies
++\[
++ e^{\delta|s|}\alpha(T)
++ \le e^{\delta C}e^{-(1-\delta)T}\qquad(T\ge1).
++\]
++This is the positive decay rate contributed by the relative parameter
++in the weighted estimates; its use retains the initially chosen weight.
+ 
+ When computing $\partial_sH_{T,c}$, the neck parameter is fixed,
+ so neither $g'(T)$ nor $\alpha'(T)$ occurs. For any corresponding
+@@ -2132,47 +2146,130 @@
+ so their maximum is one common allowance.
+ 
+ \paragraph{Local convergence for the homotopy.}
++Fix the selected relative parameter $c_*$ and write
++$H_\tau=H_{\tau,c_*}$. Put $S=\mathbb R\times[0,1]$.
+ Fix the small-energy constants before choosing any sequence.
+ After straightening the moving boundary, the local forms used
+ for the uniform estimate are compact families of graph equations.
+-For each such form $i$, retain a graph threshold $d_i>0$ and
+-an energy comparison constant $A_i>0$. On a relative disc of radius
+-$r$, the graph energy satisfies
++For each form $i$, retain a graph threshold $d_i>0$ and
++an energy comparison constant $A_i>0$, so that on a relative disc
++of radius $r$,
+ \[
+  r^2+E_{\mathrm{graph},i}
+  \le (1+4A_i)r^2+A_iE_{\mathrm{strip}}.
+ \]
+-Choose once
+-$\hbar=\min_i d_i/(1+4A_i)$ for all subsequent extractions.
+-If the strip energy on a fixed disc is less than $\hbar$, then
+-$A_iE_{\mathrm{strip}}<d_i/4$. Choose a smaller fixed radius with
+-$(1+4A_i)r^2<d_i/4$ for every $i$. The graph gradient estimate
+-therefore gives uniform local derivative bounds even when the
+-strip energies approach $\hbar$ from below. This choice is made
+-in the original small-energy construction; it does not lower a
+-threshold after an extraction has been fixed.
+-
+-Compact confinement and these local bounds give a subsequence
+-converging uniformly on compact subsets outside the supplied finite
+-concentration set. To obtain all derivatives, keep the varying
+-scalar parameter as a constant extra complex coordinate in the
+-graph target. This gives one fixed almost complex structure and
+-fixed product Lagrangian boundary labels on each compact window.
+-At a finite neck use the original homotopy parameter; near an
+-infinite-neck comparison window use its actual decaying relative
+-parameter, tending to zero. The smooth gauge readback recovers
+-the original strip maps exactly. Graph elliptic regularity gives
+-all boundary jets, and the smooth coefficient limit gives the
+-original limiting Floer equation. For the moving round trip, windows escaping both transitions
+-have the exact autonomous equation and labels. In a compact
+-fixed-boundary comparison, a bounded middle window instead uses
+-the original smooth coefficient convergence to the intermediate
+-autonomous datum; outside the fixed relative-perturbation support
+-the coefficients are exact. Thus every parameter
+-and shift regime is covered without replacing a selected comparison
+-member. For any already convergent sequence, uniqueness of its
+-uniform limit upgrades the whole sequence, rather than a newly
+-chosen subsequence, to convergence of all these local jets.
++Let $\varepsilon_{\mathrm{SE}}>0$ be a common small-energy threshold
++for the original mass $r^2+E_{\mathrm{strip}}$, and initially choose
++\[
++ 0<\hbar\le\tfrac12\varepsilon_{\mathrm{SE}},\qquad
++ \hbar\le\min_i\frac{d_i}{1+4A_i}.
++\]
++Keep this one concentration threshold throughout. Consider any
++bounded-energy sequence of the original strips $u_n$, with parameters
++$\tau_n\ge0$ and the prescribed full endpoint chords, and put
++$v_n(s,t)=u_n(s+a_n,t)$. Suppose that the shifted coefficients
++and actual boundary tracks converge smoothly locally and that,
++outside a finite set $Z\subset\mathbb C$, every point has a disc
++on which the shifted energy is eventually less than $\hbar$.
++Shrink its radius, keeping it at most $1/4$, so that
++$(1+4A_i)r^2<d_i/4$ for every $i$ and $r^2<\varepsilon_{\mathrm{SE}}/2$.
++Positivity of energy gives the strict mass bound on every smaller
++concentric disc. Also $A_iE_{\mathrm{strip}}<d_i/4$.
++The original small-energy estimates therefore bound the physical
++and graph derivatives locally, even if those energies approach
++$\hbar$ from below. Compact confinement and Arzel\`a--Ascoli give
++one subsequence converging locally uniformly on $S\setminus Z$.
++No threshold is lowered after an extraction has been fixed.
++
++Here are the possible coefficient readings, after further subsequences.
++If $\tau_n\to T<\infty$, a finite $a_n\to a$ gives
++$H_T(s+a,t)$, whereas $a_n\to\pm\infty$ gives an exact exterior
++autonomous datum on each bounded window. This includes $T=0$.
++If $\tau_n\to\infty$, set
++$\ell_n=a_n+\tau_n$ and $r_n=a_n-\tau_n$.
++A finite limit of either offset gives the corresponding translated
++selected comparison. In the moving round trip its actual equation
++before the limit is the affine family at
++$\lambda_n=\alpha(\tau_n)=e^{-\tau_n}$; at $\lambda=0$ it is
++the originally selected member. If neither offset has a finite
++limit, $\ell_n-r_n=2\tau_n$ leaves the left exterior, right
++exterior or middle regime. For the moving round trip these are
++exact autonomous equations and labels on every bounded window.
++For compact fixed-boundary comparisons the transition windows are
++eventually exactly the selected members. A bounded middle window
++instead retains the original affine perturbation at
++$\lambda_n=\alpha(\tau_n)\to0$, with intermediate autonomous
++limit; it is not asserted exact at finite neck. Outside the fixed
++relative-perturbation support that equation is exact. These same
++readings retain the actual boundary tracks.
++
++To obtain all boundary derivatives, regard the varying real scalar
++as a constant coordinate in an auxiliary complex line. For each
++case let $D_\lambda$ be its actual smooth local family and let
++$G_\lambda$ preserve the source coordinate and apply the prescribed
++planar boundary shear with clock $(1-t)\rho_\lambda(s)$.
++It carries one fixed lower Lagrangian $L_0$ to the actual lower
++boundary and fixes the upper Lagrangian $L_1$, so its inverse
++straightens the boundary. For fixed boundaries use the identity
++gauge. With the bounded source offset $b_n$, set
++\[
++ g_n(z)=G_{\lambda_n}^{-1}(z+b_n,v_n(z)),\qquad
++ \widehat g_n(z)=(\lambda_n,g_n(z)).
++\]
++For a finite neck $(\lambda_n,b_n)=(\tau_n,a_n)$; near the
++moving transitions they are $(\alpha(\tau_n),\ell_n)$ or
++$(\alpha(\tau_n),r_n)$. Use the corresponding constant family
++for an exact autonomous window. If $J^{\mathrm{gr}}_\lambda$
++is the almost complex structure of the straightened source graph,
++one fixed structure is
++\[
++ \widehat J_{(\zeta,q)}(\xi,w)
++   =\bigl(i\xi,J^{\mathrm{gr}}_{\operatorname{Re}\zeta}(q)w\bigr).
++\]
++The exact equation and translation chain rule make $\widehat g_n$
++holomorphic for this structure on every relevant window. Its
++constant auxiliary coordinate adds no derivative or area. Its two
++boundary conditions are the fixed closed product Lagrangians
++\[
++ \mathbb R\times\mathbb R\times L_0,\qquad
++ \mathbb R\times(\mathbb R+i)\times L_1.
++\]
++The auxiliary factor is the real axis on both sides.
++
++On a bounded source window all parameters, source coordinates
++and physical images lie in compact sets. Smooth inverse gauges
++give one compact graph image and preserve local uniform convergence.
++Positivity on the physical vertical subspace and compactness give
++one sufficiently large $A>0$ for which
++\[
++ \widehat\omega
++   =\omega_{\mathrm{aux}}+A\omega_{\mathrm{src}}+\omega_X
++\]
++tames $\widehat J$ near that image; the displayed boundary labels
++are Lagrangian for this form. Here the first two forms are the
++standard area forms on the auxiliary and source lines, and
++$\omega_X$ is the original target form. The inverse gauge transfers
++the physical derivative bound by the chain rule. Boundary elliptic
++estimates \cite[Appendix~C, especially Lemma~C.3]{RS01} give bounds
++for every graph derivative. Compactness and uniqueness of the value
++limit then give smooth convergence of the same sequence.
++Each window may discard finitely many terms before its exact
++family equation holds.
++
++The smooth readback
++$\Pi(\zeta,q)=\operatorname{pr}_XG_{\operatorname{Re}\zeta}(q)$
++satisfies $\Pi\circ\widehat g_n=v_n$ and recovers every original
++chart derivative, taken within the closed strip. First derivatives
++and coefficient convergence pass the original Floer equation to
++the limit, and the closed boundary labels recover the original
++limiting tracks. Local conclusions agree on overlaps. A finite
++offset $b$ is removed only when reading the limit as a solution
++of the unshifted datum, by replacing $v(s,t)$ with $v(s-b,t)$.
++Finally, this conclusion holds for every locally uniform limit:
++any derivative-failure subsequence has a classified refinement
++converging smoothly to that same value limit, a contradiction.
++Thus all local chart derivatives converge along the entire
++given value-convergent subsequence.
+ 
+ \paragraph{Matching the extracted levels.}
+ Retain one ordered extraction, together with all its maps and centres.
+@@ -2255,9 +2352,11 @@
+ strips of Fredholm index zero with one homotopy parameter;
+ removing a Maslov-two bubble leaves expected dimension
+ $-2+1=-1$, so those moduli have no bubble boundary either.
+-The common compact target window and the energy bound give
+-compactness up to breaking for each required index. The regular
+-zero-dimensional moduli spaces are finite. For the index-zero parameter
++The local convergence above supplies equation passage in the
++bounded-energy extraction. Ordered levels, removal of singularities,
++complete chord limits and conservation of energy and the original
++relative class give compactness up to breaking for each required
++index. The regular zero-dimensional moduli spaces are finite. For the index-zero parameter
+ family, describe convergence by its parameter limits, canonically
+ recentered component maps and their derivatives, total energy and
+ the original relative class. Extraction, conservation and the
+@@ -2295,23 +2394,48 @@
+ agree. This one-map linear comparison requires neither a new nonlinear
+ chart selector nor continuity of sources across necks.
+ 
+-\paragraph{The corrected composition strips.}
++\paragraph{Composition pregluing and correction.}
+ Fix a pair $(u_1,u_2)$ of index-zero strips for the selected
+-comparison data. Choose one common-end chart at their same full
+-intermediate chord, using its original transverse Lagrangian pair.
+-For the moving-boundary comparison the endpoint Hamiltonian is
+-zero, so its flow and inverse are the identity on the chord
+-interval. For fixed-boundary comparisons retain the common-chord
+-flow coordinates and the entire possibly nonconstant chord. The fixed chart and cutoff
+-give the literal splice of $u_1(s+T,t)$ and $u_2(s-T,t)$ on
+-$-1<s<1$, with these formulas unchanged on the two exterior regions.
+-For $T\ge3$ the splice lies in the common autonomous collars of the
+-two comparisons; hence its lower boundary is exactly the round-trip
+-middle track and its upper boundary is the fixed upper brane.
+-Uniform end convergence admits the splice in the chart and makes it
+-smooth across both seams. Compactification retains both entire outer
+-chord paths. A maximum over the original finite matched-pair set
+-fixes one admissible threshold before the pair is chosen.
++comparison data, with their same full matching chord $z$.
++Choose one common-chord flow chart using the original transverse
++Lagrangian pair. For the moving-boundary comparison the endpoint
++Hamiltonian is zero, so $z(t)=z_*$ is a constant intersection and
++its flow and inverse are the identity. Write $\psi$ for its chart
++centred at $z_*$, which sends both boundary Lagrangians to linear
++subspaces. Fix the original smooth cutoff $\beta$, equal to one
++for $s\le-1$ and zero for $s\ge1$. On the middle band put
++\[
++ \begin{aligned}
++ \xi_\tau(s,t)
++   ={}&\beta(s)\psi\bigl(u_1(s+\tau,t)\bigr)\\
++     &+\beta(-s)\psi\bigl(u_2(s-\tau,t)\bigr),\\
++ U_\tau(s,t)&=
++ \begin{cases}
++  u_1(s+\tau,t),&s\le-1,\\
++  \psi^{-1}\bigl(\xi_\tau(s,t)\bigr),&-1<s<1,\\
++  u_2(s-\tau,t),&s\ge1.
++ \end{cases}
++ \end{aligned}
++\]
++For compact fixed-boundary comparisons retain the full possibly
++nonconstant chord: apply this same formula to the component maps
++in its straightened chord-flow coordinates and restore the same
++flow afterward. The two exterior formulas are still literally the
++original translated maps.
++
++Uniform end convergence puts both translated maps in the chart on
++the larger band $|s|\le2$, with coordinate values tending uniformly
++to zero. Their displayed sum therefore lies in a fixed ball in the
++chart image. On that band the three formulas agree with the smooth
++inverse-chart formula wherever they overlap, proving smoothness
++at both seams and both boundary lines. For $\tau\ge3$ the moving
++lower boundary is the common intermediate Lagrangian on this band;
++its linear trace plane and that of the fixed upper brane are
++preserved by the sum. Outside, the exact translated component maps
++have the original boundaries and full outer chord paths. A maximum
++over the original finite matched-pair set fixes one threshold before
++the pair is chosen. Use these same preglued maps in every estimate
++and correction below.
+ In a fixed ambient embedding $\iota$ of the confinement window,
+ the exponential end estimates give
+ $\partial_s(\iota\circ u_i)\in L^2$. Translation preserves this
+@@ -4211,8 +4335,8 @@
+ Every member of the family is round near the same four constant
+ chords. Their asymptotic operators are therefore independent of
+ the parameter and have a common positive spectral gap. Choose
+-one positive exponential weight $\delta$ below this gap and the
+-end-decay bounds. This weight is fixed for the whole family.
++one positive exponential weight $\delta<1$ below this gap and the
++end-decay bounds. This initial weight is fixed for the whole family.
+ For a strip $u$, write $D_u:W^{1,4}_\delta\to L^4_\delta$ for
+ its Fredholm linearization. A single compact window suffices
+ throughout a neighbourhood of $u$. Indeed, choose $a>0$ so that
