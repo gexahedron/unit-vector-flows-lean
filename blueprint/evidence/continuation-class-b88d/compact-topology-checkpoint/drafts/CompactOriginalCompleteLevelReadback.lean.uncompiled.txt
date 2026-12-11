@@ -79,6 +79,11 @@ theorem filled_level_values_off_after_refinement
         (x+(W.ordered.centre j (A.τ (A.retains.select (σ n))),0)))
       (W.filled j) atTop
       (Floer.closedStrip \ (W.punctures j : Set R2)) := by
+  have hWindow (seq : ℕ → ℕ) (center : ℕ → ℝ) :
+      selectedBubbleWindowMap u seq center =
+        fun n x ↦ stripMap (u (seq n)).map (x+(center n,0)) := by
+    funext n x
+    exact selectedBubbleWindowMap_eq u seq center n x
   have hCont : ContinuousOn (W.filled j) Floer.closedStrip := by
     by_cases hj : j = W.ordered.zeroIndex
     · simpa only [CompactForestLevelReadback.filled,hj,dite_true]
@@ -96,7 +101,7 @@ theorem filled_level_values_off_after_refinement
         using (W.endPackets ⟨j,hj⟩).2.1.eq_off
   have hValues := ((A.native_windows j).refine hσ).values_off.congr_right hEq.symm
   refine ⟨hCont,?_⟩
-  simpa only [selectedBubbleWindowMap_eq,Function.comp_apply] using hValues
+  simpa only [hWindow,Function.comp_apply] using hValues
 
 variable
   {T : OriginalRescaledMatchedBubbleTrees A.packing W.roots}
@@ -147,10 +152,10 @@ theorem complete_state_other_level_cuts_avoid_bounded_test
         obtain hlt | hlt := lt_or_gt_of_ne hLevel
         · have h := tendsto_abs_atTop_atTop.comp
             ((hOrder _ _ hlt).comp hSelect.tendsto_atTop)
-          simpa only [Function.comp_apply,abs_sub_comm] using h
+          simpa only [Function.comp_def,abs_sub_comm] using h
         · have h := tendsto_abs_atTop_atTop.comp
             ((hOrder _ _ hlt).comp hSelect.tendsto_atTop)
-          simpa only [Function.comp_apply] using h
+          simpa only [Function.comp_def] using h
       filter_upwards [hGap.eventually_gt_atTop (R₀+B₀),hWindows R₀ le_rfl]
         with n hFar hWin _ _ x hx hCut
       have hw := hWin k hRoot _ hCut
@@ -179,7 +184,7 @@ theorem complete_state_root_cut_shrinks_in_level
   have hAt : Tendsto (fun n ↦
       (A.packing.center k (σ n)-(shift j n:ℂ))/(1:ℂ))
       atTop (𝓝 (LInv (A.payload.root k).2.val)) := by
-    simpa only [Function.comp_apply,hLevel,div_one] using
+    simpa only [Function.comp_def,hLevel,div_one] using
       (A.actual.shapes.anchors.anchor k).1.comp S.clock_strict.tendsto_atTop
   have hWidth : Tendsto (fun n ↦
       ((2*S.radius k n)*|A.packing.scale k (σ n)|)/|(1:ℝ)|)
