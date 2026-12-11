@@ -1,0 +1,99 @@
+{
+  "schema": "jain-scoped-workflow-source-review-v1",
+  "reviewer": "/root/equation_transport; independent of workflow/evidence-wrapper author",
+  "review_date_utc": "2026-12-09T05:17:07.582795+00:00",
+  "action": "continuation-maps--breaking-equation-continuity",
+  "decision": "pass source and syntax review; no wrapper changes required",
+  "files_sha256": {
+    ".github/workflows/continuation-equation-continuity-check-830f.yml": "2c08c104efe7c8ad86523c8381942a9900029da3f1abe87b78be9855f44350a8",
+    "tools/lean/continuation_equation_continuity_evidence_830f.py": "fdfcaad4409628393f4c754d2e4785cf15580912746438b01ecad106254c99a7",
+    "tools/lean/ci.py": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+    "tools/lean/lean_gate.py": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+    "ci/lean/contributions/continuation-equation-continuity-20261209-830f.json": "66299beb285c607092e0de4dee1ec9829ffc3c6c401c03ea04d45d50dd92b040",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
+    "lake-manifest.json": "540f08fed61b6db85a958104186d3ca2b97060c3ce2d23cad248225e81e60c10",
+    ".github/workflows/disc-equation-continuity-check-31c2.yml": "316272209d501b129f9340dfea2357032a735438f05b7149708efc10121f125c",
+    "tools/lean/disc_equation_continuity_evidence_31c2.py": "5bda3386087c6e4599436498f7f5faea72a60b28e8cfd12dde70cb343b250dfc"
+  },
+  "common_gates": {
+    "tools/lean/ci.py": {
+      "current_sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "baseline_sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be",
+      "unchanged": true
+    },
+    "tools/lean/lean_gate.py": {
+      "current_sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+      "baseline_sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e",
+      "unchanged": true
+    }
+  },
+  "syntax_checks": {
+    "python_ast": "pass",
+    "python_bytecode_compile": "pass; temporary pyc outside repository",
+    "python_import_and_help": "pass; --help imports unchanged ci.py successfully",
+    "yaml": "pass using duplicate-key-rejecting BaseLoader, preserving the YAML on key",
+    "bash_n": "pass for all nine run blocks",
+    "embedded_python_ast": "pass for both heredoc scripts",
+    "no_lean_compiler_spawned": true,
+    "no_network_fetch_or_remote_write": true
+  },
+  "adaptation_check": {
+    "evidence_wrapper": "Byte-for-byte identical to the existing 31c2 wrapper after only the exact namespace, original action, filename, date and schema renamings. No evidence validation logic changed.",
+    "stale_names": "No 31c2, DiscEquationContinuity, 20261208, 2026-12-08, old donor run/artifact ID, or face-pregluing action remains in either new file.",
+    "contribution_coverage": {
+      "implementation_roots": 55,
+      "audit_roots": [
+        "JainFirst.Unconditional.ContinuationEquationContinuity.Audit"
+      ],
+      "local_lean_modules": 56,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "findings": [
+    {
+      "check": "scope and permissions",
+      "result": "pass",
+      "detail": "pull_request opened/synchronize/reopened, own four path filters, exact head branch codex/continuation-equation-continuity-20261209-830f and same-repository head guard; contents/actions read only; uniquely named 830f concurrency and cache namespace."
+    },
+    {
+      "check": "exact PR integration/base",
+      "result": "pass",
+      "detail": "Checkout keeps full history and disables persisted credentials. The workflow requires exactly two parents, exact GITHUB_SHA, exact second-parent PR_HEAD_SHA, and advertised event BASE_SHA ancestry in the actual first parent. CHECKED_BASE_SHA is that actual first parent. The plan uses this exact checked base; the packager requires both plan base and comparison_base to equal it, binds source_commit to checkout HEAD and hosted GITHUB_SHA, and verifies each exported source/configuration/workflow byte against git show of that integration commit."
+    },
+    {
+      "check": "pinned donor",
+      "result": "pass for source mechanism",
+      "artifact": "repos/gexahedron/unit-vector-flows-lean/actions/artifacts/16223281123/zip",
+      "outer_zip_sha256": "c2d351c71d4fe6482ae076447b46f9e58688d7022c5d13c359dcbd321bcb581f",
+      "outer_zip_bytes": 3599096777,
+      "declared_run": "48169698680/1",
+      "declared_source": "8dff0128950400292d98f16e584be93e058ac31e",
+      "detail": "Authenticated gh api download must match the pinned outer ZIP size and SHA256 before reading inner members. The archive must contain exactly checkpoint.tar.gz and checkpoint.sha256, without directories, symlinks or encryption. The authenticated checksum is parsed as one lowercase 64-digit hash and its exact expected filename. Its SHA is passed to the unchanged common restorer, which checks toolchain/platform/configuration, inventory, each file hash, allowed paths and conflicts before adopting files. Deriving the inner digest from this exact pinned outer ZIP does not weaken source authentication.",
+      "limitation": "This review did not redownload the multi-gigabyte artifact or independently verify the remote run metadata; donor provenance qualification is separate."
+    },
+    {
+      "check": "cache provenance and acceptance boundary",
+      "result": "pass",
+      "detail": "Only the task-specific compatible cache prefix is restored; its miss falls back to the fixed full checkpoint. Locked package sources and official mathlib cache are restored, and the three configuration files must remain unchanged. The cache is progress only. The build remains common ci.py build --fresh --jobs 1 --memory-mib 10000. Fresh namespace excludes all owned outputs, includes the declared Audit root, and retains warnings-as-errors and source/import/configuration stability checks."
+    },
+    {
+      "check": "complete scoped evidence",
+      "result": "pass",
+      "detail": "The packager requires the exact original action, exact manifest path, exact owned roots and Audit, source plan stability, compiler identity and integration commit binding. All run JSON receipts and logs are included. For owned strict-output stems the filter retains every generated suffix, including .olean, .olean.private, .olean.server, .ilean, .ir and .ir.sig; borrowed dependency bytes are excluded while their strict-inherited provenance remains. Every exported item is hashed, copied without symlinks, and rehashed during packaging. Size budgets do not convert failures into acceptance."
+    },
+    {
+      "check": "publication order and failures",
+      "result": "pass",
+      "detail": "Small evidence upload precedes the large incremental-cache save. Evidence packaging runs after an attempted build even on failure, and reports the actual summary status with compiler-evidence-only acceptance. Cache saving also runs after an attempted build, preserving authenticated successful dependency progress without promoting a failed run. No continue-on-error, --old, warning suppression or success coercion is introduced."
+    }
+  ],
+  "limitations": [
+    "Source/syntax review is not an executed GitHub workflow result.",
+    "No complete Lean implementation/audit validation is claimed by this review.",
+    "The wrapper intentionally permits packaging failed or interrupted build evidence; consumers must inspect build_status, all strict results and the exhaustive audit rather than treating artifact upload as proof acceptance.",
+    "No mathematical source was changed in this review."
+  ],
+  "patches": []
+}

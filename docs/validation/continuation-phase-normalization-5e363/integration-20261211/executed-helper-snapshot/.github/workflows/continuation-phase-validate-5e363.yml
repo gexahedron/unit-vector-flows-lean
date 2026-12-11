@@ -1,0 +1,122 @@
+name: Continuation phase pinned validation 5e363
+
+on:
+  pull_request:
+    paths:
+      - 'JainFirst/Unconditional/ContinuationPhaseNormalization/**'
+      - 'ci/lean/contributions/continuation-phase-normalization-20261210-5e363.json'
+      - 'tools/lean/continuation_phase_bootstrap_5e363.py'
+      - 'tools/lean/continuation_phase_extract_5e363.py'
+      - '.github/workflows/continuation-phase-validate-5e363.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'tools/lean/ci.py'
+      - 'tools/lean/lean_gate.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: continuation-phase-validate-5e363-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event.pull_request.number == 216 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/continuation-phase-normalization-20261210-5e363'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test unchanged build infrastructure and helper syntax
+        run: |
+          python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
+          python3 -m py_compile tools/lean/continuation_phase_bootstrap_5e363.py tools/lean/continuation_phase_extract_5e363.py
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Compute compatible cache identity
+        id: cache-key
+        run: echo "key=$(python3 tools/lean/ci.py key)" >> "$GITHUB_OUTPUT"
+      - name: Authenticate exact portable donor and restore through unchanged controller
+        id: seed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/continuation_phase_bootstrap_5e363.py bootstrap
+      - name: Plan and bind the unchanged nine-root contribution
+        id: plan
+        run: |
+          python3 tools/lean/ci.py plan --contribution ci/lean/contributions/continuation-phase-normalization-20261210-5e363.json
+          python3 tools/lean/continuation_phase_bootstrap_5e363.py scope
+      - name: Restore locked packages and official mathlib cache
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Incremental dependencies and fresh owned implementation and audit roots
+        id: build
+        timeout-minutes: 40
+        run: |
+          timeout --signal=TERM --kill-after=90s 35m \
+            python3 tools/lean/ci.py build --plan .lean-ci/plan.json \
+              --jobs 1 --memory-mib 10000 --fresh
+      - name: Preserve compatible progress after successful or failed proofs
+        if: always() && steps.seed.outcome == 'success' && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: .lean-ci/cache
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-phase-5e363-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Package complete portable cache and compiler logs
+        id: checkpoint
+        if: always() && steps.seed.outcome == 'success' && steps.build.outcome != 'skipped'
+        run: |
+          python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+          cd .lean-ci
+          sha256sum checkpoint.tar.gz > checkpoint.sha256
+      - name: Verify and preserve bounded exact strict evidence
+        id: packet
+        if: always() && steps.build.outcome == 'success' && steps.checkpoint.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/continuation_phase_bootstrap_5e363.py pack
+      - name: Upload complete bounded strict evidence
+        if: always() && steps.packet.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-phase-evidence-5e363-${{ github.run_id }}-${{ github.run_attempt }}
+          path: continuation-phase-evidence-5e363/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload complete portable checkpoint
+        if: always() && steps.checkpoint.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-checkpoint-${{ github.run_attempt }}
+          path: |
+            .lean-ci/checkpoint.tar.gz
+            .lean-ci/checkpoint.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve donor provenance independently of latest-run checkpoint packing
+        if: always() && steps.seed.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuation-phase-seed-5e363-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lean-ci/continuation-phase-seed-5e363/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90

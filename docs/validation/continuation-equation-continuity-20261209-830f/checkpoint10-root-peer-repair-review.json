@@ -1,0 +1,64 @@
+{
+  "schema": "independent-proof-repair-review-830f/v1",
+  "reviewer": "/root",
+  "created_utc": "2026-12-09T07:02:15.622324+00:00",
+  "baseline_head": "27b7b2448766735033cc2752f4afc6f611060393",
+  "source_author": "/root/equation_transport; /root/gap_scout for FramesJetsReadout",
+  "sources": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesRawJoint.lean",
+      "before_sha256": "135ca2c46114004e5a0a036fe06e45b0df749a2e0e679116e917c8709861695e",
+      "after_sha256": "017b89473dbe3b9f3bce4f92daea5f39eee3bca01e6ead30c2bb5d38030f7681",
+      "existing_written_theorem_headers_unchanged": true,
+      "diff": "--- checkpoint9a\n+++ checkpoint10\n@@ -79,8 +79,8 @@\n     (contMDiffOn_straightC_joint C Y hY)).contDiffOn\n   apply contDiffOn_pi.2\n   intro d\n-  simpa only [Function.comp_apply, rawProj_sphereIncl] using\n-    (rawProj d).contDiff.comp_contDiffOn hAmbient\n+  exact ((rawProj d).contDiff.comp_contDiffOn hAmbient).congr\n+    (fun p _ ↦ (rawProj_sphereIncl (stripMap (C.straightC (Y p.1)) p.2) d).symm)\n \n /-- Actual negative preglue raw coordinates, across both moving seams. -/\n theorem contDiffOn_negativeRawStraight_joint\n@@ -133,8 +133,8 @@\n     hY).contDiffOn\n   apply contDiffOn_pi.2\n   intro d\n-  simpa only [Function.comp_apply, sphereProj_incl, sphereCoordsC_apply, stripMap] using\n-    (sphereProj d).contDiff.comp_contDiffOn hAmbient\n+  exact ((sphereProj d).contDiff.comp_contDiffOn hAmbient).congr\n+    (fun p _ ↦ (sphereProj_incl (stripMap (Y p.1) p.2) d).symm)\n \n /-- Negative moving raw preglue coordinates are jointly smooth. -/\n theorem contDiffOn_negativeMovingRaw_joint\n"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingJetsFixed.lean",
+      "before_sha256": "19f5d0c6136e819d562e16a8c595d2b651aadb41551abd7ece90bc1320182e48",
+      "after_sha256": "917eec8c851928114c152d497b11ff752c4b6e3d117434c8b00986a995deab0a",
+      "existing_written_theorem_headers_unchanged": true,
+      "diff": "--- checkpoint9a\n+++ checkpoint10\n@@ -169,8 +169,8 @@\n       (fun q ↦ sphereProj i ((cobordismFixedBoundary_fullAmbientInclusion D) q))\n       ((sphereProj i).contDiff.contMDiff.comp (cobordismFixedBoundary_fullAmbientInclusion D).contMDiff)\n     cases positive <;> simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true,\n-      if_false, if_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,\n-      stripMap, a, rawPt] using h\n+      ite_false, ite_true, Function.comp_apply, sphereProj_incl, sphereCoordsC_apply,\n+      Strip.toContinuation_map, stripMap, a, rawPt] using h\n   have hFace (t : ChordInterval) :\n       sphereCoordsC u.map (if positive = true then chordFinish else chordStart, t) = a := by\n     change sphereCoords (u.map (if positive = true then chordFinish else chordStart, t)) = a\n"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+      "before_sha256": "5ca2cb20793254e2a5829b76d8cbb691fbf981097863ba8e7af890cb1e709e61",
+      "after_sha256": "f97c5aa450ab508ed04d1998a7a8b9cf74aa3de9780ccc3b31136959968d0c3b",
+      "existing_written_theorem_headers_unchanged": true,
+      "diff": "--- checkpoint9a\n+++ checkpoint10\n@@ -21,7 +21,7 @@\n \n namespace JainFirst.Unconditional.ContinuationEquationContinuity\n \n-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise\n+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2\n open JainFirst.Unconditional.ContinuationBreakingPreglue\n open JainFirst.Unconditional.ContinuationBreakingFrames\n open JainFirst.Unconditional.StageGluing.Frames.Transport\n@@ -96,6 +96,12 @@\n local notation \"Base\" => CobordismFixedBoundaryFeatures Fibre Amb\n local notation \"Feature\" => (Point × (ℝ × Base))\n local notation \"incl\" => cobordismFixedBoundary_fullAmbientInclusion D\n+\n+local instance movingContinuityJetProper : ProperSpace (Feature × (Point →L[ℝ] Feature)) := by\n+  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional\n+  let _ : FiniteDimensional ℝ Feature := inferInstance\n+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional\n+  exact FiniteDimensional.proper ℝ (Feature × (Point →L[ℝ] Feature))\n \n variable {r : ℝ} {hr : 0 < r} {W : NativeCylindricalTestWindow hr} {forward : Bool}\n   {form : SmoothTwoForm\n"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsReadout.lean",
+      "before_sha256": "7457ceb8094db955c2f84973f71f1e5fef0193709d53f16b6509bb3abfc5d11d",
+      "after_sha256": "d3d03bd1b153f592b94b0287b88359c642935d69b4c917ed70aa0fc387948892",
+      "existing_written_theorem_headers_unchanged": true,
+      "diff": "--- checkpoint9a\n+++ checkpoint10\n@@ -90,9 +90,10 @@\n     (hasFDerivAt_snd.hasFDerivWithinAt.prodMk hd)\n   have hD := ((hH.differentiable (by simp))\n     (q, z.2, stripMap f (z.1 + c, z.2))).hasFDerivAt.comp_hasFDerivWithinAt z hInput\n-  apply Prod.ext rfl\n-  rw [readoutFirstJet, readoutInputDerivative_eq]\n-  exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm\n+  apply Prod.ext\n+  · rfl\n+  · rw [readoutFirstJet, readoutInputDerivative_eq]\n+    exact (hD.fderivWithin (uniqueDiffOn_closedStrip_sections z hz)).symm\n \n /-- An exact exterior identity on an open region identifies the full actual\n jet with the explicit smooth-readout jet, not merely its value. -/\n"
+    }
+  ],
+  "original_support_sources_read": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/BreakingSplice.lean",
+      "sha256": "f521d6080b41199329691571c84bd8eab8f74aff2f1401d283dd13709960cb8a"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/MovingFlow.lean",
+      "sha256": "e57132d6d4d0dbf2cb2b93a980fa18b4ecf79e668445c6b12c605011d13a9ab7"
+    },
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "sha256": "c2294d791b65eaff5c7777537f5ffac9c66f037791c9866258ea1909648012a6"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Interfaces.lean",
+      "sha256": "04f4bdb0a04c9dc6ab9d2c74dd3386af1197c75d10a0d850a31817c57d85aeee"
+    }
+  ],
+  "findings": [
+    "Pointwise ContDiffOn.congr uses the original rawProj_sphereIncl and sphereProj_incl equalities with the same original embeddings and physical strip points. It does not replace the target by an ambient proxy.",
+    "Strip.toContinuation_map is the existing public reflexive equality between the strip and its continuation representation; adding it to simp-only preserves the complete map under the derivative. ite_false and ite_true only update deprecated theorem names.",
+    "movingContinuityJetProper repeats the original finite-dimensional construction in ContinuationBreakingFrames.Interfaces: the full feature and physical first-jet spaces are finite dimensional. ProperSpace is derived locally, and no paper premise or section type is added. The new auxiliary declaration is covered by the regenerated actual-origin audit.",
+    "FramesJetsReadout applies the same product extensionality theorem in two explicit branches; the value identity and full fderivWithin equality are unchanged."
+  ],
+  "mathematical_contract_changed": false,
+  "lean_invoked": false,
+  "acceptance": "Source-diff review only. Fresh compilation and exhaustive actual-origin audit are pending."
+}

@@ -1,0 +1,75 @@
+{
+  "abi": "46bc52e7df9951794fac271d46a5013a",
+  "compiler_invoked_by_reviewer": false,
+  "conclusion": "The source-bound workflow, common driver, gate implementation, and traced gate path establish a configured -M10000 cap for this non-probe incremental compiler invocation. Lake logs the pre-wrapper invocation; the gate appends -j1 -M10000 before launching the real compiler.",
+  "configured_concurrent_lean_slots": 1,
+  "configured_lean_threads": 1,
+  "configured_memory_mib": 10000,
+  "correction_to_prior_message": "The earlier caution based only on absence of -M in the Lake trace was incomplete: the independently bound gate supplies that argument. The configured incremental cap can be established from the full source-bound invocation chain.",
+  "diagnostics": [
+    "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:155:8: (kernel) excessive memory consumption detected",
+    "error: JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean:226:8: (kernel) excessive memory consumption detected"
+  ],
+  "host_oom_established": false,
+  "incremental_log_sha256": "a8636f847f212d6447a0d9ee3cd80d6cf0221f07858c329bb646d1144ed094d1",
+  "integration_commit": "a7e875dcf7bc3e3c3d4ba32e09a8ebb0d9111ad0",
+  "job_log_sha256": "94b0c4c765dbcfd40098cb98494f02aa7fe9e2631921876a1d7d4a13b1efbc7f",
+  "measured_peak_rss_bytes": null,
+  "observed_incremental_gate_invocations": [
+    {
+      "configured_real_compiler_argument_suffix": [
+        "-j1",
+        "-M10000"
+      ],
+      "gate_arguments": [
+        "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.lean",
+        "-o",
+        "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.olean",
+        "-i",
+        "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.ilean",
+        "-c",
+        "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.c",
+        "--setup",
+        "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationEquationContinuity/MovingContinuity.setup.json",
+        "--json"
+      ],
+      "gate_executable": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean",
+      "non_probe_call": true
+    }
+  ],
+  "observed_workflow_build_command": "python3 tools/lean/ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000",
+  "original_artifact_zip_sha256": "f719601bc7ead573e8b8c7b57525c59efad059f46a53141aabd64ec93f1c8ec9",
+  "pr_head_sha": "de1841c37af813f51f7ab70b440b058761f3b55b",
+  "qualification": "The configured cap is not a measurement of peak RSS and does not establish a host OOM. No runner process telemetry or OOM counters are available in this packet.",
+  "reviewer": "cache_scout",
+  "run_id": 48250234027,
+  "schema": "independent-hosted-resource-configuration-review-830f/v1",
+  "source_bindings": {
+    ".github/workflows/continuation-equation-continuity-check-830f.yml": {
+      "git_blob": "dda7ee7ec9f96cbe5845cabf24fb61ffce07351f",
+      "matches_independent_checked_tree": true,
+      "sha256": "2c08c104efe7c8ad86523c8381942a9900029da3f1abe87b78be9855f44350a8"
+    },
+    "tools/lean/ci.py": {
+      "git_blob": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
+      "matches_independent_checked_tree": true,
+      "sha256": "8acf5bb0d143e712ac10061b4020c562c4ace0e749f4c41df753af29580335be"
+    },
+    "tools/lean/lean_gate.py": {
+      "git_blob": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
+      "matches_independent_checked_tree": true,
+      "sha256": "83bc9b2addcfe870bc211e0727cc0b376c7d6cdfa4e7a26ea908e1b41579bd3e"
+    }
+  },
+  "source_control_flow_checks": {
+    "cli_memory_argument_forwarded_to_build": true,
+    "gate_appends_cap_to_real_compiler": true,
+    "gate_copied_from_bound_source": true,
+    "gate_exact_path": true,
+    "gate_reads_memory_environment": true,
+    "memory_environment_set_from_build_parameter": true,
+    "private_overlay_uses_identity_abi": true,
+    "real_compiler_bound_to_official_prefix": true,
+    "same_environment_passed_to_lake": true
+  }
+}

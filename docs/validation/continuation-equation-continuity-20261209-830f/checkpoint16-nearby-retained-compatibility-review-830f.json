@@ -1,0 +1,235 @@
+{
+  "schema": "source-level-nearby-retained-compatibility-review-830f/v1",
+  "reviewer": "/root/gap_scout",
+  "review_scope": "Read-only compatibility of released PR132 arbitrary-family nearby coordinates with the exact joint choice authored in our Retained.lean; not an independent full mathematical review of my own retained selector.",
+  "status": "source-compatible-with-one-unimplemented-same-family-trace-wrapper",
+  "pinned_refs": {
+    "nearby_proof": "95dbf685145cff27685b7b7686850f3c06427dc4",
+    "nearby_published_packet": "98b390a0c948c9e42676f0c6460cbcabcb61cd45",
+    "nearby_merge": "1efe02ecc30a0cd8ea7487531793f3713a515c21",
+    "ours_checkpoint16": "6afe4668c9a802aa0e28a7c72cac3462828fc101"
+  },
+  "original_readback": {
+    "path": "/home/agent/jain-830f/review/checkpoint16-nearby-immutable-source-readback-830f.json",
+    "sha256": "8aef91f27feb69444f96d39082f0ff27fbf88dcf15b1821317c27dbdb724cd10",
+    "all11_utf8_contents_verified_against_git_blob_ids": true,
+    "prior_local_write_failed": true,
+    "recovery": "New readback file reconstructed from still-live code-mode stores after execution returned. The earlier failed write did not create an accepted report; no prior report bytes are claimed restored."
+  },
+  "remote_directory_identity": {
+    "all_peer_lean_sources_and_contract_identical_at_proof_publication_merge": true,
+    "publication_differences": [],
+    "merge_differences": [
+      "REVIEW.md only"
+    ]
+  },
+  "producer_metadata_only": {
+    "id": 48257053864,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "95dbf685145cff27685b7b7686850f3c06427dc4",
+    "path": ".github/workflows/continuation-nearby-check-5f89.yml",
+    "updated_at": "2026-12-09T08:11:49Z"
+  },
+  "entry_points": {
+    "arbitrary_paper_family": {
+      "name": "ContinuationNearbyCoordinates.paperNearbyCoordinates_of_retained",
+      "inputs": [
+        "OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ",
+        "problem : PaperContinuation hQ W ordinaryAxes F aL",
+        "T : RetainedPaperFrames hQ W ordinaryAxes F aL δ problem",
+        "B : RetainedPaperBoundaryTraces hQ W ordinaryAxes F aL δ problem T"
+      ],
+      "conclusion": "PaperNearbyCoordinates hQ W ordinaryAxes F aL δ problem T",
+      "restriction_to_old_named_selector": false
+    },
+    "expanded_consumer": {
+      "name": "ContinuationNearbyCoordinates.nearby_original_contract",
+      "inputs": [
+        "T : BreakingFrameFamily incl F K δ lower upper lowerBrane upperBrane input output preglue",
+        "h : NearbyCoordinates T"
+      ],
+      "conclusion": "Expands the same-T uniform tolerance/coordinate-value bound and pointwise bound, preserving its original weighted source, tube region/core and exact compactified-map equality."
+    },
+    "arbitrary_trace_suppliers": [
+      "compactBoundaryTracesOf_of_end frame T : CompactBoundaryTracesOf T",
+      "retainedCompactBoundaryTraces h : RetainedCompactBoundaryTraces T",
+      "movingBoundaryTracesOf_of_embeddings j0 j1 hclosed0 hclosed1 T : MovingBoundaryTracesOf T",
+      "retainedMovingBoundaryTraces h : RetainedMovingBoundaryTraces T"
+    ]
+  },
+  "exact_instantiation_recipe": [
+    "Take hWeight : OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ and hδ := (ContinuationNearbyCoordinates.originalPacketWeight_pos hQ W ordinaryAxes F aL hWeight).le.",
+    "Set Tjoint := ContinuationEquationContinuity.continuousRetainedPaperFrames hQ W ordinaryAxes F aL hδ problem; it lies in the literal original RetainedPaperFrames type.",
+    "Build Bjoint : ContinuationBreakingTraces.RetainedPaperBoundaryTraces hQ W ordinaryAxes F aL δ problem Tjoint by cases on the nine original problem constructors. In each compact branch and original family member b, use retainedCompactBoundaryTraces (compactBoundaryTracesOf_of_end endFrame (Tjoint b)); in the moving branch use retainedMovingBoundaryTraces (movingBoundaryTracesOf_of_embeddings j0 j1 hclosed0 hclosed1 (Tjoint c)).",
+    "Apply ContinuationNearbyCoordinates.paperNearbyCoordinates_of_retained hQ W ordinaryAxes F aL hWeight problem Tjoint Bjoint.",
+    "Our continuousRetainedPaperFrames_continuous hQ W ordinaryAxes F aL hδ problem certifies whole-fibre readout naturality and local native/state-C1 continuity of that very Tjoint. No second choice of frame family occurs."
+  ],
+  "trace_branch_recipe": [
+    {
+      "case": "ordinary Pm Pp s Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "stageNondegenerateEnd G φ Pm s rfl"
+    },
+    {
+      "case": "compactPhysical i Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ i (paperEnd hQ i)"
+    },
+    {
+      "case": "compactFinal i Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "finalNondegenerateEnd G φ hR edge _ i (paperEnd hQ i)"
+    },
+    {
+      "case": "ordinaryToIncoming Pord s Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ (s,false) (paperEnd hQ (s,false))"
+    },
+    {
+      "case": "incomingToOrdinary Pord s Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ (s,false) (paperEnd hQ (s,false))"
+    },
+    {
+      "case": "selectedCompact pminus pplus i Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ i (hQ pminus i).2.2.2.2.2.1"
+    },
+    {
+      "case": "ordinaryToSelectedIncoming Pord s p Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ (s,false) (hQ p (s,false)).2.2.2.2.2.1"
+    },
+    {
+      "case": "selectedIncomingToOrdinary Pord s p Kf",
+      "producer": "compactBoundaryTracesOf_of_end",
+      "end": "cylNondegenerateEnd G φ hR edge _ (s,false) (hQ p (s,false)).2.2.2.2.2.1"
+    },
+    {
+      "case": "selectedMoving s he p bCyl forward Kf",
+      "producer": "movingBoundaryTracesOf_of_embeddings",
+      "fixed_geometry": "WB=bufferedWindow W; P0=originalHeightData hRef Up hUp a (∅,false); σ0=contDiff_cylindricalTestProfile WB.H (WB.C+1); j0=lowerEmbedding G φ edge P0 σ0; j1=upperEmbedding edge hR s; use exactly the closed-range proofs in ContinuationBreakingTraces/Paper.lean475–485",
+      "both_forward_values": true
+    }
+  ],
+  "real_wrapper_boundary": "The old paperBoundaryTraces and retainedPaperBoundaryTraces functions are specialized to retainedPaperFrames. They cannot directly be substituted as traces of continuousRetainedPaperFrames. The generic trace suppliers are already arbitrary-T, so no additional geometric hypothesis is exposed, but the small nine-case same-T trace wrapper/nearby attachment has not been implemented or compiled. Proof irrelevance of the nonnegative-weight proof does not identify different data choices.",
+  "full_carrier": "CompactNearbyCoordinatesOf and MovingNearbyCoordinatesOf quantify over arbitrary continuous complete input/output paths and every original matched (w,u). Negative autonomous strips are Strip Pm x y and positive strips are Strip Pp y x. Their proofs recover end-chord labels from the actual native strip through exists_endChords_of_native; they do not narrow the public carrier to initially chord-labelled inputs.",
+  "uniformity_and_original_weight": "For each fixed original member and matched family, η>0,C>0,N and hN:T.start≤N precede every R≥N and every same-ended native v. The resulting y belongs to exactly StripW1p δ (T.frames R (hN.trans hR)).planes 4 and its original tube.region and tube.core. Its tube.map is v.map on the whole compactification. Both complete endpoint paths, actual branes, original trace planes and original δ are retained. The final theorem requires the original packet weight certificate, which is stronger than nonnegativity alone and supplies all end rates used by the paper proof.",
+  "bounds_and_later_ball_boundary": [
+    "The quantitative bound is on the bounded continuous representative: norm(tube.fullBoundedValue y) ≤ C*dist(v.map,preglue R). Consumer also derives the pointwise estimate at every physical z from this same state.",
+    "No weighted Sobolev norm estimate follows from this C0 closeness; no Banach-norm continuity of the inverse is concluded by these named statements.",
+    "The nearby theorem does not place y, or its source-gauge pullback, in the fixed source closed ball used by HasLocalGaugeNativeC1. A later coverage/uniqueness use needs a separate weighted-smallness or ball-membership argument.",
+    "Generic nearbyCoordinates_of_ambientDifference has actual inverse/tangent and weighted-jet prerequisites; the all-nine paper theorem discharges them from the original admissibility, same-T traces and original packet endpoint suppliers. Naturality and neck continuity are not extra inputs to that nearby theorem."
+  ],
+  "selection_integrity": "Choosing a BreakingBoundaryTraces certificate through the existing generic constructors only chooses a subordinate positive radius/threshold and trace proof about the supplied T. It does not choose a new frame family, tube, source space or weight, and leaves our joint naturality/continuity certificate about Tjoint intact.",
+  "earlier_review_scope": "The cp15 checklist covered generic trace routes and the old-selector boundary, but did not cover this released all-nine arbitrary-T nearby theorem or this exact same-family instantiation.",
+  "source_bindings": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/Consumer.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "2eccef12b4eaa718a1eb898f0662eb7f43be4222",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/Consumer.lean",
+      "sha256": "5dd7bc0c82dcf377ab19a73b595b91531e2fed7dc2750f3872e9783141291fc7",
+      "bytes": 3230
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/Main.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "4016c09a8d44464ee01a8920a4db86ce991fbcde",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/Main.lean",
+      "sha256": "7bb101c59ec1bb4c89490ababaff8312433c02ccf4358c4740dc5acda5104f8d",
+      "bytes": 8807
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/Paper.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "b50024df86dddfa7284bdc9307bc6da34506ffea",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/Paper.lean",
+      "sha256": "7ff272695e3438c31ebab3bc9ff1d5a193843ca38aad30221783549622794614",
+      "bytes": 12541
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/CONTRACT.md",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "8b7598b2e4356c7d196e0dd6d0b954437577cfc8",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/CONTRACT.md",
+      "sha256": "4252fafba89b35e44c93208fe00ac22a2049a136d4f2b283828302a0545bce1f",
+      "bytes": 2434
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/CompactFamily.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "57f5f3b821c929250fb4152c396ab06fedfce735",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/CompactFamily.lean",
+      "sha256": "e764572093cde834f5be8014fc49511a9ef09d8c422ffef8822e0b8b3838ca38",
+      "bytes": 5202
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationNearbyCoordinates/MovingFamily.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "f42eb6f7c4e1949226656953716c8eb4f116fdad",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationNearbyCoordinates/MovingFamily.lean",
+      "sha256": "d5c5ccce54dbb325be9c54aeaadfb5efda6a507c803be9d203611d3ab179def5",
+      "bytes": 6033
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "9f458c75614998c8e76c6aceb1a4a627f52b1c6b",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationBreakingTraces/Paper.lean",
+      "sha256": "662342c601d308bf229f28b383a9a3e5158b545389aa7bdadd0e96bb6eb415a4",
+      "bytes": 34009,
+      "identical_in_our_frozen_commit": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingTraces/Interfaces.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "d53c51d59f31faba69b49360a66b175ca2faf1c4",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationBreakingTraces/Interfaces.lean",
+      "sha256": "4bb468e98a8faa9edfff82b50067e0376729d2969233442a7fea06a3b8dc94cd",
+      "bytes": 8530,
+      "identical_in_our_frozen_commit": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBreakingFrames/Paper.lean",
+      "ref": "95dbf685145cff27685b7b7686850f3c06427dc4",
+      "blob_sha": "5b2d9d525e23d3d859a6edb6670f1976721ee3f6",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/95dbf685145cff27685b7b7686850f3c06427dc4/JainFirst/Unconditional/ContinuationBreakingFrames/Paper.lean",
+      "sha256": "3e6b137d1954fb301e3a1480b8c6a5383a56b214023326625dae8136c8314dbd",
+      "bytes": 58290,
+      "identical_in_our_frozen_commit": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+      "ref": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+      "blob_sha": "36a4f0c11a7cff32004d4f5fcc84cc003af4853d",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/6afe4668c9a802aa0e28a7c72cac3462828fc101/JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+      "sha256": "ec7778ae9cf53d884bfad5e76505ed06973d3aeb63446cd1e92b5e851102e007",
+      "bytes": 15670,
+      "identical_in_our_frozen_commit": true
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md",
+      "ref": "6afe4668c9a802aa0e28a7c72cac3462828fc101",
+      "blob_sha": "714e8faf18842ee838b38e220350947cd699480f",
+      "url": "https://github.com/gexahedron/unit-vector-flows-lean/blob/6afe4668c9a802aa0e28a7c72cac3462828fc101/JainFirst/Unconditional/ContinuationEquationContinuity/CONTRACT.md",
+      "sha256": "f55fce1a5109678929db4072ad8b34dac34b55bbac5fbea68ab08936cad956a4",
+      "bytes": 8412,
+      "identical_in_our_frozen_commit": true
+    }
+  ],
+  "limits": [
+    "No local Lean executed and no adapter source was written or compiled.",
+    "The peer successful run metadata was read, but its original ZIP, fresh strict receipts and exhaustive Audit were not independently revalidated in this task.",
+    "No claim that our still-pending full fresh/audit run is accepted.",
+    "No manuscript mismatch found in this narrow interface review; it is not a full-paper or full-gluing proof review."
+  ],
+  "local_proof_source_edits": false,
+  "remote_writes": false,
+  "lean_executed": false,
+  "packet_reaudit": false,
+  "adapter_implemented": false,
+  "compiler_acceptance": false
+}
