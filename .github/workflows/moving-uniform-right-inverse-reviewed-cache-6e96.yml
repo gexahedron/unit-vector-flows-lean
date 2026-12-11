@@ -3,13 +3,13 @@ name: Moving endpoint uniform inverse validation from authenticated portable pro
 # Prepared from the successful Moving5 producer's preserved checkpoint; it supplies progress.
 # Activation remains a separate reviewed step.
 # The workflow commit is the orchestration producer. Checkout/plan and fresh
-# proof evidence identify the immutable f0bef01 source explicitly.
+# proof evidence identify the immutable 45d4b13 source explicitly.
 # The exact Moving5 portable producer is authenticated before unchanged restore.
 # Terminal conclusions and archive measurements are pinned to the original completed records.
 # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
 on:
   push:
-    branches: ['validation/continuation-moving-uniform-right-inverse-repair2-6e96']
+    branches: ['validation/continuation-moving-uniform-right-inverse-repair3-6e96']
 
 permissions:
   contents: read
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'f0bef01a68f509152b781e1b9826283654b05157'
-          fetch-depth: 4
+          ref: '45d4b139efee7ea073596c27a1597043762893b4'
+          fetch-depth: 6
           persist-credentials: false
       - name: Verify the immutable proof checkout
         shell: bash
         run: |
-          test "$(git rev-parse HEAD)" = 'f0bef01a68f509152b781e1b9826283654b05157'
-          test "$(git rev-parse HEAD^)" = 'd65120251860f4da9a3be376275d965146510b55'
+          test "$(git rev-parse HEAD)" = '45d4b139efee7ea073596c27a1597043762893b4'
+          test "$(git rev-parse HEAD^)" = '9056657abe3a86bfc41a6b5df6f4a4f6175e65df'
           git diff --exit-code
       - uses: actions/setup-python@v5
         with:
@@ -280,7 +280,7 @@ jobs:
           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
           assert producers and set(producers) == {"d79557c08144c0e9a3b114d245c3c787594a9e0e"}
           plan = json.loads(Path(".lean-ci/plan.json").read_text())
-          assert plan["source_commit"] == "f0bef01a68f509152b781e1b9826283654b05157"
+          assert plan["source_commit"] == "45d4b139efee7ea073596c27a1597043762893b4"
           assert plan["roots"] == ["JainFirst.Analysis.CompactRightInverseBound","JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse","JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse","JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverseAudit"]
           assert plan["audits"] == ["JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverseAudit"]
           print("Restored exact portable producer and four-root consumer plan verified.")
@@ -316,11 +316,11 @@ jobs:
           python3 - <<'PYRECORDS'
           import hashlib, json, os, subprocess
           from pathlib import Path
-          source = "f0bef01a68f509152b781e1b9826283654b05157"
+          source = "45d4b139efee7ea073596c27a1597043762893b4"
           audit = "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverseAudit"
           expected = {
               "JainFirst.Analysis.CompactRightInverseBound": "bb56c206c5a01533a04bb814433a479724642a7b714bf6aa7599dd2a8b91d650",
-              "JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse": "45fdbc8a3a6e7bf81e58bc71ca04243d49c9084f9a1cd694cf9c2ef018a74afc",
+              "JainFirst.Native.StripAnalysis.StripDirectionalUniformRightInverse": "17b67a0a582bdc5478795531c033cb2654e9a213db81c7bc666fced48b5d9149",
               "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverse": "751e49edcbf7081add32dce084104adb56b1ce09f60cecb61963c93cf08170e5",
               "JainFirst.Pairwise.NativeSelectedMovingEndpointUniformRightInverseAudit": "f59586d5cec5f32eb92e0fc8198f96239d9e9bdfcfbf63fce762ab428922e752"
           }
