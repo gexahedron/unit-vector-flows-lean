@@ -26,7 +26,7 @@ REPO_ID = 1477884363
 ACTION = "continuation-analysis--parameter-fredholm"
 SCHEMA = "jain-lean-checkpoint-v1"
 STD3 = {"propext", "Classical.choice", "Quot.sound"}
-INVENTORY_SHA = "4cfcfe8c1c25377a83cb562b06fc1bb400ed5ae5bbee568077b6261491d83f13"
+INVENTORY_SHA = "8c2c9db96dc3fc32a596c38a0470ccd16c65553920245384556cf871d1ce2cac"
 CONTROLLERS = {
     "tools/lean/ci.py": "e54aab6a61d786c96d0ea94301f92240e4296ae5",
     "tools/lean/lean_gate.py": "6ca3bf0ddf9629f721a4c1c494534d33da641d4b",
