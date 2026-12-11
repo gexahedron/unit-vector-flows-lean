@@ -113,7 +113,7 @@ theorem selectedMoving_original_forest_coefficient_conservation
                 (fun x ↦ (A.matchedLevelSquare_labels C j x).1)
                 (fun x ↦ (A.matchedLevelSquare_labels C j x).2)) :
               PolygonClass (TopCat.of Target) (stripLabels Low Uret)) +
-            ∑ j,X.trees.coefficientNodeClass
+            ∑ j,X.trees.coefficientNodeClass (high := Uret)
               (fun r ↦ selectedTrack_subset_movingCoefficientLower
                 G edge hRef Up hUp a WB forward
                 (cylindricalOrderedRootTime A.ordered.zeroIndex A.endSign r.1 r.2.val))
