@@ -1,0 +1,38 @@
+--- verify-hosted-compact-original-state-directional-readable-13a796f5-48698300057.py
++++ verify-hosted-compact-original-state-directional-readable-ee0022a2-48701752270.py
+@@ -19,13 +19,13 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ AUDIT_PARSER_SHA = '52a8ba5e76d46955f40e9ac6d9aacecd8a162f1f1319fafd43fa9e74e2295ba1'
+-PRODUCER = '896b385fa50e9ce56902cce71002ed46077bd784'
+-WORKFLOW_SHA = 'c837cc69cb979a779e27174dc75019b8049a8990e27a130d370c28ae6ae310f9'
+-RUN = 48698300057  # Fail closed until the actual activated run is independently bound.
++PRODUCER = '3dc46a38b8d039cfdc5d1854a45b7e94fee7a2cd'
++WORKFLOW_SHA = '111a6de0078ac0662db3d76ed6c635f3a4dac3c9cf6d75739e6e41f7bed5444b'
++RUN = 48701752270  # Fail closed until the actual activated run is independently bound.
+ ABI = '46bc52e7df9951794fac271d46a5013a'
+ SOURCES = {
+     "JainFirst.Pairwise.NativeCompactOriginalStateDirectionalAudit": "7343caa13114cd2251981c3ade3b5ada9b5bf368ad7f7fca8c6c071fe0f40750",
+-    "JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional": "0feff6e57e3bb0fd9915e8ccc4b03637a5bade4d1dc6cf022ad29dd4b7382a25",
++    "JainFirst.Pairwise.NativeCompactPhysicalOriginalDirectional": "69c56a9af2c72847d0beca5d60f88d6bad3d23153549c6cbb5a869f66b83833d",
+     "JainFirst.Pairwise.NativeCompactPhysicalOriginalStateDirectional": "0f86968a8ec811e2234b5c1935c43dbc6e48c586222ff63a546390daf26158cb",
+     "JainFirst.Pairwise.NativeNamedBraneCompactOriginalStateDirectional": "ec35c68962a10f9d266185e17aa946b9013eedfb0e764a2dee6bfd55af9aef60",
+     "JainFirst.Pairwise.NativeSelectedContinuationReadoutDirectionalConjugacy": "259db697f857bca73f2f44c7aa155f63b3d27e25d2057cb1cf7408d830a99f15"
+@@ -75,7 +75,7 @@
+     packet, readable = args.packet, args.packet / 'readable'
+     require(sha(args.audit_parser.read_bytes()) == AUDIT_PARSER_SHA, 'Reviewed audit-record parser changed')
+     v = SimpleNamespace(
+-        REVIEWED_SOURCE_COMMIT='13a796f54bb3cc4a5eb61b3a704219020ef6acbc',
++        REVIEWED_SOURCE_COMMIT='ee0022a222a5f25048acbe174eaf6150b6433605',
+         COMPILER='db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00',
+         DRIVERS={p: h for p, h in CONTROLS.items() if p.startswith('tools/') or p.startswith('.github/')},
+         CONFIG={p: h for p, h in CONTROLS.items() if p in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json')},
+@@ -110,7 +110,7 @@
+     original_api = json.loads((packet / 'run-api.json').read_bytes())
+     runs = [original_api] if original_api.get('id') == RUN else []
+     require(len(runs) == 1 and runs[0]['head_sha'] == PRODUCER and runs[0]['run_attempt'] == 1 and runs[0]['event'] == 'push', 'Original API producer disagrees')
+-    require(runs[0]['path'] == '.github/workflows/compact-original-state-directional-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-compact-original-state-directional-6e96', 'Wrong workflow or branch')
++    require(runs[0]['path'] == '.github/workflows/compact-original-state-directional-reviewed-cache-6e96.yml' and runs[0]['head_branch'] == 'validation/continuation-compact-original-state-directional-repair1-6e96', 'Wrong workflow or branch')
+     expected_sources = SOURCES
+     audit = v.AUDIT
+     pins = {**v.DRIVERS, **v.CONFIG, v.MANIFEST: v.MANIFEST_SHA,
