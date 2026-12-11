@@ -49,8 +49,10 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   (x : HamiltonianChord (F.data aL) globalTrine globalEquators) (side : Bool)
   (b : RetainedOriginalTrineFaceFibre F aL x side) (node : ℝ)
 
-local notation "Q" a:max => W.trineMeasured x side b node a.val a.property
-local notation "X" a:max => FaceConformalW1p side node a.val δ (Q a).native.chart.planes
+local notation "Q" a:max =>
+  W.trineMeasured x side b node (a : Pos).val (a : Pos).property
+local notation "X" a:max =>
+  FaceConformalW1p side node (a : Pos).val δ (Q a).native.chart.planes
 
 /-- Independence is derived from the same original holomorphic disc and
 the actual W tube. It is not input to the selected normalization. -/
