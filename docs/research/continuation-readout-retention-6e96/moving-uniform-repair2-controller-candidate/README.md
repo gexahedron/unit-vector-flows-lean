@@ -1,0 +1,11 @@
+# Uniform right-inverse retry2: inactive controller
+
+The exact controller is `eea28fc7d71a95dacc767dea8e51394fe4c9ea34`, a direct child of `ead43388ee62eed3b5a1a1363f99941859350195`. Its only repository change is the existing dedicated workflow. The validation trigger remains absent; this packet does not activate it.
+
+The proof checkout is `f0bef01a68f509152b781e1b9826283654b05157`, direct `d65120251860f4da9a3be376275d965146510b55`. Checkout depth four reaches the unchanged planning ancestor `87902d293203e075fdf8d377aa7db3c0acc51da7`. The root-reviewed source changes only the proof of continuity of the fixed affine operator family: it installs the existing continuous-linear-map topological additive-group instance and proves subtraction as addition of the negative. Both theorem headers and the complete second theorem remain unchanged.
+
+DERIVATION.json records six literal groups at nine positions and a byte-exact inverse to the prior controller. Fourteen of eighteen complete step blocks are byte-identical. The four other blocks change only immutable proof identities, the one owned source hash, and checkout depth. The exact producer, archive, marker, restored-source admission, fresh checks, audit parser, evidence collection and progress preservation guards remain in place.
+
+The original successful Moving5 checkpoint remains the donor. Its complete bounded qualification is copied unchanged. Fresh metadata confirmed artifact16498592343, its recorded size/digest and unexpired status. The seven controls are checked at the compiled donor proof and consumer proof; the producer orchestrator has a distinct default workflow. The dedicated producer workflow is authenticated separately. No archive was downloaded and no marker bytes or marker hash were observed; mandatory runtime admission is unchanged.
+
+All thirteen proof inputs, the controller workflow, source/controller parents and trees, and complete bounded deltas were read back from GitHub and checked. Native execution was unavailable: no Bash syntax execution, Python AST execution, YAML parser execution, Lean build or fresh acceptance is claimed. The failed retry1 remains a failure. Root owns the independent activation decision.
