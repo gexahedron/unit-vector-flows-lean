@@ -39,8 +39,11 @@ theorem continuous_stripJetOperator_directional_slope
   have hSlope : Continuous (fun α : ℝ ↦ α • stripGrowingValueL 0 P p) :=
     continuous_id.smul hGrowing
   have hAffine : Continuous (fun α : ℝ ↦
-      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) :=
-    hBase.sub hSlope
+      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) := by
+    let _ : IsTopologicalAddGroup
+        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) :=
+      ContinuousLinearMap.isTopologicalAddGroup
+    simpa only [sub_eq_add_neg] using hBase.add hSlope.neg
   simpa only [stripJetOperator_directional_eq_sub] using hAffine
 
 /-- One bound works at every slope in the unchanged interval, for the
