@@ -687,7 +687,8 @@ also when their limiting Hamiltonian chords are nonconstant.
 
 If instead $r(0)=1$ and $r(1)=0$, the same boundary calculation
 negates the two vertical side chains and both labelled endpoint
-pairs. Boundary injectivity in the source square therefore gives
+pairs. The vanishing of the relative second homology in the source
+square therefore gives
 \[
  [u\circ(r\times\operatorname{id})]=-[u].
 \]
@@ -881,13 +882,14 @@ and Hausdorff. The resulting space is a one-dimensional topological
 manifold with boundary, so its boundary has an even number of points
 in each full relative class.
 
-For fixed full chords $x,y$, its positive boundary configurations
-are in bijection with ordered pairs of rigid strips
+For fixed full chords $x,y$, collect the complete finite set of
+boundary configurations, retaining the relative class of each.
+Its broken-strip configurations are in bijection with ordered pairs of rigid strips
 $x\to z$ and $z\to y$, over all full intermediate chords $z$.
 The signed relative class is the sum of their two classes.
 Applying the original character to the classwise boundary count
 therefore gives the product of their original weights. With
-$D_{yx}=[y]Dx$, the complete positive contribution is
+$D_{yx}=[y]Dx$, the complete broken-strip contribution is
 \[
  \sum_z
  \left(\sum_{[u]:z\to y}w(u)\right)
@@ -895,7 +897,7 @@ $D_{yx}=[y]Dx$, the complete positive contribution is
 \]
 where both inner sums run over the entire rigid translation
 quotients. A stationary strip with a disc exists only when $x=y$.
-In that case its two boundary tags retain the complete marked
+In that case the two choices of boundary component retain the complete marked
 Maslov-two evaluation fibres on the two original Lagrangians.
 The same character restricts to their prescribed disc weights,
 so these sums are exactly the two boundary potentials, with their
@@ -973,14 +975,15 @@ to that same stationary strip. At the disc, use the original
 physical rescalings, including their moving centres. Their smooth
 limit is the original marked disc on its original boundary side.
 
-These are compatible gauges for one stable configuration: the
-root uses $c_n$, while the disc uses $c_n+\operatorname{Re}z_n$;
+These are compatible domain reparametrizations for one stable
+configuration: the root uses $c_n$, while the disc uses
+$c_n+\operatorname{Re}z_n$;
 their relative centre tends to $\operatorname{Re}z_0$ and the
 disc width tends to zero. In the strip-domain normalization of
 width $\pi$, this disc-window width is $\pi\varepsilon_n$.
 The strip equation converges in the
-root gauge, and the disc equation converges to the fixed boundary
-complex structure in the shrinking gauge. The marked attachment,
+root coordinates, and the disc equation converges to the fixed boundary
+complex structure in the rescaled disc coordinates. The marked attachment,
 the eventual equality of the full signed relative class with the disc
 class, and the common energy $2\pi$ supply the remaining stable
 convergence conditions. Thus this same subsequence converges to
@@ -1049,8 +1052,8 @@ operator, so that level has positive integer index. A nonconstant
 bubble would leave a configuration of negative expected dimension
 by the full class and index identities and the Maslov bounds;
 regularity excludes it. Suppress the redundant stationary end levels.
-Conservation of the original full relative class and the chain-index
-identity now give
+Conservation of the original full relative class and additivity
+of the Fredholm index now give
 \[
  k=i_0+\sum_{j=1}^r i_j,\qquad
  i_0\ge0,\qquad i_j\ge1\quad(1\le j\le r),
@@ -1148,11 +1151,11 @@ the original equations. Every later use keeps that choice;
 increasing a threshold only restricts it.
 
 For continuity at a base neck $a$, use the given local source
-isomorphisms $g_R:E_a\to E_R$ and target identifications. Their
+isomorphisms $G_R:E_a\to E_R$ and target identifications. Their
 weighted coefficient fields, inverses and first spatial derivatives
 depend continuously on $R$ in the supremum norm. Hence the induced
 maps into the fixed ambient space of weighted first jets vary
-continuously in operator norm, and $g_R^{-1}$ is locally bounded.
+continuously in operator norm, and $G_R^{-1}$ is locally bounded.
 The full equation, including the pregluing residual, is jointly
 continuous near the actual pair $(a,x_a)$ in these coordinates.
 For a continuation breaking this follows by evaluating the
@@ -1165,22 +1168,46 @@ chosen smaller than that radius. A possibly smaller ball around
 zero, chosen separately at each $a$, would not establish continuity
 at $x_a$.
 
-For a configuration with a phase, $\lambda_Rg_R$ is nonzero and
+For a configuration with a phase, $\lambda_RG_R$ is nonzero and
 continuous in dual norm. A fixed right inverse of the base phase
 functional at $a$ gives projections of $x_a$ onto the kernels of
-$\lambda_Rg_R$; equivalently, transport $x_a$ and subtract its phase
+$\lambda_RG_R$; equivalently, transport $x_a$ and subtract its phase
 using a transported vector whose phase stays nonzero. Thus there
-are $z_R$ in the actual slices with $g_R^{-1}z_R\to x_a$.
-Continuity of $(R,x)\mapsto\|g_Rx\|$ and the strict interior
+are $z_R$ in the actual slices with $G_R^{-1}z_R\to x_a$.
+Continuity of $(R,x)\mapsto\|G_Rx\|$ and the strict interior
 estimate keep $z_R$ in the original correction ball. For composition
 take the transported $x_a$ itself. Joint equation continuity gives
 $\|\mathcal F_R(z_R)\|\to0$, and the same contraction estimate gives
 \[
  \|x_R-z_R\|\le2M\|\mathcal F_R(z_R)\|.
 \]
-The local bound on $g_R^{-1}$ proves continuity of the already chosen
+The local bound on $G_R^{-1}$ proves continuity of the already chosen
 zeros. Neither a neck derivative of the equation nor continuity of
 the chosen inverses is needed.
+
+Choose the physical tubes from one smooth coordinate formula before
+choosing these corrections. After embedding the compact confinement
+window, that formula depends on the source time, the preglued centre,
+its transport matrix and the fibre coordinate. For a moving boundary,
+first straighten it by its prescribed planar shear and then undo the
+same shear. Include its clock among those finite-dimensional variables.
+One common positive radius works for the compact set of original
+centre and frame data. Thus, on the full compactified square,
+\[
+ \iota(g_R(q))=\Psi\bigl(f_R(q),\zeta_R(q)\bigr),
+\]
+with one smooth $\Psi$. Here $f_R$ denotes those original geometric
+data and $\zeta_R$ the continuous values of the same weighted state.
+The original source identifications make $\zeta_R$ continuous in
+the uniform norm. The preglue and frame estimates give the same
+continuity for $f_R$. Near any finite neck, the shear clock is
+constant on common end neighbourhoods, so this continuity includes
+the compactified end faces. The formula and the ambient embedding
+therefore give continuity of $g_R$ in the uniform topology on maps
+of the square. For an end breaking, the source identifications fix
+the real displacement coordinate; the same argument gives
+continuity of the pair $(\tau_R,g_R)$. These choices retain the
+full residual of the preglued centre in the equation in these coordinates.
 
 The same construction applies to the local disc gluings with the
 original source and target norms, after fixing the finite assignment
@@ -2089,7 +2116,7 @@ $|\sigma|<\eta\le\min(1/2,\tau_0/2)$, its planar part is
 \[
  (x,y)\longmapsto
  \bigl(x,y+(1-t)(\rho_{\tau_0+\sigma}(s)-\rho_{\tau_0}(s))
-                    (\sigma_0(x)-\sigma_1(x))\bigr).
+                    (\sigma_1(x)-\sigma_0(x))\bigr).
 \]
 It fixes the sphere coordinates, the upper boundary and both
 full chord paths. The original completed source, its weight
@@ -2114,9 +2141,10 @@ functions
 converge uniformly on a small interval to the corresponding
 function for $v$. Its positive derivative at zero gives opposite
 signs on sufficiently small negative and positive arguments.
-The intermediate value theorem therefore supplies shifts
-$b_k\to0$ for which the phase vanishes for all sufficiently large
-$k$, on the original sequence. Set $R_k=|a_k+b_k|$.
+Apply the intermediate value theorem on successively smaller
+symmetric intervals, using their eventual sign bounds. This gives
+shifts $b_k\to0$ for which the phase vanishes for all sufficiently
+large $k$, on the original sequence. Set $R_k=|a_k+b_k|$.
 Then $R_k\to\infty$ and $R_k-|a_k|\to0$, with the original
 negative or positive attaching-end convention. All subsequent
 closeness and coordinate statements concern this tail.
@@ -2167,6 +2195,51 @@ other component or bubble. General conservation of energy gives
 \]
 As for composition, the argument applies to every further
 subsequence and therefore gives the limit for the original family.
+
+\paragraph{Converse gluing and collar tails.}
+Let $(\tau_k,w_k)$ converge to a composition pair. The uniform
+comparison with its original preglue gives
+$d_\infty(w_k,U_{\tau_k})\to0$ and $\tau_k\to\infty$.
+The weighted coordinate theorem represents the same map by
+a state $y_k$ in the original coordinate region. Its continuous
+coordinate representative $\zeta_k$ satisfies
+\[
+ \|\zeta_k\|_\infty
+ \le C\,d_\infty(w_k,U_{\tau_k})\longrightarrow0.
+\]
+The full weighted residual, including its centre value, reads the
+physical equation of $w_k$, hence vanishes. The uniqueness estimate
+applies to every regional zero with sufficiently small continuous
+coordinate values. It identifies $y_k$ with the already chosen
+correction. Thus every sufficiently late point is exactly
+$(\tau_k,g_{\tau_k})$, in every prescribed physical tail.
+
+At an end breaking, use the phase-normalized necks $R_k\to\infty$
+and the unchanged displacements $\sigma_k=\tau_k-\tau_0\to0$.
+The original tube coordinates have values tending uniformly to
+zero. The physical phase pulls back to the original linear phase,
+so these states lie in its kernel. The full weighted residual vanishes
+at their actual $\sigma_k$; joint small-value uniqueness therefore
+identifies both the state and $\sigma_k$ with the same correction
+at $R_k$. To read this residual on a smooth state, apply the
+inverse shear to $w_k$. It is a smooth map in the original tube
+at $\tau_0$, so its coordinate representative is smooth on the
+closed strip. The relative shear leaves these coordinates unchanged.
+This argument uses the physical equation at $\tau_k$ throughout.
+For a breaking of a fixed continuation equation, use the same
+coordinate and uniqueness argument with its original single phase
+and no displacement coordinate.
+
+Fix any physical tail bound. If that tail failed to contain all
+unbroken points in some neighbourhood of the prescribed face,
+the face would lie in the closure of the unbroken points outside
+the tail. First countability of the chosen metrizable topology
+would give a sequence of such points converging to the face,
+contradicting the reconstruction above. Thus each physical tail
+covers the unbroken part of a neighbourhood. Conversely, full
+forward convergence of the corrected family puts a sufficiently
+late tail inside every neighbourhood of the face. Both directions
+retain the original energy and class convergence conditions.
 
 For breakings of a fixed continuation datum and for interior end
 breakings of the homotopy, use the cofinal-ray construction above

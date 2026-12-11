@@ -2,11 +2,42 @@
 
 [Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
+## Current status
+
+The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
+52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
+remove five Open applications from the actual integration parent, reducing
+**57 to 52 unfinished actions**. They derive the original homotopy physical-map
+continuity and three complete collar-coverage conclusions from the original
+coordinate and uniqueness inputs. Every original geometric hypothesis and
+surviving prerequisite closure remains; no new action or status promotion
+is added.
+
+PRs #303 and #306 had already adopted the first five deductions from the
+published checkpoint. Across both stages, the ten reviewed deductions take
+**61 Open + 1 Conditional to 52 Open + 0 Conditional**. The earlier
+parameter-Fredholm promotion and the newer supporting endpoint proofs are
+preserved and credited separately. Both complete former K phase hypotheses
+are carried verbatim from current K coverage to end-complex identification.
+
+The revised paper includes the deductions, corrects the relative boundary
+shear sign and updates all 88 manuscript reference searches. Exact source
+bindings, complete archived contracts and independent integration and visual
+reviews accompany the reduction. This is a proof-plan reduction using accepted
+results, not a new Lean build or a claim that the remaining 52 obligations
+are complete.
+
+## Previous contribution records
+
+The entries below record states and counts at their own integrations. The
+current counts and inherited hypotheses are governed by the active blueprint
+and the final reduction report above.
+
 Supplementary [independent identity-face review and input-replay documentation](evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
 
 The [same-family raw disc convergence deduction](../docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
 
-The current active blueprint has **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+At the 7cbd integration, the active blueprint had **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
 
 Earlier, the [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
