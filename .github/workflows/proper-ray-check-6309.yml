@@ -1,0 +1,77 @@
+name: Fresh exact proper-ray validation 6309
+
+on:
+  push:
+    branches:
+      - validation/proper-ray-exact-20261211-6309
+    paths:
+      - .github/workflows/proper-ray-check-6309.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proper-ray-exact-6309
+  cancel-in-progress: false
+
+jobs:
+  proper-ray:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 87902d293203e075fdf8d377aa7db3c0acc51da7
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            JainFirst
+            tools/lean
+            ci/lean
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/proper-ray-elan-init.sh
+          sh /tmp/proper-ray-elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Original sources and explicit scoped plan
+        run: |
+          test "$(git rev-parse HEAD)" = 87902d293203e075fdf8d377aa7db3c0acc51da7
+          python3 tools/lean/local_ci.py plan --contribution ci/lean/contributions/proper-ray-270.json
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          paths = ['lean-toolchain','lakefile.toml','lake-manifest.json','tools/lean/ci.py','tools/lean/lean_gate.py','tools/lean/local_ci.py','ci/lean/contributions/proper-ray-270.json']
+          paths += subprocess.check_output(['git','ls-files','JainFirst/Topology','JainFirst/Analysis/NativeCurveLocalFullness.lean'],text=True).splitlines()
+          rows = {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
+          Path('.lean-ci/source-provenance.json').write_text(json.dumps({'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'controller_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'sha256':rows},indent=2)+'\n')
+          PY
+      - name: Restore locked packages and official mathlib artifacts
+        run: |
+          lake --keep-toolchain env true
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Fresh original roots and exhaustive actual-origin audit
+        run: python3 tools/lean/local_ci.py build --plan .lean-ci/plan.json --fresh --jobs 1 --memory-mib 10000
+      - name: Preserve exact sources and scoped evidence
+        if: always()
+        run: |
+          mkdir -p .lean-ci/source-copy
+          cp --parents lean-toolchain lakefile.toml lake-manifest.json tools/lean/ci.py tools/lean/lean_gate.py tools/lean/local_ci.py ci/lean/contributions/proper-ray-270.json JainFirst/Topology/*.lean JainFirst/Analysis/NativeCurveLocalFullness.lean .lean-ci/source-copy/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proper-ray-6309-exact-source-evidence-${{ github.run_attempt }}
+          retention-days: 30
+          include-hidden-files: true
+          path: |
+            .lean-ci/plan.json
+            .lean-ci/source-provenance.json
+            .lean-ci/source-copy/
+            .lean-ci/runs/
+            .lake/build/lib/lean/JainFirst/Topology/
+            .lake/build/lib/lean/JainFirst/Analysis/NativeCurveLocalFullness.*
