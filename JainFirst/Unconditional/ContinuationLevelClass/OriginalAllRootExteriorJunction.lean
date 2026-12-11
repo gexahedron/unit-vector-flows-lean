@@ -101,42 +101,42 @@ theorem exists_all_site_root_exterior_junction_clock_after
     (hB : ∀ n,(u n).energy ≤ B)
     (hNearest : NativeForestNearestRows X.trees.forest)
     (initial : ℕ → ℕ) (hInitial : StrictMono initial) :
-    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono (P.packing.subsequence ∘ (initial ∘ sel)) ∧
+    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono ((P).packing.subsequence ∘ (initial ∘ sel)) ∧
       ∀ root : A.Site,∀ (τ : ℕ → ℕ),StrictMono τ →
-      ∀ (probe : ℕ → ℂ) (rad : Fin P.size → ℕ → ℝ),
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
+      ∀ (probe : ℕ → ℂ) (rad : Fin (P).size → ℕ → ℝ),
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
           Tendsto (rad inner) atTop atTop) →
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
-          Tendsto (fun n ↦ rad inner n*|P.packing.scale inner (initial (sel (τ n)))|)
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
+          Tendsto (fun n ↦ rad inner n*|(P).packing.scale inner (initial (sel (τ n)))|)
             atTop (𝓝 0)) →
         Tendsto (fun n ↦ probe n-
-          (A.ordered.centre root.1 (P.τ (P.retains.select (initial (sel (τ n))))):ℂ))
+          (A.ordered.centre root.1 ((P).τ ((P).retains.select (initial (sel (τ n))))):ℂ))
           atTop (𝓝 (LInv root.2.val)) →
         (∀ᶠ n in atTop,L (probe n) ∈ Floer.closedStrip) →
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
           ∀ᶠ n in atTop,
-          match (P.actual.shapes.shape inner).edge with
-          | none => rad inner n*|P.packing.scale inner (initial (sel (τ n)))| ≤
+          match ((P).actual.shapes.shape inner).edge with
+          | none => rad inner n*|(P).packing.scale inner (initial (sel (τ n)))| ≤
               ContinuationLevelClass.interiorPhysicalRadius
-                (P.packing.center inner (initial (sel (τ n)))).re
-                (P.packing.center inner (initial (sel (τ n)))).im (L (probe n))
+                ((P).packing.center inner (initial (sel (τ n)))).re
+                ((P).packing.center inner (initial (sel (τ n)))).im (L (probe n))
           | some top => (stripParameter (probe n).re,chordParameter (probe n).im) ∈
-              if top then nativeUpperDiscExterior (P.packing.center inner (initial (sel (τ n)))).re
-                |P.packing.scale inner (initial (sel (τ n)))| (rad inner n)
-              else nativeLowerDiscExterior (P.packing.center inner (initial (sel (τ n)))).re
-                |P.packing.scale inner (initial (sel (τ n)))| (rad inner n)) →
+              if top then nativeUpperDiscExterior ((P).packing.center inner (initial (sel (τ n)))).re
+                |(P).packing.scale inner (initial (sel (τ n)))| (rad inner n)
+              else nativeLowerDiscExterior ((P).packing.center inner (initial (sel (τ n)))).re
+                |(P).packing.scale inner (initial (sel (τ n)))| (rad inner n)) →
         Tendsto (fun n ↦ stripMap
-          (u (P.packing.subsequence (initial (sel (τ n))))).map (L (probe n)))
+          (u ((P).packing.subsequence (initial (sel (τ n))))).map (L (probe n)))
           atTop (𝓝 ((A.roots root).filledValue)) := by
   classical
   obtain ⟨extra,hExtra,hOriginal,hCommon⟩ :=
-    P.exists_common_original_root_junction_clock_after hB Forest hNearest initial hInitial
+    (P).exists_common_original_root_junction_clock_after hB Forest hNearest initial hInitial
   let sel := initial ∘ extra
   have hSel : StrictMono sel := hInitial.comp hExtra
   refine ⟨extra,hExtra,hOriginal,?_⟩
   intro root τ hτ probe rad hRad hSlow hAt hStrip hOutside
-  obtain ⟨_hSeed,hOrder,hUnique⟩ := P.site_premises
-  have hRepresented : ∃ inner,Forest.parent inner = none ∧ P.payload.root inner = root := by
+  obtain ⟨_hSeed,hOrder,hUnique⟩ := (P).site_premises
+  have hRepresented : ∃ inner,(Forest).parent inner = none ∧ (P).payload.root inner = root := by
     obtain ⟨inner,hInner,hLabel⟩ := X.trees.every_root root
     refine ⟨inner,hInner,?_⟩
     rw [X.root_exact] at hLabel
@@ -147,15 +147,15 @@ theorem exists_all_site_root_exterior_junction_clock_after
   let σ := sel ∘ (τ ∘ ψ)
   have hσ : StrictMono σ := hSel.comp (hτ.comp hψ)
   obtain ⟨inner,hInner,hLabel,ν,hν,hClosest⟩ :=
-    P.actual.shapes.anchors.exists_strict_nearest_root_at_label
+    (P).actual.shapes.anchors.exists_strict_nearest_root_at_label
       hOrder hUnique Forest root hRepresented σ hσ (probe ∘ ψ)
       (hAt.comp hψ.tendsto_atTop)
   let κ := ψ ∘ ν
   have hκ : StrictMono κ := hψ.comp hν
   have hAtInner : Tendsto (fun n ↦ probe (κ n)-
-      (A.ordered.centre (P.payload.root inner).1
-        (P.τ (P.retains.select (sel (τ (κ n))))):ℂ))
-      atTop (𝓝 (LInv (P.payload.root inner).2.val)) := by
+      (A.ordered.centre ((P).payload.root inner).1
+        ((P).τ ((P).retains.select (sel (τ (κ n))))):ℂ))
+      atTop (𝓝 (LInv ((P).payload.root inner).2.val)) := by
     simpa only [hLabel,Function.comp_apply] using hAt.comp hκ.tendsto_atTop
   have hLimit := hCommon inner hInner (τ ∘ κ) (hτ.comp hκ)
     (probe ∘ κ) (rad inner ∘ κ)
@@ -165,7 +165,7 @@ theorem exists_all_site_root_exterior_junction_clock_after
     (hκ.tendsto_atTop.eventually (hOutside inner hInner hLabel))
     hClosest
   have hLimit' : Tendsto (fun n ↦ stripMap
-      (u (P.packing.subsequence (sel (τ (κ n))))).map (L (probe (κ n))))
+      (u ((P).packing.subsequence (sel (τ (κ n))))).map (L (probe (κ n))))
       atTop (𝓝 ((A.roots root).filledValue)) := by
     simpa only [hLabel,Function.comp_apply] using hLimit
   obtain ⟨n,hn⟩ := (hLimit'.eventually_mem hU).exists
@@ -175,32 +175,32 @@ theorem exists_all_site_root_exterior_junction_clock_after
 theorem exists_all_site_root_exterior_junction_clock
     (hB : ∀ n,(u n).energy ≤ B)
     (hNearest : NativeForestNearestRows X.trees.forest) :
-    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono (P.packing.subsequence ∘ sel) ∧
+    ∃ sel : ℕ → ℕ,StrictMono sel ∧ StrictMono ((P).packing.subsequence ∘ sel) ∧
       ∀ root : A.Site,∀ (τ : ℕ → ℕ),StrictMono τ →
-      ∀ (probe : ℕ → ℂ) (rad : Fin P.size → ℕ → ℝ),
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
+      ∀ (probe : ℕ → ℂ) (rad : Fin (P).size → ℕ → ℝ),
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
           Tendsto (rad inner) atTop atTop) →
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
-          Tendsto (fun n ↦ rad inner n*|P.packing.scale inner (sel (τ n))|)
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
+          Tendsto (fun n ↦ rad inner n*|(P).packing.scale inner (sel (τ n))|)
             atTop (𝓝 0)) →
         Tendsto (fun n ↦ probe n-
-          (A.ordered.centre root.1 (P.τ (P.retains.select (sel (τ n)))):ℂ))
+          (A.ordered.centre root.1 ((P).τ ((P).retains.select (sel (τ n)))):ℂ))
           atTop (𝓝 (LInv root.2.val)) →
         (∀ᶠ n in atTop,L (probe n) ∈ Floer.closedStrip) →
-        (∀ inner,Forest.parent inner = none → P.payload.root inner = root →
+        (∀ inner,(Forest).parent inner = none → (P).payload.root inner = root →
           ∀ᶠ n in atTop,
-          match (P.actual.shapes.shape inner).edge with
-          | none => rad inner n*|P.packing.scale inner (sel (τ n))| ≤
+          match ((P).actual.shapes.shape inner).edge with
+          | none => rad inner n*|(P).packing.scale inner (sel (τ n))| ≤
               ContinuationLevelClass.interiorPhysicalRadius
-                (P.packing.center inner (sel (τ n))).re
-                (P.packing.center inner (sel (τ n))).im (L (probe n))
+                ((P).packing.center inner (sel (τ n))).re
+                ((P).packing.center inner (sel (τ n))).im (L (probe n))
           | some top => (stripParameter (probe n).re,chordParameter (probe n).im) ∈
-              if top then nativeUpperDiscExterior (P.packing.center inner (sel (τ n))).re
-                |P.packing.scale inner (sel (τ n))| (rad inner n)
-              else nativeLowerDiscExterior (P.packing.center inner (sel (τ n))).re
-                |P.packing.scale inner (sel (τ n))| (rad inner n)) →
+              if top then nativeUpperDiscExterior ((P).packing.center inner (sel (τ n))).re
+                |(P).packing.scale inner (sel (τ n))| (rad inner n)
+              else nativeLowerDiscExterior ((P).packing.center inner (sel (τ n))).re
+                |(P).packing.scale inner (sel (τ n))| (rad inner n)) →
         Tendsto (fun n ↦ stripMap
-          (u (P.packing.subsequence (sel (τ n)))).map (L (probe n)))
+          (u ((P).packing.subsequence (sel (τ n)))).map (L (probe n)))
           atTop (𝓝 ((A.roots root).filledValue)) := by
   exact X.exists_all_site_root_exterior_junction_clock_after hB hNearest id strictMono_id
 

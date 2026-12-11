@@ -154,7 +154,7 @@ jobs:
                               "--sha256", checkpoint_sha], check=True)
           print("Restored pinned full dependency progress; fresh owned-root checks remain mandatory.")
           PY
-      - name: Restore accepted b88d checkpoint only when native cache is absent
+      - name: Restore pinned b88d failed-build progress only when native cache is absent
         if: github.event_name == 'push' && github.ref == 'refs/heads/codex/continuation-level-root-b88d' && env.INPUT_CONTRIBUTION == 'ci/lean/contributions/continuation-class-root-junction-b88d.json' && steps.plan.outputs.has-roots == 'true' && steps.incremental-cache.outputs.cache-matched-key == ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -168,25 +168,25 @@ jobs:
           import tempfile
           import zipfile
           from pathlib import Path
-          # Successful accepted-15/31 producer; the current 26/44 root-junction scope still runs fresh.
+          # Failed owned producer: cache/progress only; every current root still requires fresh validation.
           repository = "repos/gexahedron/unit-vector-flows-lean"
-          producer_run = 48626726831
-          producer_head = "da516d9b12f07add38fc0b40fcd60908fddf5b1a"
-          artifact_id = 16448350220
-          zip_bytes = 3920952525
-          zip_sha = "26cbf68b32dfd9dd896f4cde609e4fbb9a02d360ed0029386678ea21bcc7ccfd"
-          checkpoint_bytes = 3920952167
-          checkpoint_sha = "36c8fed21dd49bd553fb7e0794bdc21dd4431bd4d9fd67fc4d4a7a9de48ac274"
+          producer_run = 48688069587
+          producer_head = "ca001b0f72c5bdae877c48a149ba10f3f12da088"
+          artifact_id = 16477495212
+          zip_bytes = 3969473993
+          zip_sha = "c26c2b42887a8ed9e5776c37358966bc710dafbc78956c9671868c975610fd8c"
+          checkpoint_bytes = 3969473635
+          checkpoint_sha = "e446bb4e694dd6d9f2778271469e563851bfc7894b4a524edae390bd4bf258a7"
           def api(path):
               return json.loads(subprocess.check_output(
                   ["gh", "api", "--method", "GET", f"{repository}/{path}"], text=True))
           producer = api(f"actions/runs/{producer_run}")
           if (producer["id"] != producer_run or producer["run_attempt"] != 1
               or producer["head_sha"] != producer_head
-              or producer["head_branch"] != "codex/continuation-level-class-b88d"
+              or producer["head_branch"] != "codex/continuation-level-root-b88d"
               or producer["event"] != "push"
-              or producer["path"] != ".github/workflows/continuation-class-junction-b88d.yml"
-              or producer["status"] != "completed" or producer["conclusion"] != "success"):
+              or producer["path"] != ".github/workflows/continuation-class-root-junction-b88d.yml"
+              or producer["status"] != "completed" or producer["conclusion"] != "failure"):
               raise SystemExit("Pinned checkpoint producer identity differs")
           metadata = api(f"actions/artifacts/{artifact_id}")
           origin = metadata["workflow_run"]
@@ -194,11 +194,11 @@ jobs:
               or metadata["expired"] or metadata["size_in_bytes"] != zip_bytes
               or metadata["digest"] != f"sha256:{zip_sha}"
               or origin["id"] != producer_run or origin["head_sha"] != producer_head
-              or origin["head_branch"] != "codex/continuation-level-class-b88d"
+              or origin["head_branch"] != "codex/continuation-level-root-b88d"
               or origin["repository_id"] != 1477884363
               or origin["head_repository_id"] != 1477884363):
               raise SystemExit("Pinned checkpoint artifact identity differs")
-          with tempfile.TemporaryDirectory(prefix="accepted-baseline-b88d-", dir=".lean-ci") as directory:
+          with tempfile.TemporaryDirectory(prefix="failed-progress-b88d-", dir=".lean-ci") as directory:
               outer = Path(directory) / "artifact.zip"
               checkpoint = Path(directory) / "checkpoint.tar.gz"
               with outer.open("xb") as output:
@@ -229,7 +229,7 @@ jobs:
               outer.unlink()
               subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),
                               "--sha256", checkpoint_sha], check=True)
-          print("Restored accepted dependency progress; fresh owned-root checks remain mandatory.")
+          print("Restored pinned failed-build progress; fresh owned-root checks remain mandatory.")
           PY
       - name: Restore locked package sources and official mathlib cache
         if: steps.plan.outputs.has-roots == 'true'
