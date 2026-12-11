@@ -26,6 +26,109 @@ def json_line(tag, value):
     return "Audit.lean:1:0: info: " + tag + " " + json.dumps(value, ensure_ascii=False) + "\n"
 
 
+def dag_text(nodes, root=None, pretty=False):
+    """Synthetic complete wire values, never kernel or source evidence."""
+    graph = {"schema": "lean-expr-dag-v1", "root": len(nodes) - 1 if root is None else root,
+             "nodes": nodes, "roundtrip": True}
+    return json.dumps(graph, ensure_ascii=False, indent=2 if pretty else None,
+                      separators=None if pretty else (",", ":"))
+
+
+def dag_type(name, pretty=False):
+    return dag_text([["name.anonymous"], ["string", name], ["name.str", 0, 1],
+                     ["expr.const", 2, []]], pretty=pretty)
+
+
+def dag_literal(value):
+    return dag_text([["string", value], ["expr.litStr", 0]])
+
+
+def canonical_fixture(nodes, root=None):
+    """Fixture-only postorder emitter; every numeric field is a child reference.
+
+    This does not use the receiver's schemas or validation. Invalid cases mutate
+    the completed wire graph after this small independent fixture constructor.
+    """
+    emitted, interned, memo = [], {}, {}
+
+    def visit(index):
+        if index in memo:
+            return memo[index]
+        def item(value):
+            if type(value) is int:
+                return visit(value)
+            if isinstance(value, list):
+                return [item(v) for v in value]
+            return value
+        row = [nodes[index][0]] + [item(v) for v in nodes[index][1:]]
+        key = json.dumps(row, ensure_ascii=False, separators=(",", ":"))
+        if key not in interned:
+            interned[key] = len(emitted)
+            emitted.append(row)
+        memo[index] = interned[key]
+        return memo[index]
+
+    root = visit(len(nodes) - 1 if root is None else root)
+    return dag_text(emitted, root)
+
+
+def binder_fixture(name="x", binder="default", nondep=None):
+    nodes = [["name.anonymous"], ["string", name], ["name.str", 0, 1],
+             ["level.zero"], ["expr.sort", 3], ["expr.bvar", "0"]]
+    nodes.append(["expr.lam", 2, 4, 5, binder] if nondep is None
+                 else ["expr.letE", 2, 4, 4, 5, nondep])
+    return dag_text(nodes)
+
+
+def payload_fixture():
+    """Every accepted constructor, including ordered duplicate metadata entries."""
+    rows = []
+    def add(*row):
+        rows.append(list(row))
+        return len(rows) - 1
+    anonymous = add("name.anonymous")
+    text = add("string", "full carrier \u03bb \u03a9 \U0001f642 \u22ef ...\u0000")
+    label = add("string", "x")
+    name = add("name.str", anonymous, label)
+    number = add("name.num", name, "900719925474099312345678901234567890")
+    raw = add("substring.raw", text, "9999999999999999999999999", "0")
+    none = add("source.none")
+    original = add("source.original", raw, "9007199254740993", raw, "0")
+    synthetic = add("source.synthetic", "10", "0", False)
+    missing = add("syntax.missing")
+    namespace = add("preresolved.namespace", number)
+    declaration = add("preresolved.decl", name, [text, label])
+    atom = add("syntax.atom", synthetic, text)
+    identifier = add("syntax.ident", original, raw, number, [namespace, declaration])
+    syntax = add("syntax.node", none, name, [missing, atom, identifier])
+    data = [add("data.string", text), add("data.bool", False), add("data.name", number),
+            add("data.nat", "900719925474099312345678901234567890"),
+            add("data.int", "-900719925474099312345678901234567890"),
+            add("data.syntax", syntax)]
+    entries = [[name, value] for value in data]
+    entries.append(entries[0][:])
+    metadata = add("metadata", entries)
+    zero = add("level.zero")
+    successor = add("level.succ", zero)
+    parameter = add("level.param", number)
+    maximum = add("level.max", successor, parameter)
+    imax = add("level.imax", maximum, zero)
+    sort = add("expr.sort", imax)
+    constant = add("expr.const", name, [maximum, imax])
+    bvar = add("expr.bvar", "0")
+    lam = add("expr.lam", name, sort, bvar, "instImplicit")
+    forall = add("expr.forallE", number, sort, bvar, "strictImplicit")
+    literal_nat = add("expr.litNat", "900719925474099312345678901234567890")
+    literal_string = add("expr.litStr", text)
+    let = add("expr.letE", name, sort, literal_string, bvar, False)
+    projection = add("expr.proj", number, "9007199254740993", let)
+    body = constant
+    for child in (lam, forall, literal_nat, literal_string, projection):
+        body = add("expr.app", body, child)
+    add("expr.mdata", metadata, body)
+    return canonical_fixture(rows)
+
+
 def fixture(short, change=None, type_text=None):
     """Use the exact six pinned auditor layouts, including private generated rows."""
     fmt = FORMATS[short]
@@ -45,12 +148,12 @@ def fixture(short, change=None, type_text=None):
             if not compact:
                 row.update(kind=kind, required_public=needed)
             if raw:
-                row["required_type"] = "Expr.const Name[" + name + "] []" if needed else None
+                row["required_type"] = dag_type(name) if needed else None
             elif not compact:
                 row.update(exported=needed, level_parameters=[], type_fingerprint=17,
-                           type="∀ (x : Nat), x = x")
+                           type=dag_type("Fixture.Type"))
             if active and needed and kind == "definition":
-                row["definition_body"] = 'fun x => ("RELATIVE_ACTIVE_MOVING_ORIGIN \\n", x)'
+                row["definition_body"] = dag_literal('fun x => ("RELATIVE_ACTIVE_MOVING_ORIGIN \\n", x)')
             rows.append(row)
     if change:
         change(rows)
@@ -61,7 +164,7 @@ def fixture(short, change=None, type_text=None):
             text += json_line(fmt["row_tag"], row)
             if compact and row["name"] in required:
                 text += "Audit.lean:1:0: info: " + fmt["type_tag"] + " " + (
-                    type_text or "Expr.forallE x (Expr.const Nat [])\n(Expr.app (Expr.const Eq []) (Expr.bvar 0))\n")
+                    type_text or dag_type("Compact.Type", pretty=True))
                 if not text.endswith("\n"):
                     text += "\n"
         summary = {"module": owner, "declarations": len(owned)}
@@ -110,7 +213,7 @@ class AuditFormats(unittest.TestCase):
         contract = next(row for row in value["contracts"] if row["head"] == name)
         self.assertEqual(contract["actual_origin"], R.PREFIX + "MovingAttachment")
         self.assertEqual(contract["expected_kind"], "theorem")
-        self.assertEqual(contract["complete_type"], "Expr.const Name[" + name + "] []")
+        self.assertEqual(contract["complete_type"], dag_type(name))
         self.assertEqual(len(value["contracts"]), 30)
 
     def test_missing_positive_packet_head_fails_with_recomputed_counts(self):
@@ -126,7 +229,7 @@ class AuditFormats(unittest.TestCase):
         contract = next(row for row in value["contracts"] if row["head"] == name)
         self.assertEqual(contract["actual_origin"], name.rsplit(".", 1)[0])
         self.assertEqual(contract["expected_kind"], "theorem")
-        self.assertEqual(contract["complete_type"], "∀ (x : Nat), x = x")
+        self.assertEqual(contract["complete_type"], dag_type("Fixture.Type"))
         self.assertEqual(value["origin_count"], 4)
 
     def test_missing_indexed_identity_head_fails_with_recomputed_counts(self):
@@ -155,13 +258,14 @@ class AuditFormats(unittest.TestCase):
         raw = fixture("CompactAudit")
         result = self.check_fixture("CompactAudit", raw)
         value = result["contracts"][0]
-        self.assertIn("\n(Expr.app", value["complete_type"])
+        self.assertIn("\n", value["complete_type"])
+        self.assertEqual(value["complete_type"], dag_type("Compact.Type", pretty=True))
         span = value["raw_span"]
         self.assertEqual(R.sha(raw[span["start_byte"]:span["end_byte"]]), span["raw_sha256"])
         self.assertIn(b"RELATIVE_COMPACT_FREDHOLM_TYPE", raw[span["start_byte"]:span["end_byte"]])
 
     def test_long_json_record_is_not_a_64k_excerpt(self):
-        long_type = "Expr.forallE " + "x" * 150000 + " END_FULL_TYPE"
+        long_type = dag_literal("x" * 150000 + " END_FULL_TYPE")
         def change(rows):
             next(r for r in rows if r.get("required_public"))["required_type"] = long_type
         value = self.check_fixture("RawSectionAudit", fixture("RawSectionAudit", change))
@@ -240,6 +344,217 @@ class AuditFormats(unittest.TestCase):
     def test_duplicate_json_keys_fail(self):
         with self.assertRaisesRegex(R.VerificationError, "Duplicate JSON"):
             R.decode_json('{"name":"first","name":"second"}')
+
+
+
+class LosslessExpressionDags(unittest.TestCase):
+    def decode(self, text):
+        return R.decode_expr_dag(text, 4 * 1024**2)
+
+    def test_complete_constructor_payloads_and_large_decimal_strings(self):
+        text = payload_fixture()
+        graph, report = self.decode(text)
+        tags = {row[0] for row in graph["nodes"]}
+        self.assertEqual(len(tags), 37)  # Every constructor except the three rejected variable forms.
+        self.assertEqual(report["schema"], "lean-expr-dag-v1")
+        self.assertTrue(report["closed"])
+        huge = "900719925474099312345678901234567890"
+        self.assertIn(["data.nat", huge], graph["nodes"])
+        self.assertIn(["data.int", "-" + huge], graph["nodes"])
+        self.assertIn(["expr.litNat", huge], graph["nodes"])
+        self.assertEqual(text, dag_text(graph["nodes"], graph["root"]))
+
+    def test_json_escape_spelling_and_key_order_do_not_change_the_graph(self):
+        graph = json.loads(payload_fixture())
+        other = json.dumps(dict(reversed(list(graph.items()))), ensure_ascii=True, indent=2)
+        self.assertTrue(R.equal_expr_dags(payload_fixture(), other, 4 * 1024**2))
+        self.assertEqual(self.decode(payload_fixture())[1]["structural_sha256"],
+                         self.decode(other)[1]["structural_sha256"])
+
+    def test_literal_ellipsis_and_marker_strings_are_data(self):
+        text = dag_literal("... \u22ef RELATIVE_ACTIVE_MOVING_ORIGIN \n")
+        graph, _ = self.decode(text)
+        self.assertEqual(graph["nodes"][0][1], "... \u22ef RELATIVE_ACTIVE_MOVING_ORIGIN \n")
+        def change(rows):
+            next(r for r in rows if r.get("required_public"))["required_type"] = text
+        result = AuditFormats().check_fixture("RawSectionAudit", fixture("RawSectionAudit", change))
+        self.assertEqual(result["contracts"][0]["complete_type"], text)
+
+    def test_binder_names_are_not_alpha_identified(self):
+        self.assertFalse(R.equal_expr_dags(binder_fixture("x"), binder_fixture("y"), 10000))
+
+    def test_binder_information_is_not_erased(self):
+        self.assertFalse(R.equal_expr_dags(binder_fixture(binder="default"),
+                                          binder_fixture(binder="implicit"), 10000))
+
+    def test_let_nondep_is_not_erased(self):
+        self.assertFalse(R.equal_expr_dags(binder_fixture(nondep=False),
+                                          binder_fixture(nondep=True), 10000))
+
+    def test_metadata_source_information_is_not_erased(self):
+        left = payload_fixture()
+        right = json.loads(left)
+        row = next(row for row in right["nodes"] if row[0] == "source.original")
+        row[2] = "9007199254740994"
+        self.assertFalse(R.equal_expr_dags(left, json.dumps(right), 4 * 1024**2))
+        self.assertNotEqual(self.decode(left)[1]["structural_sha256"],
+                            self.decode(json.dumps(right))[1]["structural_sha256"])
+
+    def test_substring_raw_carrier_and_unbounded_offsets_are_preserved(self):
+        text = payload_fixture()
+        graph, _ = self.decode(text)
+        raw = next(row for row in graph["nodes"] if row[0] == "substring.raw")
+        self.assertEqual(raw[2:], ["9999999999999999999999999", "0"])
+        changed = copy.deepcopy(graph)
+        changed["nodes"][raw[1]][1] += " unchanged slice, changed full carrier"
+        self.assertFalse(R.equal_expr_dags(text, json.dumps(changed), 4 * 1024**2))
+
+    def test_ordered_duplicate_metadata_entries_are_preserved(self):
+        text = payload_fixture()
+        graph, _ = self.decode(text)
+        row = next(row for row in graph["nodes"] if row[0] == "metadata")
+        self.assertEqual(row[1][0], row[1][-1])
+        changed = copy.deepcopy(graph)
+        other = next(row for row in changed["nodes"] if row[0] == "metadata")
+        other[1].reverse()
+        self.assertFalse(R.equal_expr_dags(text, canonical_fixture(changed["nodes"], changed["root"]),
+                                          4 * 1024**2))
+
+    def test_numeric_name_segments_do_not_become_string_segments(self):
+        left = dag_text([["name.anonymous"], ["name.num", 0, "9007199254740993"],
+                         ["expr.const", 1, []]])
+        right = dag_type("9007199254740993")
+        self.assertFalse(R.equal_expr_dags(left, right, 10000))
+
+    def test_every_reference_is_backward_and_has_the_exact_category(self):
+        cases = [
+            [["level.zero"], ["expr.sort", 1]],
+            [["level.zero"], ["expr.sort", 2]],
+            [["level.zero"], ["expr.sort", -1]],
+            [["level.zero"], ["expr.sort", True]],
+            [["string", "not a Level"], ["expr.sort", 0]],
+        ]
+        for nodes in cases:
+            with self.subTest(nodes=nodes), self.assertRaises(R.VerificationError):
+                self.decode(dag_text(nodes))
+
+    def test_noncanonical_numeric_tokens_are_rejected(self):
+        valid = dag_text([["level.zero"], ["expr.sort", 0]])
+        for token in ("0.0", "0e0", "-0", "true", "NaN", "Infinity", "100000000000000000000"):
+            with self.subTest(token=token), self.assertRaises(R.VerificationError):
+                self.decode(valid.replace('["expr.sort",0]', '["expr.sort",' + token + "]"))
+        with self.assertRaises(R.VerificationError):
+            self.decode(valid.replace('"root":1', '"root":1.0'))
+
+    def test_semantic_numbers_must_be_canonical_decimal_strings(self):
+        for value in (0, True, 1.0, "00", "+1", "-0", "-1", " 1", "1e3"):
+            with self.subTest(value=value), self.assertRaises(R.VerificationError):
+                self.decode(dag_text([["expr.litNat", value]]))
+        graph = json.loads(payload_fixture())
+        index = next(i for i, row in enumerate(graph["nodes"]) if row[0] == "data.int")
+        for value in ("-0", "+1", "-01", 1, False):
+            with self.subTest(value=value), self.assertRaises(R.VerificationError):
+                candidate = copy.deepcopy(graph)
+                candidate["nodes"][index][1] = value
+                self.decode(json.dumps(candidate))
+
+    def test_unknown_or_omitted_constructor_fields_are_rejected(self):
+        for nodes in ([["level.zero", "extra"], ["expr.sort", 0]],
+                      [["expr.sort"]], [["expr.unknown", "0"]]):
+            with self.subTest(nodes=nodes), self.assertRaises(R.VerificationError):
+                self.decode(dag_text(nodes))
+        for key, value in (("roundtrip", False), ("roundtrip", 1), ("schema", "Lean Expr repr"),
+                           ("root", True), ("extra", "hidden payload")):
+            graph = json.loads(dag_literal("x"))
+            graph[key] = value
+            with self.subTest(field=key, value=value), self.assertRaises(R.VerificationError):
+                self.decode(json.dumps(graph))
+        graph.pop("extra")
+        graph.pop("roundtrip")
+        with self.assertRaises(R.VerificationError):
+            self.decode(json.dumps(graph))
+
+    def test_unreachable_duplicate_and_noncanonical_postorder_nodes_fail(self):
+        cases = [
+            [["level.zero"], ["expr.litNat", "1"], ["expr.sort", 0]],
+            [["level.zero"], ["level.zero"], ["expr.sort", 0]],
+            [["expr.litNat", "1"], ["level.zero"], ["expr.sort", 1], ["expr.app", 2, 0]],
+        ]
+        for nodes in cases:
+            with self.subTest(nodes=nodes), self.assertRaises(R.VerificationError):
+                self.decode(dag_text(nodes))
+
+    def test_free_meta_sorry_and_loose_bound_variables_fail(self):
+        for tag in ("expr.fvar", "expr.mvar"):
+            with self.subTest(tag=tag), self.assertRaises(R.VerificationError):
+                self.decode(dag_text([["name.anonymous"], [tag, 0]]))
+        with self.assertRaises(R.VerificationError):
+            self.decode(dag_text([["name.anonymous"], ["level.mvar", 0], ["expr.sort", 1]]))
+        with self.assertRaises(R.VerificationError):
+            self.decode(dag_type("sorryAx"))
+        for index in ("0", "9999999999999999999999999999"):
+            with self.subTest(index=index), self.assertRaises(R.VerificationError):
+                self.decode(dag_text([["expr.bvar", index]]))
+        self.assertTrue(self.decode(binder_fixture())[1]["closed"])
+
+    def test_strings_reject_lone_surrogates_but_keep_unicode_scalars(self):
+        for text in ("\ud800", "\udfff"):
+            graph = {"schema": "lean-expr-dag-v1", "root": 1,
+                     "nodes": [["string", text], ["expr.litStr", 0]], "roundtrip": True}
+            with self.subTest(text=ascii(text)), self.assertRaises(R.VerificationError):
+                self.decode(json.dumps(graph, ensure_ascii=True))
+        self.assertEqual(self.decode(dag_literal("\U0001f642"))[0]["nodes"][0][1], "\U0001f642")
+
+    def test_duplicate_json_keys_and_incomplete_graph_text_fail(self):
+        text = dag_literal("data")
+        with self.assertRaises(R.VerificationError):
+            self.decode(text.replace('"schema":', '"schema":"lean-expr-dag-v1","schema":', 1))
+        for candidate in (text[:-1], text + " ...", "Expr.const Nat []", "not JSON"):
+            with self.subTest(candidate=candidate), self.assertRaises(R.VerificationError):
+                self.decode(candidate)
+
+    def test_deep_shared_expression_is_validated_without_tree_expansion(self):
+        nodes = [["expr.litNat", "0"]]
+        for index in range(5000):
+            nodes.append(["expr.app", index, index])
+        graph, report = self.decode(dag_text(nodes))
+        self.assertEqual(len(graph["nodes"]), 5001)
+        self.assertEqual(report["reference_edges"], 10000)
+
+    def test_node_and_edge_work_bound_is_enforced(self):
+        text = dag_type("bound")
+        self.assertEqual(self.decode(text)[1]["nodes"] + self.decode(text)[1]["reference_edges"], 7)
+        with mock.patch.object(R, "EXPR_DAG_MAX_WORK", 6):
+            with self.assertRaisesRegex(R.VerificationError, "work bound"):
+                self.decode(text)
+
+    def test_old_rendered_type_format_is_rejected(self):
+        fmt = copy.deepcopy(FORMATS["RawSectionAudit"])
+        fmt["type_encoding"] = "required_type: full Lean Expr repr JSON string"
+        with self.assertRaisesRegex(R.VerificationError, "Unreviewed expression DAG"):
+            R.expr_dag_format(fmt)
+
+    def test_independent_86_portable_acceptance_and_rejection_fixtures(self):
+        path = PREP.parent / "expr-dag-v1/independent-js/fixtures.json"
+        raw = path.read_bytes()
+        self.assertEqual(R.sha(raw), "4985f06f2947e3a4cdbc35c84783ad8d7068339135f2222eca272f92470aeaad")
+        data = R.decode_json(raw)
+        self.assertEqual(data["schema"], "expr-dag-independent-fixtures-v1")
+        self.assertEqual(data["wire_grammar_commit"], "3587a02ed07804e100b3e2855dfe5e1cca7bf30c")
+        self.assertEqual(len(data["fixtures"]), 86)
+        for case in data["fixtures"]:
+            with self.subTest(fixture=case["label"]):
+                if case["accept"]:
+                    self.decode(case["text"])
+                else:
+                    with self.assertRaises(R.VerificationError):
+                        self.decode(case["text"])
+
+    def test_all_nonrequired_typed_rows_need_complete_valid_graphs(self):
+        def change(rows):
+            rows[0]["type"] = "truncated pretty-printer type"
+        with self.assertRaisesRegex(R.VerificationError, "expression DAG JSON"):
+            AuditFormats().check_fixture("CompactSelectedAudit", fixture("CompactSelectedAudit", change))
 
 
 class FreshProvenance(unittest.TestCase):

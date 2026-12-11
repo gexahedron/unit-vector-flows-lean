@@ -88,6 +88,209 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
 
 
+EXPR_DAG_SCHEMA = "lean-expr-dag-v1"
+EXPR_DAG_MAX_WORK = 1000000
+DAG_REQUIRED_TYPE = "required_type: complete canonical lean-expr-dag-v1 JSON string for each required head; null otherwise"
+DAG_ORIGIN_TYPE = "type: complete canonical lean-expr-dag-v1 JSON string for every originating declaration"
+DAG_COMPACT_TYPE = "complete canonical lean-expr-dag-v1 JSON text after the TYPE tag"
+DAG_DEFINITION_BODY = "definition_body: complete canonical lean-expr-dag-v1 JSON string for each required definition"
+NAT_DECIMAL = re.compile(r"(?:0|[1-9][0-9]*)\Z")
+INT_DECIMAL = re.compile(r"(?:0|-?[1-9][0-9]*)\Z")
+DAG_ROW_SHAPES = {
+    "string": ("string",),
+    "name.anonymous": (),
+    "name.str": ("name-ref", "string-ref"),
+    "name.num": ("name-ref", "nat-decimal"),
+    "level.zero": (),
+    "level.succ": ("level-ref",),
+    "level.max": ("level-ref", "level-ref"),
+    "level.imax": ("level-ref", "level-ref"),
+    "level.param": ("name-ref",),
+    "level.mvar": ("name-ref",),
+    "substring.raw": ("string-ref", "nat-decimal", "nat-decimal"),
+    "source.none": (),
+    "source.original": ("substring-ref", "nat-decimal", "substring-ref", "nat-decimal"),
+    "source.synthetic": ("nat-decimal", "nat-decimal", "bool"),
+    "syntax.missing": (),
+    "syntax.node": ("source-ref", "name-ref", ("syntax-ref",)),
+    "syntax.atom": ("source-ref", "string-ref"),
+    "syntax.ident": ("source-ref", "substring-ref", "name-ref", ("preresolved-ref",)),
+    "preresolved.namespace": ("name-ref",),
+    "preresolved.decl": ("name-ref", ("string-ref",)),
+    "data.string": ("string-ref",),
+    "data.bool": ("bool",),
+    "data.name": ("name-ref",),
+    "data.nat": ("nat-decimal",),
+    "data.int": ("int-decimal",),
+    "data.syntax": ("syntax-ref",),
+    "metadata": ((("name-ref", "data-ref"),),),
+    "expr.bvar": ("nat-decimal",),
+    "expr.fvar": ("name-ref",),
+    "expr.mvar": ("name-ref",),
+    "expr.sort": ("level-ref",),
+    "expr.const": ("name-ref", ("level-ref",)),
+    "expr.app": ("expr-ref", "expr-ref"),
+    "expr.lam": ("name-ref", "expr-ref", "expr-ref", "binder-info"),
+    "expr.forallE": ("name-ref", "expr-ref", "expr-ref", "binder-info"),
+    "expr.letE": ("name-ref", "expr-ref", "expr-ref", "expr-ref", "bool"),
+    "expr.litNat": ("nat-decimal",),
+    "expr.litStr": ("string-ref",),
+    "expr.mdata": ("metadata-ref", "expr-ref"),
+    "expr.proj": ("name-ref", "nat-decimal", "expr-ref"),
+}
+
+
+def expr_dag_format(fmt):
+    """Bind the explicit new representation, without changing any outer audit tag."""
+    short = fmt["module"].rsplit(".", 1)[1]
+    expected = DAG_REQUIRED_TYPE if short in ("RawSectionAudit", "MovingAudit") \
+        else DAG_COMPACT_TYPE if short == "CompactAudit" else DAG_ORIGIN_TYPE
+    require(fmt.get("type_encoding") == expected, "Unreviewed expression DAG type encoding")
+    if short == "MovingRegularAttachmentAudit":
+        require(fmt.get("definition_body_encoding") == DAG_DEFINITION_BODY,
+                "Unreviewed expression DAG definition-body encoding")
+
+
+def decode_expr_dag(value, maximum):
+    """Reconstruct the full tagged DAG in linear space; never expand shared Expr trees.
+
+    Node references remain exact constructor links. Row interning, typed references,
+    reachability and DFS postorder make the entire parsed graph canonical. Full
+    graph equality is authoritative; the structural digest is an auxiliary index.
+    JSON key order and Unicode escape spelling are not Lean semantic fields.
+    """
+    require(isinstance(value, str) and value.strip(), "Missing complete expression DAG")
+    try:
+        raw = value.encode("utf-8")
+    except UnicodeError as error:
+        raise VerificationError("Invalid Unicode in complete expression DAG") from error
+    require(len(raw) <= maximum, "Oversized complete expression DAG")
+    def node_index(token):
+        limit = str(EXPR_DAG_MAX_WORK)
+        require(NAT_DECIMAL.fullmatch(token) is not None
+                and (len(token), token) <= (len(limit), limit),
+                "Noncanonical or oversized expression DAG numeric index")
+        return int(token)
+
+    def noninteger(token):
+        raise VerificationError("Noninteger expression DAG numeric token: " + token[:40])
+
+    try:
+        graph = json.loads(raw, object_pairs_hook=no_duplicates, parse_int=node_index,
+                           parse_float=noninteger, parse_constant=noninteger)
+    except (ValueError, UnicodeError, RecursionError) as error:
+        raise VerificationError("Invalid complete expression DAG JSON: " + str(error)) from error
+    require(isinstance(graph, dict)
+            and set(graph) == {"schema", "root", "nodes", "roundtrip"}
+            and graph["schema"] == EXPR_DAG_SCHEMA and graph["roundtrip"] is True,
+            "Wrong or incomplete expression DAG envelope")
+    nodes, root = graph["nodes"], graph["root"]
+    require(isinstance(nodes, list) and 0 < len(nodes) <= EXPR_DAG_MAX_WORK,
+            "Invalid expression DAG node inventory")
+    require(type(root) is int and 0 <= root < len(nodes), "Invalid expression DAG root")
+    categories, children, loose = [], [], []
+    interned = set()
+    edge_count = 0
+
+    def field_key(field, shape, row_index, refs):
+        nonlocal edge_count
+        if isinstance(shape, tuple):
+            require(isinstance(field, list), "Wrong expression DAG ordered-array field")
+            if len(shape) == 1:
+                return tuple(field_key(item, shape[0], row_index, refs) for item in field)
+            require(len(field) == len(shape), "Wrong expression DAG ordered-pair arity")
+            return tuple(field_key(item, item_shape, row_index, refs)
+                         for item, item_shape in zip(field, shape))
+        if shape.endswith("-ref"):
+            require(type(field) is int and 0 <= field < row_index,
+                    "Expression DAG has a forward, cyclic, or invalid reference")
+            require(categories[field] == shape[:-4], "Wrong expression DAG reference category")
+            edge_count += 1
+            require(len(nodes) + edge_count <= EXPR_DAG_MAX_WORK,
+                    "Expression DAG exceeds the shared work bound")
+            refs.append(field)
+        elif shape == "bool":
+            require(type(field) is bool, "Wrong expression DAG Boolean field")
+        elif shape == "nat-decimal":
+            require(isinstance(field, str) and NAT_DECIMAL.fullmatch(field),
+                    "Noncanonical expression DAG Nat decimal")
+        elif shape == "int-decimal":
+            require(isinstance(field, str) and INT_DECIMAL.fullmatch(field),
+                    "Noncanonical expression DAG Int decimal")
+        elif shape == "binder-info":
+            require(field in ("default", "implicit", "strictImplicit", "instImplicit"),
+                    "Unknown expression DAG binder information")
+        else:
+            require(shape == "string" and isinstance(field, str),
+                    "Wrong expression DAG literal string")
+            try:
+                field.encode("utf-8")
+            except UnicodeError as error:
+                raise VerificationError("Invalid Unicode scalar in expression DAG string") from error
+        return field
+
+    for index, row in enumerate(nodes):
+        require(isinstance(row, list) and row and isinstance(row[0], str)
+                and row[0] in DAG_ROW_SHAPES, "Unknown expression DAG constructor")
+        tag, shape = row[0], DAG_ROW_SHAPES[row[0]]
+        require(len(row) == len(shape) + 1, "Wrong expression DAG constructor arity")
+        refs = []
+        key = (tag,) + tuple(field_key(field, spec, index, refs)
+                             for field, spec in zip(row[1:], shape))
+        require(key not in interned, "Duplicate structurally identical expression DAG row")
+        interned.add(key)
+        categories.append(tag.split(".", 1)[0])
+        children.append(refs)
+        require(tag not in ("expr.fvar", "expr.mvar", "level.mvar"),
+                "Free or metavariable in closed expression DAG")
+        needed = 0
+        if tag == "expr.bvar":
+            # A closed finite DAG cannot bind an index at least its node count.
+            # Compare decimal strings before converting this bounded index.
+            limit = str(len(nodes))
+            require((len(row[1]), row[1]) < (len(limit), limit),
+                    "Loose bound variable in closed expression DAG")
+            needed = int(row[1]) + 1
+        elif tag in ("expr.lam", "expr.forallE"):
+            needed = max(loose[row[2]], max(0, loose[row[3]] - 1))
+        elif tag == "expr.letE":
+            needed = max(loose[row[2]], loose[row[3]], max(0, loose[row[4]] - 1))
+        elif tag.startswith("expr."):
+            needed = max((loose[ref] for ref in refs if categories[ref] == "expr"), default=0)
+        loose.append(needed)
+        if tag == "expr.const":
+            name = nodes[row[1]]
+            is_sorry = name[0] == "name.str" and nodes[name[1]][0] == "name.anonymous" \
+                and nodes[name[2]] == ["string", "sorryAx"]
+            require(not is_sorry, "sorryAx in closed expression DAG")
+
+    require(categories[root] == "expr", "Expression DAG root has the wrong category")
+    require(loose[root] == 0, "Loose bound variable in closed expression DAG")
+    seen, order, stack = set(), [], [(root, False)]
+    while stack:
+        index, leaving = stack.pop()
+        if leaving:
+            order.append(index)
+        elif index not in seen:
+            seen.add(index)
+            stack.append((index, True))
+            stack.extend((child, False) for child in reversed(children[index]))
+    require(len(seen) == len(nodes), "Unreachable or hidden expression DAG node")
+    require(order == list(range(len(nodes))), "Noncanonical expression DAG DFS postorder")
+    canonical = json.dumps(graph, ensure_ascii=False, sort_keys=True,
+                           separators=(",", ":"), allow_nan=False).encode("utf-8")
+    summary = {"schema": EXPR_DAG_SCHEMA, "nodes": len(nodes), "reference_edges": edge_count,
+               "closed": True, "roundtrip": True, "structural_sha256": sha(canonical)}
+    return graph, summary
+
+
+def equal_expr_dags(left, right, maximum):
+    """Compare every canonical constructor/payload, not a hash, fingerprint or repr."""
+    left_graph, _ = decode_expr_dag(left, maximum)
+    right_graph, _ = decode_expr_dag(right, maximum)
+    return left_graph == right_graph
+
+
 def canonical_relative(name):
     require(isinstance(name, str) and name and "\\" not in name, "Invalid relative path")
     path = PurePosixPath(name)
@@ -196,6 +399,7 @@ def validate_request(request, inventory_raw):
     total_heads, origins = [], []
     for fmt in formats:
         module = fmt["module"]
+        expr_dag_format(fmt)
         count_origins, count_heads = AUDIT_COUNTS[module]
         heads = by_audit[module]["heads"]
         require(fmt["audit_git_blob"] == by_audit[module]["sha"]
@@ -285,7 +489,7 @@ def logical_lines(stream, maximum):
 
 
 def audit_events(stream, fmt, maximum):
-    """Yield full JSON messages and the complete multiline Compact TYPE block."""
+    """Yield full messages and the complete Compact TYPE DAG, retaining raw spans."""
     tags = {fmt["row_tag"]: "declaration", fmt["origin_tag"]: "origin"}
     if fmt.get("summary_tag"):
         tags[fmt["summary_tag"]] = "summary"
@@ -339,6 +543,7 @@ def audit_events(stream, fmt, maximum):
 
 
 def check_audit(log_path, fmt, expected, maximum):
+    expr_dag_format(fmt)
     with Path(log_path).open("rb") as stream:
         events = list(audit_events(stream, fmt, maximum))
     declarations = [x for x in events if x["event"] == "declaration"]
@@ -356,7 +561,8 @@ def check_audit(log_path, fmt, expected, maximum):
     require(set(required) <= set(by_name), "Missing expected required head")
     observed_axioms, all_private, all_exported = set(), 0, 0
     compact = fmt["module"].endswith(".CompactAudit")
-    repr_rows = fmt["module"].endswith((".RawSectionAudit", ".MovingAudit"))
+    required_only = fmt["module"].endswith((".RawSectionAudit", ".MovingAudit"))
+    dag_summaries = {}
     kinds = {"axiom", "definition", "theorem", "opaque", "quotient", "inductive", "constructor", "recursor"}
     for event in declarations:
         row = event["value"]
@@ -377,22 +583,19 @@ def check_audit(log_path, fmt, expected, maximum):
         if not compact:
             require(row.get("kind") in kinds and type(row.get("required_public")) is bool,
                     "Incomplete declaration kind/public record")
-        if repr_rows:
+        if required_only:
             require("required_type" in row and (row["required_type"] is None if row["name"] not in required
                     else isinstance(row["required_type"], str) and bool(row["required_type"].strip())),
-                    "Incomplete Expr-repr declaration record")
+                    "Incomplete required expression DAG declaration record")
         elif not compact:
             require(isinstance(row.get("type"), str) and type(row.get("exported")) is bool
                     and isinstance(row.get("level_parameters"), list)
                     and all(isinstance(v, str) for v in row["level_parameters"])
                     and type(row.get("type_fingerprint")) is int and row["type_fingerprint"] >= 0,
                     "Incomplete full typed declaration record")
-        if "type" in row:
-            require(isinstance(row["type"], str) and row["type"].strip()
-                    and "⋯" not in row["type"], "Missing/truncated full rendered type")
-        if "definition_body" in row:
-            require(isinstance(row["definition_body"], str) and row["definition_body"].strip()
-                    and "⋯" not in row["definition_body"], "Missing/truncated full definition body")
+        for field in ("required_type", "type", "definition_body"):
+            if field in row and not (field == "required_type" and row[field] is None):
+                _, dag_summaries[(row["name"], field)] = decode_expr_dag(row[field], maximum)
     for origin in origins:
         rows = [e["value"] for e in declarations if e["value"]["module"] == origin["module"]]
         require(rows and origin.get("declarations") == len(rows), "Incomplete actual-origin inventory")
@@ -426,6 +629,7 @@ def check_audit(log_path, fmt, expected, maximum):
         require(type_index > 0 and events[type_index - 1]["event"] == "declaration"
                 and events[type_index - 1]["value"]["name"] == expected["heads"][0]["name"],
                 "Compact TYPE is not attached to its required theorem row")
+        _, compact_dag = decode_expr_dag(type_events[0]["value"], maximum)
     body_names = {e["value"]["name"] for e in declarations if "definition_body" in e["value"]}
     expected_bodies = {h["name"] for h in expected["heads"] if h["kind"] == "definition"} \
         if fmt["module"].endswith(".MovingRegularAttachmentAudit") else set()
@@ -445,6 +649,8 @@ def check_audit(log_path, fmt, expected, maximum):
         record = {"audit": fmt["module"], "head": name, "actual_origin": row["module"],
                   "expected_kind": head["kind"], "type_encoding": fmt["type_encoding"],
                   "complete_type": value, "complete_declaration_record": row,
+                  "type_dag": compact_dag if compact else dag_summaries[
+                      (name, "required_type" if required_only else "type")],
                   "raw_span": {k: v for k, v in (type_events[0] if compact else event).items() if k != "value"}}
         if compact:
             record["kind_and_visibility_attestation"] = "checks in pinned compiled CompactAudit source"
@@ -453,6 +659,7 @@ def check_audit(log_path, fmt, expected, maximum):
         if fmt["module"].endswith(".MovingRegularAttachmentAudit") and head["kind"] == "definition":
             require("definition_body" in row, "Missing active-selector complete definition body")
             record["complete_definition_body"] = row["definition_body"]
+            record["definition_body_dag"] = dag_summaries[(name, "definition_body")]
         contracts.append(record)
     return {"audit": fmt["module"], "events": events, "contracts": contracts,
             "origin_count": len(origins), "declaration_count": len(declarations),
@@ -959,7 +1166,8 @@ def verify_audits(request, inventory, store):
         require(sorted(r["audit"] for r in rows) == sorted(expected_audits),
                 "Required head checked by wrong audits")
         if len(rows) > 1:
-            require(all(r["complete_type"] == rows[0]["complete_type"] for r in rows),
+            require(all(equal_expr_dags(r["complete_type"], rows[0]["complete_type"],
+                        request["bounds"]["individual_full_audit_record_bytes"]) for r in rows),
                     "Repeated full required type differs")
     index = {name: [{"audit": r["audit"], "origin": r["actual_origin"],
                     "complete_record": "contracts/" + r["audit"].rsplit(".", 1)[1] + ".json"}

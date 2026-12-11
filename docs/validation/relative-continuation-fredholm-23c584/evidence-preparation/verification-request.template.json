@@ -254,7 +254,7 @@
         "row_tag": "RELATIVE_RAW_SECTION_AXIOMS",
         "origin_tag": "RELATIVE_RAW_SECTION_ORIGIN",
         "summary_tag": "RELATIVE_RAW_SECTION_SUMMARY",
-        "type_encoding": "required_type: full Lean Expr repr JSON string",
+        "type_encoding": "required_type: complete canonical lean-expr-dag-v1 JSON string for each required head; null otherwise",
         "definition_body_encoding": "not emitted; preserve the pinned source body separately"
       },
       {
@@ -287,7 +287,7 @@
         "summary_tag": "RELATIVE_COMPACT_FREDHOLM_SUMMARY",
         "type_tag": "RELATIVE_COMPACT_FREDHOLM_TYPE",
         "origin_encoding": "plain '<module>: <count>'",
-        "type_encoding": "complete multiline Lean Expr repr message, not JSON",
+        "type_encoding": "complete canonical lean-expr-dag-v1 JSON text after the TYPE tag",
         "definition_body_encoding": "not emitted; preserve the pinned source body separately"
       },
       {
@@ -346,7 +346,7 @@
         "row_tag": "RELATIVE_MOVING_SECTION_AXIOMS",
         "origin_tag": "RELATIVE_MOVING_SECTION_ORIGIN",
         "summary_tag": "RELATIVE_MOVING_SECTION_SUMMARY",
-        "type_encoding": "required_type: full Lean Expr repr JSON string",
+        "type_encoding": "required_type: complete canonical lean-expr-dag-v1 JSON string for each required head; null otherwise",
         "definition_body_encoding": "not emitted; preserve the pinned source body separately"
       },
       {
@@ -366,7 +366,7 @@
         "row_tag": "RELATIVE_COMPACT_SELECTED_DECLARATION",
         "origin_tag": "RELATIVE_COMPACT_SELECTED_ORIGIN",
         "summary_tag": null,
-        "type_encoding": "type: full rendered type for every originating declaration",
+        "type_encoding": "type: complete canonical lean-expr-dag-v1 JSON string for every originating declaration",
         "definition_body_encoding": "not emitted; preserve the pinned source body separately"
       },
       {
@@ -384,7 +384,7 @@
         "row_tag": "RELATIVE_COMPACT_CYLINDRICAL_DECLARATION",
         "origin_tag": "RELATIVE_COMPACT_CYLINDRICAL_ORIGIN",
         "summary_tag": null,
-        "type_encoding": "type: full rendered type for every originating declaration",
+        "type_encoding": "type: complete canonical lean-expr-dag-v1 JSON string for every originating declaration",
         "definition_body_encoding": "not emitted; preserve the pinned source body separately"
       },
       {
@@ -421,11 +421,11 @@
         "row_tag": "RELATIVE_ACTIVE_MOVING_DECLARATION",
         "origin_tag": "RELATIVE_ACTIVE_MOVING_ORIGIN",
         "summary_tag": "RELATIVE_ACTIVE_MOVING_SUMMARY",
-        "type_encoding": "type: full rendered type for every originating declaration",
-        "definition_body_encoding": "definition_body: full rendered body for each required definition"
+        "type_encoding": "type: complete canonical lean-expr-dag-v1 JSON string for every originating declaration",
+        "definition_body_encoding": "definition_body: complete canonical lean-expr-dag-v1 JSON string for each required definition"
       }
     ],
-    "note": "Retain complete record text, exact raw log bytes, and source bodies. Do not equate diagnostic prefixes or type fingerprints with complete contracts."
+    "note": "Retain complete canonical lean-expr-dag-v1 strings, every original raw log byte/span, and source bodies. Validate exact fields, typed backward references, unique reachable DFS-postorder nodes, closedness and roundtrip=true; compare full canonical graph data for repeated types. Fingerprints and diagnostic prefixes are not complete contracts. Literal ellipsis characters remain data."
   },
   "reviewed_contracts": {
     "original_case_review": "https://github.com/gexahedron/unit-vector-flows-lean/pull/256#issuecomment-7587722870",
@@ -474,7 +474,7 @@
     "compiler_receipts": "43 passed fresh roots, six audits, exact sources/compiler, stable inputs, all fresh output/log hashes",
     "no_owned_inheritance": "every owned basename.* excluded from borrowed; every owned imported artifact comes from an already verified fresh output in this run",
     "exhaustive_audits": "all37 implementation origins covered in38 origin checks; private/generated declarations included;70 required checks/67 distinct heads; recursive axiom subsets",
-    "full_contract_records": "complete required type records and every emitted definition-body record, with original raw spans retained",
+    "full_contract_records": "complete canonical lean-expr-dag-v1 required type and emitted definition-body strings, with original raw spans and validated structural summaries retained",
     "diagnostics": "independent bounded context packet, never an acceptance substitute",
     "independent_mathematical_review": "required after reviewing complete accepted-run records",
     "publication": "not performed by this preparation or by the read-only evidence verifier"
