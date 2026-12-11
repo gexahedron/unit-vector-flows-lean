@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      REQUEST_SHA256: 641cbfd1a6261ec99d9d3fe9d6c8e6debb96f50f132e3a6cc40c0813b122ab48
+      REQUEST_SHA256: 32277651d33385a2102cb5d2d6c61c77fbf98af7c2ce8e7bcd5c16be4670d6d5
     steps:
       - name: Check out the exact control event head
         uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
           import hashlib, os, pathlib, re, subprocess
           source = pathlib.Path('tools/lean/relative_parameter_fredholm_publish_23c584.py')
           assert source.is_file() and not source.is_symlink()
-          assert hashlib.sha256(source.read_bytes()).hexdigest() == 'c1aaf0a47ad3d3dfe4b29d8b118e1bde1e44cb91966a40d4b7dcbd5b4724c4fb'
+          assert hashlib.sha256(source.read_bytes()).hexdigest() == 'ce3b862fcee6097e7b49b7e6f017b0a599200453814fa257740c222e1ff38f54'
           assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == os.environ['GITHUB_SHA']
           assert subprocess.check_output(['git', 'remote', 'get-url', 'origin'], text=True).strip() == 'https://github.com/gexahedron/unit-vector-flows-lean.git'
           assert re.fullmatch(r'[0-9a-f]{64}', os.environ['REQUEST_SHA256'])
