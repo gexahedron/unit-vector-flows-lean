@@ -160,6 +160,7 @@ variable {K : ContinuationData (sphereProductForm (Dart E))}
   {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
+omit [DecidableEq E] in
 /-- At a literal continuation plateau, the actual preglue finite symbol
 is the derivative of its actual physical tube residual. The equation of
 the preglue is never assumed, including at the noncentral fibre states. -/
