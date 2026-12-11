@@ -28,9 +28,13 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **633 actions and 1558 arrows: 609 Formalized, 24 Open and
-0 Conditional**. The full theorem remains Open. The current proof-reduction
-records are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
+Both views contain **645 actions and 1564 arrows: 609 Formalized, 35 Open and
+1 Conditional**. The full theorem remains Open. On 11 December, on the owner's
+explicit yes, twelve retired actions returned to the active graph as
+single-statement actions with their preserved statements and no status promotion;
+see [the audit record](evidence/complete-source-audit.md), section
+`singleStatementRestoration20261211`. The proof-reduction records that preceded it
+are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
 The view switch changes presentation only.
 
 ## Earlier proof checkpoint
