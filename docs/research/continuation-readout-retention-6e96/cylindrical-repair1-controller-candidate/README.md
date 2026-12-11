@@ -1,0 +1,9 @@
+# Inactive cylindrical repair1 controller
+
+This exact specialization uses repaired proof7271c1d17b0f91810d5ff93eed3e5f8b83171700, direct parentcdc521106baeafee358887912fb117771f082a5a. The planning base remains accepted5ceb6c9142e135eea4224b002142c639a39c1206 and checkout depth is3. All five implementation/audit roots remain fresh-covered. The audit, parser and singular-action contribution manifest are unchanged.
+
+The only seven substitution groups update the source comment, unique repair1 trigger, four source-identity occurrences, checkout depth, exact immediate parent, and two repaired owner hashes. They affect ten lines. Complete forward/reverse reconstruction returns the exact reviewed54a668 baseline. All nonidentity gate conditions and the entire original5cdc producer/authentication/download/inventory/restore block are unchanged. The existing donor/consumer seven-control split is retained literally: consumer default-workflow e192 and donor default-workflow1810, with the other six controls unchanged.
+
+All19 current source/control/manifest/parser/repair-review documents were read back from the immutable proof and rehashed. The production compare has exactly two modified Lean owners and five added repair documents. Root's exact source-only repair review is included unchanged in the proof. This is not compiler acceptance: the original cylindrical run failed; neither this repair nor this controller has run.
+
+The validation branch was404 during preparation. No validation branch was created and no controller was activated by the author. Root independent exact-source/controller review and fresh original-donor API checks precede any activation. Native execution remains offline, so no YAML, Bash, Python AST or Lean execution is claimed. These are exact V8 text/hash checks and immutable public readbacks only.
