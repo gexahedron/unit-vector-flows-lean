@@ -1,8 +1,42 @@
 # Jain’s first conjecture blueprint
 
-[Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+[Open the current blueprint](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+
+## Views and builds
+
+The first-line header switch opens either the **Grouped** view (`index.html`,
+the default) or the **Dependency tree** (`dependency-tree.html`). Both show the
+same complete mathematical DAG, node details, status legend, hover colors and
+zoom controls. The dependency tree uses one top-down layout without area or
+panel boxes; it retains every dependency, including shared prerequisites.
+
+Ordinary builds reuse both frozen layouts:
+
+```sh
+python3 blueprint/build.py
+```
+
+Generate or explicitly refresh the global tree layout with:
+
+```sh
+python3 blueprint/build.py --refresh-tree-layout 'Describe the authorized layout revision'
+```
+
+This never repositions the grouped view. Status and evidence updates need only
+an ordinary build. The separate tree cache is checked against the mathematical
+structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
+
+Both views contain **633 actions and 1558 arrows: 609 Formalized, 24 Open and
+0 Conditional**. The full theorem remains Open. The current proof-reduction
+records are in [the final reconciliation](evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
+The view switch changes presentation only.
+
+## Earlier proof checkpoint
+
+The following checkpoint is historical; its counts are not the current census.
+
 
 The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
 52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
