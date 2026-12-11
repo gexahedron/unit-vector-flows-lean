@@ -1,0 +1,307 @@
+{
+  "schema": "relative-parameter-fredholm-moving-scope-alias-repair-review-23c584/v1",
+  "reviewer": "paper_gap_audit",
+  "status": "source_accepted_compiler_pending",
+  "source": "f605829dd1d6f272a0ab2ec7b95f7095d4490a8f",
+  "tree": "480ecc4078e7abde7df0faeadc51b3f8b6c5f0ef",
+  "sole_parent": "e4ca1f30a3e0445efbc53e262721bf5f4af73b12",
+  "complete_tree_delta": [
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean",
+      "old_blob": "206318211b5f8ae8c3e3f5844d97386375f95be8",
+      "new_blob": "7c50246a9b5578698b0b5dfe4d0905697fee5735"
+    },
+    {
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean",
+      "old_blob": "aebf8d0851152647c8fb70bbbba96606a6b71b9b",
+      "new_blob": "2073bb1ee0292ef06ebdad47645c253950fcdb8f"
+    }
+  ],
+  "full_byte_checks": [
+    {
+      "side": "new",
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean",
+      "ref": "f605829dd1d6f272a0ab2ec7b95f7095d4490a8f",
+      "sha": "7c50246a9b5578698b0b5dfe4d0905697fee5735",
+      "sha256": "a1738476404048355edfee7ff8d45996a3f342a956b942450578f10a4fa7996d",
+      "bytes": 7946
+    },
+    {
+      "side": "old",
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingEndGeometry.lean",
+      "ref": "e4ca1f30a3e0445efbc53e262721bf5f4af73b12",
+      "sha": "206318211b5f8ae8c3e3f5844d97386375f95be8",
+      "sha256": "3ca6a21860b8397a77be817af21c654fec4df81ed324ceb011a6a0d3b2558d5a",
+      "bytes": 7935
+    },
+    {
+      "side": "new",
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean",
+      "ref": "f605829dd1d6f272a0ab2ec7b95f7095d4490a8f",
+      "sha": "2073bb1ee0292ef06ebdad47645c253950fcdb8f",
+      "sha256": "70c29bf96c098b2cb9812421f9c9821abb3edf813ab19f27e9a0085743a73fe4",
+      "bytes": 15935
+    },
+    {
+      "side": "old",
+      "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingOneEnd.lean",
+      "ref": "e4ca1f30a3e0445efbc53e262721bf5f4af73b12",
+      "sha": "aebf8d0851152647c8fb70bbbba96606a6b71b9b",
+      "sha256": "add4d7ad6698e35b9f07c15e24aa73c49ec4d968d56d082e26b9c13b45c09728",
+      "bytes": 15911
+    }
+  ],
+  "exact_reconstruction": {
+    "MovingEndGeometry": true,
+    "MovingOneEnd": true
+  },
+  "changes": [
+    {
+      "module": "MovingEndGeometry",
+      "change": "Replace only if_pos hout and if_neg hout with ite_eq_left hout and ite_eq_right hout in the original two cap branches.",
+      "preserved": "Both inequalities, the same sourceTails set, cap radius and sign, theorem statement, all assumptions and proof structure."
+    },
+    {
+      "module": "MovingOneEnd",
+      "change": "Insert only `open JainFirst.Pairwise` immediately after the existing namespace. No imports are added or changed.",
+      "preserved": "Every declaration header, proof body, coefficient/endpoint formula and parameter remains byte-identical; this resolves the reported short names to their original public Pairwise declarations. The sole strip-domain alias remains explicitly Floer.closedStrip."
+    }
+  ],
+  "pinned_lean": {
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "path": "src/Init/Core.lean",
+    "git_blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+    "sha256": "c59ce725905c3878be557a5569ccbda9fa7affedfb28b2b930429eb245c1263c",
+    "evidence": "At lines1172/1181 the nondeprecated theorems have the original hypotheses and conclusions. Deprecated if_pos at1178 is literally `:= ite_eq_left hc`; if_neg at1187 is literally `:= ite_eq_right hnc`."
+  },
+  "public_name_owners": {
+    "source": "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+    "namespace": "JainFirst.Pairwise",
+    "files": [
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryCarriers.lean",
+        "blob": "dcfbd7fb070db61095e7654c74dbe5d4523760f2",
+        "sha256": "8cd5dde15c7bbe427c139b4c25412b662b172c59bfbba37f1c14a08152422797",
+        "namespace": [
+          "namespace JainFirst.Pairwise"
+        ],
+        "public": [
+          "public import JainFirst.Pairwise.NativeCylindricalTraceArea",
+          "public import JainFirst.Native.GluingConstantStrip",
+          "public import TauCeti.Geometry.Manifold.Immersion.Differential",
+          "public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph",
+          "public import TauCeti.Geometry.Manifold.Diffeomorph.Prod",
+          "@[expose] public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "CobordismFixedBoundaryAmbient",
+            "lines": [
+              {
+                "line": 77,
+                "text": "abbrev CobordismFixedBoundaryAmbient (N : Type*) := (ℂ × Pair) × N"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryRetraction.lean",
+        "blob": "8154c50643a6e5317ffc29f000fb43e660e571af",
+        "sha256": "0421bec9c983359be1474a373a68601525ea691435cef3fdff64cb8a71be5825",
+        "namespace": [
+          "namespace JainFirst.Pairwise"
+        ],
+        "public": [
+          "public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence",
+          "public import TauCeti.Geometry.Manifold.ContMDiffMap.Extension",
+          "public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff",
+          "public import JainFirst.Floer.V4.PairExistence.CompactFiberDerivative",
+          "public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "CobordismFixedBoundaryFeatures",
+            "lines": [
+              {
+                "line": 115,
+                "text": "abbrev CobordismFixedBoundaryFeatures (E W : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryActualChart.lean",
+        "blob": "3b561eec0d5047c40cf46b7732e0acf4abdf82bb",
+        "sha256": "a7e41e1205cec52f19836f8b0c210a85bdf98e910650ecdea0f73731f5408561",
+        "namespace": [
+          "namespace JainFirst.Pairwise"
+        ],
+        "public": [
+          "public import JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame",
+          "public import JainFirst.Pairwise.CobordismFixedBoundaryCarriers",
+          "@[expose] public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "cobordismFixedBoundary_fullAmbientInclusion",
+            "lines": [
+              {
+                "line": 51,
+                "text": "def cobordismFixedBoundary_fullAmbientInclusion : SmoothEmbedding Iₘ 𝓘(ℝ, W) ∞ Target W :="
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryAmbientFrame.lean",
+        "blob": "2455c600f1bbcb225310c2a25dd43b69cf689eaf",
+        "sha256": "391fe128bebdb60b1cf5f981c21678242415bbc147c7bc2e66c6f9c7bd5f2473",
+        "namespace": [
+          "namespace JainFirst.Pairwise"
+        ],
+        "public": [
+          "public import JainFirst.Pairwise.CobordismFixedBoundaryNativeTube",
+          "public import JainFirst.Floer.V4.PairExistence.StripProductTransportContinuity",
+          "public import JainFirst.Floer.V4.PairExistence.SphereRawTransport",
+          "public import JainFirst.GraphNativeStripConcentration",
+          "public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+          "public import JainFirst.Floer.V4.PairExistence.GraphAxisSmooth",
+          "@[expose] public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "CobordismFixedBoundaryAmbientFrame",
+            "lines": [
+              {
+                "line": 51,
+                "text": "structure CobordismFixedBoundaryAmbientFrame"
+              },
+              {
+                "line": 125,
+                "text": "def CobordismFixedBoundaryAmbientFrame.prodMap"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryCompactTube.lean",
+        "blob": "54193925e345a60b54122ea39ce56f6ecdeb7bc8",
+        "sha256": "6438265d1755a602ac7f780df94a2575e668a8b64bafae84e68bca863fd20d56",
+        "namespace": [
+          "namespace JainFirst.Pairwise"
+        ],
+        "public": [
+          "public import JainFirst.Pairwise.CobordismFixedBoundaryRetraction",
+          "public import JainFirst.Floer.StripDomain",
+          "public import TauCeti.Geometry.Manifold.Immersion.Differential",
+          "@[expose] public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "CobordismFixedBoundaryCompactTube",
+            "lines": [
+              {
+                "line": 95,
+                "text": "structure CobordismFixedBoundaryCompactTube"
+              }
+            ]
+          },
+          {
+            "name": "cobordismFixedBoundaryFeature",
+            "lines": [
+              {
+                "line": 84,
+                "text": "def cobordismFixedBoundaryFeature"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/NativeCylindricalTestConfiguration.lean",
+        "blob": "0e6b59a22d56facda9b2ffa69c44d2bf84231c17",
+        "sha256": "8b33c35caad87b5cc972defa8606f463f21a0aa9677a80e93fdf0daea28467a8",
+        "namespace": [
+          "namespace JainFirst.Pairwise",
+          "namespace NativeCylindricalTestWindow"
+        ],
+        "public": [
+          "public import JainFirst.Pairwise.NativeCylindricalTestProfiles",
+          "public import JainFirst.Pairwise.NativeCylindricalTraceEnds",
+          "public import JainFirst.Pairwise.NativeCylindricalTraceBounds",
+          "The only geometric inputs to the public selection are the radius and its",
+          "@[expose] public noncomputable section"
+        ],
+        "definitions": [
+          {
+            "name": "NativeCylindricalTestWindow",
+            "lines": [
+              {
+                "line": 36,
+                "text": "structure NativeCylindricalTestWindow {R : ℝ} (hR : 0 < R) where"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "JainFirst/Pairwise/CobordismFixedBoundaryOriginalSideTangents.lean",
+        "blob": "d009a4d446dc63393b93cb25658a688db277fb77",
+        "sha256": "29d776c798ffded536db651daecf1a2330fb3cd8638202a3d6954c39864a6601",
+        "public_namespace": "JainFirst.Pairwise",
+        "declaration": "cobordismFixedBoundary_embeddingBrane",
+        "line": 47
+      }
+    ],
+    "inspection": "Each full file body was fetched at the exact proof source and its Git blob and SHA-256 independently recomputed; definitions occur inside its public section."
+  },
+  "diagnostic_basis": {
+    "source": "b840f36733124be6922bb7cea66633dd97d23662",
+    "proof": "f66bbe0ce2429ab27d00c86a27c86a46d8e9bf97",
+    "run": 48601700300,
+    "attempt": 1,
+    "job": 149349825266,
+    "packet_bytes": 72125,
+    "packet_sha256": "4d72b6087ffdd4ce845b24028a9f4daddd2aed0e2573448f66b4a7f927111d14",
+    "checked_locally": true,
+    "relevant_records_untruncated": true,
+    "errors": "MovingEndGeometry63/66 explicitly request these alias names. MovingOneEnd43/51/59/70/91/95/106/107/116/131/133 report the original short names missing; later notation/typeclass errors include cascades. This source review does not assert every downstream compiler error is resolved."
+  },
+  "audit": {
+    "required_heads": [
+      {
+        "name": "JainFirst.Pairwise.NativeSelectedContinuationFredholm.relativeReference_cap_mem_sourceTails",
+        "kind": "theorem",
+        "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit"
+      },
+      {
+        "name": "JainFirst.Unconditional.RelativeContinuationFredholm.exactRelativeMovingOneEnd",
+        "kind": "theorem",
+        "audit": "JainFirst.Unconditional.RelativeContinuationFredholm.MovingAudit"
+      }
+    ],
+    "both_origins_already_exhaustively_covered": true,
+    "manifest_changed": false,
+    "new_declarations": 0,
+    "scope": "43 roots, six audits, 38 origin checks/37 origins, 69 required checks/66 heads, three definition bodies"
+  },
+  "unchanged": {
+    "mathematical_hypotheses": true,
+    "public_contracts": true,
+    "imports": true,
+    "options": true,
+    "kernel_axiom_policy": true,
+    "heartbeat_and_instance_budgets": true,
+    "quotation_checks": true,
+    "linter_policy": true
+  },
+  "tests_run": false,
+  "compiler_acceptance": false,
+  "action_status": "open",
+  "blueprint_changed": false
+}

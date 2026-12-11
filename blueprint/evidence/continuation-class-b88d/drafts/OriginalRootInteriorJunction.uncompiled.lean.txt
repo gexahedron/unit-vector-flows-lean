@@ -262,11 +262,10 @@ theorem original_moving_interior_root_junction_of_actual_maximality
       (selectedBubbleWindowMap u Pν.subsequence (s ∘ ν))
       (fun n ↦ Pν.center inner n-(s (ν n):ℂ))
       (fun n ↦ |Pν.scale inner n|) ρ (K' root) (w q) T.payload.attachmentValue := by
-    obtain ⟨b,hb⟩ := hRays.inner
     refine ⟨fun _ ↦ w q,(fun t ↦ P.map inner ((χ*t:ℝ):ℂ)),
       ⟨hRays.outer_mem,hRays.mark_mem⟩,(fun _ ↦ hRays.outer_mem),
       (fun t ↦ hRays.inner_mem (mem_univ t)),tendsto_const_nhds,hRays.mark_limit,
-      ⟨1,one_pos,fun t ht ↦ hRays.outer t ⟨ht.1,ht.2.le⟩⟩,⟨b,hb⟩⟩
+      ⟨1,one_pos,fun t ht ↦ hRays.outer t ⟨ht.1,ht.2.le⟩⟩,hRays.inner⟩
   obtain ⟨ψ,m,width,points,Z',hψ,hOrig,_hm,hw,hw₀,hRadial,hW0,hWLast,
       hSources,hZ,_hTests,hInner,_hAncestor,hGap,hSites,hLensMass,Rmark,hMarks⟩ :=
     physical_packed_plane_original_readout_with_sources_of_native_clean_mass

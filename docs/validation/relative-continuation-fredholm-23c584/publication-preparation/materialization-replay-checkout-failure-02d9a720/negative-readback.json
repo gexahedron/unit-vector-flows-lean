@@ -1,0 +1,81 @@
+{
+  "schema": "relative-fredholm-replay-checkout-failure-23c584/v1",
+  "result": "failed_before_seed_checkout_or_verifier_execution",
+  "run_id": 48723661900,
+  "attempt": 1,
+  "job_id": 149775881759,
+  "workflow_id": 449398469,
+  "head_commit": "02d9a720bdd0255c9b7afdcb72cdce9e9880a0be",
+  "head_branch": "codex/23c584-fredholm-materialization-review",
+  "request_commit": "6aec8c220b61153f07f3076a935f3b506efaa6e6",
+  "request_git_blob": "4dec02f8dc09460597937eea83186ecb32a1530d",
+  "actual_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Check out the independently reviewed review controls",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 2
+    },
+    {
+      "name": "Check out the exact accepted publication seed",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 3
+    },
+    {
+      "name": "Authenticate full artifact and replay reviewed structural comparator",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4
+    },
+    {
+      "name": "Preserve complete independent review receipts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 5
+    },
+    {
+      "name": "Post Check out the independently reviewed review controls",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    }
+  ],
+  "artifacts": [],
+  "decoded_job_log": {
+    "bytes": 12335,
+    "sha256": "888b08eef0d79783e606642bf08d38e5e86c1dbf41d76cb5b62b649c317d4dab",
+    "git_blob": "d24dc60c611dc99deb73bf529c84aac37e7183ad",
+    "fetch_count": 1,
+    "complete": true
+  },
+  "exact_failure": {
+    "fetch_command": "git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6aec8c220b61153f07f3076a935f3b506efaa6e6",
+    "checkout_command": "git checkout --progress --force 6aec8c220b61153f07f3076a935f3b506efaa6e6",
+    "job_environment_GIT_NO_LAZY_FETCH": "1",
+    "warning": "lazy fetching disabled; some objects may not be available",
+    "fatal": "could not fetch 4dec02f8dc09460597937eea83186ecb32a1530d from promisor remote",
+    "exit_code": 128
+  },
+  "boundaries": {
+    "successful_W3_run_unchanged": 48722629234,
+    "successful_W3_artifact_unchanged": 16491051290,
+    "artifact_downloaded": false,
+    "verifier_started": false,
+    "independent_materialization_acceptance": false,
+    "source_or_request_mutation": false
+  },
+  "proposed_narrow_remedy": "Scope the no-lazy-fetch environment restriction after checkout. The already reviewed Python verifier explicitly sets GIT_NO_LAZY_FETCH=1 before all its Git operations; keep that guard, source, request, artifact and bounds unchanged. Any workflow successor requires root review before activation."
+}

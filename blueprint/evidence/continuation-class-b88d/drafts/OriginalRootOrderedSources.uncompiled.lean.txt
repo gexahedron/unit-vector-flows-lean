@@ -127,10 +127,10 @@ theorem NativeSelectedBubbleWindows.exists_original_sphere_root_telescope_with_s
         atTop (𝓝 0) := by
       rw [hV,hVOuter]
       exact hCentreRaw
-    simpa only [V.bands.last,Function.comp_apply] using hC0.comp V.bands.strict.tendsto_atTop
+    simpa only [V.bands.last,Function.comp_def] using hC0.comp V.bands.strict.tendsto_atTop
   have hRatio : Tendsto (fun n ↦ hole (V.bands.select n) /
       V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
-    simpa only [V.bands.last,hVOuter,Function.comp_apply] using
+    simpa only [V.bands.last,hVOuter,Function.comp_def] using
       hHoleRatio.comp V.bands.strict.tendsto_atTop
   refine ⟨χ,hχ,V,points,hole ∘ V.bands.select,hc,
     compact_original_shrinking_interior_ball_eventually_clear hqI hc
@@ -196,10 +196,10 @@ theorem NativeSelectedBubbleWindows.exists_original_disc_root_telescope_with_sou
         atTop (𝓝 0) := by
       rw [hV,hVOuter]
       exact hCentreRaw
-    simpa only [V.bands.last,Function.comp_apply] using hC0.comp V.bands.strict.tendsto_atTop
+    simpa only [V.bands.last,Function.comp_def] using hC0.comp V.bands.strict.tendsto_atTop
   have hRatio : Tendsto (fun n ↦ hole (V.bands.select n) /
       V.bands.width (Fin.last V.bands.m) n) atTop (𝓝 0) := by
-    simpa only [V.bands.last,hVOuter,Function.comp_apply] using
+    simpa only [V.bands.last,hVOuter,Function.comp_def] using
       hHoleRatio.comp V.bands.strict.tendsto_atTop
   refine ⟨V,points,hole ∘ V.bands.select,hc'.comp V.bands.strict.tendsto_atTop,
     (fun n ↦ hr' (V.bands.select n)),hSources,hF,(fun n ↦ hHole (V.bands.select n)),

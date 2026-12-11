@@ -1,0 +1,127 @@
+{
+  "schema": "independent-b88d-root-integration-receipt-data-v1",
+  "summary_blob": "c12164370b8f9f433927e395a3e0a43b3008be4a",
+  "script_blob": "0dec1eec9a07f49add22bd6a710e12b2ce2901bd",
+  "input_blob": "0c417b64faa7a1b1c5072c03b9bd367ac19f0fe7",
+  "diff_facts": {
+    "modified_existing_Lean": [
+      [
+        "M",
+        "JainFirst/Unconditional/ContinuationIdentityFace/Selected.lean"
+      ],
+      [
+        "M",
+        "JainFirst/Unconditional/RelativeIdentityRegularity/SelectedIdentityAdoption.lean"
+      ]
+    ],
+    "status": "",
+    "diff_counts": {
+      "A": 202,
+      "D": 27,
+      "M": 2
+    }
+  },
+  "parser_fixture_results": {
+    "valid": 3,
+    "rejected": 7,
+    "cases": [
+      {
+        "case": "nested comments",
+        "result": "PASS",
+        "imports": [
+          "JainFirst.Test",
+          "Mathlib.A",
+          "TauCeti.B"
+        ]
+      },
+      {
+        "case": "string content is not an import",
+        "result": "PASS",
+        "imports": [
+          "Lean"
+        ]
+      },
+      {
+        "case": "line comment and modifiers",
+        "result": "PASS",
+        "imports": [
+          "Lean",
+          "Mathlib.A"
+        ]
+      },
+      {
+        "case": "empty multiline import",
+        "result": "REJECT",
+        "reason": "('Fixture', 1, 'Unparsed/continued/quoted import', 'import')"
+      },
+      {
+        "case": "bare import continuation",
+        "result": "REJECT",
+        "reason": "('Fixture', 2, 'Unsupported bare import continuation', 'JainFirst.Test')"
+      },
+      {
+        "case": "quoted module",
+        "result": "REJECT",
+        "reason": "('Fixture', 1, 'Unparsed/continued/quoted import', 'import')"
+      },
+      {
+        "case": "unicode module",
+        "result": "REJECT",
+        "reason": "('Fixture', 1, 'Unparsed/continued/quoted import', 'import JainFirst.Δ')"
+      },
+      {
+        "case": "import after body",
+        "result": "REJECT",
+        "reason": "('Fixture', 2, 'Import after body')"
+      },
+      {
+        "case": "unclosed comment",
+        "result": "REJECT",
+        "reason": "Unclosed nested block comment"
+      },
+      {
+        "case": "unparsed prefixed import",
+        "result": "REJECT",
+        "reason": "('Fixture', 1, 'Unparsed import keyword', 'something import JainFirst.Test')"
+      }
+    ]
+  },
+  "summary": {
+    "schema": "independent-b88d-root-import-compatibility-v1",
+    "verdict": "PASS",
+    "main": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+    "executed_source": "ec03625104d3fb41ed2e17cd79698cdcdb95c1ea",
+    "main_tree": "56c048a227dd6fa2cafb84d4f59b873e8b325d72",
+    "executed_tree": "17923cb1fbe0983a3a19fd291a316b3d34e0d52c",
+    "overlay_count": 27,
+    "repository_modules": 2802,
+    "actual_import_commands": 13281,
+    "genuine_external_imports": 1086,
+    "external_namespaces": {
+      "Lean": 1,
+      "Mathlib": 514,
+      "TauCeti": 571
+    },
+    "unknown_external_imports": [],
+    "unparsed_imports": [],
+    "modified_modules": [
+      "JainFirst.Unconditional.ContinuationIdentityFace.Selected",
+      "JainFirst.Unconditional.RelativeIdentityRegularity.SelectedIdentityAdoption"
+    ],
+    "modified_modules_reachable": [],
+    "accepted_tree_blob_mismatches": [],
+    "unchanged_pin_config_paths": [
+      "lean-toolchain",
+      "lake-manifest.json",
+      "lakefile.toml"
+    ],
+    "input_sha256": "2cea6e52c111065daa12ce8b3e08ba854ec68cb34538309c3e15b8e6646a221d",
+    "script_sha256": "3b446f2866c04dc3d23d790e7b74609b73cb0e1ffb93138e8ca299602e59d316",
+    "original_report_sha256": "d50f74a60676ca43b683a4619ae0d6649af9ad0fe68815fdb13b65c46b1879d5",
+    "original_report_bytes": 1866337,
+    "original_external_modifier_all_removed": false,
+    "canonical_independent_graph_sha256": "0a9d3993cdb1d7f86b8bbe58e9c57e9126267ee04af66ae888d6136be9c44902",
+    "canonical_independent_graph_bytes": 1576141,
+    "scope": "Repository import closure with unchanged accepted external package/toolchain boundary; not a new compiler run."
+  }
+}

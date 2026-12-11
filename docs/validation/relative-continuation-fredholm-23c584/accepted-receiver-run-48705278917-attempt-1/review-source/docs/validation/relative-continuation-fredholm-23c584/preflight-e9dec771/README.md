@@ -1,0 +1,13 @@
+# Independent preflight for e9dec771
+
+This review accepts exactly one unchanged full validation attempt at workflow e9dec771d6acf97f574ebec4a2a78c6bb63fc59e, sole child of proof 9f7639f55d98c13d410104d2132a4d393e0f3f4e. It does not accept compilation or any theorem. The current action remains Open until all fresh compiler, origin, full-type, body and axiom evidence passes independent review.
+
+The complete workflow equals cb18358d byte for byte after 14 literal substitution categories: 11 authenticated failed-baseline values, one proof parent, and two source guards. The entire 8, 387-byte runtime suffix is identical. YAML and all five embedded Python programs parse. The explicit contribution still selects 37 implementation modules and six audits, no comparison base, no whole-project scope, fresh checks, one job and 10,000 MiB. Permissions remain contents/actions read.
+
+All 50 source/configuration bodies were fetched from the immutable proof and independently rehashed. Exactly CompactCertifiedFredholm and SelectedIdentityAdoption changed; the other 48 guarded bodies retain their exact identities. All six audit source bytes and required-name/Std3 markers match the reviewed 70-check/67-head inventory. The scope remains 43 roots, 38 origin checks over 37 distinct origins, and three complete selected-definition bodies. Expected plan/source-identity serializers are clearly labelled predictions; actual future packet equality is still required.
+
+The single baseline is the completed failed cb183 attempt 48659997632, job 149558040694. Artifact 16463487869 has outer SHA256 af697aabf24e2723f8679b9b720ae172b1db256400bcf11eaf10c6824caaca78 and 3,930,893,542 bytes; its inner archive has SHA256 10a8029362005a7eedb8a20d413835e1c193011aea2f5e28c146fecc93020d50, 3,930,893,184 bytes and 107,540 files. Complete negative evidence is durable in a40d2724a1a38a52506b58f7ebbe83e65158a101. Its producer standard-workflow pin is now 9e81e5fc, correctly distinguished from the earlier 03c5 producer's e0b97716. No local large-archive replay or cache merge is claimed.
+
+The proof is based on current main 916e927b. The preceding complete 476-leaf compatibility review is 6ccdd7c5. The addendum here verifies the complete 25 new additions from 4e724 to 916, all four new source bodies, and zero overlap with the 62 contribution paths or 50 guards. No existing source, paper, target, blueprint or shared controller changed. The proof's complete 62-path delta preserves all peer additions. Peer proof/evidence correctness is outside this compatibility review.
+
+This documentation commit changes no proof source, controller, workflow, PR head, status or producer ref. The parent/root owns the single trigger and any later integration.

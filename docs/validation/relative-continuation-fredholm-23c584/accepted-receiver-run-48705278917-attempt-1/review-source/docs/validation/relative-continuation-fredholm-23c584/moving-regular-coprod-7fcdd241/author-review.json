@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "status": "source_review_only_compilation_pending",
+  "source": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "parent": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+    "commit": "7fcdd2419e3d3191b25feb76667b518388556a95",
+    "tree": "bb6a4c63524aec9bb2a7106fa19cc979032e91a1",
+    "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean",
+    "original_blob": "5d3c22d6eb3e30f464e7197402c373213b156e30",
+    "blob": "a8062a12ccbcd1f5954a53e1077d99482f1f17d0",
+    "bytes": 13132,
+    "sha256": "fa7a50edcf833f9a86e779a3fdd45ae08d60dc560a3be7e28e0cf56b2fb2cb5d"
+  },
+  "observed_failure": {
+    "run_id": 48675933871,
+    "attempt": 1,
+    "job_id": 149613830563,
+    "producer_commit": "5d8eeacd62cc940e16a534473b4839e3c1d3eec2",
+    "proof_commit": "1c566db1343f5259ceed9ced0279dd3fc16955f5",
+    "phase": "incremental_before_fresh_driver",
+    "location": "MovingRegularAttachment.lean:165:80",
+    "kind": "unsolved pointwise continuous-linear-map equality",
+    "provenance": "Exact goal supplied from the completed GitHub job's decoded compiler record by the parent/claims reviewer. Original diagnostic ZIP and incremental-file checksum comparison remains pending while the execution host is offline."
+  },
+  "change": {
+    "lines_added": 1,
+    "lines_removed": 1,
+    "old": "    simp [ι]",
+    "new": "    rfl",
+    "context": "The he equality after ContinuousLinearMap.ext and intro q in nativeSectionChosen_geometricDerivative_isFredholm."
+  },
+  "verification": {
+    "remote_commit_has_exactly_one_parent": true,
+    "remote_commit_has_exactly_one_modified_file": true,
+    "remote_complete_source_equals_candidate": true,
+    "whole_file_inverse_equals_original": true,
+    "public_headers_byte_identical": true,
+    "other_proof_bytes_identical": true,
+    "imports_options_budgets_identical": true,
+    "no_new_declarations": true,
+    "no_compiler_execution": true,
+    "no_producer_trigger": true
+  },
+  "reasoning": [
+    "After ext q, both sides definitionally reduce to P.stateDerivative q.1 + P.parameterDerivative ((ContinuousLinearMap.inl ℝ ℝ (Λ × Λ)) q.2).",
+    "Only the existing comp/prod/projection/coprod constructors reduce. The terms P.stateDerivative and P.parameterDerivative remain the same opaque field applications.",
+    "The reference, sectionMap, actual state derivative, parameter derivative, hTotal/P.properties evidence, P.stateFredholm evidence and fixed p₀.2 all remain unchanged.",
+    "The pinned constructor bodies are explicitly exposed through public sections. No import-all addition, visibility change or new mathematical premise is needed.",
+    "The original actual-origin audit still covers the same declarations; its separate resource failure is not treated as accepted audit evidence."
+  ],
+  "pinned_api": {
+    "repository": "leanprover-community/mathlib4",
+    "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "files": [
+      {
+        "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+        "blob": "55e1a0b27845d099a65fe014c4e2e57db5b6710a",
+        "exposed_public_section": 50,
+        "definitions": {
+          "comp": [
+            457,
+            458
+          ]
+        },
+        "reflexive_equations": {
+          "comp_apply": [
+            485,
+            486
+          ]
+        }
+      },
+      {
+        "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean",
+        "blob": "fed3e38eeaca910d742a7f9c8c5a77532dfacc89",
+        "exposed_public_section": 60,
+        "definitions": {
+          "prod": [
+            85,
+            87
+          ],
+          "inl": [
+            104,
+            105
+          ],
+          "fst": [
+            139,
+            140
+          ],
+          "snd": [
+            143,
+            144
+          ],
+          "coprod": [
+            378,
+            379
+          ]
+        },
+        "reflexive_equations": {
+          "prod_apply": [
+            95,
+            97
+          ],
+          "inl_apply": [
+            114,
+            115
+          ],
+          "coe_fst_prime": [
+            153,
+            154
+          ],
+          "coe_snd_prime": [
+            161,
+            162
+          ]
+        }
+      },
+      {
+        "path": "Mathlib/Algebra/Module/LinearMap/Defs.lean",
+        "blob": "21b8211d86fb77233bac63bd5d54e2cc1b02b599",
+        "exposed_public_section": 54,
+        "definitions": {
+          "comp": [
+            478,
+            483
+          ]
+        }
+      },
+      {
+        "path": "Mathlib/LinearAlgebra/Prod.lean",
+        "blob": "80993ffc638b99b0b93c439395429dc8617c2a6a",
+        "exposed_public_section": 39,
+        "definitions": {
+          "fst": [
+            64,
+            67
+          ],
+          "snd": [
+            70,
+            73
+          ],
+          "prod": [
+            95,
+            98
+          ],
+          "coprod": [
+            199,
+            200
+          ]
+        },
+        "reflexive_equations": {
+          "coprod_apply": [
+            203,
+            205
+          ]
+        }
+      }
+    ]
+  },
+  "acceptance": {
+    "mathematical_acceptance": false,
+    "fresh_owned_root_acceptance": false,
+    "full_audit_acceptance": false,
+    "blueprint_status_changed": false,
+    "required_next_step": "Independent exact-source review and the unchanged hosted fresh owned-root/audit gate."
+  }
+}

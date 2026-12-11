@@ -1,0 +1,139 @@
+{
+  "schema": "continuation-root26-096b-targeted-repair-owner-v1",
+  "failed_source": "096bbff013733c69b0d5287b495d9f922da859d1",
+  "failed_run": 48673670664,
+  "failed_job": 149605985880,
+  "diagnostics": "2186369d2da5426286cb33889080abc85e0db392",
+  "raw_manifest": "a91123f4fcfb721fab1f8a11a8961120b03ef325",
+  "execution_receipt": "3b751dbdb5afb61fbfc127ff4e0fa5a8bd2f5361",
+  "root_direct_raw_verification": {
+    "prefix": "root26Third",
+    "sameCanonical": true,
+    "chars": 275166,
+    "bytes": 276335,
+    "lines": 2456,
+    "sha256": "cc2a54d297fbfff44e495a76172103313553e96c83cce96dddfde0b9f835af83",
+    "BOM": true,
+    "parts": [
+      {
+        "part": 1,
+        "bytes": 200080,
+        "sha256": "7622a4149be2ae74a084072762cca76e4e090265c4c4704d1d67521d453c72c7",
+        "match": true
+      },
+      {
+        "part": 2,
+        "bytes": 76255,
+        "sha256": "ad766c2b1140c0a1e7980373d3952728621e1cd498e8f6090816f3018050933b",
+        "match": true
+      }
+    ]
+  },
+  "edits": [
+    {
+      "name": "OriginalRootBoundaryProbeLimit",
+      "old": "35937ac1ade51c8fecd1c8cb21f2a9e4520dc95e",
+      "sha": "4dd0ce4480e372dfcf3cbc2d230aa3d2f90ace26",
+      "edits": [
+        [
+          "          atTop (𝓝 x) := by\n  dsimp only",
+          "          atTop (𝓝 x) := by\n  classical\n  dsimp only",
+          1
+        ],
+        [
+          "      simpa only [one_smul,Complex.add_im,hcR,zero_add] using hξ",
+          "      change 0 ≤ (ξ n).im at hξ\n      simpa only [one_smul,Complex.add_im,hcR,zero_add] using hξ",
+          1
+        ]
+      ],
+      "reverseExact": true,
+      "old_sha256": "209e4ba7508717787f717820c053824bdbd9ff9b8a00d3665035c9c8c59964c8",
+      "new_sha256": "3647f08134e686f1f8072dab175ff197e6312261fed04c0d1fa69cc2c28ba344",
+      "heads_unchanged": true,
+      "guards_unchanged": true
+    },
+    {
+      "name": "OriginalRootInteriorJunction",
+      "old": "323be0e10f90c125e80631e9acc21fa86c3cb2d5",
+      "sha": "62fceb2e4ee37eb2409cb6852dbb2f9668dda444",
+      "edits": [
+        [
+          "    obtain ⟨b,hb⟩ := hRays.inner\n    refine ⟨fun _ ↦ w q,(fun t ↦ P.map inner ((χ*t:ℝ):ℂ)),",
+          "    refine ⟨fun _ ↦ w q,(fun t ↦ P.map inner ((χ*t:ℝ):ℂ)),",
+          1
+        ],
+        [
+          "⟨1,one_pos,fun t ht ↦ hRays.outer t ⟨ht.1,ht.2.le⟩⟩,⟨b,hb⟩⟩",
+          "⟨1,one_pos,fun t ht ↦ hRays.outer t ⟨ht.1,ht.2.le⟩⟩,hRays.inner⟩",
+          1
+        ]
+      ],
+      "reverseExact": true,
+      "old_sha256": "cd84ba50ceffb652bf4fb0272c017f40bd88ea5e5295a9868167906bfd4ffa19",
+      "new_sha256": "f5e3a0de9f6bf848e28c379cad2a1ab5ad6d60a2ae3803898af99337f9fadae4",
+      "heads_unchanged": true,
+      "guards_unchanged": true
+    },
+    {
+      "name": "OriginalRootOrderedSources",
+      "old": "b7c0b7ce95d6e287297c21f36c0d0c84ff4521ef",
+      "sha": "d505d09c5ed39f774986aad3a7a3cc5c4078501c",
+      "edits": [
+        [
+          "simpa only [V.bands.last,Function.comp_apply] using hC0.comp V.bands.strict.tendsto_atTop",
+          "simpa only [V.bands.last,Function.comp_def] using hC0.comp V.bands.strict.tendsto_atTop",
+          2
+        ],
+        [
+          "simpa only [V.bands.last,hVOuter,Function.comp_apply] using",
+          "simpa only [V.bands.last,hVOuter,Function.comp_def] using",
+          2
+        ]
+      ],
+      "reverseExact": true,
+      "old_sha256": "915e22ab516db293fa67159a010c417213dd3fb76d870ac34cdca1503d08a247",
+      "new_sha256": "65a9ed2fa62a17606e2c17d4a31f512fe443a89880f69028e986393042328725",
+      "heads_unchanged": true,
+      "guards_unchanged": true
+    },
+    {
+      "name": "OriginalMixedRootProbeRegimes",
+      "old": "7e92850c020e0d4608f520097c655ca6ce09fc62",
+      "sha": "593e9af49aa99bdee71e0e17629a00687071a662",
+      "edits": [
+        [
+          "  have hε₀ : Tendsto (fun n ↦ |Px.scale inner n|) atTop (𝓝 0) := by\n    simpa",
+          "  have hε₀ : Tendsto (fun n ↦ |Px.scale inner n|) atTop (𝓝 0) := by\n    change Tendsto (fun n ↦ |P.scale inner (ξ n)|) atTop (𝓝 0)\n    simpa",
+          1
+        ],
+        [
+          "  have hLimit := cylindrical_mixed_root_wide_nearest_probe_limit_of_endpoint_ratios",
+          "  have hStripC : ∀ᶠ n in atTop,(probe ∘ refineProbe) n ∈ complexStrip := by\n    filter_upwards [hRefine.tendsto_atTop.eventually hStrip] with n hn\n    change (probe (refineProbe n)).im ∈ Icc (0 : ℝ) 1 at hn ⊢\n    exact hn\n  have hLimit := cylindrical_mixed_root_wide_nearest_probe_limit_of_endpoint_ratios",
+          1
+        ],
+        [
+          "    (hRefine.tendsto_atTop.eventually hStrip) (hRefine.tendsto_atTop.eventually hPos)",
+          "    hStripC (hRefine.tendsto_atTop.eventually hPos)",
+          1
+        ]
+      ],
+      "reverseExact": true,
+      "old_sha256": "c415dce6003aa7f18edaa9cb2e22fad7274073134403ba1eb953212a20a8b342",
+      "new_sha256": "d1c18a3943eabffc1667db9408f9634ab1da6324e295c2b21e2ed06170e06664",
+      "heads_unchanged": true,
+      "guards_unchanged": true
+    }
+  ],
+  "explanation": {
+    "OriginalRootBoundaryProbeLimit": "Classical membership for the actual finite-set filter and explicit half-plane membership unfolding. Same signed physical offset and every original source/readout remain unchanged.",
+    "OriginalRootInteriorJunction": "The inner ray field is already the required existential proposition. Use the field directly when constructing the Type-valued native ray record, avoiding forbidden elimination of Exists into Type. No selected witness or rate changes.",
+    "OriginalRootOrderedSources": "Unfold Function.comp itself in four Tendsto function arguments; comp_apply alone does not rewrite a higher-order function argument under the module transparency rules. Same clocks and widths.",
+    "OriginalMixedRootProbeRegimes": "Make the literal original refined scale visible to the limit proof; transport the exact physical closed-strip membership into complexStrip by its common imaginary-coordinate definition. No clearance or ratio assumption changes."
+  },
+  "acceptance": {
+    "source_review_only": true,
+    "new_lean_execution_required": true,
+    "scope": "26 origins / 44 public heads / 27 requested fresh roots unchanged",
+    "audit_controls_unchanged": true
+  }
+}

@@ -1,0 +1,951 @@
+;1m            raise SystemExit("Pinned authenticated checkpoint checksum differs")[0m
+2026-12-11T01:12:42.4843706Z [36;1m        if archive.getinfo("checkpoint.tar.gz").file_size != checkpoint_bytes:[0m
+2026-12-11T01:12:42.4843979Z [36;1m            raise SystemExit("Pinned checkpoint member size differs")[0m
+2026-12-11T01:12:42.4844269Z [36;1m        with archive.open("checkpoint.tar.gz") as source, checkpoint.open("xb") as output:[0m
+2026-12-11T01:12:42.4844561Z [36;1m            shutil.copyfileobj(source, output, length=1024 * 1024)[0m
+2026-12-11T01:12:42.4844791Z [36;1m    if checkpoint.stat().st_size != checkpoint_bytes:[0m
+2026-12-11T01:12:42.4845025Z [36;1m        raise SystemExit("Pinned extracted checkpoint size differs")[0m
+2026-12-11T01:12:42.4845382Z [36;1m    # Release the outer ZIP before the common restorer stages cache files.[0m
+2026-12-11T01:12:42.4845598Z [36;1m    outer.unlink()[0m
+2026-12-11T01:12:42.4845805Z [36;1m    subprocess.run(["python3", "tools/lean/ci.py", "restore", str(checkpoint),[0m
+2026-12-11T01:12:42.4846056Z [36;1m                    "--sha256", checkpoint_sha], check=True)[0m
+2026-12-11T01:12:42.4846338Z [36;1mprint("Restored accepted dependency progress; fresh owned-root checks remain mandatory.")[0m
+2026-12-11T01:12:42.4846585Z [36;1mPY[0m
+2026-12-11T01:12:42.4881520Z shell: /usr/bin/bash -e {0}
+2026-12-11T01:12:42.4881663Z env:
+2026-12-11T01:12:42.4881804Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:12:42.4881977Z   INPUT_MODULES: 
+2026-12-11T01:12:42.4882337Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:12:42.4882646Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:12:42.4882889Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:12:42.4883120Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:12:42.4883333Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:12:42.4883544Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:12:42.4883758Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:12:42.4885371Z   GH_TOKEN: ***
+2026-12-11T01:12:42.4885494Z ##[endgroup]
+2026-12-11T01:16:25.2698848Z Restored 107657 cache/progress files; proof acceptance remains separate.
+2026-12-11T01:16:25.3233997Z Restored accepted dependency progress; fresh owned-root checks remain mandatory.
+2026-12-11T01:16:25.4465899Z ##[group]Run lake --keep-toolchain env true
+2026-12-11T01:16:25.4466256Z [36;1mlake --keep-toolchain env true[0m
+2026-12-11T01:16:25.4466501Z [36;1mlake exe cache get[0m
+2026-12-11T01:16:25.4466816Z [36;1mgit diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json[0m
+2026-12-11T01:16:26.1827530Z shell: /usr/bin/bash -e {0}
+2026-12-11T01:16:26.1827715Z env:
+2026-12-11T01:16:26.1827867Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:16:26.1828053Z   INPUT_MODULES: 
+2026-12-11T01:16:26.1828281Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:16:26.1828573Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:16:26.1828820Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:16:26.1829061Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:16:26.1829276Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:16:26.1829562Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:16:26.1829781Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:16:26.1829969Z ##[endgroup]
+2026-12-11T01:16:26.5193200Z info: TauCeti: materializing new dependency
+2026-12-11T01:16:26.5401116Z info: TauCeti: fetching revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f' from https://github.com/TauCetiProject/TauCeti.git
+2026-12-11T01:16:30.3365195Z info: TauCeti: checking out revision 'aa3cfad1274c06cff25f2b58848498b3c3f68d0f'
+2026-12-11T01:16:59.4411425Z info: mathlib: materializing new dependency
+2026-12-11T01:16:59.4470589Z info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+2026-12-11T01:17:00.7498817Z info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+2026-12-11T01:17:13.0754993Z info: plausible: materializing new dependency
+2026-12-11T01:17:13.0952689Z info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+2026-12-11T01:17:13.4183898Z info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+2026-12-11T01:17:14.1199587Z info: LeanSearchClient: materializing new dependency
+2026-12-11T01:17:14.1365706Z info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-11T01:17:14.4416263Z info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+2026-12-11T01:17:15.0096355Z info: importGraph: materializing new dependency
+2026-12-11T01:17:15.0255990Z info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+2026-12-11T01:17:15.3985477Z info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+2026-12-11T01:17:16.1076128Z info: proofwidgets: materializing new dependency
+2026-12-11T01:17:16.1252086Z info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-11T01:17:16.5009816Z info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+2026-12-11T01:17:17.7956279Z info: aesop: materializing new dependency
+2026-12-11T01:17:17.8163275Z info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+2026-12-11T01:17:18.2686303Z info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+2026-12-11T01:17:19.0881760Z info: Qq: materializing new dependency
+2026-12-11T01:17:19.1062737Z info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+2026-12-11T01:17:19.4789949Z info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+2026-12-11T01:17:20.1329520Z info: batteries: materializing new dependency
+2026-12-11T01:17:20.1564941Z info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+2026-12-11T01:17:20.8450810Z info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+2026-12-11T01:17:21.7225991Z info: Cli: materializing new dependency
+2026-12-11T01:17:21.7387666Z info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+2026-12-11T01:17:22.1085179Z info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+2026-12-11T01:17:24.0462406Z ✔ [1/21] Built Cache.Cli (210ms)
+2026-12-11T01:17:24.0463191Z ✔ [3/21] Built Cache.Lean (252ms)
+2026-12-11T01:17:24.3457217Z ✔ [8/61] Built Cache.Env (239ms)
+2026-12-11T01:17:24.5460793Z ✔ [10/61] Built Cache.Cli:c.o (402ms)
+2026-12-11T01:17:24.5461559Z ✔ [11/61] Built Cache.Lean:c.o (408ms)
+2026-12-11T01:17:24.5462160Z ✔ [12/61] Built Cache.Env:c.o (174ms)
+2026-12-11T01:17:24.7493914Z ✔ [13/61] Built Batteries.Tactic.OpenPrivate (610ms)
+2026-12-11T01:17:24.7494690Z ✔ [15/61] Built Cache.Infra (247ms)
+2026-12-11T01:17:24.9475736Z ✔ [17/61] Built Cache.Infra:c.o (159ms)
+2026-12-11T01:17:25.1492528Z ✔ [18/61] Built Cache.Location (388ms)
+2026-12-11T01:17:25.3487671Z ✔ [20/61] Built Cache.Location:c.o (218ms)
+2026-12-11T01:17:25.5491365Z ✔ [21/61] Built Batteries.Tactic.OpenPrivate:c.o (839ms)
+2026-12-11T01:17:25.6493169Z ✔ [22/61] Built Cache.IO (945ms)
+2026-12-11T01:17:25.9496453Z ✔ [24/61] Built Cache.Hashing (339ms)
+2026-12-11T01:17:26.3505175Z ✔ [26/61] Built Cache.Hashing:c.o (402ms)
+2026-12-11T01:17:26.8514780Z ✔ [27/61] Built Cache.IO:c.o (1.2s)
+2026-12-11T01:17:27.1518406Z ✔ [28/61] Built Cache.Requests (1.2s)
+2026-12-11T01:17:27.3534597Z ✔ [30/61] Built Cache.Marker (211ms)
+2026-12-11T01:17:27.4526368Z ✔ [32/61] Built Cache.Marker:c.o (127ms)
+2026-12-11T01:17:27.8536369Z ✔ [33/61] Built Cache.Upload.Curl (460ms)
+2026-12-11T01:17:27.8556981Z ✔ [35/61] Built Cache.Upload.Rclone (531ms)
+2026-12-11T01:17:27.9553581Z ✔ [37/61] Built Cache.Query (504ms)
+2026-12-11T01:17:28.0563905Z ✔ [39/61] Built Cache.Upload.Curl:c.o (207ms)
+2026-12-11T01:17:28.2566878Z ✔ [40/61] Built Cache.Upload.Azure (353ms)
+2026-12-11T01:17:28.2623436Z ✔ [42/61] Built Cache.Upload.Rclone:c.o (230ms)
+2026-12-11T01:17:28.4571740Z ✔ [43/61] Built Cache.Upload.S3 (451ms)
+2026-12-11T01:17:28.4593245Z ✔ [45/61] Built Cache.Query:c.o (243ms)
+2026-12-11T01:17:28.5554319Z ✔ [46/61] Built Cache.Upload.Azure:c.o (132ms)
+2026-12-11T01:17:28.7550203Z ✔ [47/61] Built Cache.Warning (472ms)
+2026-12-11T01:17:28.7573345Z ✔ [49/61] Built Cache.Upload.S3:c.o (253ms)
+2026-12-11T01:17:28.8552565Z ✔ [50/61] Built Cache.Upload.Defs (315ms)
+2026-12-11T01:17:28.9546614Z ✔ [52/61] Built Cache.Warning:c.o (274ms)
+2026-12-11T01:17:29.0551167Z ✔ [53/61] Built Cache.Upload.Defs:c.o (129ms)
+2026-12-11T01:17:29.1556905Z ✔ [54/61] Built Cache.Upload (255ms)
+2026-12-11T01:17:29.2553927Z ✔ [56/61] Built Cache.Upload:c.o (87ms)
+2026-12-11T01:17:29.4548658Z ✔ [57/61] Built Cache.Requests:c.o (2.3s)
+2026-12-11T01:17:29.6550608Z ✔ [58/61] Built Cache.Main (517ms)
+2026-12-11T01:17:30.2557310Z ✔ [60/61] Built Cache.Main:c.o (559ms)
+2026-12-11T01:17:33.2583534Z ✔ [61/61] Built cache:exe (3.1s)
+2026-12-11T01:17:35.2111497Z Current branch: HEAD
+2026-12-11T01:17:35.2111902Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-11T01:17:35.2112656Z Attempting to download 9117 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-11T01:17:35.4251863Z 
+2026-12-11T01:17:35.5303718Z Downloaded: 1 file(s) [attempted 1/9117 = 0%, 43 KB/s]
+2026-12-11T01:17:35.6293186Z Downloaded: 170 file(s) [attempted 170/9117 = 1%, 520 KB/s]
+2026-12-11T01:17:35.7323602Z Downloaded: 345 file(s) [attempted 345/9117 = 3%, 539 KB/s]
+2026-12-11T01:17:35.8319734Z Downloaded: 524 file(s) [attempted 524/9117 = 5%, 1540 KB/s]
+2026-12-11T01:17:35.9364879Z Downloaded: 699 file(s) [attempted 699/9117 = 7%, 235 KB/s]
+2026-12-11T01:17:36.0359197Z Downloaded: 869 file(s) [attempted 869/9117 = 9%, 1851 KB/s]
+2026-12-11T01:17:36.1383096Z Downloaded: 1032 file(s) [attempted 1032/9117 = 11%, 1039 KB/s]
+2026-12-11T01:17:36.2382875Z Downloaded: 1211 file(s) [attempted 1211/9117 = 13%, 2049 KB/s]
+2026-12-11T01:17:36.3386975Z Downloaded: 1359 file(s) [attempted 1359/9117 = 14%, 436 KB/s]
+2026-12-11T01:17:36.4380021Z Downloaded: 1424 file(s) [attempted 1424/9117 = 15%, 1742 KB/s]
+2026-12-11T01:17:36.5383468Z Downloaded: 1565 file(s) [attempted 1565/9117 = 17%, 947 KB/s]
+2026-12-11T01:17:36.6446302Z Downloaded: 1718 file(s) [attempted 1718/9117 = 18%, 1787 KB/s]
+2026-12-11T01:17:36.7465583Z Downloaded: 1899 file(s) [attempted 1899/9117 = 20%, 2585 KB/s]
+2026-12-11T01:17:36.8458494Z Downloaded: 2048 file(s) [attempted 2048/9117 = 22%, 1689 KB/s]
+2026-12-11T01:17:36.9464990Z Downloaded: 2227 file(s) [attempted 2227/9117 = 24%, 4733 KB/s]
+2026-12-11T01:17:37.0515418Z Downloaded: 2368 file(s) [attempted 2368/9117 = 25%, 6484 KB/s]
+2026-12-11T01:17:37.1530999Z Downloaded: 2528 file(s) [attempted 2528/9117 = 27%, 1734 KB/s]
+2026-12-11T01:17:37.2601924Z Downloaded: 2698 file(s) [attempted 2698/9117 = 29%, 1888 KB/s]
+2026-12-11T01:17:37.3616190Z Downloaded: 2844 file(s) [attempted 2844/9117 = 31%, 878 KB/s]
+2026-12-11T01:17:37.4694602Z Downloaded: 2934 file(s) [attempted 2934/9117 = 32%, 323 KB/s]
+2026-12-11T01:17:37.5683396Z Downloaded: 3104 file(s) [attempted 3104/9117 = 34%, 2305 KB/s]
+2026-12-11T01:17:37.6675259Z Downloaded: 3269 file(s) [attempted 3269/9117 = 35%, 616 KB/s]
+2026-12-11T01:17:37.7667713Z Downloaded: 3446 file(s) [attempted 3446/9117 = 37%, 587 KB/s]
+2026-12-11T01:17:37.8689016Z Downloaded: 3618 file(s) [attempted 3618/9117 = 39%, 1238 KB/s]
+2026-12-11T01:17:37.9678522Z Downloaded: 3766 file(s) [attempted 3766/9117 = 41%, 2361 KB/s]
+2026-12-11T01:17:38.0724434Z Downloaded: 3950 file(s) [attempted 3950/9117 = 43%, 351 KB/s]
+2026-12-11T01:17:38.1685702Z Downloaded: 4116 file(s) [attempted 4116/9117 = 45%, 790 KB/s]
+2026-12-11T01:17:38.2833509Z Downloaded: 4261 file(s) [attempted 4261/9117 = 46%, 1114 KB/s]
+2026-12-11T01:17:38.3843828Z Downloaded: 4351 file(s) [attempted 4351/9117 = 47%, 700 KB/s]
+2026-12-11T01:17:38.4918263Z Downloaded: 4436 file(s) [attempted 4436/9117 = 48%, 328 KB/s]
+2026-12-11T01:17:38.6035686Z Downloaded: 4577 file(s) [attempted 4577/9117 = 50%, 441 KB/s]
+2026-12-11T01:17:38.6903684Z Downloaded: 4751 file(s) [attempted 4751/9117 = 52%, 1718 KB/s]
+2026-12-11T01:17:38.7894941Z Downloaded: 4931 file(s) [attempted 4931/9117 = 54%, 2022 KB/s]
+2026-12-11T01:17:38.8902911Z Downloaded: 5082 file(s) [attempted 5082/9117 = 55%, 633 KB/s]
+2026-12-11T01:17:38.9968222Z Downloaded: 5241 file(s) [attempted 5241/9117 = 57%, 423 KB/s]
+2026-12-11T01:17:39.0966868Z Downloaded: 5409 file(s) [attempted 5409/9117 = 59%, 410 KB/s]
+2026-12-11T01:17:39.1990642Z Downloaded: 5565 file(s) [attempted 5565/9117 = 61%, 3882 KB/s]
+2026-12-11T01:17:39.3025730Z Downloaded: 5719 file(s) [attempted 5719/9117 = 62%, 2171 KB/s]
+2026-12-11T01:17:39.4027787Z Downloaded: 5853 file(s) [attempted 5853/9117 = 64%, 59 KB/s]
+2026-12-11T01:17:39.5023549Z Downloaded: 5939 file(s) [attempted 5939/9117 = 65%, 183 KB/s]
+2026-12-11T01:17:39.6103900Z Downloaded: 6066 file(s) [attempted 6066/9117 = 66%, 799 KB/s]
+2026-12-11T01:17:39.7070114Z Downloaded: 6202 file(s) [attempted 6202/9117 = 68%, 357 KB/s]
+2026-12-11T01:17:39.8157928Z Downloaded: 6358 file(s) [attempted 6358/9117 = 69%, 2515 KB/s]
+2026-12-11T01:17:39.9208482Z Downloaded: 6411 file(s) [attempted 6411/9117 = 70%, 1129 KB/s]
+2026-12-11T01:17:40.0243111Z Downloaded: 6518 file(s) [attempted 6518/9117 = 71%, 2243 KB/s]
+2026-12-11T01:17:40.1404557Z Downloaded: 6630 file(s) [attempted 6630/9117 = 72%, 473 KB/s]
+2026-12-11T01:17:40.2390234Z Downloaded: 6755 file(s) [attempted 6755/9117 = 74%, 1264 KB/s]
+2026-12-11T01:17:40.3491779Z Downloaded: 6862 file(s) [attempted 6862/9117 = 75%, 2829 KB/s]
+2026-12-11T01:17:40.4484351Z Downloaded: 6958 file(s) [attempted 6958/9117 = 76%, 1664 KB/s]
+2026-12-11T01:17:40.5501380Z Downloaded: 7119 file(s) [attempted 7119/9117 = 78%, 1734 KB/s]
+2026-12-11T01:17:40.6569121Z Downloaded: 7276 file(s) [attempted 7276/9117 = 79%, 85 KB/s]
+2026-12-11T01:17:40.7563092Z Downloaded: 7398 file(s) [attempted 7398/9117 = 81%, 1078 KB/s]
+2026-12-11T01:17:40.8620818Z Downloaded: 7520 file(s) [attempted 7520/9117 = 82%, 913 KB/s]
+2026-12-11T01:17:40.9627200Z Downloaded: 7696 file(s) [attempted 7696/9117 = 84%, 1093 KB/s]
+2026-12-11T01:17:41.0713571Z Downloaded: 7866 file(s) [attempted 7866/9117 = 86%, 3135 KB/s]
+2026-12-11T01:17:41.1719898Z Downloaded: 8017 file(s) [attempted 8017/9117 = 87%, 2043 KB/s]
+2026-12-11T01:17:41.2737435Z Downloaded: 8194 file(s) [attempted 8194/9117 = 89%, 1715 KB/s]
+2026-12-11T01:17:41.3772104Z Downloaded: 8385 file(s) [attempted 8385/9117 = 91%, 1951 KB/s]
+2026-12-11T01:17:41.4824567Z Downloaded: 8571 file(s) [attempted 8571/9117 = 94%, 615 KB/s]
+2026-12-11T01:17:41.5944748Z Downloaded: 8662 file(s) [attempted 8662/9117 = 95%, 2148 KB/s]
+2026-12-11T01:17:41.6965826Z Downloaded: 8813 file(s) [attempted 8813/9117 = 96%, 3795 KB/s]
+2026-12-11T01:17:41.7986068Z Downloaded: 8896 file(s) [attempted 8896/9117 = 97%, 1022 KB/s]
+2026-12-11T01:17:41.8535284Z Downloaded: 9048 file(s) [attempted 9048/9117 = 99%, 1230 KB/s]
+2026-12-11T01:17:41.8535849Z Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 1230 KB/s]
+2026-12-11T01:17:41.8558224Z Still decompressing downloaded files...
+2026-12-11T01:18:07.1697300Z Decompressed 9117 file(s)
+2026-12-11T01:18:07.1697620Z Already decompressed 9117 file(s)
+2026-12-11T01:18:07.3701584Z ##[group]Run args=()
+2026-12-11T01:18:07.3701848Z [36;1margs=()[0m
+2026-12-11T01:18:07.3702082Z [36;1mif [[ "$FRESH" == true ]]; then args+=(--fresh); fi[0m
+2026-12-11T01:18:07.3702620Z [36;1mpython3 tools/lean/ci.py build --plan .lean-ci/plan.json \[0m
+2026-12-11T01:18:07.3702970Z [36;1m  --jobs 1 --memory-mib 10000 "${args[@]}"[0m
+2026-12-11T01:18:07.3786962Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T01:18:07.3787165Z env:
+2026-12-11T01:18:07.3787312Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:18:07.3787488Z   INPUT_MODULES: 
+2026-12-11T01:18:07.3787713Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:18:07.3788005Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:18:07.3788397Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:18:07.3788636Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:18:07.3788882Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:18:07.3789101Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:18:07.3789325Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:18:07.3789511Z   FRESH: true
+2026-12-11T01:18:07.3789636Z ##[endgroup]
+2026-12-11T01:18:07.6896054Z + lake --no-ansi --wfail build +JainFirst.Unconditional.ContinuationLevelClass.ConservationRootJunctionB88dAudit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalAllRootExteriorJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalCommonRootJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceReadout:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceSources:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootEndpoints:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootProbeRegimes:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootReadoutPacket:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideReadout:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideSources:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryReadout:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorReadout:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLabelNearest:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLevelOuterAnnulus:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootNativeReadouts:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOrderedSources:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOuterAnnulus:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneJunction:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneProbeLimit:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootProbeRefinement:olean +JainFirst.Unconditional.ContinuationLevelClass.OriginalRootRayAnnulus:olean
+2026-12-11T01:18:22.4734204Z ✔ [21541/21556] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOuterAnnulus (5.6s)
+2026-12-11T01:18:27.0765413Z ✔ [21550/21570] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleExtractionSphere (9.9s)
+2026-12-11T01:18:31.7809550Z ✔ [21554/21570] Built JainFirst.Unconditional.ContinuationBubbles.CompactActualFinitePlaneReadback (9.3s)
+2026-12-11T01:18:36.0836748Z ✔ [21555/21574] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorStrictDiagonal (19s)
+2026-12-11T01:18:37.9855392Z ✔ [21558/21580] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootRayPair (20s)
+2026-12-11T01:18:42.7942033Z ✔ [21560/21588] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorProbe (15s)
+2026-12-11T01:18:45.9973432Z ✔ [21566/21588] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorCleanGap (7.0s)
+2026-12-11T01:18:52.9029960Z ✔ [21568/21608] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorSmallerTerminal (16s)
+2026-12-11T01:18:56.9059325Z ✔ [21584/21610] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorFencedPacking (25s)
+2026-12-11T01:18:58.5075804Z ✔ [21585/21610] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorSmallerProbe (15s)
+2026-12-11T01:19:00.2093458Z ✔ [21590/21618] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostNearestGeometry (3.4s)
+2026-12-11T01:19:01.3105419Z ✔ [21591/21618] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorFencedSmallerGeometry (15s)
+2026-12-11T01:19:04.5114742Z ✔ [21594/21628] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootSphereRays (11s)
+2026-12-11T01:19:09.4177819Z ✔ [21598/21650] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorFencedUnbounded (9.1s)
+2026-12-11T01:19:11.2205795Z ✔ [21616/21708] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorEndpointChain (6.7s)
+2026-12-11T01:19:16.4240252Z ✔ [21740/21786] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorFenced (17s)
+2026-12-11T01:19:18.4261706Z ✔ [21744/21802] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedSignedTests (7.2s)
+2026-12-11T01:19:24.1319688Z ✔ [21846/21912] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostReadout (22s)
+2026-12-11T01:19:26.3333907Z ✔ [21864/21912] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneCleanGap (16s)
+2026-12-11T01:19:31.2417956Z ✔ [21865/21912] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleComparableInteriorFencedMaximal (14s)
+2026-12-11T01:19:33.0427379Z ✔ [21869/21912] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootProbeRefinement (8.9s)
+2026-12-11T01:19:34.8428326Z ✔ [21872/21918] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLabelNearest (16s)
+2026-12-11T01:19:36.5453867Z ✔ [21877/21918] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideSources (10s)
+2026-12-11T01:19:39.3463249Z ✔ [21880/21924] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootLevelOuterAnnulus (8.0s)
+2026-12-11T01:19:41.1480910Z ✔ [21882/21924] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorTests (6.3s)
+2026-12-11T01:19:42.9487652Z ✔ [21884/21940] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundaryTests (3.6s)
+2026-12-11T01:19:45.2516903Z ✔ [21888/21940] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneCleanMassInput (8.7s)
+2026-12-11T01:19:50.5565568Z ✔ [21890/21940] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleActualFencedCleanLens (17s)
+2026-12-11T01:19:54.3606178Z ✔ [21892/21940] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalNativeInteriorNeckWholeMark (9.1s)
+2026-12-11T01:19:56.7622326Z ✔ [21894/21940] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneOrderedChain (6.2s)
+2026-12-11T01:19:59.5641792Z ✔ [21896/21944] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingPlaneOccupiedUniform (16s)
+2026-12-11T01:20:01.2660160Z ✔ [21898/21944] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceSources (20s)
+2026-12-11T01:20:06.6703428Z ✔ [21901/21952] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorMaximalGap (9.8s)
+2026-12-11T01:20:09.0720331Z ✔ [21905/21952] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneReadoutSources (7.8s)
+2026-12-11T01:20:12.4774068Z ✔ [21906/21956] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostFencedReadout (18s)
+2026-12-11T01:20:15.9781004Z ✔ [21913/21964] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorAdjacentReadout (9.4s)
+2026-12-11T01:20:20.0814516Z ✔ [21924/21972] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootSphere (11s)
+2026-12-11T01:20:23.5842694Z ✔ [21928/21972] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostFencedForestReadout (11s)
+2026-12-11T01:20:27.5884461Z ✔ [21931/21976] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMovingPlaneVacantWholeMark (28s)
+2026-12-11T01:20:29.5906317Z ✔ [21934/21976] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedWideGeometry (9.5s)
+2026-12-11T01:20:35.1952500Z ✔ [21937/21978] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedMass (19s)
+2026-12-11T01:20:37.6974036Z ✔ [21940/21978] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneVacantWholeMark (8.1s)
+2026-12-11T01:20:41.4000042Z ✔ [21942/21978] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorAssembled (13s)
+2026-12-11T01:20:43.5023976Z ✔ [21944/21980] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootRayAnnulus (19s)
+2026-12-11T01:20:45.2040455Z ✔ [21946/21986] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestRootClearance (7.4s)
+2026-12-11T01:20:56.7128147Z ✔ [21948/21988] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalMixedWideChain (21s)
+2026-12-11T01:20:59.5160483Z ✔ [21950/21988] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneProbeLimit (16s)
+2026-12-11T01:21:05.3225463Z ✔ [21952/21988] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceReadout (23s)
+2026-12-11T01:21:07.0286484Z ✔ [21954/21988] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestRootBoundarySphereCut (7.5s)
+2026-12-11T01:21:09.0300043Z ✔ [21956/21990] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedPivot (12s)
+2026-12-11T01:21:11.2314057Z ✔ [21958/21996] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootPlaneJunction (4.2s)
+2026-12-11T01:21:21.4406980Z ✔ [21960/21998] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOrderedGhostInteriorPhysicalChain (36s)
+2026-12-11T01:21:23.4421434Z ✔ [21962/22002] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedEndpoints (14s)
+2026-12-11T01:21:34.4524943Z ✔ [21964/22002] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorCleanBounded (23s)
+2026-12-11T01:21:38.7556463Z ✔ [21966/22002] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootOccupiedInterior (15s)
+2026-12-11T01:21:49.6643103Z ✔ [21968/22006] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideReadout (44s)
+2026-12-11T01:22:01.9734218Z ✔ [21970/22006] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorCleanUnbounded (40s)
+2026-12-11T01:22:12.1821530Z ✔ [21974/22008] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootGauge (33s)
+2026-12-11T01:22:14.4844461Z ✔ [21976/22018] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedRays (24s)
+2026-12-11T01:22:25.1945982Z ✔ [21980/22018] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorCleanTest (23s)
+2026-12-11T01:22:27.7994408Z ✔ [21981/22018] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootOrderedSources (13s)
+2026-12-11T01:22:30.1000041Z ✔ [21982/22024] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootEndpoints (55s)
+2026-12-11T01:22:32.6019246Z ✔ [21988/22028] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInterior (4.8s)
+2026-12-11T01:22:35.5036889Z ✔ [21994/22028] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneProbeLimit (23s)
+2026-12-11T01:22:51.7176808Z ✔ [21995/22028] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorCleanMass (21s)
+2026-12-11T01:22:53.9190037Z ✔ [22003/22034] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorFinish (21s)
+2026-12-11T01:23:08.2294492Z ✔ [22006/22034] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundary (43s)
+2026-12-11T01:23:10.8322702Z ✔ [22008/22034] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorReadout (35s)
+2026-12-11T01:23:13.3374035Z ✔ [22010/22036] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalPackedPlaneJunctionProbe (19s)
+2026-12-11T01:23:17.2416757Z ✔ [22012/22036] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteGeometryRefine (25s)
+2026-12-11T01:23:32.3537460Z ✔ [22013/22040] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundaryFinish (18s)
+2026-12-11T01:23:34.3559462Z ✔ [22016/22040] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorSelected (26s)
+2026-12-11T01:23:35.8575455Z ✔ [22018/22046] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleOriginalRootRayCompletion (25s)
+2026-12-11T01:23:45.9652869Z ✔ [22020/22046] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedPlaneMass (13s)
+2026-12-11T01:23:58.1755637Z ✔ [22022/22046] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleResidualActualMixedInteriorGap (23s)
+2026-12-11T01:24:14.7894314Z ✔ [22023/22046] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedInteriorActual (38s)
+2026-12-11T01:24:28.3003875Z ✔ [22026/22046] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundarySelected (30s)
+2026-12-11T01:24:39.5099498Z ✔ [22027/22046] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryReadout (82s)
+2026-12-11T01:24:58.9258630Z ✔ [22030/22046] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootInteriorJunction (30s)
+2026-12-11T01:25:02.6328742Z ✔ [22032/22046] Built JainFirst.Unconditional.ContinuationBubbles.CompactBubbleBoundaryRootMixedRays (76s)
+2026-12-11T01:25:14.2445713Z ✔ [22034/22046] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootNativeReadouts (15s)
+2026-12-11T01:25:16.2467596Z ✔ [22036/22084] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootMixedRays (13s)
+2026-12-11T01:25:30.0593623Z ✔ [22157/22196] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryProbeLimit (15s)
+2026-12-11T01:25:32.0604039Z ✔ [22164/22206] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedMixedZeroBandsGeometry (15s)
+2026-12-11T01:25:50.6792731Z ✔ [22166/22206] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalOriginalRootOrderedBoundaryActual (71s)
+2026-12-11T01:26:02.9863643Z ✔ [22167/22206] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteReadout (32s)
+2026-12-11T01:26:15.1972105Z ✔ [22169/22214] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedMixedZeroBands (43s)
+2026-12-11T01:26:28.8073094Z ✔ [22173/22217] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalPackedInteriorDiscGeometry (38s)
+2026-12-11T01:26:40.6180435Z ✔ [22175/22217] Built JainFirst.Unconditional.ContinuationBubbles.PhysicalForestCylindricalMixedNarrowChain (145s)
+2026-12-11T01:27:01.3376199Z ✔ [22177/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalRootBoundaryJunction (32s)
+2026-12-11T01:27:17.3537989Z ✔ [22179/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteGeometry (36s)
+2026-12-11T01:27:26.8638141Z ✔ [22181/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootReadoutPacket (25s)
+2026-12-11T01:27:28.6678245Z ✔ [22183/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideBandSources (85s)
+2026-12-11T01:27:30.9693865Z ✔ [22185/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootClearanceProbeLimit (4.1s)
+2026-12-11T01:27:32.6744071Z ✔ [22187/22217] Built JainFirst.Unconditional.ContinuationBubbles.FrozenPayloadChartShapesEdges (77s)
+2026-12-11T01:27:44.0850656Z ✔ [22189/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideReadoutSources (15s)
+2026-12-11T01:28:05.4055368Z ✔ [22191/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteGeometryReadout (32s)
+2026-12-11T01:28:19.0168307Z ✔ [22193/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideVacantLimit (34s)
+2026-12-11T01:28:31.6315554Z ✔ [22195/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideOccupiedLimit (47s)
+2026-12-11T01:28:45.7436404Z ✔ [22197/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteRootWindow (40s)
+2026-12-11T01:28:55.5533588Z ✔ [22199/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedWideJunctionProbe (23s)
+2026-12-11T01:29:10.7656228Z ✔ [22201/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteInteriorRoot (25s)
+2026-12-11T01:29:37.4867178Z ✔ [22203/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootWideProbeLimit (41s)
+2026-12-11T01:29:50.5994129Z ✔ [22205/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSitePlanarRoots (39s)
+2026-12-11T01:30:01.4061673Z ✔ [22207/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootProbeRegimes (23s)
+2026-12-11T01:30:12.3157395Z ✔ [22209/22217] Built JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteRootMarks (21s)
+2026-12-11T01:30:21.7239150Z ✔ [22211/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalMixedRootJunction (20s)
+2026-12-11T01:30:41.6412801Z ✔ [22213/22217] Built JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalCommonRootJunction (19s)
+2026-12-11T01:30:50.7496179Z ✖ [22215/22217] Building JainFirst.Unconditional.ContinuationLevelClass.OriginalAllRootExteriorJunction (9.1s)
+2026-12-11T01:30:50.7503436Z trace: .> LEAN_PATH=/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/packages/TauCeti/.lake/build/lib/lean:/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/toolchains/46bc52e7df9951794fac271d46a5013a/bin/lean /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean -o /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.olean -i /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/lib/lean/JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.ilean -c /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.c --setup /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lake/build/ir/JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.setup.json --json
+2026-12-11T01:30:50.7510783Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:104:47: Unknown identifier `«P».packing.subsequence`
+2026-12-11T01:30:50.7512040Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:106:35: Unknown identifier `«P».size`
+2026-12-11T01:30:50.7513009Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:107:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7515555Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:107:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7518187Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:109:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7519298Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:109:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7520420Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:110:40: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7521550Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:113:36: Unknown identifier `«P».τ`
+2026-12-11T01:30:50.7522841Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:116:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7523920Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:116:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7525067Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:129:14: Unknown identifier `«P».packing.subsequence`
+2026-12-11T01:30:50.7526234Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:118:17: Unknown identifier `«P».actual.shapes.shape`
+2026-12-11T01:30:50.7527337Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:119:33: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7528398Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:121:17: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7529548Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:122:17: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7530828Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:124:51: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7531653Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:125:17: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7532732Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:126:44: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7533922Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:127:17: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7535300Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:124:14: failed to synthesize instance of type class
+2026-12-11T01:30:50.7536011Z   Decidable top
+2026-12-11T01:30:50.7536133Z 
+2026-12-11T01:30:50.7536493Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-11T01:30:50.7537557Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:133:4: Unknown identifier `«P».exists_common_original_root_junction_clock_after`
+2026-12-11T01:30:50.7538665Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:178:47: Unknown identifier `«P».packing.subsequence`
+2026-12-11T01:30:50.7539629Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:180:35: Unknown identifier `«P».size`
+2026-12-11T01:30:50.7540700Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:181:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7551516Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:181:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7552518Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:183:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7553112Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:183:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7553696Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:184:40: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7554267Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:187:36: Unknown identifier `«P».τ`
+2026-12-11T01:30:50.7554857Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:190:17: Unknown identifier `«Forest».parent`
+2026-12-11T01:30:50.7555436Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:190:46: Unknown identifier `«P».payload.root`
+2026-12-11T01:30:50.7556292Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:203:14: Unknown identifier `«P».packing.subsequence`
+2026-12-11T01:30:50.7556900Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:192:17: Unknown identifier `«P».actual.shapes.shape`
+2026-12-11T01:30:50.7557490Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:193:33: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7558088Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:195:17: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7558676Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:196:17: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7559263Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:198:51: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7559839Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:199:17: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7560413Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:200:44: Unknown identifier `«P».packing.center`
+2026-12-11T01:30:50.7560990Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:201:17: Unknown identifier `«P».packing.scale`
+2026-12-11T01:30:50.7561525Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:198:14: failed to synthesize instance of type class
+2026-12-11T01:30:50.7561890Z   Decidable top
+2026-12-11T01:30:50.7561971Z 
+2026-12-11T01:30:50.7562546Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-11T01:30:50.7563637Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:205:10: Invalid field `exists_all_site_root_exterior_junction_clock_after`: The environment does not contain `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock_after`, so it is not possible to project the field `exists_all_site_root_exterior_junction_clock_after` from an expression
+2026-12-11T01:30:50.7564563Z   X
+2026-12-11T01:30:50.7564675Z of type
+2026-12-11T01:30:50.7564838Z   CylindricalBubbleAllSiteExtraction hQ W s p b A
+2026-12-11T01:30:50.7565454Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:213:14: Unknown constant `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock`
+2026-12-11T01:30:50.7566419Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:212:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T01:30:50.7566750Z 
+2026-12-11T01:30:50.7567125Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T01:30:50.7567848Z + error: Unknown constant `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock`
+2026-12-11T01:30:50.7568676Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:217:14: Unknown constant `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock_after`
+2026-12-11T01:30:50.7569546Z error: JainFirst/Unconditional/ContinuationLevelClass/OriginalAllRootExteriorJunction.lean:216:0: ❌️ Docstring on `#guard_msgs` does not match generated message:
+2026-12-11T01:30:50.7569872Z 
+2026-12-11T01:30:50.7570249Z - info: 'JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T01:30:50.7570976Z + error: Unknown constant `JainFirst.Unconditional.ContinuationBubbles.CylindricalBubbleAllSiteExtraction.exists_all_site_root_exterior_junction_clock_after`
+2026-12-11T01:30:50.7571398Z Some required targets logged failures:
+2026-12-11T01:30:50.7571671Z - JainFirst.Unconditional.ContinuationLevelClass.OriginalAllRootExteriorJunction
+2026-12-11T01:30:50.7571936Z error: build failed
+2026-12-11T01:30:51.0852503Z ##[error]Process completed with exit code 1.
+2026-12-11T01:30:51.0906295Z ##[group]Run actions/cache/save@v4
+2026-12-11T01:30:51.0906467Z with:
+2026-12-11T01:30:51.0906586Z   path: .lean-ci/cache
+2026-12-11T01:30:51.0906813Z   key: lean-v1-46bc52e7df9951794fac271d46a5013a-ca001b0f72c5bdae877c48a149ba10f3f12da088-1
+2026-12-11T01:30:51.0907073Z   enableCrossOsArchive: false
+2026-12-11T01:30:51.0907217Z env:
+2026-12-11T01:30:51.0907349Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:30:51.0907512Z   INPUT_MODULES: 
+2026-12-11T01:30:51.0907724Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:30:51.0907996Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:30:51.0908230Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:30:51.0908463Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:30:51.0908673Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:30:51.0908912Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:30:51.0909121Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:30:51.0909302Z ##[endgroup]
+2026-12-11T01:30:51.1630210Z (node:5692) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T01:30:51.1630613Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T01:30:51.1745078Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean --files-from manifest.txt --use-compress-program zstdmt
+2026-12-11T01:31:45.5400509Z (node:5692) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T01:31:46.5296507Z Sent 0 of 3369708404 (0.0%), 0.0 MBs/sec
+2026-12-11T01:31:47.5303380Z Sent 335544320 of 3369708404 (10.0%), 160.0 MBs/sec
+2026-12-11T01:31:48.5327191Z Sent 603979776 of 3369708404 (17.9%), 192.1 MBs/sec
+2026-12-11T01:31:49.5333161Z Sent 1140850688 of 3369708404 (33.9%), 272.0 MBs/sec
+2026-12-11T01:31:50.5307601Z Sent 1610612736 of 3369708404 (47.8%), 307.2 MBs/sec
+2026-12-11T01:31:51.5306751Z Sent 1879048192 of 3369708404 (55.8%), 298.7 MBs/sec
+2026-12-11T01:31:52.5308334Z Sent 2214592512 of 3369708404 (65.7%), 301.7 MBs/sec
+2026-12-11T01:31:53.5347688Z Sent 2684354560 of 3369708404 (79.7%), 320.0 MBs/sec
+2026-12-11T01:31:54.5346148Z Sent 3034164084 of 3369708404 (90.0%), 321.4 MBs/sec
+2026-12-11T01:31:55.3597410Z Sent 3369708404 of 3369708404 (100.0%), 327.0 MBs/sec
+2026-12-11T01:31:55.7038592Z Cache saved with key: lean-v1-46bc52e7df9951794fac271d46a5013a-ca001b0f72c5bdae877c48a149ba10f3f12da088-1
+2026-12-11T01:31:55.7147852Z ##[group]Run python3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz
+2026-12-11T01:31:55.7148324Z [36;1mpython3 tools/lean/ci.py pack .lean-ci/checkpoint.tar.gz[0m
+2026-12-11T01:31:55.7148631Z [36;1mcd .lean-ci[0m
+2026-12-11T01:31:55.7148874Z [36;1msha256sum checkpoint.tar.gz > checkpoint.sha256[0m
+2026-12-11T01:31:55.7516194Z shell: /usr/bin/bash -e {0}
+2026-12-11T01:31:55.7516422Z env:
+2026-12-11T01:31:55.7516634Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:31:55.7516902Z   INPUT_MODULES: 
+2026-12-11T01:31:55.7517233Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:31:55.7517678Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:31:55.7518048Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:31:55.7518384Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:31:55.7518628Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:31:55.7518840Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:31:55.7519052Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:31:55.7519233Z ##[endgroup]
+2026-12-11T01:34:38.6173728Z {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz", "sha256": "e446bb4e694dd6d9f2778271469e563851bfc7894b4a524edae390bd4bf258a7", "bytes": 3969473635, "files": 108357}
+2026-12-11T01:34:40.8594347Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T01:34:40.8594525Z with:
+2026-12-11T01:34:40.8594651Z   name: lean-checkpoint-1
+2026-12-11T01:34:40.8594840Z   path: .lean-ci/checkpoint.tar.gz
+.lean-ci/checkpoint.sha256
+
+2026-12-11T01:34:40.8595046Z   compression-level: 0
+2026-12-11T01:34:40.8595179Z   retention-days: 14
+2026-12-11T01:34:40.8595312Z   if-no-files-found: error
+2026-12-11T01:34:40.8595449Z   overwrite: false
+2026-12-11T01:34:40.8595582Z   include-hidden-files: false
+2026-12-11T01:34:40.8595725Z env:
+2026-12-11T01:34:40.8595864Z   BASE_SHA: 5c37a1d084951f1257ca85855cd63dff390b9a1d
+2026-12-11T01:34:40.8596039Z   INPUT_MODULES: 
+2026-12-11T01:34:40.8596256Z   INPUT_CONTRIBUTION: ci/lean/contributions/continuation-class-root-junction-b88d.json
+2026-12-11T01:34:40.8596551Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:34:40.8596792Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-11T01:34:40.8597061Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:34:40.8597282Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:34:40.8597501Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-11T01:34:40.8597726Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-11T01:34:40.8597911Z ##[endgroup]
+2026-12-11T01:34:40.9727302Z (node:5754) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T01:34:40.9727979Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T01:34:40.9783818Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T01:34:40.9793908Z The least common ancestor is /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci. This will be the root directory of the artifact
+2026-12-11T01:34:40.9795159Z With the provided path, there will be 2 files uploaded
+2026-12-11T01:34:40.9795872Z Artifact name is valid!
+2026-12-11T01:34:40.9796230Z Root directory input is valid!
+2026-12-11T01:34:41.2399860Z Beginning upload of artifact content to blob storage
+2026-12-11T01:34:41.2701889Z (node:5754) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T01:34:41.8229598Z Uploaded bytes 8388608
+2026-12-11T01:34:41.8311428Z Uploaded bytes 16777216
+2026-12-11T01:34:41.8703789Z Uploaded bytes 25165824
+2026-12-11T01:34:41.8861850Z Uploaded bytes 33554432
+2026-12-11T01:34:42.0222392Z Uploaded bytes 41943040
+2026-12-11T01:34:42.0381820Z Uploaded bytes 50331648
+2026-12-11T01:34:42.0903011Z Uploaded bytes 58720256
+2026-12-11T01:34:42.0966873Z Uploaded bytes 67108864
+2026-12-11T01:34:42.2180832Z Uploaded bytes 75497472
+2026-12-11T01:34:42.2635551Z Uploaded bytes 83886080
+2026-12-11T01:34:42.2697166Z Uploaded bytes 92274688
+2026-12-11T01:34:42.3001097Z Uploaded bytes 100663296
+2026-12-11T01:34:42.4198005Z Uploaded bytes 109051904
+2026-12-11T01:34:42.4369010Z Uploaded bytes 117440512
+2026-12-11T01:34:42.4745673Z Uploaded bytes 125829120
+2026-12-11T01:34:42.4901671Z Uploaded bytes 134217728
+2026-12-11T01:34:42.6426942Z Uploaded bytes 142606336
+2026-12-11T01:34:42.6499186Z Uploaded bytes 150994944
+2026-12-11T01:34:42.6709278Z Uploaded bytes 159383552
+2026-12-11T01:34:42.6792923Z Uploaded bytes 167772160
+2026-12-11T01:34:42.8172744Z Uploaded bytes 176160768
+2026-12-11T01:34:42.8274549Z Uploaded bytes 184549376
+2026-12-11T01:34:42.8328760Z Uploaded bytes 192937984
+2026-12-11T01:34:42.8633183Z Uploaded bytes 201326592
+2026-12-11T01:34:43.0205085Z Uploaded bytes 209715200
+2026-12-11T01:34:43.0511128Z Uploaded bytes 218103808
+2026-12-11T01:34:43.0584792Z Uploaded bytes 226492416
+2026-12-11T01:34:43.0744571Z Uploaded bytes 234881024
+2026-12-11T01:34:43.2269054Z Uploaded bytes 243269632
+2026-12-11T01:34:43.2343378Z Uploaded bytes 251658240
+2026-12-11T01:34:43.2460394Z Uploaded bytes 260046848
+2026-12-11T01:34:43.2822081Z Uploaded bytes 268435456
+2026-12-11T01:34:43.4122972Z Uploaded bytes 276824064
+2026-12-11T01:34:43.4232784Z Uploaded bytes 285212672
+2026-12-11T01:34:43.4820908Z Uploaded bytes 293601280
+2026-12-11T01:34:43.5507708Z Uploaded bytes 301989888
+2026-12-11T01:34:43.6144435Z Uploaded bytes 310378496
+2026-12-11T01:34:43.6452795Z Uploaded bytes 318767104
+2026-12-11T01:34:43.6577716Z Uploaded bytes 327155712
+2026-12-11T01:34:43.8048667Z Uploaded bytes 335544320
+2026-12-11T01:34:43.8242126Z Uploaded bytes 343932928
+2026-12-11T01:34:43.8357654Z Uploaded bytes 352321536
+2026-12-11T01:34:43.8424512Z Uploaded bytes 360710144
+2026-12-11T01:34:43.9738325Z Uploaded bytes 369098752
+2026-12-11T01:34:43.9963457Z Uploaded bytes 377487360
+2026-12-11T01:34:44.0017989Z Uploaded bytes 385875968
+2026-12-11T01:34:44.0959939Z Uploaded bytes 394264576
+2026-12-11T01:34:44.1591504Z Uploaded bytes 402653184
+2026-12-11T01:34:44.1646224Z Uploaded bytes 411041792
+2026-12-11T01:34:44.1980313Z Uploaded bytes 419430400
+2026-12-11T01:34:44.2547243Z Uploaded bytes 427819008
+2026-12-11T01:34:44.3275351Z Uploaded bytes 436207616
+2026-12-11T01:34:44.3563219Z Uploaded bytes 444596224
+2026-12-11T01:34:44.3752765Z Uploaded bytes 452984832
+2026-12-11T01:34:44.4501216Z Uploaded bytes 461373440
+2026-12-11T01:34:44.5120037Z Uploaded bytes 469762048
+2026-12-11T01:34:44.5489550Z Uploaded bytes 478150656
+2026-12-11T01:34:44.6096543Z Uploaded bytes 486539264
+2026-12-11T01:34:44.6852097Z Uploaded bytes 494927872
+2026-12-11T01:34:44.7477001Z Uploaded bytes 503316480
+2026-12-11T01:34:44.7618390Z Uploaded bytes 511705088
+2026-12-11T01:34:44.8463036Z Uploaded bytes 520093696
+2026-12-11T01:34:44.9088541Z Uploaded bytes 528482304
+2026-12-11T01:34:44.9614139Z Uploaded bytes 536870912
+2026-12-11T01:34:45.0051937Z Uploaded bytes 545259520
+2026-12-11T01:34:45.0730955Z Uploaded bytes 553648128
+2026-12-11T01:34:45.1522401Z Uploaded bytes 562036736
+2026-12-11T01:34:45.1603127Z Uploaded bytes 570425344
+2026-12-11T01:34:45.1641306Z Uploaded bytes 578813952
+2026-12-11T01:34:45.3138942Z Uploaded bytes 587202560
+2026-12-11T01:34:45.3661750Z Uploaded bytes 595591168
+2026-12-11T01:34:45.3720015Z Uploaded bytes 603979776
+2026-12-11T01:34:45.3833104Z Uploaded bytes 612368384
+2026-12-11T01:34:45.5129697Z Uploaded bytes 620756992
+2026-12-11T01:34:45.5671918Z Uploaded bytes 629145600
+2026-12-11T01:34:45.5825276Z Uploaded bytes 637534208
+2026-12-11T01:34:45.6456544Z Uploaded bytes 645922816
+2026-12-11T01:34:45.6751186Z Uploaded bytes 654311424
+2026-12-11T01:34:45.7930745Z Uploaded bytes 662700032
+2026-12-11T01:34:45.7984263Z Uploaded bytes 671088640
+2026-12-11T01:34:45.8052479Z Uploaded bytes 679477248
+2026-12-11T01:34:45.8846528Z Uploaded bytes 687865856
+2026-12-11T01:34:45.9868997Z Uploaded bytes 696254464
+2026-12-11T01:34:46.0143816Z Uploaded bytes 704643072
+2026-12-11T01:34:46.0242492Z Uploaded bytes 713031680
+2026-12-11T01:34:46.0643102Z Uploaded bytes 721420288
+2026-12-11T01:34:46.1612952Z Uploaded bytes 729808896
+2026-12-11T01:34:46.2668767Z Uploaded bytes 738197504
+2026-12-11T01:34:46.2868012Z Uploaded bytes 746586112
+2026-12-11T01:34:46.3013648Z Uploaded bytes 754974720
+2026-12-11T01:34:46.4112036Z Uploaded bytes 763363328
+2026-12-11T01:34:46.4564107Z Uploaded bytes 771751936
+2026-12-11T01:34:46.4925135Z Uploaded bytes 780140544
+2026-12-11T01:34:46.5428703Z Uploaded bytes 788529152
+2026-12-11T01:34:46.6250308Z Uploaded bytes 796917760
+2026-12-11T01:34:46.6442109Z Uploaded bytes 805306368
+2026-12-11T01:34:46.7229483Z Uploaded bytes 813694976
+2026-12-11T01:34:46.7515578Z Uploaded bytes 822083584
+2026-12-11T01:34:46.8241756Z Uploaded bytes 830472192
+2026-12-11T01:34:46.8387403Z Uploaded bytes 838860800
+2026-12-11T01:34:46.9250618Z Uploaded bytes 847249408
+2026-12-11T01:34:46.9708915Z Uploaded bytes 855638016
+2026-12-11T01:34:46.9765356Z Uploaded bytes 864026624
+2026-12-11T01:34:47.0414741Z Uploaded bytes 872415232
+2026-12-11T01:34:47.1280447Z Uploaded bytes 880803840
+2026-12-11T01:34:47.1619241Z Uploaded bytes 889192448
+2026-12-11T01:34:47.1948294Z Uploaded bytes 897581056
+2026-12-11T01:34:47.2477884Z Uploaded bytes 905969664
+2026-12-11T01:34:47.3331409Z Uploaded bytes 914358272
+2026-12-11T01:34:47.3736910Z Uploaded bytes 922746880
+2026-12-11T01:34:47.4455778Z Uploaded bytes 931135488
+2026-12-11T01:34:47.4998139Z Uploaded bytes 939524096
+2026-12-11T01:34:47.5177356Z Uploaded bytes 947912704
+2026-12-11T01:34:47.5814787Z Uploaded bytes 956301312
+2026-12-11T01:34:47.6181033Z Uploaded bytes 964689920
+2026-12-11T01:34:47.6834949Z Uploaded bytes 973078528
+2026-12-11T01:34:47.6943282Z Uploaded bytes 981467136
+2026-12-11T01:34:47.7518120Z Uploaded bytes 989855744
+2026-12-11T01:34:47.7917628Z Uploaded bytes 998244352
+2026-12-11T01:34:47.8984149Z Uploaded bytes 1006632960
+2026-12-11T01:34:47.9093424Z Uploaded bytes 1015021568
+2026-12-11T01:34:47.9710803Z Uploaded bytes 1023410176
+2026-12-11T01:34:48.0159499Z Uploaded bytes 1031798784
+2026-12-11T01:34:48.0977975Z Uploaded bytes 1040187392
+2026-12-11T01:34:48.1334057Z Uploaded bytes 1048576000
+2026-12-11T01:34:48.1433653Z Uploaded bytes 1056964608
+2026-12-11T01:34:48.2043772Z Uploaded bytes 1065353216
+2026-12-11T01:34:48.2922108Z Uploaded bytes 1073741824
+2026-12-11T01:34:48.3131024Z Uploaded bytes 1082130432
+2026-12-11T01:34:48.3619420Z Uploaded bytes 1090519040
+2026-12-11T01:34:48.3761790Z Uploaded bytes 1098907648
+2026-12-11T01:34:48.4532769Z Uploaded bytes 1107296256
+2026-12-11T01:34:48.5248878Z Uploaded bytes 1115684864
+2026-12-11T01:34:48.5572346Z Uploaded bytes 1124073472
+2026-12-11T01:34:48.5874269Z Uploaded bytes 1132462080
+2026-12-11T01:34:48.7133794Z Uploaded bytes 1140850688
+2026-12-11T01:34:48.7689581Z Uploaded bytes 1149239296
+2026-12-11T01:34:48.7773112Z Uploaded bytes 1157627904
+2026-12-11T01:34:48.7846837Z Uploaded bytes 1166016512
+2026-12-11T01:34:48.8687829Z Uploaded bytes 1174405120
+2026-12-11T01:34:48.9287877Z Uploaded bytes 1182793728
+2026-12-11T01:34:48.9790979Z Uploaded bytes 1191182336
+2026-12-11T01:34:48.9965327Z Uploaded bytes 1199570944
+2026-12-11T01:34:49.1226324Z Uploaded bytes 1207959552
+2026-12-11T01:34:49.1526891Z Uploaded bytes 1216348160
+2026-12-11T01:34:49.1718260Z Uploaded bytes 1224736768
+2026-12-11T01:34:49.1770390Z Uploaded bytes 1233125376
+2026-12-11T01:34:49.3019617Z Uploaded bytes 1241513984
+2026-12-11T01:34:49.3296816Z Uploaded bytes 1249902592
+2026-12-11T01:34:49.3594635Z Uploaded bytes 1258291200
+2026-12-11T01:34:49.4320433Z Uploaded bytes 1266679808
+2026-12-11T01:34:49.4986090Z Uploaded bytes 1275068416
+2026-12-11T01:34:49.5041342Z Uploaded bytes 1283457024
+2026-12-11T01:34:49.5210784Z Uploaded bytes 1291845632
+2026-12-11T01:34:49.6163054Z Uploaded bytes 1300234240
+2026-12-11T01:34:49.6921042Z Uploaded bytes 1308622848
+2026-12-11T01:34:49.7137023Z Uploaded bytes 1317011456
+2026-12-11T01:34:49.7238189Z Uploaded bytes 1325400064
+2026-12-11T01:34:49.8195527Z Uploaded bytes 1333788672
+2026-12-11T01:34:49.9017865Z Uploaded bytes 1342177280
+2026-12-11T01:34:49.9125257Z Uploaded bytes 1350565888
+2026-12-11T01:34:49.9249267Z Uploaded bytes 1358954496
+2026-12-11T01:34:50.0260640Z Uploaded bytes 1367343104
+2026-12-11T01:34:50.0970300Z Uploaded bytes 1375731712
+2026-12-11T01:34:50.1028376Z Uploaded bytes 1384120320
+2026-12-11T01:34:50.1078273Z Uploaded bytes 1392508928
+2026-12-11T01:34:50.2531159Z Uploaded bytes 1400897536
+2026-12-11T01:34:50.2817318Z Uploaded bytes 1409286144
+2026-12-11T01:34:50.3115694Z Uploaded bytes 1417674752
+2026-12-11T01:34:50.3225594Z Uploaded bytes 1426063360
+2026-12-11T01:34:50.4426891Z Uploaded bytes 1434451968
+2026-12-11T01:34:50.5064104Z Uploaded bytes 1442840576
+2026-12-11T01:34:50.5195938Z Uploaded bytes 1451229184
+2026-12-11T01:34:50.5306306Z Uploaded bytes 1459617792
+2026-12-11T01:34:50.6870127Z Uploaded bytes 1468006400
+2026-12-11T01:34:50.7033407Z Uploaded bytes 1476395008
+2026-12-11T01:34:50.7072075Z Uploaded bytes 1484783616
+2026-12-11T01:34:50.7136059Z Uploaded bytes 1493172224
+2026-12-11T01:34:50.8724841Z Uploaded bytes 1501560832
+2026-12-11T01:34:50.9091004Z Uploaded bytes 1509949440
+2026-12-11T01:34:50.9231891Z Uploaded bytes 1518338048
+2026-12-11T01:34:50.9381491Z Uploaded bytes 1526726656
+2026-12-11T01:34:51.0683278Z Uploaded bytes 1535115264
+2026-12-11T01:34:51.1014187Z Uploaded bytes 1543503872
+2026-12-11T01:34:51.1253179Z Uploaded bytes 1551892480
+2026-12-11T01:34:51.2770421Z Uploaded bytes 1560281088
+2026-12-11T01:34:51.2827318Z Uploaded bytes 1568669696
+2026-12-11T01:34:51.2932916Z Uploaded bytes 1577058304
+2026-12-11T01:34:51.3073335Z Uploaded bytes 1585446912
+2026-12-11T01:34:51.4541183Z Uploaded bytes 1593835520
+2026-12-11T01:34:51.4641849Z Uploaded bytes 1602224128
+2026-12-11T01:34:51.4657931Z Uploaded bytes 1610612736
+2026-12-11T01:34:51.4737527Z Uploaded bytes 1619001344
+2026-12-11T01:34:51.6376821Z Uploaded bytes 1627389952
+2026-12-11T01:34:51.6649853Z Uploaded bytes 1635778560
+2026-12-11T01:34:51.6766802Z Uploaded bytes 1644167168
+2026-12-11T01:34:51.6955191Z Uploaded bytes 1652555776
+2026-12-11T01:34:51.8218301Z Uploaded bytes 1660944384
+2026-12-11T01:34:51.8383858Z Uploaded bytes 1669332992
+2026-12-11T01:34:51.8475114Z Uploaded bytes 1677721600
+2026-12-11T01:34:51.8542726Z Uploaded bytes 1686110208
+2026-12-11T01:34:51.9957665Z Uploaded bytes 1694498816
+2026-12-11T01:34:52.0042971Z Uploaded bytes 1702887424
+2026-12-11T01:34:52.0700028Z Uploaded bytes 1711276032
+2026-12-11T01:34:52.0865400Z Uploaded bytes 1719664640
+2026-12-11T01:34:52.1890251Z Uploaded bytes 1728053248
+2026-12-11T01:34:52.2159277Z Uploaded bytes 1736441856
+2026-12-11T01:34:52.2310992Z Uploaded bytes 1744830464
+2026-12-11T01:34:52.3065637Z Uploaded bytes 1753219072
+2026-12-11T01:34:52.3701230Z Uploaded bytes 1761607680
+2026-12-11T01:34:52.4031012Z Uploaded bytes 1769996288
+2026-12-11T01:34:52.4084960Z Uploaded bytes 1778384896
+2026-12-11T01:34:52.5102436Z Uploaded bytes 1786773504
+2026-12-11T01:34:52.5902542Z Uploaded bytes 1795162112
+2026-12-11T01:34:52.5964075Z Uploaded bytes 1803550720
+2026-12-11T01:34:52.6447659Z Uploaded bytes 1811939328
+2026-12-11T01:34:52.7578599Z Uploaded bytes 1820327936
+2026-12-11T01:34:52.7901401Z Uploaded bytes 1828716544
+2026-12-11T01:34:52.8710261Z Uploaded bytes 1837105152
+2026-12-11T01:34:52.8859678Z Uploaded bytes 1845493760
+2026-12-11T01:34:52.9434671Z Uploaded bytes 1853882368
+2026-12-11T01:34:52.9721548Z Uploaded bytes 1862270976
+2026-12-11T01:34:53.1018471Z Uploaded bytes 1870659584
+2026-12-11T01:34:53.1071963Z Uploaded bytes 1879048192
+2026-12-11T01:34:53.1340618Z Uploaded bytes 1887436800
+2026-12-11T01:34:53.1473190Z Uploaded bytes 1895825408
+2026-12-11T01:34:53.3045756Z Uploaded bytes 1904214016
+2026-12-11T01:34:53.3274829Z Uploaded bytes 1912602624
+2026-12-11T01:34:53.3383279Z Uploaded bytes 1920991232
+2026-12-11T01:34:53.3643257Z Uploaded bytes 1929379840
+2026-12-11T01:34:53.5023422Z Uploaded bytes 1937768448
+2026-12-11T01:34:53.5079818Z Uploaded bytes 1946157056
+2026-12-11T01:34:53.5626848Z Uploaded bytes 1954545664
+2026-12-11T01:34:53.5839972Z Uploaded bytes 1962934272
+2026-12-11T01:34:53.7099816Z Uploaded bytes 1971322880
+2026-12-11T01:34:53.7396264Z Uploaded bytes 1979711488
+2026-12-11T01:34:53.7920085Z Uploaded bytes 1988100096
+2026-12-11T01:34:53.8002761Z Uploaded bytes 1996488704
+2026-12-11T01:34:53.8895423Z Uploaded bytes 2004877312
+2026-12-11T01:34:53.9611492Z Uploaded bytes 2013265920
+2026-12-11T01:34:53.9828698Z Uploaded bytes 2021654528
+2026-12-11T01:34:53.9997634Z Uploaded bytes 2030043136
+2026-12-11T01:34:54.1066841Z Uploaded bytes 2038431744
+2026-12-11T01:34:54.1555107Z Uploaded bytes 2046820352
+2026-12-11T01:34:54.2172598Z Uploaded bytes 2055208960
+2026-12-11T01:34:54.2230024Z Uploaded bytes 2063597568
+2026-12-11T01:34:54.3097295Z Uploaded bytes 2071986176
+2026-12-11T01:34:54.3851129Z Uploaded bytes 2080374784
+2026-12-11T01:34:54.4038043Z Uploaded bytes 2088763392
+2026-12-11T01:34:54.4123216Z Uploaded bytes 2097152000
+2026-12-11T01:34:54.4861589Z Uploaded bytes 2105540608
+2026-12-11T01:34:54.5750271Z Uploaded bytes 2113929216
+2026-12-11T01:34:54.5830420Z Uploaded bytes 2122317824
+2026-12-11T01:34:54.5942727Z Uploaded bytes 2130706432
+2026-12-11T01:34:54.6711473Z Uploaded bytes 2139095040
+2026-12-11T01:34:54.7466146Z Uploaded bytes 2147483648
+2026-12-11T01:34:54.7598413Z Uploaded bytes 2155872256
+2026-12-11T01:34:54.8013525Z Uploaded bytes 2164260864
+2026-12-11T01:34:54.9387304Z Uploaded bytes 2172649472
+2026-12-11T01:34:54.9442304Z Uploaded bytes 2181038080
+2026-12-11T01:34:54.9834963Z Uploaded bytes 2189426688
+2026-12-11T01:34:54.9980684Z Uploaded bytes 2197815296
+2026-12-11T01:34:55.1170731Z Uploaded bytes 2206203904
+2026-12-11T01:34:55.1330500Z Uploaded bytes 2214592512
+2026-12-11T01:34:55.1949978Z Uploaded bytes 2222981120
+2026-12-11T01:34:55.2197450Z Uploaded bytes 2231369728
+2026-12-11T01:34:55.2969673Z Uploaded bytes 2239758336
+2026-12-11T01:34:55.3503355Z Uploaded bytes 2248146944
+2026-12-11T01:34:55.3558462Z Uploaded bytes 2256535552
+2026-12-11T01:34:55.4952805Z Uploaded bytes 2264924160
+2026-12-11T01:34:55.5065258Z Uploaded bytes 2273312768
+2026-12-11T01:34:55.5500812Z Uploaded bytes 2281701376
+2026-12-11T01:34:55.5776966Z Uploaded bytes 2290089984
+2026-12-11T01:34:55.7184229Z Uploaded bytes 2298478592
+2026-12-11T01:34:55.7686689Z Uploaded bytes 2306867200
+2026-12-11T01:34:55.7919679Z Uploaded bytes 2315255808
+2026-12-11T01:34:55.7973658Z Uploaded bytes 2323644416
+2026-12-11T01:34:55.9281180Z Uploaded bytes 2332033024
+2026-12-11T01:34:55.9485250Z Uploaded bytes 2340421632
+2026-12-11T01:34:55.9617928Z Uploaded bytes 2348810240
+2026-12-11T01:34:56.0027266Z Uploaded bytes 2357198848
+2026-12-11T01:34:56.0863845Z Uploaded bytes 2365587456
+2026-12-11T01:34:56.1220339Z Uploaded bytes 2373976064
+2026-12-11T01:34:56.1610521Z Uploaded bytes 2382364672
+2026-12-11T01:34:56.2106056Z Uploaded bytes 2390753280
+2026-12-11T01:34:56.2399621Z Uploaded bytes 2399141888
+2026-12-11T01:34:56.2742453Z Uploaded bytes 2407530496
+2026-12-11T01:34:56.3462568Z Uploaded bytes 2415919104
+2026-12-11T01:34:56.3824055Z Uploaded bytes 2424307712
+2026-12-11T01:34:56.4574550Z Uploaded bytes 2432696320
+2026-12-11T01:34:56.5822962Z Uploaded bytes 2441084928
+2026-12-11T01:34:56.5885807Z Uploaded bytes 2449473536
+2026-12-11T01:34:56.6094366Z Uploaded bytes 2457862144
+2026-12-11T01:34:56.6423249Z Uploaded bytes 2466250752
+2026-12-11T01:34:56.7459438Z Uploaded bytes 2474639360
+2026-12-11T01:34:56.7763520Z Uploaded bytes 2483027968
+2026-12-11T01:34:56.8083232Z Uploaded bytes 2491416576
+2026-12-11T01:34:56.8709834Z Uploaded bytes 2499805184
+2026-12-11T01:34:56.9733484Z Uploaded bytes 2508193792
+2026-12-11T01:34:57.0105115Z Uploaded bytes 2516582400
+2026-12-11T01:34:57.0313337Z Uploaded bytes 2524971008
+2026-12-11T01:34:57.0629541Z Uploaded bytes 2533359616
+2026-12-11T01:34:57.1666301Z Uploaded bytes 2541748224
+2026-12-11T01:34:57.2065018Z Uploaded bytes 2550136832
+2026-12-11T01:34:57.2359209Z Uploaded bytes 2558525440
+2026-12-11T01:34:57.2948899Z Uploaded bytes 2566914048
+2026-12-11T01:34:57.4229528Z Uploaded bytes 2575302656
+2026-12-11T01:34:57.4305330Z Uploaded bytes 2583691264
+2026-12-11T01:34:57.4422877Z Uploaded bytes 2592079872
+2026-12-11T01:34:57.4593129Z Uploaded bytes 2600468480
+2026-12-11T01:34:57.6016106Z Uploaded bytes 2608857088
+2026-12-11T01:34:57.6282376Z Uploaded bytes 2617245696
+2026-12-11T01:34:57.6334119Z Uploaded bytes 2625634304
+2026-12-11T01:34:57.6380374Z Uploaded bytes 2634022912
+2026-12-11T01:34:57.8049562Z Uploaded bytes 2642411520
+2026-12-11T01:34:57.8285509Z Uploaded bytes 2650800128
+2026-12-11T01:34:57.8573998Z Uploaded bytes 2659188736
+2026-12-11T01:34:57.9319182Z Uploaded bytes 2667577344
+2026-12-11T01:34:57.9912994Z Uploaded bytes 2675965952
+2026-12-11T01:34:58.0259173Z Uploaded bytes 2684354560
+2026-12-11T01:34:58.0961443Z Uploaded bytes 2692743168
+2026-12-11T01:34:58.1327202Z Uploaded bytes 2701131776
+2026-12-11T01:34:58.1993848Z Uploaded bytes 2709520384
+2026-12-11T01:34:58.2568322Z Uploaded bytes 2717908992
+2026-12-11T01:34:58.2798083Z Uploaded bytes 2726297600
+2026-12-11T01:34:58.3335819Z Uploaded bytes 2734686208
+2026-12-11T01:34:58.3883413Z Uploaded bytes 2743074816
+2026-12-11T01:34:58.4821650Z Uploaded bytes 2751463424
+2026-12-11T01:34:58.4876383Z Uploaded bytes 2759852032
+2026-12-11T01:34:58.5231993Z Uploaded bytes 2768240640
+2026-12-11T01:34:58.5834388Z Uploaded bytes 2776629248
+2026-12-11T01:34:58.6546977Z Uploaded bytes 2785017856
+2026-12-11T01:34:58.7283420Z Uploaded bytes 2793406464
+2026-12-11T01:34:58.7636978Z Uploaded bytes 2801795072
+2026-12-11T01:34:58.7691740Z Uploaded bytes 2810183680
+2026-12-11T01:34:58.8177067Z Uploaded bytes 2818572288
+2026-12-11T01:34:58.8892576Z Uploaded bytes 2826960896
+2026-12-11T01:34:58.9156090Z Uploaded bytes 2835349504
+2026-12-11T01:34:58.9637429Z Uploaded bytes 2843738112
+2026-12-11T01:34:59.0002165Z Uploaded bytes 2852126720
+2026-12-11T01:34:59.1105282Z Uploaded bytes 2860515328
+2026-12-11T01:34:59.1159933Z Uploaded bytes 2868903936
+2026-12-11T01:34:59.1392972Z Uploaded bytes 2877292544
+2026-12-11T01:34:59.2391448Z Uploaded bytes 2885681152
+2026-12-11T01:34:59.2673127Z Uploaded bytes 2894069760
+2026-12-11T01:34:59.3433086Z Uploaded bytes 2902458368
+2026-12-11T01:34:59.3634027Z Uploaded bytes 2910846976
+2026-12-11T01:34:59.4332062Z Uploaded bytes 2919235584
+2026-12-11T01:34:59.4497257Z Uploaded bytes 2927624192
+2026-12-11T01:34:59.5338086Z Uploaded bytes 2936012800
+2026-12-11T01:34:59.5469844Z Uploaded bytes 2944401408
+2026-12-11T01:34:59.5892582Z Uploaded bytes 2952790016
+2026-12-11T01:34:59.6398402Z Uploaded bytes 2961178624
+2026-12-11T01:34:59.7294597Z Uploaded bytes 2969567232
+2026-12-11T01:34:59.7508550Z Uploaded bytes 2977955840
+2026-12-11T01:34:59.8102906Z Uploaded bytes 2986344448
+2026-12-11T01:34:59.8889288Z Uploaded bytes 2994733056
+2026-12-11T01:34:59.9042605Z Uploaded bytes 3003121664
+2026-12-11T01:34:59.9627777Z Uploaded bytes 3011510272
+2026-12-11T01:34:59.9856177Z Uploaded bytes 3019898880
+2026-12-11T01:35:00.0688499Z Uploaded bytes 3028287488
+2026-12-11T01:35:00.0785349Z Uploaded bytes 3036676096
+2026-12-11T01:35:00.1785263Z Uploaded bytes 3045064704
+2026-12-11T01:35:00.2034762Z Uploaded bytes 3053453312
+2026-12-11T01:35:00.2312673Z Uploaded bytes 3061841920
+2026-12-11T01:35:00.2628252Z Uploaded bytes 3070230528
+2026-12-11T01:35:00.3685657Z Uploaded bytes 3078619136
+2026-12-11T01:35:00.3833616Z Uploaded bytes 3087007744
+2026-12-11T01:35:00.4681658Z Uploaded bytes 3095396352
+2026-12-11T01:35:00.4762877Z Uploaded bytes 3103784960
+2026-12-11T01:35:00.5879356Z Uploaded bytes 3112173568
+2026-12-11T01:35:00.6228062Z Uploaded bytes 3120562176
+2026-12-11T01:35:00.6385121Z Uploaded bytes 3128950784
+2026-12-11T01:35:00.6659792Z Uploaded bytes 3137339392
+2026-12-11T01:35:00.7986863Z Uploaded bytes 3145728000
+2026-12-11T01:35:00.8403944Z Uploaded bytes 3154116608
+2026-12-11T01:35:00.8510111Z Uploaded bytes 3162505216
+2026-12-11T01:35:00.8981168Z Uploaded bytes 3170893824
+2026-12-11T01:35:01.0563840Z Uploaded bytes 3179282432
+2026-12-11T01:35:01.0618069Z Uploaded bytes 3187671040
+2026-12-11T01:35:01.0670789Z Uploaded bytes 3196059648
+2026-12-11T01:35:01.0795145Z Uploaded bytes 3204448256
+2026-12-11T01:35:01.2458926Z Uploaded bytes 3212836864
+2026-12-11T01:35:01.3031501Z Uploaded bytes 3221225472
+2026-12-11T01:35:01.3084696Z Uploaded bytes 3229614080
+2026-12-11T01:35:01.3134505Z Uploaded bytes 3238002688
+2026-12-11T01:35:01.4185240Z Uploaded bytes 3246391296
+2026-12-11T01:35:01.5237642Z Uploaded bytes 3254779904
+2026-12-11T01:35:01.5293196Z Uploaded bytes 3263168512
+2026-12-11T01:35:01.5343861Z Uploaded bytes 3271557120
+2026-12-11T01:35:01.6308110Z Uploaded bytes 3279945728
+2026-12-11T01:35:01.7040713Z Uploaded bytes 3288334336
+2026-12-11T01:35:01.7771305Z Uploaded bytes 3296722944
+2026-12-11T01:35:01.7893014Z Uploaded bytes 3305111552
+2026-12-11T01:35:01.8249564Z Uploaded bytes 3313500160
+2026-12-11T01:35:01.8736450Z Uploaded bytes 3321888768
+2026-12-11T01:35:01.9766273Z Uploaded bytes 3330277376
+2026-12-11T01:35:01.9827072Z Uploaded bytes 3338665984
+2026-12-11T01:35:01.9994106Z Uploaded bytes 3347054592
+2026-12-11T01:35:02.0449406Z Uploaded bytes 3355443200
+2026-12-11T01:35:02.1366681Z Uploaded bytes 3363831808
+2026-12-11T01:35:02.1658091Z Uploaded bytes 3372220416
+2026-12-11T01:35:02.2035000Z Uploaded bytes 3380609024
+2026-12-11T01:35:02.2569050Z Uploaded bytes 3388997632
+2026-12-11T01:35:02.3605086Z Uploaded bytes 3397386240
+2026-12-11T01:35:02.3703432Z Uploaded bytes 3405774848
+2026-12-11T01:35:02.4008260Z Uploaded bytes 3414163456
+2026-12-11T01:35:02.4807193Z Uploaded bytes 3422552064
+2026-12-11T01:35:02.5476713Z Uploaded bytes 3430940672
+2026-12-11T01:35:02.5850296Z Uploaded bytes 3439329280
+2026-12-11T01:35:02.6041480Z Uploaded bytes 3447717888
+2026-12-11T01:35:02.6489720Z Uploaded bytes 3456106496
+2026-12-11T01:35:02.7320428Z Uploaded bytes 3464495104
+2026-12-11T01:35:02.7687978Z Uploaded bytes 3472883712
+2026-12-11T01:35:02.8067754Z Uploaded bytes 3481272320
+2026-12-11T01:35:02.8738470Z Uploaded bytes 3489660928
+2026-12-11T01:35:02.9328124Z Uploaded bytes 3498049536
+2026-12-11T01:35:02.9812392Z Uploaded bytes 3506438144
+2026-12-11T01:35:02.9877937Z Uploaded bytes 3514826752
+2026-12-11T01:35:03.0628185Z Uploaded bytes 3523215360
+2026-12-11T01:35:03.0964467Z Uploaded bytes 3531603968
+2026-12-11T01:35:03.1912524Z Uploaded bytes 3539992576
+2026-12-11T01:35:03.2097483Z Uploaded bytes 3548381184
+2026-12-11T01:35:03.2455769Z Uploaded bytes 3556769792
+2026-12-11T01:35:03.3064676Z Uploaded bytes 3565158400
+2026-12-11T01:35:03.3650361Z Uploaded bytes 3573547008
+2026-12-11T01:35:03.3848833Z Uploaded bytes 3581935616
+2026-12-11T01:35:03.4423421Z Uploaded bytes 3590324224
+2026-12-11T01:35:03.4831473Z Uploaded bytes 3598712832
+2026-12-11T01:35:03.5307189Z Uploaded bytes 3607101440
+2026-12-11T01:35:03.5745580Z Uploaded bytes 3615490048
+2026-12-11T01:35:03.6100183Z Uploaded bytes 3623878656
+2026-12-11T01:35:03.6315653Z Uploaded bytes 3632267264
+2026-12-11T01:35:03.7457069Z Uploaded bytes 3640655872
+2026-12-11T01:35:03.7707556Z Uploaded bytes 3649044480
+2026-12-11T01:35:03.7916845Z Uploaded bytes 3657433088
+2026-12-11T01:35:03.8435733Z Uploaded bytes 3665821696
+2026-12-11T01:35:03.9397202Z Uploaded bytes 3674210304
+2026-12-11T01:35:03.9806134Z Uploaded bytes 3682598912
+2026-12-11T01:35:04.0050800Z Uploaded bytes 3690987520
+2026-12-11T01:35:04.0218524Z Uploaded bytes 3699376128
+2026-12-11T01:35:04.1188195Z Uploaded bytes 3707764736
+2026-12-11T01:35:04.1698845Z Uploaded bytes 3716153344
+2026-12-11T01:35:04.1750499Z Uploaded bytes 3724541952
+2026-12-11T01:35:04.2087201Z Uploaded bytes 3732930560
+2026-12-11T01:35:04.2762874Z Uploaded bytes 3741319168
+2026-12-11T01:35:04.3656796Z Uploaded bytes 3749707776
+2026-12-11T01:35:04.3771827Z Uploaded bytes 3758096384
+2026-12-11T01:35:04.3940559Z Uploaded bytes 3766484992
+2026-12-11T01:35:04.5131421Z Uploaded bytes 3774873600
+2026-12-11T01:35:04.5619219Z Uploaded bytes 3783262208
+2026-12-11T01:35:04.5785986Z Uploaded bytes 3791650816
+2026-12-11T01:35:04.5872646Z Uploaded bytes 3800039424
+2026-12-11T01:35:04.7066150Z Uploaded bytes 3808428032
+2026-12-11T01:35:04.7562769Z Uploaded bytes 3816816640
+2026-12-11T01:35:04.7616470Z Uploaded bytes 3825205248
+2026-12-11T01:35:04.8239771Z Uploaded bytes 3833593856
+2026-12-11T01:35:04.9189580Z Uploaded bytes 3841982464
+2026-12-11T01:35:04.9243593Z Uploaded bytes 3850371072
+2026-12-11T01:35:04.9744646Z Uploaded bytes 3858759680
+2026-12-11T01:35:04.9988953Z Uploaded bytes 3867148288
+2026-12-11T01:35:05.0704582Z Uploaded bytes 3875536896
+2026-12-11T01:35:05.1327482Z Uploaded bytes 3883925504
+2026-12-11T01:35:05.1725255Z Uploaded bytes 3892314112
+2026-12-11T01:35:05.1968588Z Uploaded bytes 3900702720
+2026-12-11T01:35:05.2480462Z Uploaded bytes 3909091328
+2026-12-11T01:35:05.3006408Z Uploaded bytes 3917479936
+2026-12-11T01:35:05.3588517Z Uploaded bytes 3925868544
+2026-12-11T01:35:05.4052875Z Uploaded bytes 3934257152
+2026-12-11T01:35:05.4835021Z Uploaded bytes 3942645760
+2026-12-11T01:35:05.4838026Z Uploaded bytes 3951034368
+2026-12-11T01:35:05.5297561Z Uploaded bytes 3959422976
+2026-12-11T01:35:05.5751211Z Uploaded bytes 3967811584
+2026-12-11T01:35:05.6405425Z Uploaded bytes 3969473993
+2026-12-11T01:35:05.6921554Z Finished uploading artifact content to blob storage!
+2026-12-11T01:35:05.6923318Z SHA256 digest of uploaded artifact zip is c26c2b42887a8ed9e5776c37358966bc710dafbc78956c9671868c975610fd8c
+2026-12-11T01:35:05.6925179Z Finalizing artifact upload
+2026-12-11T01:35:06.1304664Z Artifact lean-checkpoint-1.zip successfully finalized. Artifact ID 16477495212
+2026-12-11T01:35:06.1305345Z Artifact lean-checkpoint-1 has been successfully uploaded! Final size is 3969473993 bytes. Artifact ID is 16477495212
+2026-12-11T01:35:06.1309390Z Artifact download URL: https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/48688069587/artifacts/16477495212
+2026-12-11T01:35:06.1599024Z Post job cleanup.
+2026-12-11T01:35:06.2189445Z [command]/usr/bin/git version
+2026-12-11T01:35:06.2252526Z git version 2.56.1
+2026-12-11T01:35:06.2275714Z Temporarily overriding HOME='/home/runner/work/_temp/49956caf-8f1e-4979-9853-41abc192b244' before making global git config changes
+2026-12-11T01:35:06.2276562Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T01:35:06.2279473Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean
+2026-12-11T01:35:06.2312077Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T01:35:06.2341792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T01:35:06.2602489Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T01:35:06.2637781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T01:35:06.2873493Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T01:35:06.2912533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T01:35:06.3263448Z Cleaning up orphan processes
+2026-12-11T01:35:06.3586036Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
