@@ -55,6 +55,7 @@ local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
 variable {P : StripData (sphereProductForm (Dart E))} {δ : ℝ}
 
+omit [DecidableEq E] in
 /-- The actual round ambient structure and the original height field are
 smooth at every physical sphere-product point. -/
 theorem ordinaryAmbientData_contDiffAt (t : ℝ) (y : Pt) :
@@ -67,6 +68,7 @@ theorem ordinaryAmbientData_contDiffAt (t : ℝ) (y : Pt) :
         ⟨mem_univ _, sphereProductInclusion_mem_ambientOpen D y⟩)
   · exact ((spatialAmbientHeightField D axes).contDiff.comp contDiff_snd).contDiffAt
 
+omit [DecidableEq E] in
 /-- The common-metric ambient reader gives the original pair residual
 on the entire original tube ball, including nonzero residuals. -/
 theorem heightTubeResidual_eq_pair
@@ -113,7 +115,8 @@ theorem ordinaryAmbientFirstJet_eq_finite
     simpa only [Prod.snd_add, add_zero] using hz
   have hmem : (C.background w, x) ∈ C.domain ×ˢ ball (0 : Fibre) C.tube.radius :=
     ⟨C.background_mem (subset_closure (mem_range_self w)), hx⟩
-  have hOpen := C.domain_open.prod (isOpen_ball (α := Fibre))
+  have hOpen : IsOpen (C.domain ×ˢ ball (0 : Fibre) C.tube.radius) :=
+    C.domain_open.prod isOpen_ball
   have hg : DifferentiableAt ℝ g (C.background w, x) :=
     (C.principal_smooth.contDiffAt (hOpen.mem_nhds hmem)).differentiableAt (by simp)
   have hfFull : DifferentiableAt ℝ f (C.background w, x) :=
@@ -172,7 +175,8 @@ theorem preglueAmbientFirstJet_eq_finite
       spatialCoefficientFirstJet A.principal A.zeroth (W.background z) x xt j := by
   have hmem : (W.background z, x) ∈ A.domain ×ˢ ball (0 : Fibre) A.radius :=
     ⟨A.backgroundSet_subset (W.background_mem z), hx⟩
-  have hOpen := A.domain_open.prod (isOpen_ball (α := Fibre))
+  have hOpen : IsOpen (A.domain ×ˢ ball (0 : Fibre) A.radius) :=
+    A.domain_open.prod isOpen_ball
   have hg : DifferentiableAt ℝ A.principal (W.background z, x) :=
     (A.principal_smooth.contDiffAt (hOpen.mem_nhds hmem)).differentiableAt (by simp)
   have hfFull : DifferentiableAt ℝ A.zeroth (W.background z, x) :=
