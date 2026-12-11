@@ -1,0 +1,13 @@
+# Independent coherent DAG control binding review
+
+The inactive receiver successor `62b0ecaf8b80b87b491f0310c0b6dd402f5741dd` and its evidence-publisher child `40085f58bd831055359918d9c70a914026274b9b` are accepted as exact source-binding preparation. This is not actual proof acceptance or authority to activate a request.
+
+All twelve old/new control files were fetched from their immutable commits, and their complete UTF-8 bytes were independently rehashed to their Git blob identities. The receiver source is the previously reviewed and natively tested lossless DAG decoder with exactly one changed inventory-hash literal. The complete publisher reverses to its old source by exactly three integrity-constant substitutions. No parser, transport, permissions, resource bound, provenance, accepted-review, file-inventory or Git-push gate changes in these successors.
+
+The complete inventory changes exactly six auditor Git hashes and fourteen truthful source-emission markers; all70 required record objects and67 distinct heads are preserved byte-for-byte within the unchanged JSON structure. Every new marker occurs in the corresponding exact5c2 audit source. The entire inventory and canonical disabled request return to their old bytes under the documented inverse. All50 guarded Git blobs match proof source `5c2b6c836dd548fc1d7125d48ca10e27bcd769c8` directly. The unchanged origin lists and three-body requirement remain intact.
+
+The canonical four-review test fixture changes only eighteen documented source/inventory/prose fields. It remains disabled with successful producer and artifact bindings absent. It is not the eventual complete current-run review request. The disabled workflow adds only the86-fixture sparse-checkout path; its false job guard, read-only permissions and execution commands remain unchanged. The evidence-publication template changes only the reviewed receiver commit/blob/SHA tuple and remains disabled.
+
+The original author native receipts were independently rehashed:63 receiver methods including86 portable fixture subcases,39 publisher methods and8 readback methods passed. This review does not repeat those tests or count them as actual project proof/audit evidence. The complete native Lean codec output was already cross-decoded by the independent Python implementation; the full43-root/six-audit producer must still supply authenticated fresh outputs, all70 checked records/67 heads, all origins/Std3 checks and all three complete bodies before any acceptance or publication.
+
+The JSON receipt lists all complete file identities, exact scalar changes and inverse checks. No workflow was activated and no source, blueprint status, PR or active reference was changed by this review.
