@@ -12,6 +12,11 @@ source.** I found no remaining mathematical contract gap in the reviewed
 implementation. This is a review of the unchanged original statement, not
 acceptance of a weakened implication or of a replacement normalization.
 
+The renewed source review below covers the source set identified as commit
+`1dcd30b9d792f287a592cccef8cc72c30a746708`, together with the provisional
+manuscript synchronization. It preserves this mathematical verdict.
+Compiler and raw-evidence acceptance remains pending.
+
 **Compiler/evidence review: pending.** No local Lean runtime was available to
 this reviewer. At the time this report was first written, no successful
 fresh hosted run or exhaustive audit transcript for the final source had
@@ -307,3 +312,191 @@ f9f07b8b1217335c1a3cc204c1490ae16f532937907d056adc0b32051731153e  OriginalClockR
 f533f78473e6c12728c8f6d8d519c1d94fae241d5dcf5d4be9b417edf737765e  OriginalDiscRegularCore.lean
 54e21dcfcf55c028651b0f6561c13ee8d107caaaaf70a7dd1c476c0c979e80e4  PhysicalPullback.lean
 ```
+
+## Renewed source review through `1dcd30b`
+
+This follow-up was performed by the same independent reviewer, without
+editing Lean sources, the manuscript, the mathematical registries or any
+build gate. The reviewed current source set is identified by the
+coordinator as proof commit
+`1dcd30b9d792f287a592cccef8cc72c30a746708`. Its local SHA-256 fingerprints
+are recorded below for the later exact-run provenance check.
+
+The earliest published complete source tree supplied for comparison was
+`0335c88d011e51d5e0980b0086a41b872fa48b97`. Its files were supplied in a
+separate directory after the coordinator fetched them from GitHub and
+verified their Git blob identities. I independently compared their
+SHA-256 values with the initial fingerprints above. Only eight of the
+seventeen files match that initial local snapshot: `Audit`,
+`ClockContinuity`, `ClockGram`, `CompactFieldLift`, `DiscCentre`,
+`KernelContinuity`, `OriginalDiscRegularCore` and `PhysicalPullback`.
+Some early elaboration repairs had already been made before the first
+complete published tree. Therefore this is not claimed to be an exact
+byte-for-byte diff from every initially reviewed file.
+
+For the other nine files I renewed the full current-source reading:
+`ActualClocks`, `ActualClockTangents`, `ActualClockRank`, `ClockCutoff`,
+`ClockObservation`, `Main`, `MovingClockWindow`, `NormalizedSlices` and
+`OriginalClockRank`. I also reread the changed `ClockContinuity`,
+`KernelContinuity` and `OriginalDiscRegularCore`. The five files unchanged
+from the initial fingerprints remain covered by the original review.
+This closes the review gap that would otherwise arise from relying only
+on the available published-tree diff.
+
+I inspected the complete published `0335c88` to `99aa262` diff and the two
+subsequent smoothness-order edits through `1dcd30b`. The written theorem
+and definition statement blocks agree between the published trees; the
+diff changes proof elaboration, notation precedence, imports and explicit
+type information. More specifically:
+
+- The clock-geometry repairs expose the same ambient membership,
+  finite-product coordinates and linear-map compositions explicitly.
+  `discClockFormula_eq_actual` still follows from the same midpoint
+  equality; applying that equality with `congrFun` does not replace the
+  geometric formula. The derivative-chain proof still uses the original
+  disc, Hamiltonian flow and ambient inclusion.
+- The explicit `include hTube` directives retain the intended original
+  tube equality in the helper theorem context. They introduce no new
+  premise in `Main`: `NormalizedSlices` still obtains that equality
+  directly from `W.trine` and discharges the helper's geometric input.
+- The Cayley-core proof now exposes function application and neighborhood
+  membership when applying continuity, and qualifies the neighborhood
+  theorem. Its open physical window, positive-scale and regularity
+  conclusions are unchanged.
+- The compact-moment continuity proof explicitly unfolds pointwise
+  bounded-continuous application. The fixed and moving cutoff continuity
+  proofs give their composed maps and the zero map explicit types.
+  The two final `(n := ∞)` annotations select the already intended
+  smoothness order of `ContDiffBump.contDiff`; they do not strengthen an
+  input hypothesis or change a conclusion.
+- The local `Q` and `X` notation receives an explicit argument precedence.
+  The actual measured row, original source type, physical normalization,
+  literal kernel and `W.trineSourceMap` definitions are unchanged.
+- `KernelContinuity` imports the original generic definitions with
+  `import all` so that its existing Neumann/projection formulas can be
+  reduced. Its mathematical hypotheses and conclusions are unchanged.
+
+The updated application still discharges all clock-rank, compact-source
+lift and observation-continuity premises. It still covers every original
+face and every positive scale, and still proves the full-region physical
+pullback. No PDE inverse, approaching-strip gauge, coordinate producer,
+replacement representative, source norm or physical tube has appeared
+as a new application premise.
+
+The exhaustive audit source is byte-identical to its first reviewed
+version. A renewed static comparison still gives sixteen implementation
+origins matching the contribution manifest and 158 distinct required
+public heads, with no `sorry`, `admit` or `sorryAx` token in the sources.
+These findings retain their static-only status until the audit root and
+all required fresh roots pass on the exact accepted source.
+
+### Current reviewed source fingerprints
+
+```text
+d1646790078a81d9343b904c1960bc90eb2c9744d1a52f76dd98346160fd6de4  ActualClockRank.lean
+b9f20e9321c03f630775b8e4915e2685e95211cec20f9a12c16ef4f96808f154  ActualClockTangents.lean
+14c4fd0fdc799a26222f58e150ff26db7c6eb4b538e1f2c33073d1fbe5167e88  ActualClocks.lean
+5fb4b181c02355fb4bfa55203b4e7a0385f111bcfefbec8dd3f2d51bb7e4afd2  Audit.lean
+2b553a368f1949250027d3dc609c19f64a33c4529b7f4ed5babd7939ca879ee1  ClockContinuity.lean
+aaeeb402aa58f3d0dfe1617fad9fccfebdfa273c0b96149ab43cdd998c2097d2  ClockCutoff.lean
+54222ef95b39ad355c47e4f5784294674d8c316253541f4d20ecdbdeaf9d2949  ClockGram.lean
+807df794902788a019b9803e3c341b0c720181bdd4a5a89daf7bcc8d6403cad2  ClockObservation.lean
+f0c65891310cd0ad56b35ea995d9d568c2e8912692ad3b774d5d7d154d1cb5c2  CompactFieldLift.lean
+eee369a62508a4ff0e248a09628f6228dc44a1fc7d1c505c35d84ff8ab394190  DiscCentre.lean
+531770303e813099cb12f449c97cde79ffb913723e70bc61fa194dc1ba6dd07a  KernelContinuity.lean
+fc945ec25472bdf481868d5de2a14d658959e0a7ecfc50e8aacf38a1e16775ec  Main.lean
+fac35da2d5861b4a3149c290e70527d6c12e48aee8406727026fce6be7e1b4b5  MovingClockWindow.lean
+d4e0f0613028974844d459938ee63ad8369c91fc382f075af2a9038b8836b641  NormalizedSlices.lean
+013bbfd4a0010c404ac79facbee92534aa1a270d234b7299b775f403da38c9df  OriginalClockRank.lean
+21f519ee4197c79d0e053fa56b254f4ad9da9014bfae8c664932ed548fdf13dc  OriginalDiscRegularCore.lean
+54e21dcfcf55c028651b0f6561c13ee8d107caaaaf70a7dd1c476c0c979e80e4  PhysicalPullback.lean
+```
+
+## Provisional manuscript and reference synchronization review
+
+I reviewed the actual proposed TeX and PDF under `paper-draft`, the
+`manuscript-scope.patch`, `math-references-publication.json` and
+`reference-search-review.json`. An independent diff of the repository's
+baseline TeX against the proposed TeX reproduces the supplied patch
+exactly: it consists of the two scoped edits in the paragraph labeled
+`par:disc-gluing-hypotheses`.
+
+**Mathematical scope: accepted as proposed synchronization, conditional on
+the implementation's eventual compiler/evidence acceptance.** The first
+edit describes the actual construction by pairings with the original
+node and scale velocities, multiplied by the gluing scale, read in the
+same native frame and multiplied by compact cutoffs. It states exact
+pullback, closed kernels, continuity in retained source identifications,
+and locally continuous projections onto the transported kernels. These
+are the reviewed implementation's conclusions. It does not claim the
+stronger, unproved physical-domain topology statement discussed above.
+
+The same paragraph explicitly leaves the actual centre derivative's
+restricted isomorphism and the inverse upper bound unproved. It keeps
+the required bound `Mε² √ε → 0`, the absence of a scale-uniform inverse
+assumption, and the distinction between ordinary-disc obstructions and
+the local vertex row. Thus the normalization result is not being used
+to close the open analytic inverse action.
+
+The second edit distinguishes the completed construction of a physical
+normalization family from the still-required producers of normalized
+gauges for approaching strips and their exact tube coordinates. D2
+continues to require the same marked representative, full ends, actual
+region, same kernel, zero equation, and quantitative-entry rate.
+Qualitative value convergence still does not supply the rate with a
+growing inverse bound. The subsequent correction and continuity
+arguments remain explicitly conditional on D1 and D2.
+
+**PDF and search-reference checks:** I independently extracted the
+baseline and proposed PDFs, normalized their search text, and reproduced
+all 88 existing search records in `reference-search-review.json`. There
+were no differences from the recorded old or new hit pages, and each
+updated range contains its relevant new hit. The proposed PDF has 87
+pages. The new physical-normalization search occurs on page 18; the
+round-disc regularity search occurs on page 69.
+
+The eight changed existing references consist of seven one-page range
+extensions and the move of the single-page round-disc reference from
+68 to 69. They are `r-shear`, `r-graph-counts`, `r-polar-caps`,
+`r-relative-surgery`, `r-actual-trace-area`, `r-round-discs`,
+`r-incoming-area-periods` and `r-trace-geometric-maslov`. Apart from these
+page adjustments, the manuscript hashes, the one new normalization
+reference, and that action's corresponding note/reference list, the
+reference metadata comparison shows no unrelated changes.
+
+The previously supplied `normalization-page-18.png` showed an earlier
+wording and was stale. I did not use it as final rendering evidence.
+I rendered pages 18, 19 and 69 directly from the current PDF and inspected
+those current images. Page 18 contains the final scale-multiplied-velocity
+wording and both open-obligation statements; the text and equations are
+legible, with no clipping or overlap in the changed section. Page 19
+retains the conditional correction and positive-scale block-inverse
+argument. Page 69 begins with the round-disc regularity lemma at its new
+reference location. The inherited page style was not modified.
+
+I verified that the proposed metadata's PDF and TeX hashes match the
+actual reviewed files. The complete draft identities are:
+
+```text
+bcd253439e0ab22bd33efc20ad8798067f615df160c1786b584501172913d2bb  s2_flows_bridgeless_graphs.pdf
+808069666cea4a20a0773eafb86008e5cc84736c5e0922195c576ebd7ad67308  s2_flows_bridgeless_graphs.tex
+1f1000d5456d21bbed64ae7f59b1bae03443ee3fa3569fcf19fd5beb0b691b69  manuscript-scope.patch
+87e654b4348ca4fb3b058f072a770715ae77dfb64836e9c8ef395e3b59f33c65  math-references-publication.json
+702037761692eea2057dd304e7a0bc9a4049b79f617929be3454be45d8914d8c  reference-search-review.json
+```
+
+## Evidence status after the renewed review
+
+Compiler and raw-evidence acceptance is still pending. The coordinator
+reports that later hosted runs compiled additional geometric roots, but
+the latest run still has downstream failures. I have not treated that
+partial progress as success of the contribution. No full original fresh
+receipt/audit packet has been independently accepted by this reviewer.
+
+I read the separate review of the read-only evidence exporter for context.
+Its acceptance as an extraction worker does not accept any proof source
+or imported artifact. The final successful source identities, original
+run and attempt, checked commit, complete fresh-root receipts, inherited
+input provenance and exhaustive axiom transcript remain to be checked as
+specified in the earlier evidence section. Any additional source changes
+after the current fingerprints also require review.
