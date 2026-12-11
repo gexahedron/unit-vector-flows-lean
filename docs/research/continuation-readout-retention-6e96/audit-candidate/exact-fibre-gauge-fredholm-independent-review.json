@@ -1,0 +1,145 @@
+{
+  "schema": "exact-fibre-gauge-fredholm-independent-source-review-v1",
+  "status": "SOURCE_MATHEMATICS_AND_BOUNDED_API_PASS",
+  "reviewer": "witness_geometry; independent of root-authored reviewed theorem",
+  "source": {
+    "repository": "gexahedron/unit-vector-flows-lean",
+    "ref": "8573edb127d935c45a89fa4b9c1c004b5b91796c",
+    "path": "docs/research/continuation-readout-retention-6e96/exact-fibre-gauge-fredholm-candidate/JainFirst/Native/StripAnalysis/ExactFibreGaugeFredholm.lean",
+    "bytes": 3495,
+    "sha256": "9a7fe8819c4d06f659052a51ae10adcba4e9ac4f2cbaf70b85e5506372abf4a7",
+    "git_blob": "65443b7e7fac591f563cf9aa079bbc11e37d5906"
+  },
+  "bundle": {
+    "commit": "ecb7a9e075d03df00a018aa72c5d56ed03e88954",
+    "tree": "76c2be82e35772b6226be7e99fdf7ddf599026d8",
+    "change": "This independent review is a separate one-file research addition. The seven implementation sources, audit, parser and original 32-file packet remain unchanged."
+  },
+  "scope": {
+    "full_reviewed_implementation": true,
+    "public_theorems": 1,
+    "private_declarations": 0,
+    "proof_local_instance_bindings": 2,
+    "compiler_execution": false,
+    "native_execution": false,
+    "generated_declaration_count_predicted": false
+  },
+  "contract_checks": [
+    "The theorem retains the supplied real weight delta, its nonnegativity, both literal moving trace-plane fields P and Q, arbitrary p with Fact (1 <= p), and the supplied actual L-infinity symbols M and M'.",
+    "A and B are original StripFibreMap values. Their inherited smoothness, full first-jet/value bounds and trace-plane maps are not replaced by pointwise rotations or assumptions about equal supports.",
+    "Both almost-everywhere inverse identities are explicit and used to build the completed source and target equivalences. The h hypothesis is the full exact raw first-jet intertwining, including the value and both derivative slots.",
+    "The only Fredholm premise is hFred for the original source stripJetOperator delta P p M. Target Fredholmness and equality of the two integer indices are conclusions. There is no compact-defect, decay, index-zero, surjectivity, right-inverse, phase, translation-isometry or target-Fredholm premise.",
+    "All declared mathematical hypotheses used by the proof occur in the theorem's explicit telescope. CompleteSpace V is a section parameter appearing through the existing source-equivalence API; the two completed source completeness instances are local proof bindings."
+  ],
+  "proof_checks": [
+    {
+      "step": "Actual completed equivalences",
+      "finding": "FibreGaugeIndex.StripFibreMap.sourceEquiv B hBA hAB delta hdelta p is exposed and its underlying continuous linear map is A.sourceMap delta p; targetEquiv analogously has underlying map A.targetMap p. The reverse maps are built from B. This is the same production API used by the accepted surjectivity lemma."
+    },
+    {
+      "step": "Exact equality",
+      "finding": "Set D to the original source operator, D' to the target, T=t.comp D and U=D'.comp e. ContinuousLinearMap.ext followed by DFunLike.congr_fun of stripJetOperator_intertwines_fibreMap proves U=T in the correct source-to-target direction; it does not identify independently chosen symbols."
+    },
+    {
+      "step": "Fredholm transfer",
+      "finding": "t.isFredholm.comp hFred proves T.IsFredholm. Since hUT is U=T, hUT.symm transports that fact from T to U. The forward implication of isFredholm_comp_equiv then cancels the source equivalence e and gives D'.IsFredholm."
+    },
+    {
+      "step": "Index equality",
+      "finding": "congrArg index hUT gives index U=index T. The composition formulas give index U=index D'+index e and index T=index t+index D. Both equivalence indices vanish. Thus hLeft.symm.trans (hindex.trans hRight) has exactly index D'=index D."
+    },
+    {
+      "step": "Integer-index API",
+      "finding": "The pinned mathlib IsFredholm.index_comp is stated for the underlying algebraic index. The proof's explicit ContinuousLinearMap.index_def simplification matches TauCeti's continuous-map integer index, just as in the existing FibreGaugeIndex proof. No index sign is reversed."
+    },
+    {
+      "step": "Import availability",
+      "finding": "The sole public import FibreGaugeConjugacy publicly imports FibreGaugeIndex, which publicly imports TauCeti.Analysis.Fredholm.CompactPerturbation. That owner publicly imports ClosedRange, then Basic, supplying pinned mathlib Fredholm composition/cancellation and TauCeti continuous-index declarations. Both sourceEquiv and targetEquiv are @[expose]."
+    }
+  ],
+  "primary_review_scope": {
+    "full_project_files": [
+      "FibreGaugeConjugacy.lean",
+      "FibreGaugeIndex.lean",
+      "FibrePartition.lean"
+    ],
+    "external": "All listed external bytes were fetched and hashed. Relevant declaration scopes and the public import chain were read; this does not claim a fresh complete review of every unrelated theorem in these external files.",
+    "decisive_apis": [
+      "Mathlib Fredholm Basic: ContinuousLinearEquiv.isFredholm; IsFredholm.comp; isFredholm_comp_equiv; IsFredholm.index_comp",
+      "TauCeti continuous Index: index_def; ContinuousLinearEquiv.index_eq_zero",
+      "Project: stripJetOperator_intertwines_fibreMap; StripFibreMap.sourceEquiv; StripFibreMap.targetEquiv"
+    ]
+  },
+  "primary_pins": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Native/StripAnalysis/FibreGaugeConjugacy.lean",
+      "bytes": 3499,
+      "sha256": "7f39ae592c013e0cd18d63efee6700e12091de2e41eafb023975bcd79d99828f",
+      "git_blob": "7ffa8a42b2372d495efcbe9492e602979e7ed596"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Native/StripAnalysis/FibreGaugeIndex.lean",
+      "bytes": 6585,
+      "sha256": "1d8838c4302b4c51000c1c79ee9e1829f3f2cd827f28156e85342f6e0b05a185",
+      "git_blob": "7a29e5d3c277fdf0271380c8af8a8223a162d128"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "87902d293203e075fdf8d377aa7db3c0acc51da7",
+      "path": "JainFirst/Native/StripAnalysis/FibrePartition.lean",
+      "bytes": 6352,
+      "sha256": "2e703c532c38369098266698a82af12d9dc7487dc36594fc4f6ff0f04ff5ff21",
+      "git_blob": "9a9726afc4f6907da23f1406ae28c7ed6ba4d4dc"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Analysis/Fredholm/CompactPerturbation.lean",
+      "bytes": 18506,
+      "sha256": "dddef76be32c39a831f46da206d28800af974a82c493bf18ff3f1237263f23e6",
+      "git_blob": "6ad2fab1fcc0f0e918cb8e17cc9e17002e9699aa"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Analysis/Fredholm/ClosedRange.lean",
+      "bytes": 7182,
+      "sha256": "bcd6cabb5a5d7e8b7d74c57217c31e8bde205ffe081a278b1bb1c66fad9eee8b",
+      "git_blob": "11a298f793f0a94c96573dbbf93419778ec0b700"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Analysis/Fredholm/Basic.lean",
+      "bytes": 9639,
+      "sha256": "cb1a6a77265de3070362fe42c5773d1044c7c53855516dd5492e587eefc73564",
+      "git_blob": "c8eddb4327c9043e37dfeb3fd43084f03da6b0f3"
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "ref": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Topology/Algebra/Module/ContinuousLinearMap/Index.lean",
+      "bytes": 11588,
+      "sha256": "16b9f0d993b75d64010853cb0a2075018805af2e17055bc9ca6234b95438ae23",
+      "git_blob": "3f717116c1deefbf976c0c69110b52b4928a1dba"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Operator/Fredholm/Basic.lean",
+      "bytes": 30160,
+      "sha256": "fd90c6bf222e0bbbad173b4761cf79962e32601968525004aaa1d5df11621449",
+      "git_blob": "6f8abc5c8ad7e3a26fd394d750df66c48b4079e4"
+    }
+  ],
+  "limits": [
+    "This is an independent mathematical/source and bounded API review, not Lean elaboration, kernel acceptance, actual-origin audit acceptance or a new completed build receipt.",
+    "The generic theorem does not construct the geometric fibre maps or exact jet identity. Those are supplied separately by the fixed prescribed-transport construction.",
+    "The theorem does not establish index one, a geometric translation kernel, a retained physical phase or a uniform inverse norm. Any downstream caller must derive those facts for the same original source data.",
+    "No source, compiler control, audit engine, target witness, weight, plane field or existing phase was modified by this review."
+  ]
+}
