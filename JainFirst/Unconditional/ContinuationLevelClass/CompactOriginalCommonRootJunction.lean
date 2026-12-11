@@ -157,7 +157,7 @@ theorem CompactActualForestPacking.exists_common_root_junction_clock_after
         refine ⟨ν,hν,?_⟩
         intro _hRoot τ hτ probe rad hRad hSlow hAt hStrip hOutside hClosest
         have hh := hLimit τ hτ probe rad hRad hSlow hAt hStrip
-          (by simpa only [hShape,CompactActualForestPacking.refineOriginal,
+          (by simpa only [hShape,Aψ,CompactActualForestPacking.refineOriginal,
             PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
         change Tendsto
@@ -173,7 +173,7 @@ theorem CompactActualForestPacking.exists_common_root_junction_clock_after
           refine ⟨ν,hν,?_⟩
           intro _hRoot τ hτ probe rad hRad _hSlow hAt hStrip hOutside hClosest
           have hh := hLimit τ hτ probe rad hRad hAt hStrip
-            (by simpa only [hShape,CompactActualForestPacking.refineOriginal,
+            (by simpa only [hShape,Aψ,CompactActualForestPacking.refineOriginal,
               PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
             (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
           change Tendsto
@@ -189,7 +189,7 @@ theorem CompactActualForestPacking.exists_common_root_junction_clock_after
             refine ⟨ν,hν,?_⟩
             intro _hRoot τ hτ probe rad hRad _hSlow hAt hStrip hOutside hClosest
             have hh := hLimit τ hτ probe rad hRad hAt hStrip
-              (by simpa only [hShape,CompactActualForestPacking.refineOriginal,
+              (by simpa only [hShape,Aψ,CompactActualForestPacking.refineOriginal,
                 PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
               (fun k hk ↦ hClosest k (by rw [← hParents]; exact hk))
             change Tendsto

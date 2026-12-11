@@ -148,7 +148,7 @@ theorem CompactActualForestPacking.exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         have hh := hLimit τ hτ probe rad hRad hAt
-          (by simpa only [hChild,CompactActualForestPacking.refineOriginal,
+          (by simpa only [hChild,Aψ,CompactActualForestPacking.refineOriginal,
             PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
         change Tendsto
@@ -171,7 +171,7 @@ theorem CompactActualForestPacking.exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         have hh := hLimit τ hτ probe rad hRad hSlow hAt hStrip
-          (by simpa only [hChild,CompactActualForestPacking.refineOriginal,
+          (by simpa only [hChild,Aψ,CompactActualForestPacking.refineOriginal,
             PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
         change Tendsto
@@ -187,7 +187,7 @@ theorem CompactActualForestPacking.exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         have hh := hLimit τ hτ probe rad hRad hAt
-          (by simpa only [hChild,CompactActualForestPacking.refineOriginal,
+          (by simpa only [hChild,Aψ,CompactActualForestPacking.refineOriginal,
             PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
         change Tendsto
@@ -203,7 +203,7 @@ theorem CompactActualForestPacking.exists_common_all_edge_junction_clock
         have hPair : (parent,q) = (parent',q') := Option.some.inj (hParent.symm.trans hParent')
         rcases Prod.mk.inj hPair with ⟨rfl,rfl⟩
         have hh := hLimit τ hτ probe rad hRad hAt hStrip
-          (by simpa only [hChild,CompactActualForestPacking.refineOriginal,
+          (by simpa only [hChild,Aψ,CompactActualForestPacking.refineOriginal,
             PhysicalAffinePacking.refineOriginal,Function.comp_apply] using hOutside)
           (fun j hj ↦ hClosest j (by rw [← hParents]; exact hj))
         change Tendsto
