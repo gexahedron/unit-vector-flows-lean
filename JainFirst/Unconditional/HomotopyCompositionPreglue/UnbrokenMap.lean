@@ -249,16 +249,16 @@ private local instance sameExtractionTraceManifold :
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
 variable
-  (K : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR
+  (K : NativeCylindricalSelectedComparison.Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
     (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
   (c : HilbertParameters)
   (T : SelectedOrderedThresholds hQ W s p b forward K c)
   {i : HamiltonianChord (retainedData hQ W p s b)
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
       (NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish)
     (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
   {o : HamiltonianChord (retainedData hQ W p s b)
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E)) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
       (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart)
     (JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
 
@@ -300,9 +300,9 @@ theorem selectedOrderedPacket_uniformlyConverges
   have hLast : Fin.last P.count = P.refinement.zeroIndex :=
     Subsingleton.elim (α := Fin (P.count + 1)) (Fin.last P.count) P.refinement.zeroIndex
   have hOutput : C.central.outChord.val = o.val := by
-    simpa only [MatchedLevelChain.outPath, dif_pos hZero] using hMatched.1
+    simpa only [MatchedLevelChain.outPath, dite_eq_left hZero] using hMatched.1
   have hInput : C.central.inChord.val = i.val := by
-    simpa only [MatchedLevelChain.inPath, dif_pos hLast] using hMatched.2.1
+    simpa only [MatchedLevelChain.inPath, dite_eq_left hLast] using hMatched.2.1
   let v : Native :=
     { map := C.central.strip.map
       atOutput := fun t ↦ (C.central.strip.atOutput t).trans
