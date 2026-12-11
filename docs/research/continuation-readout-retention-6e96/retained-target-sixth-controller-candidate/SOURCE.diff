@@ -1,0 +1,73 @@
+--- a/.github/workflows/compact-autonomous-retained-target-reviewed-cache-6e96.yml
++++ b/.github/workflows/compact-autonomous-retained-target-reviewed-cache-6e96.yml
+@@ -3,13 +3,13 @@
+ # Prepared from the failed retained-target producer's preserved checkpoint; it supplies progress.
+ # Activation remains a separate reviewed step.
+ # The workflow commit is the orchestration producer. Checkout/plan and fresh
+-# proof evidence identify the immutable d30fec34 source explicitly.
++# proof evidence identify the immutable 8067050f source explicitly.
+ # The exact retained-target portable producer is authenticated before unchanged restore.
+ # Terminal conclusions and archive measurements are pinned to the original completed records.
+ # Pinned proof controllers and fresh gates are unchanged; progress grants no acceptance.
+ on:
+   push:
+-    branches: ['validation/continuation-compact-autonomous-retained-target-repair5-6e96']
++    branches: ['validation/continuation-compact-autonomous-retained-target-repair6-6e96']
+ 
+ permissions:
+   contents: read
+@@ -30,14 +30,14 @@
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          ref: 'd30fec34c32fa4f1f4ddb71af5c0d26e2d5046de'
+-          fetch-depth: 8
++          ref: '8067050feeb75d5d8d24169067009da09490b031'
++          fetch-depth: 9
+           persist-credentials: false
+       - name: Verify the immutable proof checkout
+         shell: bash
+         run: |
+-          test "$(git rev-parse HEAD)" = 'd30fec34c32fa4f1f4ddb71af5c0d26e2d5046de'
+-          test "$(git rev-parse HEAD^)" = '8b44aa64ae3670e687b4fa8b55b7649ef0dd7e48'
++          test "$(git rev-parse HEAD)" = '8067050feeb75d5d8d24169067009da09490b031'
++          test "$(git rev-parse HEAD^)" = 'd30fec34c32fa4f1f4ddb71af5c0d26e2d5046de'
+           git diff --exit-code
+       - uses: actions/setup-python@v5
+         with:
+@@ -280,7 +280,7 @@
+           producers = [json.loads(p.read_text())["source_commit"] for p in Path(".lean-ci/runs").glob("*/plan.json")]
+           assert producers and set(producers) == {"a1c21b19ed535c90d3275627feb5b8dc00f8a412"}
+           plan = json.loads(Path(".lean-ci/plan.json").read_text())
+-          assert plan["source_commit"] == "d30fec34c32fa4f1f4ddb71af5c0d26e2d5046de"
++          assert plan["source_commit"] == "8067050feeb75d5d8d24169067009da09490b031"
+           assert plan["roots"] == ["JainFirst.Floer.V4.PairExistence.SpatialStripTubeRadiusRestriction","JainFirst.Pairwise.NativeCompactAutonomousEndpointTargets","JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm","JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto","JainFirst.Pairwise.NativeCompactAutonomousRetainedTargetAudit"]
+           assert plan["audits"] == ["JainFirst.Pairwise.NativeCompactAutonomousRetainedTargetAudit"]
+           print("Restored exact portable producer and five-root consumer plan verified.")
+@@ -316,14 +316,14 @@
+           python3 - <<'PYRECORDS'
+           import hashlib, json, os, subprocess
+           from pathlib import Path
+-          source = "d30fec34c32fa4f1f4ddb71af5c0d26e2d5046de"
++          source = "8067050feeb75d5d8d24169067009da09490b031"
+           audit = "JainFirst.Pairwise.NativeCompactAutonomousRetainedTargetAudit"
+           expected = {
+               "JainFirst.Floer.V4.PairExistence.SpatialStripTubeRadiusRestriction": "80df97de6f9c94cb357bea15208d339a3e7f8279aa7f866604fec52f6fd61295",
+               "JainFirst.Pairwise.NativeCompactAutonomousEndpointTargets": "d9c27dea4f0279e426e235a1840cc6f9c6b8a9285cade6b3206a4c622caa5dcf",
+-              "JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm": "a470d344a383608a2e6f74b8ab847e5398e0d65c3d1f8aa06fc819e6b5a0a13d",
++              "JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm": "14b0c70d92729bcf394ca5dbbd28bf5e533fb988b70378c61e81dbb9325e3e39",
+               "JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto": "12ff7d0b87da165d8195b20513c5a9622becee6f3059104aaf4331e543ab78e9",
+-              "JainFirst.Pairwise.NativeCompactAutonomousRetainedTargetAudit": "9f13f4731cbf3881b4a8f45393223110d665eaa989fb3c8051e4f9e0349154a1"
++              "JainFirst.Pairwise.NativeCompactAutonomousRetainedTargetAudit": "e50627c332c43adc9f3a884e98c76ad6dad1ccb503f94c89fa3714c5a85acd12"
+           }
+           manifest = "ci/lean/contributions/continuation-compact-autonomous-retained-target-20261211-6e96.json"
+           record_parser = "docs/validation/continuation-compact-autonomous-retained-target-6e96/source-promotion/verify_autonomous_retained_target_audit_records.py"
+@@ -359,7 +359,7 @@
+           contents = copy_text(Path(manifest), "source/" + manifest)
+           assert hashlib.sha256(contents).hexdigest() == "b7cf7bb34501cdb1de1fef80c6c2931129c46dd4e1235c01111646071fc33d80"
+           contents = copy_text(Path(record_parser), "source/" + record_parser)
+-          assert hashlib.sha256(contents).hexdigest() == "3a242c5164676c8d6e32d713ddcc646442bd7ddb73f8af8099bc0d2f1b1a6140"
++          assert hashlib.sha256(contents).hexdigest() == "70290f15be26d50acc6eb0429f1eed9692bbe7761363b99681a50acea5f9a9ee"
+           pins = {
+               "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+               "lakefile.toml": "112ee4e83d9cdc8449ab3b20da586d1cb88d2836e49e399a5b8eb448a65ed19d",
