@@ -1,0 +1,23 @@
+--- JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
++++ JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
+@@ -174,16 +174,16 @@
+     change x ∈ ball (0 : Fibre) r at hx
+     have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+     rw [hGnative z hz x hxC]
+-    simp only [SpatialStripTube.continuationPrincipalInFrame, S,
+-      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxC]
++    unfold SpatialStripTube.continuationPrincipalInFrame
++    rw [dite_eq_left hxC, dite_eq_left (show x ∈ ball 0 S.radius from hx)]
+   have hFnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+       F (C.background z, x) = S.continuationZerothResidualInFrame K z x := by
+     intro z hz x hx
+     change x ∈ ball (0 : Fibre) r at hx
+     have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+     rw [hFnative z hz x hxC]
+-    simp only [SpatialStripTube.continuationZerothResidualInFrame, S,
+-      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxC]
++    unfold SpatialStripTube.continuationZerothResidualInFrame
++    rw [dite_eq_left hxC, dite_eq_left (show x ∈ ball 0 S.radius from hx)]
+   have hMapZero : S.map 0 = v.map :=
+     (C.tube.withSmallerRadius_map_eq r hr hrC S.zero_mem_region).trans C.map_zero
+   have hCore := S.spatialSection_realized_of_continuationCoefficients K v hMapZero
