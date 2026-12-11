@@ -89,6 +89,7 @@ variable {input : C(ChordInterval, M)} {middle outer : HamiltonianChord P L₀ L
   {x : StripW1p δ C.planes 4}
   (T : NegativeBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
 
+omit [FiniteDimensional ℝ Amb] in
 private theorem negative_componentPoint_from_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
     {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : -(R / 2) + 1 ≤ z.1) :
@@ -106,6 +107,7 @@ theorem negative_framedCentre_eq_component_on_central
   rw [(T.frames R hR).centre_map]
   exact (negative_componentPoint_from_central T hMap R hR hz hCentral).symm
 
+omit [FiniteDimensional ℝ Amb] in
 /-- The only translated map in the negative far region is the original
 ordinary component, with exactly the production shift and region. -/
 theorem negative_framedCentre_eq_ordinary_beyond
@@ -131,10 +133,12 @@ theorem negative_central_readout_eq_frames
   have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := negative_componentPoint_from_central T hMap R hR hz hCentral
   constructor
-  · simpa only [hPairZero, add_zero] using componentToPreglueReadout_eq_frames
+  · have hFrames := componentToPreglueReadout_eq_frames
       T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  · simpa only [hPairZero, add_zero] using preglueToComponentReadout_eq_frames
+    rw [hFrames, hPairZero, add_zero]
+  · have hFrames := preglueToComponentReadout_eq_frames
       T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+    rw [hFrames, hPairZero, add_zero]
 
 /-- The two actual fields are mutual inverses on the negative central
 region, with the original chart/state and the literal retained preglue frame. -/
@@ -241,6 +245,7 @@ variable {output : C(ChordInterval, M)} {middle outer : HamiltonianChord P L₀ 
   {x : StripW1p δ C.planes 4}
   (T : PositiveBreakingFrames incl F lowerBrane upperBrane δ coordinates w u)
 
+omit [FiniteDimensional ℝ Amb] in
 private theorem positive_componentPoint_from_central
     (hMap : C.tube.map x = w.map) (R : ℝ) (hR : T.start ≤ R)
     {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) (hCentral : z.1 ≤ R / 2 - 1) :
@@ -258,6 +263,7 @@ theorem positive_framedCentre_eq_component_on_central
   rw [(T.frames R hR).centre_map]
   exact (positive_componentPoint_from_central T hMap R hR hz hCentral).symm
 
+omit [FiniteDimensional ℝ Amb] in
 /-- The only translated map in the positive far region is the original
 ordinary component, with exactly the production shift and region. -/
 theorem positive_framedCentre_eq_ordinary_beyond
@@ -283,10 +289,12 @@ theorem positive_central_readout_eq_frames
   have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
   have hPoint := positive_componentPoint_from_central T hMap R hR hz hCentral
   constructor
-  · simpa only [hPairZero, add_zero] using componentToPreglueReadout_eq_frames
+  · have hFrames := componentToPreglueReadout_eq_frames
       T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
-  · simpa only [hPairZero, add_zero] using preglueToComponentReadout_eq_frames
+    rw [hFrames, hPairZero, add_zero]
+  · have hFrames := preglueToComponentReadout_eq_frames
       T.coefficients g (T.frames R hR) hx 0 hz (by simpa only [hPairZero, add_zero] using hPoint)
+    rw [hFrames, hPairZero, add_zero]
 
 /-- The two actual fields are mutual inverses on the positive central
 region, with the original chart/state and the literal retained preglue frame. -/
