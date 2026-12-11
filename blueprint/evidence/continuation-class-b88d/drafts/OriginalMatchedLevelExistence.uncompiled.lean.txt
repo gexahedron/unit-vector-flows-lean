@@ -29,7 +29,6 @@ open Floer StripCompactness EquationPassage ContinuationCentralEquationPassage
   ContinuationRemovable ContinuationEndWindowPassage ContinuationChordMatching
 
 set_option autoImplicit false
-set_option quotPrecheck false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 5800000
@@ -41,8 +40,7 @@ section RetainedCylinder
 open Floer.V4 JainFirst.Analysis JainFirst.Pairwise
   JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.CylindricalGraphBraneAttachment
   JainFirst.Pairwise.NativeCylindricalGraph JainFirst.Pairwise.NativeCylindricalSelectedComparison
-  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
-  JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalAlignedMembers
   JainFirst.Pairwise.NativeCylindricalOriginalEnds JainFirst.Pairwise.NativeCylindricalReindex
   JainFirst.Pairwise.NativeFloerConfinement JainFirst.Pairwise.GraphCoefficients.NativeVertexSupport
 
@@ -55,8 +53,8 @@ local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "upper" => manuscriptUpper hR edge
 local notation "hUpper" => manuscriptUpper_compatible hR edge
 
-variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a Uref}
-  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a Uref Q)
+variable {Q : EndFamily hRef upper hUpper a Uref}
+  (hQ : EndMembers G φ edge hRef upper hUpper hR a Uref Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
   {forward : Bool}
 
@@ -75,17 +73,17 @@ local notation "SignedLower" => (fun plus : Bool ↦ Lret (if plus then chordFin
 local notation "Upper" => (fun _ : Bool ↦ Uret)
 local notation "Carrier" => (fun _ : Bool ↦ Bret)
 
-variable {K : Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+variable {K : Family G φ edge hRef upper hUpper hR
     (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward}
   {c : HilbertParameters}
   {i : HamiltonianChord (retainedData hQ W p s b)
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
       (NativeCylindricalAdmissible.bufferedWindow W) a forward chordFinish) (NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
   {o : HamiltonianChord (retainedData hQ W p s b)
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
       (NativeCylindricalAdmissible.bufferedWindow W) a forward chordStart) (NativeInterface.V2.BraneData.support (upperBrane edge hR s))}
   {u : ℕ → ContinuationStrip (K.family.data c)
-    (NativeCylindricalSelectedComparison.movingLowerTrack G edge (Native.Slice.Block.productStructure_compatible (Dart E)) (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge)
+    (NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
       (NativeCylindricalAdmissible.bufferedWindow W) a forward) (fun _ ↦ (NativeInterface.V2.BraneData.support (upperBrane edge hR s))) i.val o.val}
   {δc δe B χ : ℝ}
 

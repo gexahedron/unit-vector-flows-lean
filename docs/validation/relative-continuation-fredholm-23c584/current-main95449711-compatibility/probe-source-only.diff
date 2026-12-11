@@ -1,0 +1,45 @@
+--- reviewed-main7d-probe
++++ same-probe-main954
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Probe immutable current_7d600 frozen rendering in a disposable local copy.
++"""Probe immutable current_954497 frozen rendering in a disposable local copy.
+ 
+ This diagnostic never runs main(), a relayout, Lean, or an enabled request.
+ Only the fixture's target status changes. Source objects are read with git show.
+@@ -18,7 +18,7 @@
+ from unittest import mock
+ 
+ sys.dont_write_bytecode = True
+-SOURCE = "7d600e1e25eec107e50e433389e2e1396d2e4ba5"
++SOURCE = "95449711ad52a8c5c64f0ab22c7f789d4c35f41e"
+ 
+ 
+ def sha(raw):
+@@ -52,7 +52,7 @@
+                               for name, raw in raws.items()},
+         "synthetic_status_transition_only": True,
+         "actual_blueprint_or_request_mutation": False, "mathematical_acceptance": False,
+-        "source_transport": "read-only git show at explicit immutable current_7d600 commit",
++        "source_transport": "read-only git show at explicit immutable current_954497 commit",
+     }
+     started = time.monotonic()
+     with tempfile.TemporaryDirectory(prefix="23c584-current-render-", dir=str(output.parent)) as tmp:
+@@ -61,7 +61,7 @@
+         for name, raw in raws.items():
+             (stage / name).write_bytes(raw)
+         sys.path.insert(0, str(stage))
+-        builder = load("current_7d600_frozen_builder", stage / "build.py")
++        builder = load("current_954497_frozen_builder", stage / "build.py")
+         compare = load("creviewed_520_comparator", comparator)
+         before = json.loads(raws["milestones.json"])
+         after = copy.deepcopy(before)
+@@ -80,7 +80,7 @@
+             new_render = builder.fixed_graph(copy.deepcopy(after)).encode()
+             new_audit_raw = (stage / "layout-audit.json").read_bytes()
+         expected_svg, styles = compare.expected_svg(raws["dependency_graph.svg"], before, after)
+-        assert new_render == expected_svg, "reviewed_520 transformation differs from current_7d600 renderer"
++        assert new_render == expected_svg, "reviewed_520 transformation differs from current_954497 renderer"
+         old_payload = compare.payload(raws["index.html"])
+         template = raws["template.html"].decode()
+         assert compare.render(template, old_payload, old_render.decode()) == raws["index.html"]

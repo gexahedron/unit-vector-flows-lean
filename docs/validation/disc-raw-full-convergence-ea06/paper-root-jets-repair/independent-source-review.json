@@ -1,0 +1,140 @@
+{
+  "schema": "ea06-disc-raw-root-jets-source-review/v1",
+  "result": "source-cleared-pending-fresh-compilation",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "action": "collar-coverage--disc-raw-full-convergence",
+  "reviewer": "claims_review",
+  "reviewed_date": "2026-12-10",
+  "authority": {
+    "kind": "independent-source-review",
+    "compiler_invoked": false,
+    "positive_packet_checker_invoked": false,
+    "mathematical_acceptance": false,
+    "metadata_status_change": false
+  },
+  "diagnosed_producer": {
+    "proof_commit": "1dcbc01aff7646d04e1c64ea01fde48960a8c917",
+    "controller_commit": "8ded31cb825dc96ed689ef08902abe526a6ed2f3",
+    "run_id": 48612614645,
+    "run_attempt": 1,
+    "result": "failed",
+    "paper_log": {
+      "git_blob": "2803daac7267424b771fac57ffc9e8a2f2aa1131",
+      "bytes": 3452,
+      "sha256": "f2960a7274008cfabe2f50b1c237602ce6d4a2186d58559df281683b98bdec2a"
+    },
+    "observed_errors": "Two hroot simpa conversions at former Paper lines 157 and 267: literal original measured-map readouts versus the same recovered strip's complexMap."
+  },
+  "source": {
+    "path": "JainFirst/Unconditional/DiscRawFullConvergence/Paper.lean",
+    "before": {
+      "git_blob": "2583f0c623fb8d35ec55d1de4bce7865fb8ad1b3",
+      "bytes": 16202,
+      "sha256": "7acfed3256f18c9826a58ad7baaf4293a9ada2a435e1246e494939c03b046ceb"
+    },
+    "after": {
+      "git_blob": "11a89787a9ae403f6e6934dcfe022d627ce02ae7",
+      "bytes": 16757,
+      "sha256": "cd63e63769ebfb77da7a6a8fbd47ede983fccc220c9291881d0d8cf89956def0"
+    },
+    "exact_delta": {
+      "byte_exact": true,
+      "changes": 2,
+      "before_sha256": "7acfed3256f18c9826a58ad7baaf4293a9ada2a435e1246e494939c03b046ceb",
+      "after_sha256": "cd63e63769ebfb77da7a6a8fbd47ede983fccc220c9291881d0d8cf89956def0",
+      "proof_bodies_only": true
+    },
+    "public_declarations": [
+      {
+        "line": 49,
+        "kind": "def",
+        "name": "OriginalFaceEquationClauses"
+      },
+      {
+        "line": 84,
+        "kind": "def",
+        "name": "ordinaryRawStripSequence"
+      },
+      {
+        "line": 89,
+        "kind": "theorem",
+        "name": "ordinaryRawStripSequence_map"
+      },
+      {
+        "line": 104,
+        "kind": "def",
+        "name": "ordinaryRawConfigurations"
+      },
+      {
+        "line": 119,
+        "kind": "theorem",
+        "name": "ordinaryRawSequence_fullConverges"
+      },
+      {
+        "line": 208,
+        "kind": "def",
+        "name": "trineRawStripSequence"
+      },
+      {
+        "line": 213,
+        "kind": "theorem",
+        "name": "trineRawStripSequence_map"
+      },
+      {
+        "line": 226,
+        "kind": "def",
+        "name": "trineRawConfigurations"
+      },
+      {
+        "line": 240,
+        "kind": "theorem",
+        "name": "trineRawSequence_fullConverges"
+      }
+    ]
+  },
+  "review": {
+    "root_readback": "Each changed bullet rewrites only the original node coordinate, applies the already compiled stripJetConvergesOff_of_eqOn on the same punctured closed-strip domain, and proves the literal sequence-map equality with the existing ordinaryRawStripSequence_map or trineRawStripSequence_map. The bound membership proof is not needed because these equalities hold pointwise everywhere.",
+    "visible_reduction": "Strip.complexMap is explicitly @[expose] in immutable StripBubble2Native.lean blob 81030fae4ca8ec2c1f908bbdb92748ecce012a2a. Its body is stripMap u.map composed with Complex.equivRealProdCLM, so the new change statement uses the public exposed definition, without an added import.",
+    "stationary_limit": "The limit EqOn goal is reflexive for the original same full chord. Stage.geometry, Trine.geometry and their shared Core.geometry are in exposed sections, and the existing public pairData lemmas are rfl. Their native pair data are literally P.data s and F.data aL.",
+    "implicit_model": "The EqOn lemma shares one model I between premise and conclusion and has no IsManifold instance argument. Ordinary uses sphereProductModel throughout. The trine triangleModel/product display is the same product model used in the already elaborated current theorem header and explicit native constructor; this patch adds no transport axiom, cast, replacement datum or model hypothesis. The actual next Lean run remains the elaboration gate.",
+    "subsequent_bullets": "Both unchanged hfn proofs already reduce complexMap explicitly and rewrite originalRescaling_eq plus rawStripSequence_map. Their marked limit rewrites use the exact compiled ordinary/trineStationaryFace_markedReadout lemmas. The energy bullets use original full class to obtain 2*pi and the face representative's 2*pi area; class bullets apply the full labelled class transport. No additional concrete source blocker was found in these later branches.",
+    "contract_audit": "The independently expanded ContractAudit source a8c57a2d87956b5deb6ab9f7d104abe0b6a6de9a is unchanged. Both final theorem applications retain the identical explicit telescope and result. No public declaration signature, import, option, premise, state, W map, domain, node, marked representative, physical epsilon, pi-epsilon window, equation clause, energy/class proof or conclusion changes.",
+    "current_action": "Current main 26720ddbff1c713fca17d8acbcf3a3062cc92008 retains target digest 193b0b0a3eedc72fdcaf1d5ef16a78ad71bb46889eb688ce009be4f6f59c12df and its five needs. Active scope is the originally selected local trine S=F.data aL; ordinary all-stage heads are supporting results. The full labelled class remains an explicit original input, not a consequence of finite energy or jets."
+  },
+  "inventory": {
+    "owned_roots": 10,
+    "origins": 9,
+    "required_public_heads": 74,
+    "contract_certificates": 4,
+    "unchanged": true,
+    "actual_private_declaration_count": "requires fresh Audit"
+  },
+  "material_sources": [
+    {
+      "path": "JainFirst/Unconditional/DiscRawFullConvergence/SameMap.lean",
+      "git_blob": "eb2685bb0b8609340ad336de39963fbecc6ab7ae",
+      "sha256": "f5a4e38fe3fd8069f4ae088958bf40c70f6f3ed9d18cc464915815c4a4f753c2"
+    },
+    {
+      "path": "JainFirst/Unconditional/DiscRawFullConvergence/Faces.lean",
+      "git_blob": "52d8fe116f8f3f9cc26df576a27ffa663dbe1f90",
+      "sha256": "c40fbc302808720d447c0520dd56e3cc6e52de44ba10136809eeab1fe9308c78"
+    },
+    {
+      "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Stage.lean",
+      "git_blob": "21dec4eff1635fc02f7282cccc95633d26d64e0f",
+      "sha256": "d8967df0282d70efc3b7d8079c5f103d7cb57fac3bdbf3084addf8bc161910c6"
+    },
+    {
+      "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Trine.lean",
+      "git_blob": "cb375559c16de3bb09e571e73421373879a5c512",
+      "sha256": "eef3a815a9cea90a9da60b324877258c76f54139c9d2694c8e494a7c6317ebe5"
+    },
+    {
+      "path": "JainFirst/Unconditional/NativeRetainedUnaryGeometry/Core.lean",
+      "git_blob": "c42c00c3921936235bcbf170c36b458ddf95bff0",
+      "sha256": "7ea4e18b186a69ab84e44fdd176af2e9b7a70ca7fa71ef635cd969d4cb7c0008"
+    }
+  ],
+  "limits": "This is source and contract-preservation review only. The failed producer remains failed. Fresh Paper, ContractAudit and exhaustive Audit compilation, complete authenticated packet reconciliation and independent original-contract acceptance are still mandatory."
+}

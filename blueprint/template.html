@@ -17,6 +17,12 @@ h1 { font-size: 16px; margin: 0; }
 .controls { margin-left: auto; display: flex; align-items: center; gap: 5px; font: 12px Arial, sans-serif; }
 button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
 button:hover { background: #eee; }
+.view-switch { display: inline-flex; gap: 1px; margin-right: 7px; padding: 2px; border: 1px solid #c9d2dc; border-radius: 6px; background: #f3f5f7; }
+.view-switch:empty { display: none; }
+.view-option { padding: 3px 8px; border-radius: 4px; color: #263341; text-decoration: none; white-space: nowrap; }
+.view-option:hover { background: #e6ebf0; }
+.view-option[aria-current="page"] { background: white; color: #173c66; box-shadow: 0 1px 3px #0002; }
+.view-option:focus-visible { outline: 2px solid #254f95; outline-offset: 2px; }
 a { color: #254f95; }
 #graph { --incoming-arrow: #0072b2; --outgoing-arrow: #d55e00; position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
 #graph, #graph svg { user-select: none; -webkit-user-select: none; }
@@ -87,13 +93,14 @@ dialog .reference-note { color: #444; font-size: 12px; }
 <!--BLUEPRINT_LEGEND-->
   </div>
   <div class="controls">
+    <div class="view-switch" role="group" aria-label="Diagram view"><!--BLUEPRINT_VIEWS--></div>
     <button id="zoom-out" aria-label="Zoom out">−</button>
     <button id="zoom-in" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
   </div>
   <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
 </header>
-<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Highlight a node to show incoming arrows in blue and outgoing arrows in orange. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Hover over a node to show incoming arrows in blue and outgoing arrows in orange. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
 <div id="camera">
 <!--BLUEPRINT_DAG-->
 </div>
@@ -116,7 +123,7 @@ const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
 let box = [...initial], drag = null, moved = false;
 let viewport = null, redrawFrame = null, pointer = null;
 let movingCamera = false, settleTimer = null;
-let hoveredId = null, focusedId = null, detailNodeId = null, pointerActivation = false;
+let hoveredId = null, focusedId = null, pointerActivation = false;
 let tabFocusPending = false, tabFocusTimer = null;
 
 function clearTabFocus() {
@@ -267,7 +274,7 @@ function setAnchor(value, push) {
 }
 function freeView() {
   selectArea(null); clearTimeout(viewTimer);
-  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(','), false), 250);
+  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(',')+'&layout='+data.meta.viewLayout, false), 250);
 }
 function fit() { box = [...initial]; selectArea(null); redraw(); }
 function zoom(factor, point, interactive = false) {
@@ -368,7 +375,6 @@ function showMathReferences(n) {
 }
 function show(id) {
   const n = nodes.get(id); if(!n){showAlias(id);return;}
-  detailNodeId = id;
   body.replaceChildren();
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
   body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
@@ -394,7 +400,7 @@ function show(id) {
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
-  highlightArrows(id);
+  pointer = null; updateHover(null);
 }
 function showAlias(id) {
   const archived=data.meta.archivedView;
@@ -418,6 +424,7 @@ function showAlias(id) {
   const list=element('ul');
   for(const key of targets){const li=element('li'), a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};li.append(a);list.append(li);}
   body.append(list); if(!dialog.open)dialog.showModal();
+  pointer = null; updateHover(null);
 }
 graph.addEventListener('click', e => {
   // A captured drag can end on the graph; never consume keyboard activation.
@@ -433,8 +440,7 @@ graph.addEventListener('click', e => {
 });
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
-  detailNodeId = null;
-  highlightArrows(hoveredId || focusedId);
+  restoreHover();
   history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search);
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -551,7 +557,7 @@ function updateHover(id) {
       '\nBlue: incoming prerequisites · Orange: outgoing results' : '';
     requestDraw();
   }
-  highlightArrows(movingCamera || drag ? null : id || focusedId || detailNodeId);
+  highlightArrows(movingCamera || drag || dialog.open ? null : id);
 }
 function restoreHover() {
   if(movingCamera || drag || dialog.open) return;
@@ -571,9 +577,15 @@ for(const node of svg.querySelectorAll('.node')) {
     const reveal = tabFocusPending && !pointerActivation;
     clearTabFocus(); focusedId = id;
     if(reveal) revealNode(id);
-    highlightArrows(id); requestDraw();
+    requestDraw();
   });
-  node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; highlightArrows(hoveredId || detailNodeId); requestDraw(); });
+  node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; requestDraw(); });
+}
+function restoredView(value, layout) {
+  const params = new URLSearchParams(value);
+  if(params.get('layout') !== layout) return null;
+  const view = (params.get('view') || '').split(',').map(Number);
+  return view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0 ? view : null;
 }
 function applyHash() {
   let value = location.hash.slice(1);
@@ -584,8 +596,8 @@ function applyHash() {
   if(dialog.open) dialog.close();
   if(match?.[1] === 'area' && focusArea(match[2], false)) return;
   if(match?.[1] === 'panel' && focusPanel(match[2], false)) return;
-  const view = match?.[1] === 'view' ? match[2].split(',').map(Number) : [];
-  if(view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
+  const view = match?.[1] === 'view' ? restoredView(value, data.meta.viewLayout) : null;
+  if(view) {
     box = view; selectArea(null); redraw(); return;
   }
   fit(); anchor = '';

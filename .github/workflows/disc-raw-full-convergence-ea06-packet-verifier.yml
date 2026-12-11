@@ -1,0 +1,67 @@
+name: Reviewed raw-disc packet verification
+on:
+  push:
+    branches:
+      - codex/ea06-disc-packet-verifier
+    paths:
+      - .github/workflows/disc-raw-full-convergence-ea06-packet-verifier.yml
+      - tools/lean/disc_raw_full_convergence_ea06_verify_hosted.py
+      - docs/validation/disc-raw-full-convergence-ea06/research/hosted-verifier/sealed-request.json
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ea06-disc-packet-verifier
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'gexahedron/unit-vector-flows-lean' && github.event_name == 'push' && github.ref == 'refs/heads/codex/ea06-disc-packet-verifier'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the exact reviewed transport controller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/disc-raw-full-convergence-ea06-packet-verifier.yml
+            /tools/lean/disc_raw_full_convergence_ea06_verify_hosted.py
+            /docs/validation/disc-raw-full-convergence-ea06/research/hosted-verifier/sealed-request.json
+
+      - name: Acquire and verify the sealed packet, then create detached evidence blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+          PYTHONNOUSERSITE: "1"
+        run: |
+          python3 tools/lean/disc_raw_full_convergence_ea06_verify_hosted.py \
+            --control-dir "$GITHUB_WORKSPACE" \
+            --workdir "$RUNNER_TEMP/ea06-disc-packet-verification"
+
+      - name: Preserve complete verification outputs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: disc-raw-ea06-packet-review-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          compression-level: 6
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/ea06-disc-packet-verification/public/
+            ${{ runner.temp }}/ea06-disc-packet-verification/observation/
+            ${{ runner.temp }}/ea06-disc-packet-verification/sources/
+            ${{ runner.temp }}/ea06-disc-packet-verification/controller/
+            ${{ runner.temp }}/ea06-disc-packet-verification/independent/
+            ${{ runner.temp }}/ea06-disc-packet-verification/packet/acquisition-authority.json
+            ${{ runner.temp }}/ea06-disc-packet-verification/packet/manifest.json
+            ${{ runner.temp }}/ea06-disc-packet-verification/packet/evidence.sha256
+            ${{ runner.temp }}/ea06-disc-packet-verification/*.json
+            ${{ runner.temp }}/ea06-disc-packet-verification/*.log

@@ -1,0 +1,106 @@
+{
+  "schema": "b88d-compact-topology-third-neck-independent-review-v1",
+  "result": "PASS_SOURCE_REVIEW",
+  "before_blob": "107d46bc5e03bbb8be33b3759b1d90862a646898",
+  "after_blob": "4eea8663a68269b84902c0ed022ec93a9791d1e2",
+  "before": {
+    "sha256": "b1dd24b3ac0c560a51746c19ea35f7711e7ce997ffcd6cf24562f82ec2bba5fa",
+    "utf8_bytes": 8202,
+    "utf16_code_units": 7793,
+    "physical_lines": 163,
+    "split_lf_entries": 164
+  },
+  "after": {
+    "sha256": "bb7def5ef345526ffa0874bac18e2e677a625dfbc7f2f0fb254c2e76c3f8057c",
+    "utf8_bytes": 8192,
+    "utf16_code_units": 7783,
+    "physical_lines": 163,
+    "split_lf_entries": 164
+  },
+  "author_owner": "065f58d6e6d6e8d1be1da834375eb85d6b32c352",
+  "author_machine": "4c5f8a30fec9e3c5e4c3d3d7aa203206ae2c7377",
+  "exact_edit": {
+    "before": "(by simpa only [compactForestSignedEnd] using",
+    "after": "(by simpa [compactForestSignedEnd] using",
+    "count": 2,
+    "lines": [
+      109,
+      111
+    ],
+    "complete_forward_and_inverse": true
+  },
+  "public_headers": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.compact_original_eventually_necks",
+      "source_header": "theorem compact_original_eventually_necks\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLLN : LimitLevelsComplete (ContinuationData.ofStripData Pminus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pminus Pminus L₀ L₁ L₀ L₁)\n    (hLLP : LimitLevelsComplete (ContinuationData.ofStripData Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pplus Pplus L₀ L₁ L₀ L₁)\n    (hFinN : Finite (HamiltonianChord Pminus L₀ L₁))\n    (hFinP : Finite (HamiltonianChord Pplus L₀ L₁))\n    (hB : ∀ n,(u n).energy ≤ B)\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (C : MatchedLevelChain (compactForestSignedEnd Pminus Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ)\n      u W.ordered δc δe B χ W.centralPunctures W.centralLimit)\n    (hMatch : C.Matched) (ε : ℝ) (hε : 0 < ε) :\n    ∃ R₀ > (0:ℝ),∀ Rwin ≥ R₀,∀ᶠ n in atTop,\n      (∀ j : Fin W.length,\n        W.ordered.centre j.castSucc n+Rwin ≤ W.ordered.centre j.succ n-Rwin) ∧\n      (∀ x ≤ W.ordered.centre 0 n-Rwin,\n        dist (originalCompactifiedSlice (u (W.ordered.subsequence n)).map x) output.val < ε) ∧\n      (∀ x ≥ W.ordered.centre (Fin.last W.length) n+Rwin,\n        dist (originalCompactifiedSlice (u (W.ordered.subsequence n)).map x) input.val < ε) ∧\n      (∀ (j : Fin W.length) x,\n        x ∈ Icc (W.ordered.centre j.castSucc n+Rwin) (W.ordered.centre j.succ n-Rwin) →\n        dist (originalCompactifiedSlice (u (W.ordered.subsequence n)).map x)\n          (C.inPath j.castSucc) < ε)",
+      "sha256": "105a055730c38bda69f8758c3c22b40ad5ad6100425ec556f23e6b8f56b5e7e2",
+      "before_line": 55,
+      "after_line": 55,
+      "unchanged": true
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.compact_packing_eventually_original_necks",
+      "source_header": "theorem compact_packing_eventually_original_necks\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLLN : LimitLevelsComplete (ContinuationData.ofStripData Pminus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pminus Pminus L₀ L₁ L₀ L₁)\n    (hLLP : LimitLevelsComplete (ContinuationData.ofStripData Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pplus Pplus L₀ L₁ L₀ L₁)\n    (hFinN : Finite (HamiltonianChord Pminus L₀ L₁))\n    (hFinP : Finite (HamiltonianChord Pplus L₀ L₁))\n    (hB : ∀ n,(u n).energy ≤ B)\n    (W : CompactForestLevelReadback Pminus Pplus u δc δe B χ)\n    (A : CompactActualForestPacking W)\n    (C : MatchedLevelChain (compactForestSignedEnd Pminus Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ)\n      u W.ordered δc δe B χ W.centralPunctures W.centralLimit)\n    (hMatch : C.Matched) (σ : ℕ → ℕ) (hσ : StrictMono σ)\n    (ε : ℝ) (hε : 0 < ε) :\n    ∃ R₀ > (0:ℝ),∀ Rwin ≥ R₀,∀ᶠ n in atTop,\n      (∀ j : Fin W.length,\n        W.ordered.centre j.castSucc (A.τ (A.retains.select (σ n)))+Rwin ≤\n          W.ordered.centre j.succ (A.τ (A.retains.select (σ n)))-Rwin) ∧\n      (∀ x ≤ W.ordered.centre 0 (A.τ (A.retains.select (σ n)))-Rwin,\n        dist (originalCompactifiedSlice (u (A.packing.subsequence (σ n))).map x) output.val < ε) ∧\n      (∀ x ≥ W.ordered.centre (Fin.last W.length) (A.τ (A.retains.select (σ n)))+Rwin,\n        dist (originalCompactifiedSlice (u (A.packing.subsequence (σ n))).map x) input.val < ε) ∧\n      (∀ (j : Fin W.length) x,\n        x ∈ Icc\n          (W.ordered.centre j.castSucc (A.τ (A.retains.select (σ n)))+Rwin)\n          (W.ordered.centre j.succ (A.τ (A.retains.select (σ n)))-Rwin) →\n        dist (originalCompactifiedSlice (u (A.packing.subsequence (σ n))).map x)\n          (C.inPath j.castSucc) < ε)",
+      "sha256": "a7bb2ed8c4e440634571d29311e649f194a13b6b80e16a2430ffea7c36ad786e",
+      "before_line": 121,
+      "after_line": 121,
+      "unchanged": true
+    }
+  ],
+  "private_declarations": 0,
+  "material_bodies": 0,
+  "actual_failure": {
+    "packet": "12be4af0e5de72e1c3590d8801b70aa5aebee0a9",
+    "source": "cdd2c1a5e4fac25cbba7b12740566a7185c1bacd",
+    "run": 48856849130,
+    "job": 150236818559,
+    "attempt": 1,
+    "raw_sha256": "9c64d0357c6e25c08b9c571ffae43bd6d852bc7f27005da32622d627f37055a7",
+    "full_owner_raw_lines": [
+      2555,
+      2580
+    ],
+    "strict_invocations": 0,
+    "audit_records": 0
+  },
+  "primary_sources": [
+    {
+      "blob": "38de9164210cbfe4055d33684ba247ce3afe2a66",
+      "sha256": "347f1e5a801a4b6815606bb154a68d99bbaae26c324ef4ebdd523434acfd3c2d",
+      "path": "JainFirst/Unconditional/ContinuationCentralEquationPassage/CompactEscapingLimits.lean",
+      "lines": [
+        32,
+        46,
+        94,
+        101
+      ]
+    },
+    {
+      "blob": "4673b8327eb9bf78dd0f2eac5c831f5a085d143c",
+      "sha256": "5db7382deb84fe75d12db4ef3317000972758066b86182ed1419a9b59bd24160",
+      "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleForestLevels.lean",
+      "lines": [
+        31,
+        32
+      ]
+    },
+    {
+      "blob": "ef01c90a601942119df64ef2a2ed84a718234e14",
+      "sha256": "ab3d0c31a1dc04a6dc99770730f672626ba708492d81a7950fdc8e40522b07db",
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMatchedLevelExistence.lean",
+      "actual_normal_built_raw_line": 2554
+    }
+  ],
+  "unchanged": {
+    "full_public_headers": true,
+    "imports": true,
+    "all_other_source_bytes": true,
+    "options_and_heartbeats": true,
+    "full_chords": true,
+    "same_original_packing_clock": true,
+    "axiom_prints": true,
+    "all_original_inputs": true
+  },
+  "compilation_acceptance": false,
+  "refs_changed": false
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "derived-instance-no-change-review-830f/v1",
+  "reviewer": "/root/equation_transport",
+  "review_date_utc": "2026-12-09T07:10:33.394467+00:00",
+  "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesJetsMovingReadout.lean",
+  "before_sha256": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+  "after_sha256": "0872cbb36893eadeb4870b2e25180f12a96783406f4483258c43735af32b639f",
+  "verdict": "No missing-instance defect established for these generic closed-ball sites; leave source unchanged.",
+  "reason": [
+    "The protected theorem ContinuousLinearMap.finiteDimensional is not itself an instance, but immediately above it Mathlib registers the more general ContinuousLinearMap.instModuleFinite.",
+    "FiniteDimensional is an abbreviation for Module.Finite. Over R the finite-module-to-Noetherian instance supplies the codomain condition of instModuleFinite. The physical Point domain R x R is finite-dimensional.",
+    "Mathlib registers FiniteDimensional.proper_real, and product spaces inherit the relevant finite-dimensional/proper instances. Thus [FiniteDimensional R X] supplies the generic jet closed-ball compactness through the registered instance chain.",
+    "Both relevant declarations in FramesJetsMovingReadout already include [FiniteDimensional R X].",
+    "The source-bound, incrementally compiled FramesBackground theorem exists_canonicalJetBackground uses the same generic Point-to-X continuous-linear-map closed-ball compactness without a local finite-dimensional/ProperSpace instance."
+  ],
+  "inspected_dependency_sources": [
+    {
+      "path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "sha256": "59c7c60c646e0e9de235a461d0390d08162f3b66e2fe08fcb60ed78a41a76f9e",
+      "relevant_declarations": [
+        "ContinuousLinearMap.instModuleFinite",
+        "ContinuousLinearMap.finiteDimensional"
+      ]
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+      "sha256": "46de2c472be0ed1aa212f55c90a4b4a03d444dfdf6a18529b2a5ce09af59d99b",
+      "relevant_declarations": [
+        "FiniteDimensional.proper_real"
+      ]
+    },
+    {
+      "path": "Mathlib/RingTheory/Noetherian/Basic.lean",
+      "sha256": "cf350bc328595dff5de7b2438f0b4f007aa2ee626460ff55ffc29c2a30e289f4",
+      "relevant_declarations": [
+        "isNoetherian_of_isNoetherianRing_of_finite"
+      ]
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean",
+      "sha256": "a3e88c4fe00ba476440d68a1568afecf6be685a488b5b8718f6b2ef969a15fa4",
+      "relevant_declarations": [
+        "FiniteDimensional (abbreviation for Module.Finite)"
+      ]
+    }
+  ],
+  "compiled_precedent": {
+    "source": "JainFirst/Unconditional/ContinuationEquationContinuity/FramesBackground.lean",
+    "sha256": "6f1d59b9a8c77d84d1dba7940d5184e66a7e615b489ef246f3dc5c263ebb1c0d",
+    "theorem": "exists_canonicalJetBackground",
+    "run_id": 48237676889,
+    "incremental_status": "Built in 19s",
+    "diagnostic_index": "/home/agent/jain-830f/review/hosted-diagnostics-48237676889.json",
+    "diagnostic_index_sha256": "e8e7b91150048bf07410b3e21be941aefcda362c720bbab8b878b191ff084a98",
+    "limit": "This is previously recorded incremental success, not a new local compiler probe or a fresh whole-contribution certificate."
+  },
+  "coordination": "Root agreed not to alter the file without evidence of an actually missing instance. Temporary ownership is released.",
+  "source_changed": false,
+  "lean_invoked": false,
+  "remote_writes": false,
+  "full_module_compiler_acceptance": "Not inferred by this inspection."
+}

@@ -6,10 +6,29 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Lean formalization of *S²-flows on bridgeless graphs*.
 
+## Current proof status
+
+The active blueprint has **688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional**. The full theorem remains Open, and the manuscript now states a conditional implication.
+
+The [11 December reconciliation](blueprint/evidence/finish-reconciliation-20261211/README.md) exposes the remaining compact-relative and nonlinear obligations, separates disc normalization, inverse growth and quantitative coverage, and replaces unnecessary strictification with the existing four-retraction endpoint. It preserves all existing Lean results and their acceptance boundaries. The higher action count corrects earlier hidden work; it is not a reduction in remaining workload.
+
+The earlier 24-Open and pasted 73-Open figures describe other proposed or historical inventories. The current registry and its complete chosen-proof closure govern this status. Source proofs and complete prior affected contracts are preserved. No new Lean compilation or full proof is claimed.
+
+The [layout correction](blueprint/evidence/layout-integration-20261211/README.md) places the new actions alongside their related analysis and gluing tasks.
+
+See the [actual blueprint](blueprint/index.html), [dependency tree](blueprint/dependency-tree.html) and [qualified manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+
+## Earlier contribution notes
+
+The following entries retain their original integration dates, counts and acceptance scope; references to a then-current graph are historical.
+
 Supplementary [independent identity-face review and input-replay documentation](blueprint/evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
 
-The current active blueprint has **688 actions and 1697 arrows: 605 Formalized,
-79 Open and 4 Conditional**. The [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
+The [same-family raw disc convergence deduction](docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
+
+At the ten-action reduction checkpoint, the active blueprint had **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](blueprint/evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+
+Earlier, the [nine-obligation continuation reduction](blueprint/evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
 baseline from **92 to 83 unfinished actions**. It derives the physical continuation
 equation from the same completed zero, proves homotopy-weight constancy by two
@@ -34,6 +53,12 @@ The [whole-strip continuation preglue-closeness implication](docs/validation/con
 The [relative continuation universal-surjectivity contribution](docs/validation/relative-universal-f0de/README.md) makes `continuation-analysis--parameter-universal-onto` **Conditional**. At each original native zero with positive finite neck, it proves the full state/neck/relative derivative surjective from the native section/atlas and the Fredholm property of that same section's fixed-relative-parameter state-plus-neck derivative. The same packet, original weight, comparison members and complete chords are retained. This adds no action and leaves Open plus Conditional unchanged.
 
 The full theorem remains Open. [Earlier count summaries](blueprint/evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
+
+<!-- BEGIN homotopy-end-breaking-preglue-158e -->
+The §3.1 end-breaking preglue is **Formalized** for the actual retained round-trip homotopy, both attaching ends and every proper stage. The construction keeps the central continuation map and selected data fixed, translates only the autonomous strip, and proves smoothness, both complete outer chord paths and both boundary conditions for every sufficiently large gluing neck. Thresholds are pointwise in the configuration; the supplied finite family has a common threshold by the existing finite-bound and monotonicity lemmas.
+
+Three fresh warning-as-error roots passed. The exhaustive audit covers 76 declarations (34 private), all 21 required public heads, complete types and definition bodies, using only the standard three axioms. The independently hosted receiver and full original-contract reviews passed. [Exact acceptance](blueprint/evidence/homotopy-end-breaking-preglue-158e/acceptance.json) · [Compiled contract review](docs/validation/homotopy-end-breaking-preglue-158e/compiled-contract-review.md) · [Independent executed review](docs/validation/homotopy-end-breaking-preglue-158e/independent-executed-contract-review.md). The current-source review rechecks all 3,036 transitive project modules against the accepted producer. Three unnecessary analytic prerequisites are replaced by the two original, still-active Proved geometric-data inputs; all other action records and consumers remain. Regular parameter selection, error estimates, correction, gluing coverage and the final conjecture retain their separate obligations. No manuscript amendment is required.
+<!-- END homotopy-end-breaking-preglue-158e -->
 
 <!-- BEGIN disc-finite-energy-400c -->
 The original disc-face corrections have finite energy for every ordinary stage,

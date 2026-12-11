@@ -1,0 +1,52 @@
+name: Homotopy end-preglue independent evidence review 158e49
+
+on:
+  push:
+    branches: [codex/homotopy-end-breaking-preglue-20261210-158e49]
+    paths:
+      - '.github/workflows/homotopy-end-preglue-review-158e49.yml'
+      - 'tools/lean/homotopy_end_preglue_receive_158e49.py'
+      - 'ci/lean/homotopy-end-preglue-review-158e49.json'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: homotopy-end-preglue-review-158e49-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  independent-receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check independent receiver syntax
+        run: python3 -m py_compile tools/lean/homotopy_end_preglue_receive_158e49.py
+      - name: Verify the exact original provider artifact and full raw audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/lean/homotopy_end_preglue_receive_158e49.py
+      - name: Preserve complete originals and independent review views
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homotopy-end-preglue-review-158e49-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .homotopy-end-preglue-review-158e49/report.json
+            .homotopy-end-preglue-review-158e49/report.md
+            .homotopy-end-preglue-review-158e49/failure.json
+            .homotopy-end-preglue-review-158e49/provider/
+            .homotopy-end-preglue-review-158e49/original-artifact.zip
+            .homotopy-end-preglue-review-158e49/readable/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30

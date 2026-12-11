@@ -1,11 +1,78 @@
 # Jain’s first conjecture blueprint
 
-[Open the current blueprint](index.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+[Open the current blueprint](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+
+## Views and builds
+
+The first-line header switch opens either the **Grouped** view (`index.html`,
+the default) or the **Dependency tree** (`dependency-tree.html`). Both show the
+same complete mathematical DAG, node details, status legend, hover colors and
+zoom controls. The dependency tree uses one top-down layout without area or
+panel boxes; it retains every dependency, including shared prerequisites.
+
+Ordinary builds reuse both frozen layouts:
+
+```sh
+python3 blueprint/build.py
+```
+
+Generate or explicitly refresh the global tree layout with:
+
+```sh
+python3 blueprint/build.py --refresh-tree-layout 'Describe the authorized layout revision'
+```
+
+This never repositions the grouped view. Status and evidence updates need only
+an ordinary build. The separate tree cache is checked against the mathematical
+structure, so a changed DAG cannot silently display an outdated tree.
+
+## Current status
+
+Both views contain **688 actions and 1739 arrows: 609 Formalized, 76 Open and 3 Conditional**. The full theorem remains Open. The [reconciliation record](evidence/finish-reconciliation-20261211/README.md) distinguishes the strictification requirement removed from the unfinished compact-relative, moving nonlinear and disc-gluing work made explicit. The manuscript is conditional on the retained geometric constructions and the stated same-family inverse-growth and quantitative-entry hypotheses.
+
+Shared fixed-K compact/moving analysis and existing compact data/section/Fredholm results are reused. The subsequent [requested visual correction](evidence/layout-integration-20261211/README.md) integrates the new actions into existing related panels and removes the detached area. The former strict comparison and all affected original contracts remain preserved outside the active proof. No status promotion or fresh Lean execution is claimed.
+
+## Earlier proof checkpoint
+
+The following checkpoint is historical; its counts are not the current census.
+
+
+The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
+52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
+remove five Open applications from the actual integration parent, reducing
+**57 to 52 unfinished actions**. They derive the original homotopy physical-map
+continuity and three complete collar-coverage conclusions from the original
+coordinate and uniqueness inputs. Every original geometric hypothesis and
+surviving prerequisite closure remains; no new action or status promotion
+is added.
+
+PRs #303 and #306 had already adopted the first five deductions from the
+published checkpoint. Across both stages, the ten reviewed deductions take
+**61 Open + 1 Conditional to 52 Open + 0 Conditional**. The earlier
+parameter-Fredholm promotion and the newer supporting endpoint proofs are
+preserved and credited separately. Both complete former K phase hypotheses
+are carried verbatim from current K coverage to end-complex identification.
+
+The revised paper includes the deductions, corrects the relative boundary
+shear sign and updates all 88 manuscript reference searches. Exact source
+bindings, complete archived contracts and independent integration and visual
+reviews accompany the reduction. This is a proof-plan reduction using accepted
+results, not a new Lean build or a claim that the remaining 52 obligations
+are complete.
+
+## Previous contribution records
+
+The entries below record states and counts at their own integrations. The
+current counts and inherited hypotheses are governed by the active blueprint
+and the final reduction report above.
 
 Supplementary [independent identity-face review and input-replay documentation](evidence/identity-face-count-969b/README.md) records the unchanged original accepted proof inputs and preserves the earlier integration packets. It leaves the active proof graph and its geometry unchanged.
 
-The current active blueprint has **688 actions and 1697 arrows: 605 Formalized,
-79 Open and 4 Conditional**. The [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
+The [same-family raw disc convergence deduction](../docs/validation/disc-raw-full-convergence-ea06/README.md) is now **Conditional** for the same selected local S and its complete face carrier, before choosing a collar. It retains the same P/W/C, physical scale, both sides, node and marked disc. Physical jets and the separately supplied full signed labelled class remain explicit; the existing local same-zero theorems supply native recovery and integrability. Neither jets nor integrability supplies class equality. All five current prerequisites and peer reductions are unchanged; ordinary-stage heads are supporting only.
+
+At the 7cbd integration, the active blueprint had **678 actions and 1654 arrows: 606 Formalized, 71 Open and 1 Conditional**. The [ten-action proof reduction](evidence/proof-reduction-7cbd/README.md) removes **6 Open and 4 Conditional actions**, reducing the immediate integration baseline from **82 to 72 unfinished actions**. All five original conditional clauses remain verbatim with their existing Open producers; no new action or status promotion is added. The parallel end-breaking preglue proof is preserved and credited separately. Three freshly checked topology theorems support the exact original compactification deduction; the remaining reductions apply existing results on the original data. The revised paper, complete original contracts, declaration bindings and independent integration checks are recorded in the reduction report.
+
+Earlier, the [nine-obligation continuation reduction](evidence/proof-reduction-920f/README.md)
 removes **2 Open and 7 Conditional actions**, taking the fresh main integration
 baseline from **92 to 83 unfinished actions**. It derives the physical continuation
 equation from the same completed zero, proves homotopy-weight constancy by two
@@ -31,6 +98,12 @@ The [whole-strip continuation preglue-closeness implication](../docs/validation/
 The full theorem remains Open. [Earlier count summaries](evidence/initial-choice-simplification-20261210/prior-readme-summaries.md) and the contribution notes below retain their historical scope; action counts do not measure mathematical completion.
 
 The nearby continuation-coordinate action is now formalized for all nine original paper constructors and both breaking directions, using the same positive weight, complete endpoint paths, preglue and retained frames. The proof recovers a state in the original weighted source, tube region and core, with exact compactified-map equality and the original coordinate-value bound. All 19 roots passed fresh strict compilation; the exhaustive audit covers 199 declarations, including 121 private declarations and all 41 required public heads, with only the standard three recursive axioms. The [mathematical report](evidence/continuation-nearby-coordinates-5f89.md) records the source, independent reviews and durably published original build evidence. This promotes one action; phase-slice, gluing and final-conjecture obligations retain their separate statuses.
+
+<!-- BEGIN homotopy-end-breaking-preglue-158e -->
+The §3.1 end-breaking preglue is **Formalized** for the actual retained round-trip homotopy, both attaching ends and every proper stage. The construction keeps the central continuation map and selected data fixed, translates only the autonomous strip, and proves smoothness, both complete outer chord paths and both boundary conditions for every sufficiently large gluing neck. Thresholds are pointwise in the configuration; the supplied finite family has a common threshold by the existing finite-bound and monotonicity lemmas.
+
+Three fresh warning-as-error roots passed. The exhaustive audit covers 76 declarations (34 private), all 21 required public heads, complete types and definition bodies, using only the standard three axioms. The independently hosted receiver and full original-contract reviews passed. [Exact acceptance](evidence/homotopy-end-breaking-preglue-158e/acceptance.json) · [Compiled contract review](../docs/validation/homotopy-end-breaking-preglue-158e/compiled-contract-review.md) · [Independent executed review](../docs/validation/homotopy-end-breaking-preglue-158e/independent-executed-contract-review.md). The current-source review rechecks all 3,036 transitive project modules against the accepted producer. Three unnecessary analytic prerequisites are replaced by the two original, still-active Proved geometric-data inputs; all other action records and consumers remain. Regular parameter selection, error estimates, correction, gluing coverage and the final conjecture retain their separate obligations. No manuscript amendment is required.
+<!-- END homotopy-end-breaking-preglue-158e -->
 
 <!-- BEGIN disc-slice-coordinates56 accepted publication -->
 The original [weighted disc-face coordinates](evidence/disc-slice-coordinates56/proof-report.md) action is Formalized. One positive physical tolerance and value bound apply to every ordinary stage, including the empty stage, and every original local-S face, node and sufficiently small scale in the same retained tube and positive weight. The recovered state belongs to the actual completed source and original region and gives the literal native map. Eight fresh strict checks, the exhaustive seven-origin/67-declaration/43-private/15-public-head standard-three-axiom audit, independent contract and complete-artifact reviews, and exact current-source compatibility passed. All 2923 transitive project sources and build configurations are unchanged from the successful producer. [Acceptance](evidence/disc-slice-coordinates56/acceptance.json) records the source, run and bounded evidence scope; corrections, PDE inverses, collars and compactification retain their separate statuses. Frozen positions, panels and header are unchanged.

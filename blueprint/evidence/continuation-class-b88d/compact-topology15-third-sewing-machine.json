@@ -1,0 +1,169 @@
+{
+  "schema": "b88d-compact-topology-third-sewing-source-derived-readiness-v1",
+  "status": "Source-derived candidate; no emitted compact2 failure or compilation acceptance claimed",
+  "source_before": {
+    "git_blob": "abef30596e5cd58c7b019beb3146935ca83a7f7f",
+    "sha256": "ffd00b5a8c0526f4e22dfdb4bb613e6f6ce759037c52f17c616f3f1737191fa8",
+    "utf8_bytes": 8920,
+    "utf16_code_units": 8590,
+    "physical_lines": 181,
+    "split_lf_entries": 182
+  },
+  "source_after": {
+    "git_blob": "248bc77f937d744159d778626a7bbeb421242048",
+    "sha256": "7ffdf08cc14364f331ddff7835f9c73eab336d2c3dcd6b0c08f57fa54f620fcf",
+    "utf8_bytes": 9538,
+    "utf16_code_units": 9200,
+    "physical_lines": 194,
+    "split_lf_entries": 195
+  },
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalForestClassSewing.lean",
+  "edits": [
+    {
+      "before": "    simpa only [signedStripPhysicalMap,Prod.mk_add_mk,add_zero] using h",
+      "after": "    have hRead :\n        (fun n (z : R2) ↦ signedStripPhysicalMap (S.square n)\n          (z+(W.ordered.centre j\n            (X.chosen.τ (X.chosen.retains.select (σ n))),0))) =\n        (fun n (z : R2) ↦ stripMap (S.square n)\n          (z.1+W.ordered.centre j\n            (X.chosen.τ (X.chosen.retains.select (σ n))),z.2)) := by\n      funext n z\n      change stripMap (S.square n) _ = stripMap (S.square n) _\n      apply congrArg (stripMap (S.square n))\n      exact Prod.ext (Prod.fst_add _ _)\n        ((Prod.snd_add _ _).trans (add_zero _))\n    rw [hRead] at h\n    exact h",
+      "kind": "TLU whole-function readback"
+    },
+    {
+      "before": "  have hr₀ : range j₀ = L₀ := by\n    change Bl.support = L₀\n    exact hrL",
+      "after": "  have hr₀ : range j₀ = L₀ := by\n    simpa only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrL",
+      "kind": "lower brane range readback"
+    },
+    {
+      "before": "  have hr₁ : range j₁ = L₁ := by\n    change Bu.support = L₁\n    exact hrU",
+      "after": "  have hr₁ : range j₁ = L₁ := by\n    simpa only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrU",
+      "kind": "upper brane range readback"
+    }
+  ],
+  "preserved": {
+    "whole_file_forward_and_inverse": true,
+    "all_imports_options_variables": true,
+    "all_axiom_print_strings": true,
+    "original_maps_clocks_labels": true,
+    "no_new_hypotheses": true,
+    "no_new_declarations": true,
+    "no_scope_change": true
+  },
+  "public_headers": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.compact_complete_state_fixed_pair_class_conservation",
+      "full_header": "theorem compact_complete_state_fixed_pair_class_conservation\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLLN : LimitLevelsComplete (ContinuationData.ofStripData Pminus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pminus Pminus L₀ L₁ L₀ L₁)\n    (hLLP : LimitLevelsComplete (ContinuationData.ofStripData Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) Pplus Pplus L₀ L₁ L₀ L₁)\n    (hFinN : Finite (HamiltonianChord Pminus L₀ L₁))\n    (hFinP : Finite (HamiltonianChord Pplus L₀ L₁))\n    (hB : ∀ n,(u n).energy ≤ B)\n    (X : CompactOriginalAllSiteExtraction W)\n    (C : MatchedLevelChain (compactForestSignedEnd Pminus Pplus)\n      (fun _ ↦ L₀) (fun _ ↦ L₁) (fun _ ↦ univ)\n      u W.ordered δc δe B χ W.centralPunctures W.centralLimit)\n    (hMatch : C.Matched)\n    {σ : ℕ → ℕ} (hJunction : X.RootExteriorJunctions σ)\n    (S : CoefficientForestCutState X.chosen.actual X.trees\n      (fun _ _ hz ↦ hz) (fun _ _ hz ↦ hz)\n      (fun n x ↦ (u n).atLower x) (fun n x ↦ (u n).atUpper x)\n      Finset.univ σ) :\n    ∃ τ : ℕ → ℕ,StrictMono τ ∧ ∀ᶠ n in atTop,\n      (u (X.chosen.packing.subsequence (σ (τ n)))).polygonClass =\n        (∑ j : Fin (W.length+1),\n          if h : j = W.ordered.zeroIndex then C.central.strip.polygonClass\n          else (C.level ⟨j,h⟩).strip.polygonClass) +\n        X.trees.fixedPairBubbleClasses (fun _ ↦ rfl) (fun _ ↦ rfl)",
+      "sha256": "1d29a07ba921edd75bc9edb96a74b12d7c8c1cc37a6c659be90033f668bd15db",
+      "before_line": 110,
+      "after_line": 110,
+      "unchanged": true
+    }
+  ],
+  "private_declarations": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.compact_fixed_pair_square_retracts",
+      "header": "private theorem compact_fixed_pair_square_retracts\n    {L₀ L₁ : Set Target}\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLo : L₀.Nonempty) (hHi : L₁.Nonempty) :\n    IsClosed L₀ ∧ IsClosed L₁ ∧\n      Nonempty (SquareNeighborhoodRetracts Target Ambient L₀ L₁)",
+      "header_sha256": "047b7d00868b108d344ff018709682e573caddb6adf16caa4ee8a640afd2adf2",
+      "header_unchanged": true,
+      "before_full": "private theorem compact_fixed_pair_square_retracts\n    {L₀ L₁ : Set Target}\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLo : L₀.Nonempty) (hHi : L₁.Nonempty) :\n    IsClosed L₀ ∧ IsClosed L₁ ∧\n      Nonempty (SquareNeighborhoodRetracts Target Ambient L₀ L₁) := by\n  obtain ⟨Bl,hMl,hBl,hCl,hLagL,hrL⟩ := hL\n  obtain ⟨Bu,hMu,hBu,hCu,hLagU,hrU⟩ := hU\n  let _ := hMl\n  let _ := hMu\n  let _ := hBl\n  let _ := hBu\n  let _ := hCl\n  let _ := hCu\n  let j₀ : SmoothEmbedding Bl.model I ∞ Bl.carrier Target :=\n    SmoothEmbedding.ofIsSmoothEmbedding Bl.embedding\n      ⟨hLagL.isImmersion,hLagL.isEmbedding⟩\n  let j₁ : SmoothEmbedding Bu.model I ∞ Bu.carrier Target :=\n    SmoothEmbedding.ofIsSmoothEmbedding Bu.embedding\n      ⟨hLagU.isImmersion,hLagU.isEmbedding⟩\n  let e : SmoothEmbedding I 𝓘(ℝ,Ambient) ∞ Target Ambient :=\n    SmoothEmbedding.ofIsSmoothEmbedding (sphereProductInclusion (Dart E))\n      compact_bubble_native_embedding\n  have hr₀ : range j₀ = L₀ := by\n    change Bl.support = L₀\n    exact hrL\n  have hr₁ : range j₁ = L₁ := by\n    change Bu.support = L₁\n    exact hrU\n  let : Nonempty Target := ⟨hLo.choose⟩\n  let : Nonempty Bl.carrier := range_nonempty_iff_nonempty.mp (hr₀.symm ▸ hLo)\n  let : Nonempty Bu.carrier := range_nonempty_iff_nonempty.mp (hr₁.symm ▸ hHi)\n  have hClosedLo : IsClosed L₀ := by\n    rw [← hrL]\n    exact (isCompact_range hLagL.isImmersion.contMDiff.continuous).isClosed\n  have hClosedHi : IsClosed L₁ := by\n    rw [← hrU]\n    exact (isCompact_range hLagU.isImmersion.contMDiff.continuous).isClosed\n  refine ⟨hClosedLo,hClosedHi,?_⟩\n  rw [← hr₀,← hr₁]\n  exact nonempty_squareNeighborhoodRetracts_of_ambientEmbedding e j₀ j₁",
+      "after_full": "private theorem compact_fixed_pair_square_retracts\n    {L₀ L₁ : Set Target}\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hLo : L₀.Nonempty) (hHi : L₁.Nonempty) :\n    IsClosed L₀ ∧ IsClosed L₁ ∧\n      Nonempty (SquareNeighborhoodRetracts Target Ambient L₀ L₁) := by\n  obtain ⟨Bl,hMl,hBl,hCl,hLagL,hrL⟩ := hL\n  obtain ⟨Bu,hMu,hBu,hCu,hLagU,hrU⟩ := hU\n  let _ := hMl\n  let _ := hMu\n  let _ := hBl\n  let _ := hBu\n  let _ := hCl\n  let _ := hCu\n  let j₀ : SmoothEmbedding Bl.model I ∞ Bl.carrier Target :=\n    SmoothEmbedding.ofIsSmoothEmbedding Bl.embedding\n      ⟨hLagL.isImmersion,hLagL.isEmbedding⟩\n  let j₁ : SmoothEmbedding Bu.model I ∞ Bu.carrier Target :=\n    SmoothEmbedding.ofIsSmoothEmbedding Bu.embedding\n      ⟨hLagU.isImmersion,hLagU.isEmbedding⟩\n  let e : SmoothEmbedding I 𝓘(ℝ,Ambient) ∞ Target Ambient :=\n    SmoothEmbedding.ofIsSmoothEmbedding (sphereProductInclusion (Dart E))\n      compact_bubble_native_embedding\n  have hr₀ : range j₀ = L₀ := by\n    simpa only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrL\n  have hr₁ : range j₁ = L₁ := by\n    simpa only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrU\n  let : Nonempty Target := ⟨hLo.choose⟩\n  let : Nonempty Bl.carrier := range_nonempty_iff_nonempty.mp (hr₀.symm ▸ hLo)\n  let : Nonempty Bu.carrier := range_nonempty_iff_nonempty.mp (hr₁.symm ▸ hHi)\n  have hClosedLo : IsClosed L₀ := by\n    rw [← hrL]\n    exact (isCompact_range hLagL.isImmersion.contMDiff.continuous).isClosed\n  have hClosedHi : IsClosed L₁ := by\n    rw [← hrU]\n    exact (isCompact_range hLagU.isImmersion.contMDiff.continuous).isClosed\n  refine ⟨hClosedLo,hClosedHi,?_⟩\n  rw [← hr₀,← hr₁]\n  exact nonempty_squareNeighborhoodRetracts_of_ambientEmbedding e j₀ j₁",
+      "before_full_sha256": "ad9a0b39d03c0266c7f35a2f29a3f0f07ce51bae917abffa586ac9b9704c6621",
+      "after_full_sha256": "e70c8255ba7c8745d5bb04c3d3e3973d85219a0df3f0a097654f8085e06a4f81",
+      "before_line": 55,
+      "after_line": 55,
+      "body_changed_honestly": true
+    }
+  ],
+  "material_definitions": 0,
+  "source_basis": {
+    "commit": "cdd2c1a5e4fac25cbba7b12740566a7185c1bacd",
+    "inventory_sha256": "9c61e77648a075a35b3c55ac36175e060244c426ac173558d0167b040d50331e"
+  },
+  "actual_evidence": [
+    {
+      "kind": "Moving I13 emitted locally-uniform readback error",
+      "packet": "e7b0fbbe5e4c3d6ae0b6182ab54dbd48b2fa29f9",
+      "source": "433ed432389a3c7903c5d7037dca007e15ad916e",
+      "run": 48848373688,
+      "job": 150206849120,
+      "raw_sha256": "c0b25391a4f710eccf48ca667fb8bc515f0682ca72ae41e6caa59ce0befa51c5",
+      "owner_lines": [
+        2392,
+        2423
+      ],
+      "failed_source_line": 153,
+      "exact_old_proof_expression": "    simpa only [signedStripPhysicalMap,Prod.mk_add_mk,add_zero] using h",
+      "matching_repair": "8001d375786703fac5669136c99ba84dc9aa134a",
+      "later_packet": "8c3ccb2d9e5e2eb22dc625b2f44c9a009cd19097",
+      "later_scope_note": "The same readback error is absent from the complete I14 block; moving instance failure remains."
+    },
+    {
+      "kind": "Compact1 emitted brane-range change failures",
+      "packet": "3489d825a722ccf6a7fe3af0ea428104834ef70d",
+      "source": "24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+      "run": 48847050555,
+      "job": 150202207852,
+      "raw_sha256": "2549b1f8b1dd37bcb2d52000f325d1f5d364c91a7b560923db01cc942f07793f",
+      "owner_lines": [
+        2563,
+        2592
+      ],
+      "failed_source_lines": [
+        88,
+        91
+      ],
+      "matching_repair": "da2983ff780ec965e86942fcdf33f4bce7410b87",
+      "actual_later_normal_built_raw_line": 2549,
+      "later_packet": "12be4af0e5de72e1c3590d8801b70aa5aebee0a9"
+    }
+  ],
+  "primaries": [
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/SignedStripPhysicalMiddle.lean",
+      "blob": "a81887e6499b7b37b9b1e0f01a3eefe34daa5795",
+      "sha256": "9d9a76704d04ae54184dae60289e8f9d1f50bb4108400e5bd6c26580882ad01a",
+      "lines": [
+        38,
+        40
+      ]
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Algebra/Notation/Prod.lean",
+      "computed_blob": "1aec94e029d2b38acc80d0938b320254627355f1",
+      "sha256": "e6a610c71657b66e78ce10e5b84b9f75d09127782463e551113c299263693e75",
+      "lines": [
+        68,
+        75
+      ]
+    },
+    {
+      "path": "JainFirst/NativeInterface/V2/Data.lean",
+      "blob": "892debbd5d2d239c59f8b0adb28b7dbc04dc31dc",
+      "sha256": "3c18f7601d9a994607d2cec7db4dd2cc8b338a4b9569d99d261f78baa97e9df4"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsPaper.lean",
+      "blob": "9a0a9c5968ac70e50780f1cefd688540162fffd2",
+      "sha256": "ed0fb3b4e159cb3c7c95ba9211e278589595b52008833c3a95d3ff07cfb7a2f6",
+      "lines": [
+        41,
+        44
+      ]
+    },
+    {
+      "repository": "TauCetiProject/TauCeti",
+      "pin": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "path": "TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean",
+      "computed_blob": "04571d35cba8bc9f993177653ebe555aba0345e6",
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727",
+      "lines": [
+        165,
+        173
+      ]
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalCoefficientForestClassSewing.lean",
+      "blob": "358a4062e5cb094cced2d3a3e81cfec58e29587d",
+      "role": "Explicit component-coordinate body convergence required by the same direct callee"
+    }
+  ],
+  "no_ref_or_inventory_mutation": true,
+  "action_status": "Open"
+}
