@@ -1,0 +1,74 @@
+{
+  "schema": "continuation-ordinary-offcentre-eighth-compiler-repair/v1",
+  "status": "UNCOMPILED source repair; independent root source review and hosted validation pending",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "source_parent": "c1321db47e11dd339d5200d14333d364d5654c01",
+  "source_parent_tree": "6284cf4cf9ad06de2a9120b0cb2792f4a24047b8",
+  "source_path": "JainFirst/Pairwise/NativeContinuationPreglueOrdinaryOffCentreReadout.lean",
+  "old_source": {
+    "bytes": 23309,
+    "sha256": "60d35d2fcb42dbb293b6d25fc5b3136bcf196b8be90d746d843c53ca286d5a6d",
+    "git_blob": "fdbb5e708e427659e266dd64e7138c5fa5a1612e"
+  },
+  "new_source": {
+    "bytes": 23421,
+    "sha256": "d2c8f0c974f39092add6d57a0a09cb563744d4cc38c18225ba6634f02d014c49",
+    "git_blob": "0cf421fc93e1ccffc5b80256beffcfaadaa46a54"
+  },
+  "original_failure": {
+    "run": 48691940688,
+    "attempt": 1,
+    "job": 149669303247,
+    "producer": "32a11911b111f4f59762fb521fd518acbeef2d61",
+    "original_full_job": {
+      "bytes": 160563,
+      "sha256": "ed1fc8b54691304a53cba0d8338e6ea909522024cf2fe09acd048bf200655f07",
+      "publication": "not included"
+    },
+    "original_incremental": {
+      "bytes": 2626,
+      "sha256": "6b32b15c377fdd26c0b8d19523132bfb28167cf20ea39c4fbc45ee9d3f4277c6",
+      "recovery": "Only leading job timestamps removed; exact original readable-index size and hash matched."
+    },
+    "original_index": {
+      "bytes": 4479,
+      "sha256": "4100a00ff98df0b6354e13c2b6de64f5cb438e8b1f1a2d810bb6171921459ed6"
+    },
+    "original_readable_artifact": {
+      "id": 16476752544,
+      "bytes": 67483,
+      "sha256": "094ac24f0112ebae5ea68976333c6f752a7d8464f910b9ede97e665a619659b1",
+      "publication": "not included"
+    },
+    "line": 309,
+    "column": 4,
+    "actual_diagnostic": "The congrArg derivative lambda elaborated with unresolved metavariables; its equality type did not match the stated fixed continuous-linear-map equality DIncl p = mfderiv of sphereProductInclusion at p.",
+    "scope": "Sole original incremental diagnostic. No new owned module or fresh/audit acceptance."
+  },
+  "repair": {
+    "exact_edit": "One local proof expression for hDIncl only. Replace the failing congrArg term by a tactic proof with both derivative expressions explicitly typed as Fibre →L[ℝ] Ambient, then rw [hInclFun].",
+    "fixed_inclusion": "The already proved hInclFun equality and the local incl notation remain unchanged. Both derivatives still use the same sphereProductModel D, ambient model, original physical inclusion, and point p.",
+    "definitional_change": "The change command unfolds only the existing local DIncl function into its already stated mfderiv expression; it introduces no hypothesis or new API.",
+    "preservation": "All five public declaration headers (three theorem headers and two definition headers), both definition bodies, imports, options, physical point hypothesis, radius, shift, frame maps, and all other proof bytes remain unchanged."
+  },
+  "validation": {
+    "replacement_groups": 1,
+    "occurrences": 1,
+    "exact_forward_and_position_bound_inverse": true,
+    "public_header_count": 5,
+    "public_headers_equal": true,
+    "native_compiler_or_parser_run": false,
+    "reason": "Native host unavailable. No new compiler or syntax execution claimed.",
+    "unchanged": "Other eleven fresh roots, audit, parser, manifest, seven controller files and original c60 comparison base are unchanged."
+  },
+  "replacements": [
+    {
+      "old": "          Fibre →L[ℝ] Ambient) :=\n    congrArg (fun f : Pt → Ambient ↦\n      (mfderiv Iₛ 𝓘(ℝ, Ambient) f p : Fibre →L[ℝ] Ambient)) hInclFun",
+      "new": "          Fibre →L[ℝ] Ambient) := by\n    change (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) p :\n      Fibre →L[ℝ] Ambient) =\n        (mfderiv Iₛ 𝓘(ℝ, Ambient) (sphereProductInclusion D) p :\n          Fibre →L[ℝ] Ambient)\n    rw [hInclFun]",
+      "positions": [
+        17025
+      ],
+      "count": 1
+    }
+  ]
+}

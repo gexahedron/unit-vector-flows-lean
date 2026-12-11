@@ -305,9 +305,12 @@ theorem ordinaryOffCentreReadout_eq_frames
   have hDIncl (p : Pt) :
       DIncl p =
         (mfderiv Iₛ 𝓘(ℝ, Ambient) (sphereProductInclusion D) p :
-          Fibre →L[ℝ] Ambient) :=
-    congrArg (fun f : Pt → Ambient ↦
-      (mfderiv Iₛ 𝓘(ℝ, Ambient) f p : Fibre →L[ℝ] Ambient)) hInclFun
+          Fibre →L[ℝ] Ambient) := by
+    change (mfderiv Iₛ 𝓘(ℝ, Ambient) (incl : Pt → Ambient) p :
+      Fibre →L[ℝ] Ambient) =
+        (mfderiv Iₛ 𝓘(ℝ, Ambient) (sphereProductInclusion D) p :
+          Fibre →L[ℝ] Ambient)
+    rw [hInclFun]
   have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =
       DIncl (stripMap centre z) := congrArg DIncl hPoint
   have hCentre (w : Fibre) :
