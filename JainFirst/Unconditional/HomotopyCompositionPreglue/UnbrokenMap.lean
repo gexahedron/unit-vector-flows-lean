@@ -142,7 +142,7 @@ private theorem maps_uniform_of_local_and_tails
     (w : ℕ → ContinuationStrip D lower upper input output)
     (v : ContinuationStrip D lower upper input output)
     (hLocal : TendstoLocallyUniformlyOn (fun n ↦ stripMap (w n).map)
-      (stripMap v.map) atTop closedStrip)
+      (stripMap v.map) atTop JainFirst.Floer.closedStrip)
     (hNeg : ∀ ε > 0, ∃ R > 0, ∀ᶠ n in atTop, ∀ s : ℝ,
       s ≤ -R → dist (slice (w n) s) output < ε)
     (hPos : ∀ ε > 0, ∃ R > 0, ∀ᶠ n in atTop, ∀ s : ℝ,
@@ -165,7 +165,7 @@ private theorem maps_uniform_of_local_and_tails
     (le_max_right (-AN) AP).trans ((le_max_right RP _).trans (le_max_right RN _))
   let Q : Set (ℝ × ℝ) := Icc (-R) R ×ˢ Icc (0 : ℝ) 1
   have hQ : IsCompact Q := isCompact_Icc.prod isCompact_Icc
-  have hQstrip : Q ⊆ closedStrip := fun _ h ↦ h.2
+  have hQstrip : Q ⊆ JainFirst.Floer.closedStrip := fun _ h ↦ h.2
   have hCentral : TendstoUniformlyOn (fun n ↦ stripMap (w n).map)
       (stripMap v.map) atTop Q :=
     (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hQ).mp
@@ -223,15 +223,15 @@ variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
   {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
   {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
-    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
   (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
-    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
+    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E)
   (p b : HilbertParameters) (forward : Bool)
 
 local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
-local notation "Up" => manuscriptUpper hR edge
-local notation "hUp" => manuscriptUpper_compatible hR edge
+local notation "Up" => JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge
+local notation "hUp" => JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "A" => retainedData hQ W p s b
 local notation "Track" =>
@@ -278,7 +278,7 @@ theorem selectedOrderedPacket_uniformlyConverges
     (P : SelectedOrderedPacket hQ W s p b forward K c T u B)
     (hCount : P.count = 0) (hConcentration : P.concentration = ∅) :
     ∃ v : Native,
-      (∀ z ∈ closedStrip, stripMap v.map z = P.centralMap z) ∧
+      (∀ z ∈ JainFirst.Floer.closedStrip, stripMap v.map z = P.centralMap z) ∧
       TendstoUniformly (fun n t ↦ (u (P.refinement.subsequence n)).map t)
         (fun t ↦ v.map t) atTop := by
   letI : Subsingleton (Fin (P.count + 1)) := by
@@ -312,16 +312,16 @@ theorem selectedOrderedPacket_uniformlyConverges
       smooth := C.central.strip.smooth
       equation := C.central.strip.equation
       finiteEnergy := C.central.strip.finiteEnergy }
-  have hAgree : ∀ z ∈ closedStrip, stripMap v.map z = P.centralMap z := by
+  have hAgree : ∀ z ∈ JainFirst.Floer.closedStrip, stripMap v.map z = P.centralMap z := by
     intro z hz
     exact C.central.agrees z ⟨hz, by simp [hConcentration, physicalPunctures]⟩
   have hLocal : TendstoLocallyUniformlyOn
       (fun n ↦ stripMap (u (P.refinement.subsequence n)).map)
-      (stripMap v.map) atTop closedStrip := by
+      (stripMap v.map) atTop JainFirst.Floer.closedStrip := by
     obtain ⟨_, _, _, _, hValues, _⟩ := P.central
     have hValues' : TendstoLocallyUniformlyOn
         (fun n ↦ stripMap (u (P.refinement.subsequence n)).map)
-        P.centralMap atTop closedStrip := by
+        P.centralMap atTop JainFirst.Floer.closedStrip := by
       simpa [hConcentration, physicalPunctures] using hValues
     exact hValues'.congr_right (fun z hz ↦ (hAgree z hz).symm)
   have hf : (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)).IsNondegenerate :=
@@ -402,7 +402,7 @@ theorem selectedOrderedPacket_selected_uniformlyConverges
     let P := selectedOrderedPacket hQ W s p b forward K c T u hB
     P.count = 0 → P.concentration = ∅ →
     ∃ v : Native,
-      (∀ z ∈ closedStrip, stripMap v.map z = P.centralMap z) ∧
+      (∀ z ∈ JainFirst.Floer.closedStrip, stripMap v.map z = P.centralMap z) ∧
       TendstoUniformly (fun n t ↦ (u (P.refinement.subsequence n)).map t)
         (fun t ↦ v.map t) atTop := by
   let P := selectedOrderedPacket hQ W s p b forward K c T u hB

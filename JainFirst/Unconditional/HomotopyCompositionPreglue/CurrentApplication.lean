@@ -64,15 +64,15 @@ variable {V E Z : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
   {a : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
   {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
-    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
+    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
   (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
-    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
+    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge) (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
   (W : NativeCylindricalTestWindow hR) (s : Finset E)
   (p b : HilbertParameters) (forward : Bool)
 
 local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
-local notation "Up" => manuscriptUpper hR edge
-local notation "hUp" => manuscriptUpper_compatible hR edge
+local notation "Up" => JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge
+local notation "hUp" => JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "A" => retainedData hQ W p s b
 local notation "Track" =>
