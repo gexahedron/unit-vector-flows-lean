@@ -165,7 +165,7 @@ theorem nativeSectionChosen_geometricDerivative_isFredholm {δ : ℝ}
           (P.parameterDerivative.comp (ContinuousLinearMap.inl ℝ ℝ (Λ × Λ))) := by
     apply ContinuousLinearMap.ext
     intro q
-    simp [ι]
+    rfl
   have hGeom : HasFDerivAt
       (fun q : State × ℝ ↦ P.sectionMap (q.1,(q.2,p₀.2)))
       (P.stateDerivative.coprod
