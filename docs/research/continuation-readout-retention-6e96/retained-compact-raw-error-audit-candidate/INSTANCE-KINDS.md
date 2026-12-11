@@ -1,0 +1,11 @@
+# Named instances and complete source contracts
+
+All five implementation files remain byte-for-byte identical to their reviewed source checkpoints. Each is in an exported section. Their eleven explicitly named local instance commands are part of the required public contract inventory: five Fact proofs, three ProperSpace proofs and three canonical NormedSpace definitions. Local attributes control instance registration scope; they do not make these written names private.
+
+The pinned Lean compiler is v4.36.0, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. In `src/Lean/Elab/PreDefinition/Basic.lean` it emits an instance as a theorem exactly when its type is a proposition, otherwise as a definition. The complete file was fetched and hash-checked: 15,686 bytes, SHA256 `44501571eeb51e3104469864f568f7fad02f66a5fea9e1ae94b9500fc249cb74`.
+
+At Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `Mathlib/Basic/Logic/Basic.lean` declares Fact as a Prop-valued class. `Mathlib/Topology/MetricSpace/ProperSpace.lean` also explicitly declares ProperSpace as Prop (6,932 bytes, SHA256 `4cf4d819700fa2053f9be5fb2b34fb8f088d58403c5dc5a6d4ff9c31d2070a7b`). `Mathlib/Analysis/Normed/Module/Basic.lean` declares NormedSpace as data extending Module (38,851 bytes, SHA256 `baf2ee5eff94a393c746cd5694ec824bc337aa14c0600a39f98386c31363d0fd`). The relevant complete class declarations and instance-emission branch were inspected.
+
+Accordingly the audit requires seventeen public theorem heads, three public definition heads and all three complete definition bodies. The ten private mathematical helpers are required as private theorem contracts. Seven proof-local class bindings and every actual generated declaration remain covered by the original compiler-owner scan, safety, closedness, stored-body and recursive-axiom checks. No generated names or total counts are predicted.
+
+The read-only static checker parses complete balanced written headers and bodies from the exact whole-file source pins. It recognizes Fact and ProperSpace as theorem-valued instance commands. It never exports those extracted headers, bodies or context records. Their actual elaborated contracts still require independent review; a census or a successful static scan is not compiler or mathematical acceptance.
