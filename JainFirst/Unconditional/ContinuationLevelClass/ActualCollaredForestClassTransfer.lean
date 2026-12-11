@@ -106,10 +106,16 @@ collared conservation. Both full exterior families are cancelled using
 their literal path and clock identities. -/
 theorem actual_collared_forest_conservation_iff_coefficient (k : ℕ) :
     ((coefficientView
-        (forestTransferLowerSubset G edge hRef upper hUpper a W clock hLower)
+        (show ∀ c, lo c ⊆ Low from by
+          intro c
+          rw [hLower c]
+          exact physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a _)
         (u k)).polygonClass =
       (∑ j, (coefficientView
-        (forestTransferLowerSubset G edge hRef upper hUpper a W (clocks j) (hLevelLower j))
+        (show ∀ c, levelLower j c ⊆ Low from by
+          intro c
+          rw [hLevelLower j c]
+          exact physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a _)
         (levels j)).polygonClass) +
       ∑ i, T.coefficientNodeClass
         (fun r ↦ physicalProfile_subset_movingCoefficientLower
@@ -121,9 +127,13 @@ theorem actual_collared_forest_conservation_iff_coefficient (k : ℕ) :
       ∑ i, originalOutgoingGraphNodeClass G edge hRef upper hUpper a hR s
         W.outgoingProfile (contDiff_cylindricalTestProfile W.H (W.C + 1)).continuous
         nodeData nodePoint profiles hProfiles nodeFilled T i := by
-  let inc := PolygonClass.map OriginalLabels Labels (𝟙 (TopCat.of Target)) id
-    (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s
-      W.outgoingProfile)
+  let inc := PolygonClass.map (X := TopCat.of Target) (Y := TopCat.of Target)
+    OriginalLabels Labels (𝟙 (TopCat.of Target)) id
+    (by
+      intro label z hz
+      change z ∈ Labels label
+      exact physicalProfile_coefficientLabels_subset
+        G edge hRef upper hUpper a hR s W.outgoingProfile label hz)
   let raw := (coefficientView
     (forestTransferLowerSubset G edge hRef upper hUpper a W clock hLower) (u k)).polygonClass
   let rawLevels := ∑ j, (coefficientView
@@ -200,10 +210,16 @@ theorem eventually_actual_collared_forest_conservation_of_coefficient
     (selector : ℕ → ℕ)
     (hCoefficient : ∀ᶠ k in atTop,
       (coefficientView
-        (forestTransferLowerSubset G edge hRef upper hUpper a W clock hLower)
+        (show ∀ c, lo c ⊆ Low from by
+          intro c
+          rw [hLower c]
+          exact physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a _)
         (u (selector k))).polygonClass =
       (∑ j, (coefficientView
-        (forestTransferLowerSubset G edge hRef upper hUpper a W (clocks j) (hLevelLower j))
+        (show ∀ c, levelLower j c ⊆ Low from by
+          intro c
+          rw [hLevelLower j c]
+          exact physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a _)
         (levels j)).polygonClass) +
       ∑ i, T.coefficientNodeClass
         (fun r ↦ physicalProfile_subset_movingCoefficientLower

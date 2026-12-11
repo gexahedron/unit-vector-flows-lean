@@ -111,8 +111,8 @@ theorem selectedMoving_original_forest_collared_conservation
                 (A.matchedLevelContinuationPiece C j).2.2 Support Uret
                 (A.matchedLevelContinuationPiece_lower C j) (fun _ ↦ rfl)) +
             ∑ j,originalOutgoingGraphNodeClass G edge hRef Up hUp a hR s
-              WB.outgoingProfile
-              (contDiff_cylindricalTestProfile WB.H (WB.C + 1)).continuous
+              (WB).outgoingProfile
+              (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)).continuous
               (fun r : A.Site ↦ A.siteDatum r.1) (fun r : A.Site ↦ r.2.val)
               (fun r : A.Site ↦ NativeCylindricalSelectedComparison.movingProfile
                 WB forward (cylindricalOrderedRootTime

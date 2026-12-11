@@ -202,9 +202,10 @@ theorem complete_state_other_level_cuts_avoid_bounded_test
       have hw := hWin k hRoot _ hCut
       have hw' : |x.1+shift j n-shift (P.payload.root k).1 n| < R₀ := by
         simpa only [Complex.add_re,Complex.ofReal_re,
-          Complex.equivRealProdCLM_symm_apply_re,add_comm] using hw
-      have hxre : |x.1| ≤ B₀ :=
-        (by simpa only [Real.norm_eq_abs] using norm_fst_le x).trans (hBound x hx)
+          Complex.equivRealProdCLM_symm_apply_re,Function.comp_apply,add_comm] using hw
+      have hxnorm : |x.1| ≤ ‖x‖ := by
+        simpa only [Real.norm_eq_abs] using norm_fst_le x
+      have hxre : |x.1| ≤ B₀ := hxnorm.trans (hBound x hx)
       have hTri := norm_sub_le x.1
         (x.1+shift j n-shift (P.payload.root k).1 n)
       rw [show x.1-(x.1+shift j n-shift (P.payload.root k).1 n) =
@@ -258,7 +259,8 @@ theorem complete_state_root_cuts_avoid_compact_test
     · have hNot : (P.payload.root k).2.val ∉ C := by
         intro hx
         apply (hCF hx).2
-        simpa only [hLevel] using (P.payload.root k).2.property
+        simpa only [CylindricalBubbleAllSiteLevelReadback.punctures,hLevel] using
+          (P.payload.root k).2.property
       obtain ⟨δ,hδ,hδC⟩ :=
         Metric.mem_nhds_iff.1 (hC.isClosed.isOpen_compl.mem_nhds hNot)
       have hShrink := P.complete_state_root_cut_shrinks_in_level S j k hRoot hLevel δ hδ
