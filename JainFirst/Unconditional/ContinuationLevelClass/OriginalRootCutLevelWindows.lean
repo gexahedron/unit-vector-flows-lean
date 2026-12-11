@@ -130,7 +130,7 @@ theorem root_cuts_inside_original_level_windows :
     (fun j n ↦ (2*S.radius j n)*|P.scale j (σ n)|)
     (originalForestPhysicalCut actual σ S.radius)
   · intro j _hj
-    simpa only [Function.comp_apply] using
+    simpa only [Function.comp_def] using
       (actual.shapes.anchors.anchor j).1.comp S.clock_strict.tendsto_atTop
   · intro j hj
     simpa only [mul_zero,mul_assoc] using

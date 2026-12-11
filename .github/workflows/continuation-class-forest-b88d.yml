@@ -101,7 +101,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lean-ci/cache
-          key: lean-v1-${{ steps.cache-key.outputs.key }}-a3492f0be0d14dac68662aea4504881d12eef43b-1
+          key: lean-v1-${{ steps.cache-key.outputs.key }}-b0a800abe6e1b2c3c1fd749360422e09edc43395-1
       - name: Restore pinned full dependency checkpoint for owned native validation
         if: github.event_name == 'pull_request' && github.head_ref == 'codex/paper-gap-20261209-440d' && steps.plan.outputs.has-roots == 'true'
         env:
@@ -168,13 +168,13 @@ jobs:
           from pathlib import Path
           # Failed owned producer: cache/progress only; every current root still requires fresh validation.
           repository = "repos/gexahedron/unit-vector-flows-lean"
-          producer_run = 48766651866
-          producer_head = "a3492f0be0d14dac68662aea4504881d12eef43b"
-          artifact_id = 16536795723
-          zip_bytes = 3626540361
-          zip_sha = "1a3ece3000c8bea3de3107c6306b7a7a482b5a399868dc6c1e254c1d67fba6e7"
-          checkpoint_bytes = 3626540003
-          checkpoint_sha = "8b04e8333f142cb3a599e60df467916c39fa39697145d092243734da8aa1e38b"
+          producer_run = 48817534888
+          producer_head = "b0a800abe6e1b2c3c1fd749360422e09edc43395"
+          artifact_id = 16540489307
+          zip_bytes = 3630251696
+          zip_sha = "f323fe6fef1baa67110d8cdbc4c906a1553c1a5244ef097444e04234af95b737"
+          checkpoint_bytes = 3630251338
+          checkpoint_sha = "a86496b7d9418d9151cb70b2e4c351c020c1b33f811a0a755eb5be177665d280"
           def api(path):
               return json.loads(subprocess.check_output(
                   ["gh", "api", "--method", "GET", f"{repository}/{path}"], text=True))

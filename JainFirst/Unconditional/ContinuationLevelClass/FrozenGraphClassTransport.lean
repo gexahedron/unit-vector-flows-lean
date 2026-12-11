@@ -245,7 +245,7 @@ theorem frozenOutgoingGraphClass_coefficient_readback
           G edge hRef upper hUpper a prof ref hprof href d.val.relClass).trans
           (d.val.coefficientBoundary_relClass
             (physicalProfile_subset_movingCoefficientLower G edge hRef upper hUpper a prof))
-        exact hMap.trans (congrArg (PolygonClass.disc Labels false) hRel)
+        exact hMap.trans (congrArg (PolygonClass.disc (X := TopCat.of Target) Labels false) hRel)
       · have hMap := ConcreteCategory.congr_hom
           (PolygonClass.map_disc (X := TopCat.of Target) (Y := TopCat.of Target)
             (GraphLabels ref) Labels (𝟙 (TopCat.of Target)) id
@@ -255,7 +255,7 @@ theorem frozenOutgoingGraphClass_coefficient_readback
               exact physicalProfile_coefficientLabels_subset
                 G edge hRef upper hUpper a hR s ref label hz) true)
           d.val.relClass
-        exact hMap.trans (congrArg (PolygonClass.disc Labels true)
+        exact hMap.trans (congrArg (PolygonClass.disc (X := TopCat.of Target) Labels true)
           (d.val.coefficientBoundary_relClass (Set.Subset.refl High)))
 
 /-- The retained representative is uniquely characterized by its exact
