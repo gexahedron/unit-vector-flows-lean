@@ -544,10 +544,85 @@ private def decodeDag (j : Json) (budget : Nat) : Except String (Expr × Nat) :=
   closedRoot e
   return (e, remaining)
 
+/-- Reject lexical forms which Lean's JSON parser would normalize lossily.
+Semantic numbers are strings in this grammar, so every JSON number is a
+canonical nonnegative node index. Unicode escape pairs remain fully supported. -/
+private def validateWire (text : String) : Except String Unit := do
+  let bytes := text.toUTF8
+  let byte (i : Nat) : Except String Nat := do
+    let some b := bytes[i]? | throw "Incomplete Expr DAG JSON escape"
+    return b.toNat
+  let hex4 (start : Nat) : Except String Nat := do
+    let mut value := 0
+    for offset in [:4] do
+      let c ← byte (start + offset)
+      let digit ← if 48 ≤ c && c ≤ 57 then pure (c - 48)
+        else if 65 ≤ c && c ≤ 70 then pure (c - 55)
+        else if 97 ≤ c && c ≤ 102 then pure (c - 87)
+        else throw "Invalid Expr DAG Unicode escape"
+      value := 16 * value + digit
+    return value
+  let mut i := 0
+  let mut quoted := false
+  while i < bytes.size do
+    let c ← byte i
+    if quoted then
+      if c == 34 then
+        quoted := false
+        i := i + 1
+      else if c == 92 then
+        let escape ← byte (i + 1)
+        if escape == 117 then
+          let code ← hex4 (i + 2)
+          i := i + 6
+          if 55296 ≤ code && code ≤ 56319 then
+            unless i + 6 ≤ bytes.size do throw "Unpaired Expr DAG high surrogate"
+            let slash ← byte i
+            let marker ← byte (i + 1)
+            unless slash == 92 && marker == 117 do
+              throw "Unpaired Expr DAG high surrogate"
+            let low ← hex4 (i + 2)
+            unless 56320 ≤ low && low ≤ 57343 do
+              throw "Invalid Expr DAG surrogate pair"
+            i := i + 6
+          else if 56320 ≤ code && code ≤ 57343 then
+            throw "Unpaired Expr DAG low surrogate"
+        else
+          unless (#[34, 92, 47, 98, 102, 110, 114, 116] : Array Nat).contains escape do
+            throw "Invalid Expr DAG JSON escape"
+          i := i + 2
+      else
+        if c < 32 then throw "Unescaped Expr DAG JSON control character"
+        i := i + 1
+    else if c == 34 then
+      quoted := true
+      i := i + 1
+    else if c == 45 then
+      throw "Negative Expr DAG numeric node index"
+    else if 48 ≤ c && c ≤ 57 then
+      let start := i
+      i := i + 1
+      while i < bytes.size do
+        let next ← byte i
+        if 48 ≤ next && next ≤ 57 then
+          i := i + 1
+        else
+          break
+      if c == 48 && i != start + 1 then
+        throw "Leading zero in Expr DAG numeric node index"
+      if i < bytes.size then
+        let next ← byte i
+        unless (#[9, 10, 13, 32, 44, 93, 125] : Array Nat).contains next do
+          throw "Noncanonical Expr DAG numeric node index"
+    else
+      i := i + 1
+  if quoted then throw "Unterminated Expr DAG JSON string"
+
 /-- Decode the complete graph and verify canonical reconstruction without expansion. -/
 public unsafe def decodeClosedExpr (text : String) (maxWork : Nat := 1000000) :
     Except String Expr := do
   if maxWork > 1000000 then throw "Expr DAG maximum work limit cannot be increased"
+  validateWire text
   let json ← Json.parse text
   let (e, remaining) ← decodeDag json maxWork
   let (rebuilt, _) ← encodeDag e remaining
@@ -563,6 +638,7 @@ public unsafe def encodeClosedExpr (expr : Expr) (maxWork : Nat := 1000000) :
     if maxWork > 1000000 then throw "Expr DAG maximum work limit cannot be increased"
     let (json, remaining) ← encodeDag expr maxWork
     let text := json.compress
+    validateWire text
     let parsed ← Json.parse text
     let (decoded, remaining) ← decodeDag parsed remaining
     let (reencoded, _) ← encodeDag decoded remaining
