@@ -13,13 +13,13 @@ import Lean
 /-!
 # Actual-origin audit of the initially retained autonomous target
 
-The four implementation owners have eighteen public contracts: fifteen
-theorems and three definitions whose full stored bodies are required.
-The three explicit private theorem contracts are resolved only inside
-their exact compiler-owner buckets.  Nine source-local instance commands
-and twenty proof-local class bindings are recorded in the source census;
-all actual generated declarations are enumerated without forecasting
-their names or counts.
+The four implementation owners have twenty-one public contracts: eighteen
+theorems (including three named Fact instances) and three definitions.
+Nine private contracts comprise three theorems and six named NormedSpace
+definitions. All nine explicit definition bodies are rendered in full.
+The nine named source-local instances have explicit type/kind/owner contracts;
+twenty proof-local class bindings and every actual generated declaration
+remain exhaustively checked without forecasting names or counts.
 
 The contracts retain the original weight, datum, full branes and chords,
 physical solution and source C/x.  One retained P supplies the constructed
@@ -58,21 +58,31 @@ run_cmd do
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousOntoTargetAt, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "definition"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_selectedCompactAutonomousRetainedOntoTarget, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_originalHeightAutonomousRetainedOntoTarget, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem"),
-    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_originalFinalAutonomousRetainedOntoTarget, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem")]
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_originalFinalAutonomousRetainedOntoTarget, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem"),
+    (`JainFirst.NativeInterface.V2.SpatialStripTube.radiusRestrictionFactFour, `JainFirst.Floer.V4.PairExistence.SpatialStripTubeRadiusRestriction, "theorem"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousFactFour, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoFactFour, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem")]
   let contractDefinitions : Array Name := #[`JainFirst.NativeInterface.V2.SpatialStripTube.withSmallerRadius, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousTargetAt, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousOntoTargetAt]
   let requiredPrivate : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.continuationResidual_ofStripData, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
     (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "theorem"),
-    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem")]
-  let privateContractDefinitions : Array Name := #[]
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "theorem"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "definition"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "definition"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousStateNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm, "definition"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "definition"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "definition"),
+    (`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoStateNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto, "definition")]
+  let privateContractDefinitions : Array Name := #[`JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousStateNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetFibreNormedSpace, `JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoStateNormedSpace]
   let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]
-  unless owners.size == 4 && required.size == 18 && contractDefinitions.size == 3 &&
-      requiredPrivate.size == 3 && privateContractDefinitions.size == 0 &&
+  unless owners.size == 4 && required.size == 21 && contractDefinitions.size == 3 &&
+      requiredPrivate.size == 9 && privateContractDefinitions.size == 6 &&
       structureContracts.size == 0 &&
-      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 15 &&
+      (required.filter (fun row ↦ row.2.2 == "theorem")).size == 18 &&
       (required.filter (fun row ↦ row.2.2 == "definition")).size == 3 &&
       (required.filter (fun row ↦ row.2.2 == "inductive")).size == 0 &&
-      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 3 do
+      (requiredPrivate.filter (fun row ↦ row.2.2 == "theorem")).size == 3 &&
+      (requiredPrivate.filter (fun row ↦ row.2.2 == "definition")).size == 6 do
     throwError "Autonomous retained-target source inventory changed"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"

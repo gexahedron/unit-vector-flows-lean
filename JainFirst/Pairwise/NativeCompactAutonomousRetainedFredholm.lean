@@ -51,6 +51,7 @@ open Floer Floer.V4 Analysis NativeInterface NativeInterface.V2
   Unconditional.ContinuationData Unconditional.ContinuationEndJets
   Unconditional.RelativeContinuationFredholm
 open JainFirst.Native.StripAnalysis
+open JainFirst.Unconditional.ContinuationNearbyCoordinates (EndpointEndJets)
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -116,10 +117,10 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀] [IsManifold I₀ ∞ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [IsManifold I₁ ∞ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {A : StripData Form} {K : ContinuationData Form}
-  {L₀ L₁ : Set Target}
+  {j₀ : SmoothEmbedding I₀ (sphereProductModel D) ∞ N₀ (D → UnitSphere)}
+  {j₁ : SmoothEmbedding I₁ (sphereProductModel D) ∞ N₁ (D → UnitSphere)}
+  {A : StripData (sphereProductForm D)} {K : ContinuationData (sphereProductForm D)}
+  {L₀ L₁ : Set (D → UnitSphere)}
   {input output : HamiltonianChord A L₀ L₁}
   {v : ContinuationStrip K (fun _ ↦ range j₀) (fun _ ↦ range j₁)
     input.val output.val}

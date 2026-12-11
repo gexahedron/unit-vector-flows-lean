@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 
-AUDIT_SHA256 = 'f4a76fecb0a961883f949248298f6fce75ee653c15646ea61f58653e245f5c97'
+AUDIT_SHA256 = '81fbe49f0c32ddfef88289dc9472de773c460561048f47b7ebf54b684eade869'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 PREFIX = 'AUTONOMOUS_RETAINED_TARGET_'
 TAGS = ['PUBLIC', 'PRIVATE', 'CONTRACT', 'STRUCTURE', 'STRUCTURE_CTOR',
@@ -64,27 +64,39 @@ def inventory(source):
     private = triples(section('requiredPrivate', 'privateContractDefinitions'))
     private_bodies = names(section('privateContractDefinitions', 'structureContracts'))
     structures = {}
-    require(source.count('  let privateContractDefinitions : Array Name := #[]\n') == 1 and
-            source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
-            'Unexpected private-definition or structure contract inventory')
-    require(len(owners) == len(set(owners)) == 4 and len(public) == 18 and len(private) == 3,
+    require(source.count('  let structureContracts : Array (Name × Name × Array Name × Array Name) := #[]\n') == 1,
+            'Unexpected structure contract inventory')
+    require(len(owners) == len(set(owners)) == 4 and len(public) == 21 and len(private) == 9,
             'Explicit source inventory size differs')
-    require(Counter(r['kind'] for r in public.values()) == {'theorem': 15, 'definition': 3},
+    require(Counter(r['kind'] for r in public.values()) == {'theorem': 18, 'definition': 3},
             'Public source kinds differ')
-    require(Counter(r['kind'] for r in private.values()) == {'theorem': 3},
+    require(Counter(r['kind'] for r in private.values()) == {'theorem': 3, 'definition': 6},
             'Private source kinds differ')
     require(public_bodies == [
         'JainFirst.NativeInterface.V2.SpatialStripTube.withSmallerRadius',
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousTargetAt',
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.RetainedAutonomousOntoTargetAt'
-    ] and private_bodies == [],
+    ] and private_bodies == [
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace',
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetFibreNormedSpace',
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousStateNormedSpace',
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetNormedSpace',
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetFibreNormedSpace',
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoStateNormedSpace'
+    ],
             'Unexpected definition contract inventory')
     require({r['module'] for r in public.values()} == set(owners) and
             all(r['module'] in owners for r in private.values()), 'Unexpected contract origin')
     expected_private = {
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.continuationResidual_ofStripData': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
         'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.exists_restrictedAutonomousRealization': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'theorem'},
-        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'theorem'}
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousTarget_onto_of_originalHeight': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'theorem'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'definition'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousJetFibreNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'definition'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousStateNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedFredholm', 'kind': 'definition'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'definition'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoJetFibreNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'definition'},
+        'JainFirst.Pairwise.NativeCompactAutonomousRetainedTarget.retainedAutonomousOntoStateNormedSpace': {'module': 'JainFirst.Pairwise.NativeCompactAutonomousRetainedOnto', 'kind': 'definition'}
     }
     require(private == expected_private, 'Private contract escapes its reviewed origin')
     for owner in owners:
