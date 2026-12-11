@@ -138,7 +138,7 @@ theorem matchedLevelCoordinate_data :
     change Continuous (fun q : CI ↦ A.matchedLevelCoordinate C j q)
     by_cases hj : j = A.ordered.zeroIndex
     · simpa only [matchedLevelCoordinate,dite_eq_left hj] using
-        (continuous_id : Continuous (fun q : CI ↦ q))
+        (continuous_id' : Continuous (fun q : CI ↦ q))
     · simpa only [matchedLevelCoordinate,dite_eq_right hj] using
         (continuous_const : Continuous (fun _ : CI ↦
           if (C.level ⟨j,hj⟩).sign then chordFinish else chordStart))
@@ -239,10 +239,12 @@ identified with A.filledLevel on the full physical strip. -/
 theorem matchedLevelContinuationPiece_map (j : Fin (A.length+1)) :
     (A.matchedLevelContinuationPiece C j).2.2.map = A.matchedLevelSquare C j := by
   by_cases hj : j = A.ordered.zeroIndex
-  · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_left hj]
-  · simp only [matchedLevelContinuationPiece,matchedLevelSquare,
-      dite_eq_right hj,Strip.toContinuation_map]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_left hj]
+    simp only [matchedLevelSquare,dite_eq_left hj]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_right hj]
+    simp only [matchedLevelSquare,dite_eq_right hj,Strip.toContinuation_map]
 
 /-- The analytic lower track of each same native piece is the literal
 graph determined by its actual smooth profile clock. -/
@@ -255,12 +257,14 @@ theorem matchedLevelContinuationPiece_lower (j : Fin (A.length+1)) (q : CI) :
           (A.matchedLevelProfileClock C j q))
         (compactSupport edge (originalMovedLower G hRef upper hUpper a)) := by
   by_cases hj : j = A.ordered.zeroIndex
-  · simp only [matchedLevelContinuationPiece,matchedLevelProfileClock,
-      matchedLevelCoordinate,dite_eq_left hj,Function.comp_apply,
-      movingLowerTrack,movingProfile]
-  · simp only [matchedLevelContinuationPiece,matchedLevelProfileClock,
-      matchedLevelCoordinate,dite_eq_right hj,Function.comp_apply,
-      movingLowerTrack,movingProfile]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_left hj]
+    simp only [matchedLevelProfileClock,matchedLevelCoordinate,
+      dite_eq_left hj,Function.comp_apply,movingLowerTrack,movingProfile]
+  · unfold matchedLevelContinuationPiece
+    rw [dite_eq_right hj]
+    simp only [matchedLevelProfileClock,matchedLevelCoordinate,
+      dite_eq_right hj,Function.comp_apply,movingLowerTrack,movingProfile]
 
 end CylindricalBubbleAllSiteLevelReadback
 end RetainedCylinder

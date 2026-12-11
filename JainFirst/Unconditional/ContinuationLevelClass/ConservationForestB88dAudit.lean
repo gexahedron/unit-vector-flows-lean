@@ -553,16 +553,16 @@ run_cmd do
   for (sourceName, owner) in materialPrivate do
     unless owners.contains owner do
       throwError m!"Unknown forest private-body owner: {owner}"
-    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>
+    let resolvedNames := fullEnv.constants.fold (init := #[]) fun acc name _ =>
       if privateToUserName name == sourceName then
         match fullEnv.getModuleIdxFor? name with
         | some idx =>
           if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc
         | none => acc
       else acc
-    unless matches.size == 1 do
+    unless resolvedNames.size == 1 do
       throwError m!"Forest private body must have one actual origin: {sourceName}"
-    let name := matches[0]!
+    let name := resolvedNames[0]!
     unless isPrivateName name do
       throwError m!"Forest named private body is not private: {name}"
     if seenContractNames.contains name then
@@ -582,7 +582,7 @@ run_cmd do
       | some idx =>
         if fullEnv.header.moduleNames[idx.toNat]! == owner then acc.push name else acc
       | none => acc
-    let mut matches : Array Name := #[]
+    let mut resolvedNames : Array Name := #[]
     for name in candidates do
       match fullEnv.find? name with
       | some (.defnInfo declaration) =>
@@ -591,11 +591,11 @@ run_cmd do
             return match target.getAppFn with
               | .const head _ => head == expectedClass
               | _ => false
-        if matchesClass then matches := matches.push name
+        if matchesClass then resolvedNames := resolvedNames.push name
       | _ => pure ()
-    unless matches.size == 1 do
+    unless resolvedNames.size == 1 do
       throwError m!"Forest instance must have one actual class-head match: {owner}, {expectedClass}"
-    let name := matches[0]!
+    let name := resolvedNames[0]!
     if mustBePrivate && !isPrivateName name then
       throwError m!"Forest contraction instance must remain private: {name}"
     if seenContractNames.contains name then

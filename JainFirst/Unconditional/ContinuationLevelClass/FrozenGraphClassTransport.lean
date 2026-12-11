@@ -183,17 +183,17 @@ def frozenOutgoingGraphClass
     PolygonClass (TopCat.of Target) (GraphLabels ref) :=
   match b with
   | .sphere sphere _ _ =>
-      PolygonClass.absolute (GraphLabels ref)
+      PolygonClass.absolute (X := TopCat.of Target) (GraphLabels ref)
         (ContinuousMap.singularHomologyMap ℤ 2
           (⟨sphere.val, sphere.property.1.continuous⟩ : C(OnePoint ℂ, Target))
           equatorRiemannSphereClass)
   | .disc false _ d _ _ =>
-      PolygonClass.disc (GraphLabels ref) false
+      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) false
         (TopPair.singularHomologyMap
           (frozenLowerGraphPairMap G edge hRef upper hUpper a prof ref hprof href)
           Zₘ 2 d.val.relClass)
   | .disc true _ d _ _ =>
-      PolygonClass.disc (GraphLabels ref) true d.val.relClass
+      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) true d.val.relClass
 
 /-- The explicit outgoing representative has exactly the original
 coefficient node class. The lower proof uses only its single-label pair;
@@ -220,11 +220,12 @@ theorem frozenOutgoingGraphClass_coefficient_readback
           change z ∈ Labels label
           exact physicalProfile_coefficientLabels_subset
             G edge hRef upper hUpper a hR s ref label hz)
-        (PolygonClass.absolute (GraphLabels ref)
+        (PolygonClass.absolute (X := TopCat.of Target) (GraphLabels ref)
           (ContinuousMap.singularHomologyMap ℤ 2
             (⟨sphere.val, sphere.property.1.continuous⟩ : C(OnePoint ℂ, Target))
             equatorRiemannSphereClass)) =
-        (NativeFrozenBubblePayload.sphere (lower := Low) (upper := High) sphere hn ha).frozenLabelledClass
+        (NativeFrozenBubblePayload.sphere (D := D) (p := p)
+          (lower := Low) (upper := High) sphere hn ha).frozenLabelledClass
       rw [nativeFrozenSphereLabelledClass_eq_literal_absolute]
       exact PolygonClass.map_absolute_class_of_identity _ _ _ _
   | disc top hp d hn ha =>

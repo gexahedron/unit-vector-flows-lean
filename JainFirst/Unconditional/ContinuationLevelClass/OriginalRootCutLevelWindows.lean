@@ -85,7 +85,8 @@ theorem finite_physical_cuts_inside_level_windows
     have hSumId : (z-center j n)+(center j n-(shift j n:ℂ)) =
         z-(shift j n:ℂ) := by abel
     rw [hSumId] at hTriangle
-    have hEstimate := hRe.trans (hTriangle.trans (add_le_add_right hDist _))
+    have hEstimate := hRe.trans
+      (hTriangle.trans (add_le_add hDist (le_refl ‖center j n-(shift j n:ℂ)‖)))
     have hPoint : ‖point j‖ ≤ ∑ k,‖point k‖ :=
       Finset.single_le_sum (fun _ _ ↦ norm_nonneg _) (Finset.mem_univ j)
     dsimp only [bound] at hR
@@ -125,7 +126,7 @@ theorem root_cuts_inside_original_level_windows :
     {j | T.forest.parent j = none}
     (fun j n ↦ P.center j (σ n))
     (fun j n ↦ a (level (Q.root j)) (R.select (σ n)))
-    (fun j ↦ L.symm (site (Q.root j)))
+    (fun j ↦ Complex.equivRealProdCLM.symm (site (Q.root j)))
     (fun j n ↦ (2*S.radius j n)*|P.scale j (σ n)|)
     (originalForestPhysicalCut actual σ S.radius)
   · intro j _hj

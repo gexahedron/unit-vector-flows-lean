@@ -69,7 +69,7 @@ private theorem original_node_schedule_geometry
       | some false => (P.center node (σ n)).im = 0
       | some true => (P.center node (σ n)).im = 1 := by
     cases hEdge : (actual.shapes.shape node).edge with
-    | none => exact Eventually.of_forall fun _ ↦ by simp only [hEdge]
+    | none => exact Eventually.of_forall fun _ ↦ True.intro
     | some top =>
       have h := hσ.tendsto_atTop.eventually ((actual.shapes.shape node).literalEdge top hEdge)
       cases top with
@@ -166,10 +166,10 @@ private theorem coefficient_state_insert_of_constructed_cut
     fun h ↦ hNode (h ▸ hj.1)
   have hCutNode (n : ℕ) :
       originalForestPhysicalCut actual σ newRadius node n = newCut n := by
-    simp only [originalForestPhysicalCut,newRadius,if_pos rfl,newCut]
+    simp only [originalForestPhysicalCut,newRadius,ite_true,newCut]
   have hCutOld {j : Fin N} (hj : j ≠ node) (n : ℕ) :
       originalForestPhysicalCut actual σ newRadius j n = oldCut j n := by
-    simp only [originalForestPhysicalCut,newRadius,if_neg hj,oldCut]
+    simp only [originalForestPhysicalCut,newRadius,ite_eq_right hj,oldCut]
   have hNodeGeometry := original_node_schedule_geometry
     actual σ S.clock_strict node radius hRadius hPhysical
   have hChildFront (child : Fin N) (hp : T.forest.IsParent node child) :
@@ -241,24 +241,24 @@ private theorem coefficient_state_insert_of_constructed_cut
     class_eq := ?_ }⟩
   · intro j n
     by_cases hj : j = node
-    · simpa only [newRadius,if_pos hj] using hRadius n
-    · simpa only [newRadius,if_neg hj] using S.radius_nonneg j n
+    · simpa only [newRadius,ite_eq_left hj] using hRadius n
+    · simpa only [newRadius,ite_eq_right hj] using S.radius_nonneg j n
   · intro j hj
     rcases hNewCases hj with rfl | ⟨hOld,_hNot⟩
-    · simpa only [newRadius,if_pos rfl] using hRadiusTop
-    · simpa only [newRadius,if_neg (hOldNe hOld)] using S.radius_grows j hOld
+    · simpa only [newRadius,ite_true] using hRadiusTop
+    · simpa only [newRadius,ite_eq_right (hOldNe hOld)] using S.radius_grows j hOld
   · intro j hj
     rcases hNewCases hj with rfl | ⟨hOld,_hNot⟩
-    · simpa only [newRadius,if_pos rfl] using hPhysical
-    · simpa only [newRadius,if_neg (hOldNe hOld)] using S.physical_small j hOld
+    · simpa only [newRadius,ite_true] using hPhysical
+    · simpa only [newRadius,ite_eq_right (hOldNe hOld)] using S.physical_small j hOld
   · intro j hj parent q hp
     rcases hNewCases hj with rfl | ⟨hOld,_hNot⟩
-    · simpa only [newRadius,if_pos rfl] using hParent parent q hp
-    · simpa only [newRadius,if_neg (hOldNe hOld)] using S.parent_small j hOld parent q hp
+    · simpa only [newRadius,ite_true] using hParent parent q hp
+    · simpa only [newRadius,ite_eq_right (hOldNe hOld)] using S.parent_small j hOld parent q hp
   · intro j hj other hNe hForward hBack
     rcases hNewCases hj with rfl | ⟨hOld,_hNot⟩
-    · simpa only [newRadius,if_pos rfl] using hDistant other hNe hForward hBack
-    · simpa only [newRadius,if_neg (hOldNe hOld)] using
+    · simpa only [newRadius,ite_true] using hDistant other hNe hForward hBack
+    · simpa only [newRadius,ite_eq_right (hOldNe hOld)] using
         S.incomparable_small j hOld other hNe hForward hBack
   · filter_upwards [S.caps,hCap,hExterior,hSeparation]
       with n hOldCap hNewCap hNewExt hSep j hj z hz
@@ -372,15 +372,18 @@ theorem coefficient_state_lower_node_update
     obtain ⟨hInside,_hOutside,_hCore,_hEnds,_hOpposite,_hClass,_hNear,_hExterior⟩ := hCut n
     have hValue : signedStripPhysicalMap (v n) (L z) = d.val 1 := by
       apply hInside (stripParameter z.re,chordParameter z.im)
-      simpa only [hEdge,abs_of_pos hsn,mul_comm] using hz.2
+      simpa only [Function.comp_apply,hEdge,abs_of_pos hsn,mul_comm] using hz.2
     rw [hMark,hValue,dist_self]
     positivity
   · filter_upwards [hSign] with n hsn z hStrip hz
     obtain ⟨_hInside,_hOutside,_hCore,_hEnds,_hOpposite,_hClass,_hNear,hExterior⟩ := hCut n
-    have hOut := originalNodeFullPhysicalCut_exterior (actual.shapes.shape i).edge
-      (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hz
+    have hOutside : z ∉ originalNodeFullPhysicalCut (some false)
+        (P.center i (σ (τ n))) (radius n*|P.scale i (σ (τ n))|) := by
+      simpa only [Function.comp_apply,hEdge] using hz
+    have hOut := originalNodeFullPhysicalCut_exterior (some false)
+      (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hOutside
     exact (hExterior (stripParameter z.re,chordParameter z.im)
-      (by simpa only [hEdge,abs_of_pos hsn,mul_comm] using hOut)).le
+      (by simpa only [abs_of_pos hsn,mul_comm] using hOut)).le
   · intro n t
     obtain ⟨_hInside,_hOutside,_hCore,hEnds,_hOpposite,_hClass,_hNear,_hExterior⟩ := hCut n
     exact hEnds t
@@ -442,15 +445,18 @@ theorem coefficient_state_upper_node_update
     obtain ⟨hInside,_hOutside,_hCore,_hEnds,_hOpposite,_hClass,_hNear,_hExterior⟩ := hCut n
     have hValue : signedStripPhysicalMap (v n) (L z) = d.val 1 := by
       apply hInside (stripParameter z.re,chordParameter z.im)
-      simpa only [hEdge,abs_of_neg hsn,mul_comm] using hz.2
+      simpa only [Function.comp_apply,hEdge,abs_of_neg hsn,mul_comm] using hz.2
     rw [hMark,hValue,dist_self]
     positivity
   · filter_upwards [hSign] with n hsn z hStrip hz
     obtain ⟨_hInside,_hOutside,_hCore,_hEnds,_hOpposite,_hClass,_hNear,hExterior⟩ := hCut n
-    have hOut := originalNodeFullPhysicalCut_exterior (actual.shapes.shape i).edge
-      (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hz
+    have hOutside : z ∉ originalNodeFullPhysicalCut (some true)
+        (P.center i (σ (τ n))) (radius n*|P.scale i (σ (τ n))|) := by
+      simpa only [Function.comp_apply,hEdge] using hz
+    have hOut := originalNodeFullPhysicalCut_exterior (some true)
+      (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hOutside
     exact (hExterior (stripParameter z.re,chordParameter z.im)
-      (by simpa only [hEdge,abs_of_neg hsn,mul_comm] using hOut)).le
+      (by simpa only [abs_of_neg hsn,mul_comm] using hOut)).le
   · intro n t
     obtain ⟨_hInside,_hOutside,_hCore,hEnds,_hOpposite,_hClass,_hNear,_hExterior⟩ := hCut n
     exact hEnds t
@@ -529,16 +535,22 @@ theorem coefficient_state_sphere_node_update
   · exact Eventually.of_forall fun n z hz ↦ by
       obtain ⟨_hEnds,_hExterior,hCap,_hClass⟩ := hCut n
       have hBall : dist z (P.center i (σ (τ n))) ≤
-          radius n*|P.scale i (σ (τ n))| := by simpa only [hEdge] using hz.2
+          radius n*|P.scale i (σ (τ n))| := by
+        simpa only [Function.comp_apply,hEdge] using hz.2
       rw [hMark]
       apply (hCap (L z) hz.1 ?_).le
       simpa only [interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using hBall
   · exact Eventually.of_forall fun n z hStrip hz ↦ by
       obtain ⟨_hEnds,hExterior,_hCap,_hClass⟩ := hCut n
-      have hOut := originalNodeFullPhysicalCut_exterior (actual.shapes.shape i).edge
-        (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hz
+      have hOutside : z ∉ originalNodeFullPhysicalCut none
+          (P.center i (σ (τ n))) (radius n*|P.scale i (σ (τ n))|) := by
+        simpa only [Function.comp_apply,hEdge] using hz
+      have hOut := originalNodeFullPhysicalCut_exterior none
+        (P.center i (σ (τ n))) z (radius n*|P.scale i (σ (τ n))|) hStrip hOutside
       have hEq := hExterior (L z) hStrip
-        (by simpa only [hEdge,interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using hOut)
+        (by simpa only [interiorPhysicalRadius_eq_native_norm,dist_eq_norm] using hOut)
+      change dist (signedStripPhysicalMap (v n) (L z))
+        (signedStripPhysicalMap (S.square (τ n)) (L z)) ≤ 1/((n:ℝ)+1)
       rw [hEq,dist_self]
       positivity
   · intro n t
@@ -571,7 +583,7 @@ private theorem original_disc_shape_from_root_anchor
     rw [← hRoot] at hAt
     have hSame : edge = top := by
       cases edge <;> cases top <;> simp_all
-    simpa only [hSame] using hEdge
+    simp only [hSame]
 
 section Dispatch
 

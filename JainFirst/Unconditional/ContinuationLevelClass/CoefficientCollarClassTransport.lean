@@ -158,7 +158,7 @@ private theorem nativeCollarShrink_upper (τ s : CI) :
   have hOne : upperHalf (1 : CI) = 1 := by
     apply Subtype.ext
     norm_num [upperHalf]
-  simpa only [hOne] using collaredSquare_original
+  simpa only [actualCollaredSquare, hOne] using collaredSquare_original
     (contDiff_cylindricalTestProfile W.H (W.C + 1)).continuous
     (contDiff_cylindricalTestProfile W.H (-W.C - 2)).continuous
     hclock u L hLower s 1
@@ -221,6 +221,7 @@ variable {D : ContinuationData
     (compactSupport edge (originalMovedLower G hRef upper hUpper a)))
 
 include hLower in
+omit [Fact (R < 1 / 8)] in
 private theorem actualLowerCoefficientSubset : ∀ c, lo c ⊆ Low := by
   intro c
   rw [hLower c]
@@ -322,7 +323,8 @@ theorem actualCoefficientCollarEndCorrection_eq_of_slice_readback
   have hMap :
       squareHomotopyEnd (nativeCollarShrink W hclock u Support hLower).toContinuousMap e =
       squareHomotopyEnd (nativeCollarShrink W hclock' v Support hLower').toContinuousMap f := by
-    ext q
+    apply ContinuousMap.ext
+    intro q
     exact nativeCollarShrink_slice_congr W hclock u Support hLower
       hclock' v hLower' e f hEnd hClock q.1 q.2
   exact coefficientSignedClass_congr Labels false true hMap _ _ _ _
@@ -375,8 +377,10 @@ theorem actual_coefficientClass_eq_iff_collared_of_endClocks
       (PlanarGraphContinuation.height W.outgoingProfile W.incomingProfile (clock' c)))
     (hStart : clock chordStart = clock' chordStart)
     (hFinish : clock chordFinish = clock' chordFinish) :
-    (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
-        (coefficientView (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔
+    (coefficientView (low := Low)
+      (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower) u).polygonClass =
+        (coefficientView (low := Low)
+          (by exact actualLowerCoefficientSubset G edge hRef upper hUpper a W hLower') v).polygonClass ↔
       actualCollaredClass W hclock u Support High hLower (fun _ ↦ rfl) =
         actualCollaredClass W hclock' v Support High hLower' (fun _ ↦ rfl) := by
   have hDiff := actual_coefficientClass_sub_eq_collared_of_endClocks
