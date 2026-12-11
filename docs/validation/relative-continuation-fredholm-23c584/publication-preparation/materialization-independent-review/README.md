@@ -4,7 +4,7 @@ This is an inactive read-only successor to the reviewed c71 replay, retaining it
 
 ## Fixed reviewed scope
 
-The compatible publication baseline is `1c1f46e94649df35e9b462dad988173527a1a065`; its blueprint and layout-helper bytes are unchanged from the historical 9079 snapshot. The baseline compatibility review is `ffec76b1f1159097f767c2a10e4c577b15a7b459`. The next publication seed, materialization request, successful provider, artifact and manifest remain unbound. The request is disabled, and this workflow template is outside `.github` with a false job guard.
+The compatible publication baseline is `3457495a14692575cef443df1410c23c4cba1e09`; its blueprint and layout-helper bytes are unchanged from the historical 9079 snapshot. The retained prior-baseline compatibility review is `ffec76b1f1159097f767c2a10e4c577b15a7b459`. The next publication seed, materialization request, successful provider, artifact and manifest remain unbound. The request is disabled, and this workflow template is outside `.github` with a false job guard.
 
 The approved five-record delta is the exact `90fece37dcd664940b8347fd736a8891d02833a5` body, SHA-256 `9e1ac72c77ed99214d5b3d142330f573d6976c4e2bc438861277688c126d6839`. It preserves all original statements and assumptions, the same local positive/zero packets, all former downstream atlas dependencies, and all 394 accepted evidence-file bindings. The completed atlas remains Open.
 
@@ -24,6 +24,10 @@ The six metadata replacements listed by the materialization plan are exactly the
 
 ## Exact source delta
 
-The complete wrapper has 19 explicitly bounded replacements relative to c71. Inverting them recovers the whole prior 25,169-byte source exactly. They update the source/base/delta bindings, nine/19/20 scope assertions and truthful labels, add explicit full structural-receipt/catalogue checks, and preserve every existing effect and transport guard. The current wrapper is 34027 bytes, SHA-256 `bdc086a53451ffa6e941fd780cdb5fc6a261c668274d9954202c9f4cebdeac64`, Git blob `fb082a0635c8a2439bdeb09683bc14daa2be5a84`.
+The complete wrapper has 19 explicitly bounded replacements relative to c71. Inverting them recovers the whole prior 25,169-byte source exactly. They update the source/base/delta bindings, nine/19/20 scope assertions and truthful labels, add explicit full structural-receipt/catalogue checks, and preserve every existing effect and transport guard. The current wrapper is 34027 bytes, SHA-256 `2bb4844737a6e6b3362e70d6edc9b7b1058d7739b34ff127eca8d65d87396ac5`, Git blob `ad4c620edecd6f7f947e600b8fa5857bec35cb1f`.
 
 No active workflow, blueprint, publication reference or accepted mathematical evidence is changed. Actual successful materialization and complete independent replay remain required before publication. A failed or incomplete provider can never activate this request.
+
+## Compatible baseline successor
+
+The subsequent baseline `3457495a14692575cef443df1410c23c4cba1e09` was independently checked as 23 additions only, with the complete blueprint, native helpers and owned proof inputs unchanged. The prior `1c1f46e94649df35e9b462dad988173527a1a065` compatibility record remains historical evidence. This successor changes the wrapper's single BASE literal and only the request's baseline/self-pin bindings; the 9-output/19-payload/20-member algorithm, exact catalogue identity and all bounds/effect guards are unchanged. Seed, materialization request, successful provider, artifact and manifest remain unbound; no runtime acceptance is claimed.
