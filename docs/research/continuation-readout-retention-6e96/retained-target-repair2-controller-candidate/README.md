@@ -1,0 +1,15 @@
+# Inactive retained-target repair2 controller
+
+The exact controller is 7baf42f26cfcb6456b454ab061859ed30fbfbca2, a direct child of the reviewed and actually executed retry1 controller 93b93ea7. Its sole change is the existing retained-target workflow. Only the codex review branch is created here; the validation trigger remains uncreated by this author.
+
+The consumer is 8fa800bd5db863ddecbc60663b426d7e872856bc, directly over c1645. Checkout depth 4 includes the unchanged planning ancestor 94a881 through c1645 and a1c21. All five roots remain mandatory. The mathematical repair preserves all original headers and proof bodies, expanding only captured aliases and opening the existing EndpointEndJets name. Independent source review 160b84 and inventory review d15b4 are included unchanged in the production packet.
+
+The correction requires three named public Fact theorem contracts and six private NormedSpace definition types/bodies, giving 21 public / 9 private contracts and 9 explicit definition bodies. Exhaustive compiler-origin enumeration, stored-body/closedness/safety/recursive-axiom checks, and the parser verification engine are unchanged. No generated count or name is predicted. Any later successful run requires a newly bound receipt wrapper and full original contract review.
+
+The workflow derives by exactly 8 literal groups at 11 positions: four consumer source references, the direct parent, descriptive source label, unique retry2 trigger, depth, and three changed owner/audit/parser digests. Whole forward/inverse text reconstruction passes. Fourteen of eighteen entire configured steps are byte-identical, including original producer authentication, archive/marker authentication, complete restore, build/fresh checks and progress preservation. All conditions, IDs, timeouts, permissions and resource bounds remain unchanged.
+
+The donor remains the original failed-but-sealed a1c21 run 48742857889/1 at 77c2, artifact 16501610741. The complete 12,158-byte qualification is copied unchanged. I refreshed the original attempt/jobs/artifacts metadata and matched expected failure, successful save/pack/upload and the still-unexpired exact artifact size/digest. The whole archive and marker have not been downloaded or inspected here. Runtime authentication and full-member restore remain mandatory. Failed progress supplies no proof acceptance.
+
+All 27 production files and 14 source/control/manifest/parser pins were read back at their exact immutable identities. The source promotion modifies only the Fredholm owner, audit and parser plus bounded authored validation records. Historical source-promotion inventory snapshots remain historical and are explicitly superseded by the named-instance correction.
+
+No native shell, Python AST, Lean, Lake, receipt wrapper, controller activation or fresh build was run by this preparation. Root independently reviews the exact controller before activation. The whole breaking-sliced-inverse action remains Open. No full original log, complete index, raw emitted audit, checker stdout or archive is published.
