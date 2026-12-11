@@ -155,7 +155,7 @@ theorem compact_selected_ordered_plane_ghosts_locally_uniform
     (hRadial _ _ (lt_of_le_of_ne (Fin.le_last _) i.2.2))
     (F i) (R.confined i.1) (hMass i) (fun z hz ↦ R.ghost i z hz)
 
-variable {ι : Type} {D' : ι → ContinuationData Ω} {p : ι → R2}
+variable {ι : Type} {D' : ι → ContinuationData (sphereProductForm (Dart E))} {p : ι → R2}
   {δ₀ : ℝ} {N₀ N nLevels : ℕ}
   {P₀ : PhysicalAffinePacking u δ₀ N₀}
   {Q₀ : FrozenPayloadPackingTrimmed D' p

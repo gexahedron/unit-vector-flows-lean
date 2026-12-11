@@ -107,11 +107,11 @@ theorem CompactActualForestPacking.descendant_of_original_attachment_atom
     intro n z _hz
     constructor
     · intro hz
-      change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ range Br₀.embedding
+      change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ Br₀.support
       rw [hRange₀]
       exact compact_bubble_window_trace u A.packing.subsequence s n z false hz
     · intro hz
-      change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ range Br₁.embedding
+      change selectedBubbleWindowMap u A.packing.subsequence s n (L z) ∈ Br₁.support
       rw [hRange₁]
       exact compact_bubble_window_trace u A.packing.subsequence s n z true hz
   · intro top
@@ -121,6 +121,9 @@ theorem CompactActualForestPacking.descendant_of_original_attachment_atom
       · exact hUpper
     have h := compact_identity_selected_disc_closure (W.datum root.1)
       (K := univ) isCompact_univ (q := L (LInv root.2.val)) top hBrane
+    change SelectedDiscClosure (hΩ).isNondegenerate (W.datum root.1) IdGraph
+      (L (LInv root.2.val)) univ top
+      (if top then Br₁.support else Br₀.support) (if top then L₁ else L₀)
     simpa only [hRange₀,hRange₁] using h
 
 end JainFirst.Unconditional.ContinuationBubbles

@@ -101,7 +101,7 @@ private theorem compact_signed_padded_mass_of_clean_rings
       have hNonneg : ∀ᵐ q ∂volume.restrict (W n),
           0 ≤ continuationDensity D (u ((σ ∘ τ ∘ κ) n)).map q := by
         filter_upwards [ae_restrict_mem (hWm n),
-          ae_restrict_of_ae (closedStrip_ae_le_openStrip hn)] with q hq hO
+          ae_restrict_of_ae (Extraction.SmallEnergy.closedStrip_ae_le_openStrip hn)] with q hq hO
         exact (u ((σ ∘ τ ∘ κ) n)).density_nonneg (hO hq)
       exact hPayN.2.trans (setIntegral_mono_set
         ((continuationDensity_integrable_closed (u ((σ ∘ τ ∘ κ) n))).mono_set hn)
@@ -190,7 +190,7 @@ theorem compact_selected_vacant_half_annuli_whole_mark
       hA (isCompact_univ : IsCompact (univ : Set X)) hKU'
       top hp (mem_closedBall_self zero_le_one) (mem_univ x) hxj hMark
   obtain ⟨a₀,ha₀,b₁,hb₁,hPadded⟩ := compact_signed_padded_mass_of_clean_rings
-    u σ shift D' top hBrane hp hData hx hc hε hρ hρ₀ hRatio hReal hParent hrParent hOut hClean hθ
+    u σ shift D' top ⟨Br,hM,hBr,hCmp,hLag,hRange⟩ hp hData hx hc hε hρ hρ₀ hRatio hReal hParent hrParent hOut hClean hθ
   have hRead : Continuous e := he.contMDiff.continuous
   have hPx : Continuous (fun v : X ↦ e (p,v)) :=
     hRead.comp (continuous_const.prodMk continuous_id)
