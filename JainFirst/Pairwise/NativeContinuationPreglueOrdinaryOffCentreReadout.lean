@@ -228,10 +228,16 @@ theorem exists_regional_preglue_ordinary_offCentre_readout_bounds
     exact max_le_max hPreD hOrdD
   have hp : (a z, ξ z) ∈ Ω :=
     ⟨hDomain haK, mem_ball_zero_iff.mpr (hsmall.trans_lt (half_lt_self hρ))⟩
-  have hM : ContDiffAt ℝ ∞ M z :=
-    (hΦ₀.contDiffAt (((hU₀.prod hU).prod isOpen_ball).mem_nhds hp)).comp z (ha.prodMk hξ)
-  have hN : ContDiffAt ℝ ∞ N z :=
-    (hΦ₁.contDiffAt (((hU₀.prod hU).prod isOpen_ball).mem_nhds hp)).comp z (ha.prodMk hξ)
+  have hM : ContDiffAt ℝ ∞ M z := by
+    have hΦ₀At : ContDiffAt ℝ ∞ Φ₀ (a z, ξ z) :=
+      hΦ₀.contDiffAt (((hU₀.prod hU).prod isOpen_ball).mem_nhds hp)
+    change ContDiffAt ℝ ∞ (fun q ↦ Φ₀ (a q, ξ q)) z
+    exact hΦ₀At.comp z (ha.prodMk hξ)
+  have hN : ContDiffAt ℝ ∞ N z := by
+    have hΦ₁At : ContDiffAt ℝ ∞ Φ₁ (a z, ξ z) :=
+      hΦ₁.contDiffAt (((hU₀.prod hU).prod isOpen_ball).mem_nhds hp)
+    change ContDiffAt ℝ ∞ (fun q ↦ Φ₁ (a q, ξ q)) z
+    exact hΦ₁At.comp z (ha.prodMk hξ)
   obtain ⟨hM₀On, hN₀On, hCentreSize⟩ := hCentre centre W shift
   have hM₀ : ContDiffAt ℝ ∞ M₀ z := hM₀On.contDiffAt (stripClosed_mem_nhds hz)
   have hN₀ : ContDiffAt ℝ ∞ N₀ z := hN₀On.contDiffAt (stripClosed_mem_nhds hz)
@@ -241,10 +247,10 @@ theorem exists_regional_preglue_ordinary_offCentre_readout_bounds
     (hξ.differentiableAt (by simp)) haK hsmall hDa
   change ‖M z - M₀ z‖ + ‖fderiv ℝ (fun q ↦ M q - M₀ q) z‖ ≤ _ at hDiff₀
   change ‖N z - N₀ z‖ + ‖fderiv ℝ (fun q ↦ N q - N₀ q) z‖ ≤ _ at hDiff₁
-  rw [((hM.differentiableAt (by simp)).hasFDerivAt.sub
-    (hM₀.differentiableAt (by simp)).hasFDerivAt).fderiv] at hDiff₀
-  rw [((hN.differentiableAt (by simp)).hasFDerivAt.sub
-    (hN₀.differentiableAt (by simp)).hasFDerivAt).fderiv] at hDiff₁
+  rw [fderiv_fun_sub (hM.differentiableAt (by simp))
+    (hM₀.differentiableAt (by simp))] at hDiff₀
+  rw [fderiv_fun_sub (hN.differentiableAt (by simp))
+    (hN₀.differentiableAt (by simp))] at hDiff₁
   have hDelta₀ := hDiff₀.trans (mul_le_mul_of_nonneg_right hB₀B
     (add_nonneg (norm_nonneg _) (norm_nonneg _)))
   have hDelta₁ := hDiff₁.trans (mul_le_mul_of_nonneg_right hB₁B
@@ -289,6 +295,13 @@ theorem ordinaryOffCentreReadout_eq_frames
             (W.tube.frame 0 z : Fibre ≃L[ℝ] Fibre).symm.toContinuousLinearMap := by
   have hDomain := JainFirst.Unconditional.StageGluing.RightInverse.Retained.Comparison.mem_coefficientDomain_of_tube
     G φ axes (core u) C.frame C.tube C.compactTube_eq (z + (shift, 0)) (ξ z) hx
+  let FO : Fibre ≃L[ℝ] Fibre := C.tube.tube_frame (z + (shift, 0)) (ξ z) hx
+  let FP : Fibre ≃L[ℝ] Fibre := W.tube.frame 0 z
+  let DIncl : Pt → Fibre →L[ℝ] Ambient := fun p ↦ mfderiv Iₛ 𝓘(ℝ, Ambient) incl p
+  have hInclFun : (incl : Pt → Ambient) = sphereProductInclusion D := by
+    rw [cobordismFixedBoundary_sphereProductInclusion, SmoothEmbedding.coe_ofIsSmoothEmbedding]
+  have hPointD : DIncl (C.tube.tube (z + (shift, 0), ξ z)) =
+      DIncl (stripMap centre z) := congrArg DIncl hPoint
   constructor
   · apply ContinuousLinearMap.ext
     intro v
@@ -296,41 +309,50 @@ theorem ordinaryOffCentreReadout_eq_frames
         (fiberDerivative A.readout (stripMap W.features z, 0))
         (fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
           (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
-            (z + (shift, 0)), ξ z) v) =
-      W.tube.frame 0 z ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)
+            (z + (shift, 0)), ξ z) v) = FP (FO.symm v)
     have hVertical :
         fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
           (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
             (z + (shift, 0)), ξ z) v =
-        mfderiv Iₛ 𝓘(ℝ, Ambient) incl (C.tube.tube (z + (shift, 0), ξ z))
-          ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v) := by
-      simpa only [cobordismFixedBoundary_sphereProductInclusion,
-        SmoothEmbedding.coe_ofIsSmoothEmbedding] using
+        DIncl (C.tube.tube (z + (shift, 0), ξ z)) (FO.symm v) := by
+      simpa only [DIncl, FO, hInclFun] using
         mixedStageCompatibleCoreSpatialVertical_eq_tube G φ axes (core u) C.frame C.tube
           C.compactTube_eq (z + (shift, 0)) (ξ z) hx v
-    rw [hVertical, hPoint, ← JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
-      W hz ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)]
+    have hCentre : fiberDerivative A.readout (stripMap W.features z, 0)
+        (FP (FO.symm v)) = DIncl (stripMap centre z) (FO.symm v) := by
+      simpa only [fiberDerivative, FP, DIncl] using
+        JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
+          W hz (FO.symm v)
+    have hRead :
+        fiberDerivative (mixedStageCompatibleCoreSpatialAmbient G φ axes (core u))
+          (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
+            (z + (shift, 0)), ξ z) v =
+        fiberDerivative A.readout (stripMap W.features z, 0) (FP (FO.symm v)) :=
+      hVertical.trans ((congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L (FO.symm v))
+        hPointD).trans hCentre.symm)
+    rw [hRead]
     simpa only [fiberDerivative, Floer.stripMap] using
       (cobordismFixedBoundary_smoothLeftInverse_left _
         (A.readout_injective _ (W.features_mem (stripParameter z.1, chordParameter z.2)))
-        (W.tube.frame 0 z ((C.tube.tube_frame (z + (shift, 0)) (ξ z) hx).symm v)))
+        (FP (FO.symm v)))
   · apply ContinuousLinearMap.ext
     intro v
     change mixedStageCompatibleCoreSpatialRead G φ axes (core u)
         (mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
           (z + (shift, 0)), ξ z)
-        (fiberDerivative A.readout (stripMap W.features z, 0) v) =
-      C.tube.tube_frame (z + (shift, 0)) (ξ z) hx ((W.tube.frame 0 z).symm v)
+        (fiberDerivative A.readout (stripMap W.features z, 0) v) = FO (FP.symm v)
     have hPre : fiberDerivative A.readout (stripMap W.features z, 0) v =
-        mfderiv Iₛ 𝓘(ℝ, Ambient) incl (stripMap centre z) ((W.tube.frame 0 z).symm v) := by
-      simpa only [fiberDerivative, ContinuousLinearEquiv.apply_symm_apply] using
+        DIncl (stripMap centre z) (FP.symm v) := by
+      simpa only [fiberDerivative, FP, DIncl, ContinuousLinearEquiv.apply_symm_apply] using
         JainFirst.Unconditional.ContinuationPreglueResidual.readout_vertical_centre_frame
-          W hz ((W.tube.frame 0 z).symm v)
-    rw [hPre, ← hPoint]
-    simpa only [cobordismFixedBoundary_sphereProductInclusion,
-      SmoothEmbedding.coe_ofIsSmoothEmbedding] using
+          W hz (FP.symm v)
+    have hPrePoint : fiberDerivative A.readout (stripMap W.features z, 0) v =
+        DIncl (C.tube.tube (z + (shift, 0), ξ z)) (FP.symm v) :=
+      hPre.trans (congrArg (fun L : Fibre →L[ℝ] Ambient ↦ L (FP.symm v)) hPointD.symm)
+    rw [hPrePoint]
+    simpa only [DIncl, FO, FP, hInclFun] using
       mixedStageCompatibleCoreSpatialRead_eq_tube G φ axes (core u) C.frame C.tube
-        C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain ((W.tube.frame 0 z).symm v)
+        C.compactTube_eq (z + (shift, 0)) (ξ z) hx hDomain (FP.symm v)
 
 /-- Actual frame compositions, rather than injectivity of two unrelated
 Gram expressions, prove both inverse identities at the physical point. -/
