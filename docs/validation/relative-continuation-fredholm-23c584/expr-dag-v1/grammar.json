@@ -1,0 +1,324 @@
+{
+  "schema": "lean-expr-dag-v1",
+  "status": "frozen wire specification; implementation and validation pending",
+  "baseline_proof": "898a8225f4e8de89e8f091da928815b45788493f",
+  "lean_source": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "public_api": "public unsafe def JainFirst.Unconditional.RelativeContinuationFredholm.AuditExpr.encodeClosedExpr (expr : Lean.Expr) (maxWork : Nat := 1000000) : Lean.Elab.Command.CommandElabM String",
+  "location": "JainFirst/Unconditional/RelativeContinuationFredholm/RawSectionAudit.lean",
+  "adapter_import": "meta import JainFirst.Unconditional.RelativeContinuationFredholm.RawSectionAudit",
+  "wire_field": "Complete Json.compress String in every existing type/body field; Compact TYPE carries the same whole string.",
+  "envelope": {
+    "keys": [
+      "schema",
+      "root",
+      "nodes",
+      "roundtrip"
+    ],
+    "schema": "lean-expr-dag-v1",
+    "root": "numeric index of an Expr node",
+    "nodes": "array of rows with the exact tags/arities/types below",
+    "roundtrip": true
+  },
+  "row_shapes": [
+    [
+      "string",
+      "string"
+    ],
+    [
+      "name.anonymous"
+    ],
+    [
+      "name.str",
+      "name-ref",
+      "string-ref"
+    ],
+    [
+      "name.num",
+      "name-ref",
+      "nat-decimal"
+    ],
+    [
+      "level.zero"
+    ],
+    [
+      "level.succ",
+      "level-ref"
+    ],
+    [
+      "level.max",
+      "level-ref",
+      "level-ref"
+    ],
+    [
+      "level.imax",
+      "level-ref",
+      "level-ref"
+    ],
+    [
+      "level.param",
+      "name-ref"
+    ],
+    [
+      "level.mvar",
+      "name-ref"
+    ],
+    [
+      "substring.raw",
+      "string-ref",
+      "nat-decimal",
+      "nat-decimal"
+    ],
+    [
+      "source.none"
+    ],
+    [
+      "source.original",
+      "substring-ref",
+      "nat-decimal",
+      "substring-ref",
+      "nat-decimal"
+    ],
+    [
+      "source.synthetic",
+      "nat-decimal",
+      "nat-decimal",
+      "bool"
+    ],
+    [
+      "syntax.missing"
+    ],
+    [
+      "syntax.node",
+      "source-ref",
+      "name-ref",
+      [
+        "syntax-ref"
+      ]
+    ],
+    [
+      "syntax.atom",
+      "source-ref",
+      "string-ref"
+    ],
+    [
+      "syntax.ident",
+      "source-ref",
+      "substring-ref",
+      "name-ref",
+      [
+        "preresolved-ref"
+      ]
+    ],
+    [
+      "preresolved.namespace",
+      "name-ref"
+    ],
+    [
+      "preresolved.decl",
+      "name-ref",
+      [
+        "string-ref"
+      ]
+    ],
+    [
+      "data.string",
+      "string-ref"
+    ],
+    [
+      "data.bool",
+      "bool"
+    ],
+    [
+      "data.name",
+      "name-ref"
+    ],
+    [
+      "data.nat",
+      "nat-decimal"
+    ],
+    [
+      "data.int",
+      "int-decimal"
+    ],
+    [
+      "data.syntax",
+      "syntax-ref"
+    ],
+    [
+      "metadata",
+      [
+        [
+          "name-ref",
+          "data-ref"
+        ]
+      ]
+    ],
+    [
+      "expr.bvar",
+      "nat-decimal"
+    ],
+    [
+      "expr.fvar",
+      "name-ref"
+    ],
+    [
+      "expr.mvar",
+      "name-ref"
+    ],
+    [
+      "expr.sort",
+      "level-ref"
+    ],
+    [
+      "expr.const",
+      "name-ref",
+      [
+        "level-ref"
+      ]
+    ],
+    [
+      "expr.app",
+      "expr-ref",
+      "expr-ref"
+    ],
+    [
+      "expr.lam",
+      "name-ref",
+      "expr-ref",
+      "expr-ref",
+      "binder-info"
+    ],
+    [
+      "expr.forallE",
+      "name-ref",
+      "expr-ref",
+      "expr-ref",
+      "binder-info"
+    ],
+    [
+      "expr.letE",
+      "name-ref",
+      "expr-ref",
+      "expr-ref",
+      "expr-ref",
+      "bool"
+    ],
+    [
+      "expr.litNat",
+      "nat-decimal"
+    ],
+    [
+      "expr.litStr",
+      "string-ref"
+    ],
+    [
+      "expr.mdata",
+      "metadata-ref",
+      "expr-ref"
+    ],
+    [
+      "expr.proj",
+      "name-ref",
+      "nat-decimal",
+      "expr-ref"
+    ]
+  ],
+  "semantics": {
+    "references": "Numeric Nat IDs less than current row index, of the specified tag family; no booleans or nonintegral numbers.",
+    "nat_decimal": "0 or [1-9][0-9]*",
+    "int_decimal": "0 or -?[1-9][0-9]*",
+    "binder_info": [
+      "default",
+      "implicit",
+      "strictImplicit",
+      "instImplicit"
+    ],
+    "list_shape": "Nested one-element shape denotes ordered array; metadata entries are ordered pairs and duplicates are preserved.",
+    "source_positions": "Raw byte offsets and full original strings are preserved, even if no semantic substring bounds are asserted by the original Lean Raw structure.",
+    "source_constructor_field_order": {
+      "source_original": [
+        "leading",
+        "pos",
+        "trailing",
+        "endPos"
+      ],
+      "source_synthetic": [
+        "pos",
+        "endPos",
+        "canonical"
+      ],
+      "syntax_ident": [
+        "info",
+        "rawVal",
+        "val",
+        "preresolved"
+      ],
+      "expr_lam": [
+        "binderName",
+        "binderType",
+        "body",
+        "binderInfo"
+      ],
+      "expr_forallE": [
+        "binderName",
+        "binderType",
+        "body",
+        "binderInfo"
+      ],
+      "expr_letE": [
+        "declName",
+        "type",
+        "value",
+        "body",
+        "nondep"
+      ],
+      "expr_proj": [
+        "typeName",
+        "idx",
+        "struct"
+      ]
+    },
+    "sharing": "Exact rows interned once after children. Deterministic left-to-right DFS postorder, first occurrence; pointer sharing is not serialized. Every node reachable from root; no duplicate identical rows, cycles, forward references or hidden payload.",
+    "no_normalization": "No alpha-equivalence, beta/delta reduction, metadata erasure, binder-name or let-flag normalization, substring copying, omitted proofs or printer fallback.",
+    "canonical_json": "Producer uses Lean Json.compress. Consumers validate full parsed graph and deterministic node order, without assuming a different JSON encoder has byte-identical Unicode escaping or key order. Duplicate object keys are rejected.",
+    "closedness": "Reject Expr.fvar, Expr.mvar, Level.mvar and sorryAx constants in accepted closed expression graphs.",
+    "literal_text": "Strings containing ellipsis characters are retained as literal data; there is no pretty-printer truncation marker."
+  },
+  "work_budget": {
+    "limit": 1000000,
+    "shared_across": [
+      "initial encoding",
+      "decoding",
+      "re-encoding"
+    ],
+    "encoder_cost": "One per visit or build transition, including memo hits.",
+    "decoder_cost": "One per node plus one per referenced child.",
+    "consumer_necessary_bound": "nodes plus child-reference edges must not exceed 1000000; all complete record/log/evidence byte limits remain unchanged.",
+    "failure": "Budget exhaustion, malformed stack, unknown tag, wrong arity/type, pointer-cache inconsistency or roundtrip mismatch throws; no partial record is returned."
+  },
+  "mandatory_roundtrip": "Parse the complete emitted JSON, decode all tagged constructors, compare Expr.equal with original and re-encode using the same remaining budget; exact canonical JSON/graph must agree before roundtrip=true is returned.",
+  "acceptance_counts": {
+    "fresh_roots": 43,
+    "audits": 6,
+    "guarded_sources": 50,
+    "checked_public_records": 70,
+    "distinct_heads": 67,
+    "full_definition_bodies": 3
+  },
+  "implementation_safety": "Runtime-only retained pointer cache may accelerate visits, with typed pointer identity validation. Full exact row interning and reconstruction determine the representation; no unsafe result is used as a mathematical proof.",
+  "example": {
+    "schema": "lean-expr-dag-v1",
+    "root": 1,
+    "nodes": [
+      [
+        "level.zero"
+      ],
+      [
+        "expr.sort",
+        0
+      ]
+    ],
+    "roundtrip": true
+  },
+  "acceptance": false
+}
