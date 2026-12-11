@@ -57,14 +57,22 @@ local instance residualCovarianceProper : ProperSpace (F × (Point →L[ℝ] F))
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ (F × (Point →L[ℝ] F))
 
-variable {P : StripData σ} {stage : Finset E}
-  {i o : mixedStageChord G P stage} (u : Strip P i o) {δ : ℝ}
-  {K : ContinuationData σ}
-  {lower upper : ChordInterval → Set Pt}
-  {lowerBrane upperBrane : ChordInterval → BraneData Iₛ Pt}
-  {input output : C(ChordInterval, Pt)}
-  (A : FixedCoefficients incl F) (C : CompletedPhysicalSection G φ axes u δ)
-  {centre : C(Square, Pt)}
+-- Spell the original model in the ambient variable declaration. Local
+-- notation captures section binders and is unsuitable at this command boundary.
+variable {P : Floer.StripData
+    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+    (sphereProductForm (Dart E))}
+  {stage : Finset E} {i o : mixedStageChord G P stage} (u : Floer.Strip P i o) {δ : ℝ}
+  {K : ContinuationData
+    (I := sphereProductModel (Dart E)) (M := Dart E → UnitSphere)
+    (sphereProductForm (Dart E))}
+  {lower upper : ChordInterval → Set (Dart E → UnitSphere)}
+  {lowerBrane upperBrane : ChordInterval →
+    BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere)}
+  {input output : C(ChordInterval, Dart E → UnitSphere)}
+  (A : FixedCoefficients (cobordismFixedBoundary_sphereProductInclusion (Dart E)) F)
+  (C : CompletedPhysicalSection G φ axes u δ)
+  {centre : C(ChordInterval × ChordInterval, Dart E → UnitSphere)}
   (W : FramedSectionAt K δ lower upper lowerBrane upperBrane input output A centre)
 
 /-- The preglue reader derivative in the common-metric ambient calculus,
