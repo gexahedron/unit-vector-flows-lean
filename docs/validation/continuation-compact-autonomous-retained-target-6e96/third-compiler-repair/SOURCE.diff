@@ -1,0 +1,57 @@
+--- a/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
++++ b/JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean
+@@ -171,17 +171,19 @@
+   have hGnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+       G (C.background z, x) = S.continuationPrincipalInFrame K z x := by
+     intro z hz x hx
++    change x ∈ ball (0 : Fibre) r at hx
+     have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+     rw [hGnative z hz x hxC]
+     simp only [SpatialStripTube.continuationPrincipalInFrame, S,
+-      SpatialStripTube.withSmallerRadius, dif_pos hx, dif_pos hxC]
++      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxC]
+   have hFnativeS : ∀ z ∈ Floer.openStrip, ∀ x ∈ ball 0 S.radius,
+       F (C.background z, x) = S.continuationZerothResidualInFrame K z x := by
+     intro z hz x hx
++    change x ∈ ball (0 : Fibre) r at hx
+     have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx
+     rw [hFnative z hz x hxC]
+     simp only [SpatialStripTube.continuationZerothResidualInFrame, S,
+-      SpatialStripTube.withSmallerRadius, dif_pos hx, dif_pos hxC]
++      SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxC]
+   have hMapZero : S.map 0 = v.map :=
+     (C.tube.withSmallerRadius_map_eq r hr hrC S.zero_mem_region).trans C.map_zero
+   have hCore := S.spatialSection_realized_of_continuationCoefficients K v hMapZero
+@@ -230,11 +232,15 @@
+       exact hValueS
+     have hw := hBounds b hValue z hz (show Fibre from w)
+     have hFrame := C.tube.withSmallerRadius_frame_eq r hr hrC hb hz
+-    change ‖(S.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ ≤ B * ‖(w : Fibre)‖ ∧
+-      ‖(w : Fibre)‖ ≤ B * ‖(S.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖
+-    change ‖(C.tube.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ ≤ B * ‖(w : Fibre)‖ ∧
+-      ‖(w : Fibre)‖ ≤ B * ‖(C.tube.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ at hw
+-    rw [hFrame]
++    have hFrameNorm : ‖S.frame b z w‖ =
++        ‖C.tube.frame b z (show Fibre from w)‖ :=
++      congrArg (fun e : Fibre ≃L[ℝ] Fibre ↦
++        ‖e (tangentSpaceCastModel Model (stripMap (S.map b) z) w)‖) hFrame
++    have hModelNorm :
++        ‖tangentSpaceCastModel Model (stripMap (C.tube.map b) z)
++          (show Fibre from w)‖ =
++            ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ := rfl
++    rw [← hFrameNorm, hModelNorm] at hw
+     exact hw
+   exact ⟨r, hr, hrC, S.spatialSectionChart_realized_of_residual
+     C.background C.backgroundDomain C.backgroundDomain_open G F hGs hFs
+@@ -405,9 +411,10 @@
+   have hLinearization :
+       T.spatialLinearization P.reference.background P.reference.backgroundDomain
+         P.reference.backgroundDomain_open G F hGs hFs = P.linearization := by
+-    exact P.reference.tube.withSmallerRadius_spatialLinearization r hr hrP
++    have hRestrict := P.reference.tube.withSmallerRadius_spatialLinearization r hr hrP
+       P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open
+       G F hG hF P.reference.background_mem
++    simpa only [RetainedCompactSectionConstruction.linearization] using hRestrict
+   refine ⟨j₀, j₁, v', P, r, hr, hrP, hK, hLowBrane, hHighBrane,
+     rfl, ⟨geometry⟩, hReal, ?_, hLinearization, hFredholm⟩
+   exact (P.reference.tube.withSmallerRadius_map_eq r hr hrP T.zero_mem_region).trans

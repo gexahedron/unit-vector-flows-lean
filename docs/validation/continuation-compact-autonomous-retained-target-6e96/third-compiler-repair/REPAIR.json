@@ -1,0 +1,401 @@
+{
+  "schema": "retained-target-third-compiler-repair/v1",
+  "author": "evidence_review",
+  "status": "Authored source-only proposal; root independent source review and a genuine fresh retry are required",
+  "parent": {
+    "commit": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+    "tree": "9e846c1408581b9851eb68ea87f667d36f88ab07"
+  },
+  "logical_path": "JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean",
+  "old": {
+    "bytes": 25684,
+    "sha256": "52dea1816cdd5f68c5d59b6191dd198749be42d788a78097c0366b2eaa6d386c",
+    "blob": "04ac6df25c61c507e2434c076c07fe9ebae11a54"
+  },
+  "candidate": {
+    "bytes": 25951,
+    "sha256": "ceca83aa83783b39f19f47dc62194dc13b84a400836aa97f07b9d25c11c35cd7",
+    "blob": "bae18a32dbd973d955b9e1bfde647e178b40c345"
+  },
+  "original_failure": {
+    "checkpoint": "2dfa7338acfe0357d20b3254f7772d2f0a643678",
+    "run": {
+      "id": 48758995803,
+      "attempt": 1,
+      "job_id": 149893739546,
+      "producer": "7baf42f26cfcb6456b454ab061859ed30fbfbca2",
+      "event": "push",
+      "branch": "validation/continuation-compact-autonomous-retained-target-repair2-6e96",
+      "workflow_path": ".github/workflows/compact-autonomous-retained-target-reviewed-cache-6e96.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "job_conclusion": "failure",
+      "build_and_fresh_step": 14,
+      "evidence_and_progress_steps_15_to_19": "all success",
+      "workflow": {
+        "bytes": 26461,
+        "sha256": "8e282a1a9aeb639e948aad8d1097501cc1a8ee9399c2b43e34c03f30a46f141e",
+        "git_blob": "1cf77a3151f256e91ce5a44362afc0bcfe89340a"
+      }
+    },
+    "failed_owner": "JainFirst/Pairwise/NativeCompactAutonomousRetainedFredholm.lean",
+    "error_headers": 8,
+    "warning_headers": 6,
+    "full_job": {
+      "bytes": 197577,
+      "sha256": "44f559fc4f9ae8d4560c4ea2edddb4ba1911c903f2c8c5772498d3ce66d3aee5",
+      "location": "internal; not published"
+    },
+    "incremental": {
+      "first_original_line": 973,
+      "last_original_line": 1184,
+      "bytes": 12896,
+      "sha256": "eb6d2f9e06cfce12f2c5e443c4c46149d6f5b08410e15c3a51f7f1cf5e5f333f",
+      "location": "internal; not published",
+      "reconstruction": "Unique contiguous decoded-job range; only leading GitHub UTC timestamps removed; original indexed bytes and SHA256 both matched"
+    },
+    "selected_document": {
+      "bytes": 7868,
+      "sha256": "9c547b0a59524d14a4f66ff551120647df6a8926032b6e4c14db1aaef1e5c740",
+      "blob": "942dd360efb4af5b2c8a8f3dfb68d0c357b70fe3"
+    },
+    "binding_document": {
+      "bytes": 8852,
+      "sha256": "9d541ac1e50e43a44d3b5b773abac5021b90b964778c9b42fc34b42bd29a6435",
+      "blob": "e0dc1faef81c4793c927eb3d3b91c3a61e0d56e2"
+    },
+    "all_selected_contexts_fully_read": true
+  },
+  "exact_edits": {
+    "groups": 4,
+    "positions": 6,
+    "whole_forward": true,
+    "whole_inverse": true,
+    "edits": [
+      {
+        "label": "normalize the exact smaller-radius condition at both coefficient comparisons",
+        "count": 2,
+        "from": "    intro z hz x hx\n    have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx\n",
+        "to": "    intro z hz x hx\n    change x ∈ ball (0 : Fibre) r at hx\n    have hxC : x ∈ ball 0 C.tube.radius := ball_subset_ball hrC hx\n",
+        "positions": [
+          8839,
+          9230
+        ],
+        "inverse_positions": [
+          8839,
+          9270
+        ]
+      },
+      {
+        "label": "use the current dependent-if theorem for both exact conditions",
+        "count": 2,
+        "from": "SpatialStripTube.withSmallerRadius, dif_pos hx, dif_pos hxC]",
+        "to": "SpatialStripTube.withSmallerRadius, dite_eq_left hx, dite_eq_left hxC]",
+        "positions": [
+          9066,
+          9502
+        ],
+        "inverse_positions": [
+          9066,
+          9512
+        ]
+      },
+      {
+        "label": "retain the model cast in scalar norms and transfer the actual frame by congruence",
+        "count": 1,
+        "from": "    change ‖(S.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ ≤ B * ‖(w : Fibre)‖ ∧\n      ‖(w : Fibre)‖ ≤ B * ‖(S.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖\n    change ‖(C.tube.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ ≤ B * ‖(w : Fibre)‖ ∧\n      ‖(w : Fibre)‖ ≤ B * ‖(C.tube.frame b z : Fibre ≃L[ℝ] Fibre) (w : Fibre)‖ at hw\n    rw [hFrame]\n",
+        "to": "    have hFrameNorm : ‖S.frame b z w‖ =\n        ‖C.tube.frame b z (show Fibre from w)‖ :=\n      congrArg (fun e : Fibre ≃L[ℝ] Fibre ↦\n        ‖e (tangentSpaceCastModel Model (stripMap (S.map b) z) w)‖) hFrame\n    have hModelNorm :\n        ‖tangentSpaceCastModel Model (stripMap (C.tube.map b) z)\n          (show Fibre from w)‖ =\n            ‖tangentSpaceCastModel Model (stripMap (S.map b) z) w‖ := rfl\n    rw [← hFrameNorm, hModelNorm] at hw\n",
+        "positions": [
+          12405
+        ],
+        "inverse_positions": [
+          12405
+        ]
+      },
+      {
+        "label": "separate the radius theorem application from exact retained linearization normalization",
+        "count": 1,
+        "from": "    exact P.reference.tube.withSmallerRadius_spatialLinearization r hr hrP\n      P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open\n      G F hG hF P.reference.background_mem\n",
+        "to": "    have hRestrict := P.reference.tube.withSmallerRadius_spatialLinearization r hr hrP\n      P.reference.background P.reference.backgroundDomain P.reference.backgroundDomain_open\n      G F hG hF P.reference.background_mem\n    simpa only [RetainedCompactSectionConstruction.linearization] using hRestrict\n",
+        "positions": [
+          21758
+        ],
+        "inverse_positions": [
+          21758
+        ]
+      }
+    ]
+  },
+  "preservation": {
+    "census": [
+      {
+        "name": "retainedAutonomousFactFour",
+        "header": {
+          "bytes": 74,
+          "sha256": "d0b09c741b61b984ecc500811367d51d3bae0828f10e8ff42fb0e7236e28e5b7",
+          "blob": "2faba5e3779f0df521bd0446002a4a8aa1ca204d"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousJetNormedSpace",
+        "header": {
+          "bytes": 135,
+          "sha256": "9af504f8ce2a2b450548601242db01a4d030fed2021c7cad9e719787f1027afc",
+          "blob": "d2a658e38dabef3d4b9570f06a12fe34b7e0aa10"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousJetFibreNormedSpace",
+        "header": {
+          "bytes": 163,
+          "sha256": "a4d6c6d6ab0f59dbb9ab814e5f942ad2ecd464be2b2274e46e0164cd89ced25d",
+          "blob": "65d96255582e4d5797d3d261c04acfd6ebbe2f54"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousStateNormedSpace",
+        "header": {
+          "bytes": 235,
+          "sha256": "dd052a031a751860a02465c1181c224dfdd4ca18aa0934baaa1d56e7da55f5f9",
+          "blob": "9200519491d586d01f647ff62d16be474828e5da"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "continuationResidual_ofStripData",
+        "header": {
+          "bytes": 208,
+          "sha256": "025b384549746d0ca7bec2e8984466bb7495572095fc998f7a17ed5de619b6da",
+          "blob": "79055fcac434c37bf7d9df774632fd6659befafc"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "exists_restrictedAutonomousRealization",
+        "header": {
+          "bytes": 1375,
+          "sha256": "f0063a2079a5379d73d342cb998fc8e2e428ebc5758a87fc8b85b9f66b73284a",
+          "blob": "ec56e738f6b871ab6fdacb883ace18e68ddc6af2"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "RetainedAutonomousTargetAt",
+        "header": {
+          "bytes": 362,
+          "sha256": "159d794a34cfbde0347a676b0db877d49d350b951b9939b18d0bbb88076d974d",
+          "blob": "fe49d18b1cf9e638ff2ad0eb11f00f63b9a4f9df"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "exists_originalAutonomousRetainedPacket",
+        "header": {
+          "bytes": 1134,
+          "sha256": "f5fd954fae7d1367027490f0ff7b7e555fd89556cbdd008d867c8eabea4b9d0c",
+          "blob": "6cb1e09aa11d112bd231abc5cac9fc99f0a55ded"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "exists_originalAutonomousSectionRealized_fredholm",
+        "header": {
+          "bytes": 1736,
+          "sha256": "758f61ebed7cc0cfafa8c925857afd1a660bd0ad0ff92faa384b2e257f40e7fd",
+          "blob": "c3d686944eaaca670538e37a9c52611120231317"
+        },
+        "unchanged": true
+      }
+    ],
+    "bodies": [
+      {
+        "name": "retainedAutonomousFactFour",
+        "body_and_following_context": {
+          "bytes": 244,
+          "sha256": "edbc0a37378a18ab9bec4d337881a2695416256448917a87e80eed269be45d38",
+          "blob": "77bffa038afe58d0023b0f45b523d46afbee22f7"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousJetNormedSpace",
+        "body_and_following_context": {
+          "bytes": 511,
+          "sha256": "fee5fdaef3dd880bc65763191c96a922c47749733dc5a38dd3fe76933f429b94",
+          "blob": "bd6447b8c1390ab0b7ff4de6d885eb780b02d3b5"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousJetFibreNormedSpace",
+        "body_and_following_context": {
+          "bytes": 21,
+          "sha256": "4d379ac817ca0e0e366c64968ed998ed8ba12fa98f879cb67c63f0d45ab190c8",
+          "blob": "c1878a9c00532fd5584c0b9c3c8dcc3d34e25848"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "retainedAutonomousStateNormedSpace",
+        "body_and_following_context": {
+          "bytes": 490,
+          "sha256": "82e5f044a63923b695d1ed944e029c5bc224030ee0c4afa00281f22cde5ebe0f",
+          "blob": "0eed7cef253150ec0cb25231712f989d16e8cb94"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "continuationResidual_ofStripData",
+        "body_and_following_context": {
+          "bytes": 1603,
+          "sha256": "e93a2d85b61d079220e9ec11067d6fb166190b1a3da51d623479dd87d4c6b29a",
+          "blob": "2a1073ae3a03b0580b6abf882944268471dc7716"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "RetainedAutonomousTargetAt",
+        "body_and_following_context": {
+          "bytes": 1784,
+          "sha256": "650d1d308e769832351d9d471f2adafa24f45fd45554a54034a92f5d21ac0e24",
+          "blob": "975d8910a30d1303339a37e84d89e0cc5eed0a05"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "exists_originalAutonomousSectionRealized_fredholm",
+        "body_and_following_context": {
+          "bytes": 1009,
+          "sha256": "4de53f9cc008a6f71538a971f849b6ad8cee916d8aed1d74c91e104682235b22",
+          "blob": "f099fb8508d5ea470bf0842ae2d4794e976faa2e"
+        },
+        "unchanged": true
+      }
+    ],
+    "all_imports_options_includes_and_section_binders_exact": true,
+    "all_nine_written_headers_exact": true,
+    "all_four_definition_bodies_exact": true,
+    "named_Fact_body_exact": true,
+    "public_predicate_and_final_consumer_body_exact": true,
+    "no_new_assumption": true,
+    "no_new_norm_or_topology_instance": true,
+    "original_delta_planes_C_P_radius_choice_full_branes_G_F_and_physical_maps_preserved": true,
+    "source_census": "The retained package stays five fresh roots,21 public heads,9 private heads,9 required definition bodies. No new explicit source declaration or instance is introduced; all actual generated origins still require enumeration."
+  },
+  "proof_review": [
+    {
+      "observed": "Errors172/179 and four deprecated/two unused dif_pos warnings",
+      "change": "Normalize the local assumption hx by change x∈ball(0:Fibre)r at hx. Keep the same proof and x, then use dite_eq_left on the two literal radius conditions.",
+      "justification": "S is definitionally C.tube.withSmallerRadius r hr hrC, whose radius is r. Both actual printed goals retain exactly this dependent branch, and the two native coefficient definitions reduce to the same original C.tube.tube_frame and full continuation/Hamiltonian expressions once that branch is selected.",
+      "qualification": "No radius is chosen again and no estimate is assumed. Proof irrelevance identifies the resulting membership proofs."
+    },
+    {
+      "observed": "Missing Norm(TangentSpace Model (stripMap(S.map b)z)) at233/234",
+      "change": "Replace direct norms of the tangent alias by the original model-cast norms. hFrameNorm is congrArg of the proved model-linear frame equality; hModelNorm is the definitional identity of the two model-cast values.",
+      "justification": "Pinned Mathlib explicitly states TangentSpace is not reducible for typeclass inference and derives topological/module structures without Norm. The existing geometric bound and full SectionRealized contract both use tangentSpaceCastModel. The repair keeps that existing norm and adds no metric or norm to the tangent alias.",
+      "qualification": "The frame comparison comes from the same tube's smaller-radius theorem at the actual closed-strip point. This does not compare independently chosen tubes or introduce a physical frame identification premise."
+    },
+    {
+      "observed": "Separate whnf timeout at408 in the same completed-operator equality",
+      "change": "Construct hRestrict without the P.linearization expected target, then normalize exactly RetainedCompactSectionConstruction.linearization with simpa only.",
+      "justification": "The pinned defining body is the reference tube's spatialLinearization with the same frozen principal/zeroth functions. This isolates the known definition from the theorem application and preserves the exact operator equality.",
+      "qualification": "This is a bounded elaboration proposal. No heartbeat limit, transparency option, statement or coefficient is changed; its effect on runtime must be established by the genuine retry."
+    },
+    {
+      "observed": "Theorem-level whnf timeouts at130/292 and downstream unknown exists_originalAutonomousRetainedPacket at418",
+      "change": "Preserve their exact diagnostics; repair the concrete inner obligations and the separately reported linearization application without changing any header or the downstream consumer.",
+      "justification": "The failed public declaration is used by the final unchanged theorem. The candidate does not introduce an alternate declaration or bypass its proof.",
+      "qualification": "These reports are not declared cleared or conclusively classified as cascades before compilation. Any surviving failure requires a further exact diagnostic review."
+    }
+  ],
+  "primary_input_pins": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTubeRadiusRestriction.lean",
+      "bytes": 5491,
+      "sha256": "80df97de6f9c94cb357bea15208d339a3e7f8279aa7f866604fec52f6fd61295",
+      "blob": "67e8e213c5bbee6e69ad5454f01c4bff3dc92a01",
+      "scope": "The exact radius definition and proved model-linear frame equality on the smaller region; exact same completed linearization theorem."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Pairwise/HamiltonianImageContinuationWeightedChain.lean",
+      "bytes": 7185,
+      "sha256": "6f58e41c850f25cca87c1a2728677019f9015126aeb0b75ccedeb8e7e598d7df",
+      "blob": "6579c2958923fbb91f2eed615989034a91712f98",
+      "scope": "Both principal and zeroth coefficients are dependent if-expressions on x∈ball0T.radius. Existing production proof uses dite_eq_left."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Pairwise/CobordismFixedBoundaryVerticalFrameBounds.lean",
+      "bytes": 7157,
+      "sha256": "8ab1cd8e4bd6d983222aaea603c5f4f1019e3517ec75a1c797f6beb8bc02a187",
+      "blob": "a9a52d936df0a66e361e662b047b7979864a9847",
+      "scope": "Actual same-tube weighted frame bounds are measured in tangentSpaceCastModel, not an unprovided tangent-space norm."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripTube.lean",
+      "bytes": 14977,
+      "sha256": "4d3d9dc8686dd10add936f375756df464f1676b1bb9415f614706462e57e8828",
+      "blob": "619b8a8ad66453c57fb04cebc3b494ed4be683e9",
+      "scope": "Frame maps the actual tangent space to the model; region and physical tube are the supplied data."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripSectionChart.lean",
+      "bytes": 6060,
+      "sha256": "fcafbef73bd132046fb8379c178225d31cc1fe960188728183b90cad21295259",
+      "blob": "008199d83c49ec6e2f5234f6a2aa4ea441558722",
+      "scope": "The full realization hNorm contract is expressed through tangentSpaceCastModel, with both norm directions."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean",
+      "bytes": 14611,
+      "sha256": "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8",
+      "blob": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+      "scope": "RetainedCompactSectionConstruction.linearization is exactly the same reference spatialLinearization of the frozen principal and zeroth coefficients."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "8fa800bd5db863ddecbc60663b426d7e872856bc",
+      "path": "JainFirst/Floer/V4/PairExistence/SpatialStripLinearizationCongr.lean",
+      "bytes": 2368,
+      "sha256": "5fdc29ae023dabdbbe9a564480f6b14177834f01da18cc70d0e951e8c2983e03",
+      "blob": "5d519711314f6d9e61fc2adeb8ea76088c765741",
+      "scope": "The proved completed equality preserves the same coefficient data and original trace space."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Geometry/Manifold/IsManifold/Basic.lean",
+      "bytes": 51284,
+      "sha256": "a347cfaa327c73060ceb8305f392d736957288fd7556f57348f9443b39b3175b",
+      "blob": "2c081d80c7c20d4e342c71cf6b8184de91425e8c",
+      "scope": "Pinned TangentSpace definition deliberately omits Norm; tangentSpaceCastModel is the identity continuous linear equivalence into the normed model, exposed in the public section."
+    }
+  ],
+  "limits": {
+    "native_execution": false,
+    "python_ast": false,
+    "lean_lake": false,
+    "compiler_success": false,
+    "acceptance": false,
+    "failed_receipt_checker_invoked": false,
+    "controller_modified": false,
+    "activated": false,
+    "production_modified": false,
+    "action": "Open"
+  },
+  "publication": "Authored source/diff/metadata and unchanged already-public selected diagnostics only. Full original job, incremental, index, archives, inherited mappings and raw audit remain internal."
+}
