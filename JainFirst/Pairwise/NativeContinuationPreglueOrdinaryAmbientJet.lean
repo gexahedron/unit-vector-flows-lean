@@ -19,7 +19,7 @@ ordinary pair datum. No native equation for the preglue is used.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti Topology
-open scoped BoundedContinuousFunction ContDiff ENNReal Manifold
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Matrix.Norms.Operator
 
 namespace JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft
 
@@ -122,7 +122,7 @@ theorem ordinaryAmbientFirstJet_eq_finite
   have hfFull : DifferentiableAt ℝ f (C.background w, x) :=
     (C.residual_smooth.contDiffAt (hOpen.mem_nhds hmem)).differentiableAt (by simp)
   have hf : DifferentiableAt ℝ (fun y : Fibre ↦ f (C.background w, y)) x :=
-    hfFull.comp x (differentiableAt_const.prodMk differentiableAt_id)
+    hfFull.comp x ((differentiableAt_const (C.background w)).prodMk differentiableAt_id)
   have hBall : ∀ᶠ p : Fibre × Fibre × Fibre in 𝓝 (x, xs, xt),
       p.1 ∈ ball (0 : Fibre) C.tube.radius :=
     (continuous_fst.tendsto (x, xs, xt)).eventually (isOpen_ball.mem_nhds hx)
@@ -182,7 +182,7 @@ theorem preglueAmbientFirstJet_eq_finite
   have hfFull : DifferentiableAt ℝ A.zeroth (W.background z, x) :=
     (A.zeroth_smooth.contDiffAt (hOpen.mem_nhds hmem)).differentiableAt (by simp)
   have hf : DifferentiableAt ℝ (fun y : Fibre ↦ A.zeroth (W.background z, y)) x :=
-    hfFull.comp x (differentiableAt_const.prodMk differentiableAt_id)
+    hfFull.comp x ((differentiableAt_const (W.background z)).prodMk differentiableAt_id)
   have hBall : ∀ᶠ p : Fibre × Fibre × Fibre in 𝓝 (x, xs, xt),
       p.1 ∈ ball (0 : Fibre) A.radius :=
     (continuous_fst.tendsto (x, xs, xt)).eventually (isOpen_ball.mem_nhds hx)
@@ -196,7 +196,6 @@ theorem preglueAmbientFirstJet_eq_finite
     have hpTube : p.1 ∈ ball (0 : Fibre) W.tube.radius := by
       simpa only [W.tube_radius] using hp
     rw [heightTubeResidual_eq_pair axes hH W.tube 0 hz p.1 p.2.1 p.2.2 hpTube]
-    simp only [add_zero]
     change p.2.1 + W.tube.pairPrincipalInFrame P z p.1 p.2.2 +
       W.tube.pairZerothResidualInFrame P z p.1 =
         p.2.1 + A.principal (W.background z, p.1) p.2.2 + A.zeroth (W.background z, p.1)
