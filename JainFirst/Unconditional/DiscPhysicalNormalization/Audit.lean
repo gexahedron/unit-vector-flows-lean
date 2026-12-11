@@ -2,6 +2,20 @@ module
 
 public import JainFirst.Unconditional.DiscPhysicalNormalization.PhysicalPullback
 import all JainFirst.Unconditional.DiscPhysicalNormalization.PhysicalPullback
+public import JainFirst.Unconditional.DiscPhysicalNormalization.KernelContinuity
+import all JainFirst.Unconditional.DiscPhysicalNormalization.KernelContinuity
+public import JainFirst.Unconditional.DiscPhysicalNormalization.InteriorEvaluation
+import all JainFirst.Unconditional.DiscPhysicalNormalization.InteriorEvaluation
+public import JainFirst.Unconditional.DiscPhysicalNormalization.DiscCentre
+import all JainFirst.Unconditional.DiscPhysicalNormalization.DiscCentre
+public import JainFirst.Unconditional.DiscPhysicalNormalization.MovingEvaluation
+import all JainFirst.Unconditional.DiscPhysicalNormalization.MovingEvaluation
+public import JainFirst.Unconditional.DiscPhysicalNormalization.ActualClocks
+import all JainFirst.Unconditional.DiscPhysicalNormalization.ActualClocks
+public import JainFirst.Unconditional.DiscPhysicalNormalization.ClockGram
+import all JainFirst.Unconditional.DiscPhysicalNormalization.ClockGram
+public import JainFirst.Unconditional.DiscPhysicalNormalization.CompactFieldLift
+import all JainFirst.Unconditional.DiscPhysicalNormalization.CompactFieldLift
 import Lean
 
 /-!
@@ -40,9 +54,82 @@ run_cmd do
       (`JainFirst.Unconditional.DiscPhysicalNormalization.pullback_isClosed_ker, "theorem"),
       (`JainFirst.Unconditional.DiscPhysicalNormalization.mem_pullback_ker_iff_physicalPhase_zero, "theorem"),
       (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_pullback_source, "theorem"),
-      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_varying_pullback_source, "theorem")])]
-  unless scopes.size == 1 do
-    throwError "Physical disc normalization must audit exactly one implementation origin"
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_varying_pullback_source, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.KernelContinuity, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.kernelProjection_range, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_kernelProjection, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.exists_local_kernelProjection, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.InteriorEvaluation, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.physicalEvaluation, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.physicalEvaluation_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.pointObservation, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.pointObservation_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.physicalValue_interior_surjective, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.pointPullback_surjective, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.pointPullback_has_rightInverse, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.DiscCentre, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.trineFibreDisc_nonconstant, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.exists_trineFibreDisc_immersed_point, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.OriginalDiscCentre, "inductive"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.originalDiscCentre, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.originalDiscCentre_mem_open, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.originalDiscCentre_injective, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.MovingEvaluation, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.nativeEvaluation, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.exists_nativeEvaluation_local_modulus, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_nativeEvaluation, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.measuredEvaluation, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.measuredEvaluation_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_measuredEvaluation, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.transported_measuredEvaluation_eq, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.continuous_moving_measuredEvaluation, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.ActualClocks, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockDomain, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.isOpen_discClockDomain, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockDirection, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockReference, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockFormula_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockFeatures, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockFeatures_eq_joint, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.contDiffOn_discClockFeatures, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockFeatures_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockAmbientCentre, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.contDiffOn_discClockAmbientCentre, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockAmbientCentre_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockFeatures_mem_residualDomain, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockRead, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.contDiffOn_discClockRead, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockRead_leftInverse, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockField, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.contDiffOn_discClockField, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockAmbientCentre_hasFDerivAt_parameters, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockAmbient_tube_eq, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClock_fibreDerivative_eq_actual, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.discClockRead_actual_leftInverse, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.ClockGram, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.CompactClockField, "inductive"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.CompactClockField.eq_zero_of_not_mem, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.CompactClockField.dual, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.CompactClockField.dual_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.physicalBoundedExtension, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.physicalBoundedExtension_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockMoment, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockMoment_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockObservation, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockObservation_apply, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockCombination, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockCombination_continuous, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockCombination_compact, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockGram_identity, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockGram_positive, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.clockObservation_surjective_of_lifts, "theorem")]),
+    (`JainFirst.Unconditional.DiscPhysicalNormalization.CompactFieldLift, #[
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.compact_interior_field_trace, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.exists_measured_compact_field, "theorem"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.measuredCompactField, "definition"),
+      (`JainFirst.Unconditional.DiscPhysicalNormalization.measuredCompactField_readback, "theorem")])]
+  unless scopes.size == 8 do
+    throwError "Physical disc normalization must audit exactly eight implementation origins"
   let kindOf : ConstantInfo → String := fun info ↦
     match info with
     | .axiomInfo _ => "axiom"
@@ -122,8 +209,8 @@ run_cmd do
       ("private", toJson originPrivate),
       ("required_public", toJson required.size)]
     logInfo m!"DISC_PHYSICAL_NORMALIZATION_ORIGIN {originSummary.compress}"
-  unless checkedPublic.size == 16 do
-    throwError "Physical disc normalization must audit exactly sixteen required public heads"
+  unless checkedPublic.size == 82 do
+    throwError "Physical disc normalization must audit exactly eighty-two required public heads"
   let summary := Json.mkObj [
     ("origins", toJson checkedOwners.size),
     ("declarations", toJson declarationCount),
