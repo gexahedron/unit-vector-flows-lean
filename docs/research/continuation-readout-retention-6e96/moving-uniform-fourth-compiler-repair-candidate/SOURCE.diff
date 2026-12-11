@@ -1,0 +1,16 @@
+--- a/JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean
++++ b/JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean
+@@ -52,7 +52,12 @@
+         StripW1p 0 P p →L[ℝ] StripLp (E := E) p ↦ -Q) :=
+       @ContinuousNeg.continuous_neg _ _ _
+         (@IsTopologicalAddGroup.toContinuousNeg _ _ _ hTop)
+-    simpa only [sub_eq_add_neg] using hAdd.comp₂ hBase (hNeg.comp hSlope)
++    refine (hAdd.comp₂ hBase (hNeg.comp hSlope)).congr ?_
++    intro α
++    apply ContinuousLinearMap.ext
++    intro ξ
++    simp only [Function.comp_apply, _root_.add_apply, _root_.neg_apply,
++      _root_.sub_apply, sub_eq_add_neg]
+   simpa only [stripJetOperator_directional_eq_sub] using hAffine
+ 
+ /-- One bound works at every slope in the unchanged interval, for the

@@ -1,0 +1,180 @@
+{
+  "schema": "moving-uniform-fourth-compiler-repair/v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED",
+  "prepared_utc": "2026-12-11 12:21:44 UTC",
+  "parent": "ae10fcbc7a1d3f5790dd1fc19f941a63391c7716",
+  "parent_tree": "17a964090820ade5b25c1302640505f8495115af",
+  "original_proof": {
+    "ref": "45d4b139efee7ea073596c27a1597043762893b4",
+    "tree": "c8378c855251f26903bc94718e6494ea7a1b0f16",
+    "path": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+    "bytes": 3641,
+    "sha256": "17b67a0a582bdc5478795531c033cb2654e9a213db81c7bc666fced48b5d9149",
+    "git_blob": "9dde4c792b359263a113b24856c70c8320a4c204"
+  },
+  "candidate": {
+    "path": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+    "bytes": 3797,
+    "sha256": "d1537b738255e2b832fd7696250cc4f2146709a6dbf3fcb6bac3084f5634e454",
+    "git_blob": "ef51c9ecb7983b52955e2cf19722052bcbef9344",
+    "lines": 83
+  },
+  "actual_failure": {
+    "ref": "ae10fcbc7a1d3f5790dd1fc19f941a63391c7716",
+    "run": 48778688945,
+    "attempt": 1,
+    "job": 149961112141,
+    "producer": "c365470c5edd2d4291b0de31c5a435307756f2a1",
+    "source_errors": 1,
+    "source_warnings": 0,
+    "step": 14,
+    "documents": [
+      {
+        "ref": "ae10fcbc7a1d3f5790dd1fc19f941a63391c7716",
+        "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/failed-run-48778688945-attempt1/SELECTED-DIAGNOSTICS.md",
+        "bytes": 1687,
+        "sha256": "f1ca1c9e08b8c1ca1e02c1e9d681b53a98159d147ad9db4f485dc1ac23b8cc88",
+        "git_blob": "383f069a83029411fc2d32e42377a7f2504ca44b"
+      },
+      {
+        "ref": "ae10fcbc7a1d3f5790dd1fc19f941a63391c7716",
+        "path": "docs/validation/continuation-moving-uniform-right-inverse-6e96/failed-run-48778688945-attempt1/ORIGINAL-FAILURE-BINDING.json",
+        "bytes": 5041,
+        "sha256": "da033e2e6a0ede810993342b2551ecb718e062f510be5edf4166782b846c3632",
+        "git_blob": "ba0e577eb7eb97b641fe029753b7ac1de912b812"
+      }
+    ],
+    "diagnosis": "The already elaborated hAdd/hNeg composition proves continuity of base + (neg composed with slope). The old one-line simpa does not identify that function with affine subtraction; the original diagnostic notes opaque Lp.operatorMultiplication and stripGrowingValueL."
+  },
+  "edits": [
+    {
+      "original_line": 55,
+      "occurrences": 1,
+      "before": "    simpa only [sub_eq_add_neg] using hAdd.comp₂ hBase (hNeg.comp hSlope)\n",
+      "after": "    refine (hAdd.comp₂ hBase (hNeg.comp hSlope)).congr ?_\n    intro α\n    apply ContinuousLinearMap.ext\n    intro ξ\n    simp only [Function.comp_apply, _root_.add_apply, _root_.neg_apply,\n      _root_.sub_apply, sub_eq_add_neg]\n",
+      "reason": "Use Continuous.congr with the actual pointwise function equality. ContinuousLinearMap.ext reduces that equality only to evaluation, where Function.comp_apply and the current root add_apply/neg_apply/sub_apply facts reduce it to sub_eq_add_neg. No underlying operator definition is unfolded."
+    }
+  ],
+  "primary_pins": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Continuous.lean",
+      "bytes": 20685,
+      "sha256": "14b6c26b5d22be63134a1bed41bcd9ae7720b1b3fc1c0798a42d71e33feb615c",
+      "git_blob": "620526f00d25f19d30d07ba5cad2b7a3370ba6bb"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "bytes": 46481,
+      "sha256": "dc0b1859240762386427a7f2c9396e1834cbd499ab65a06c00cdb20111620ba4",
+      "git_blob": "55e1a0b27845d099a65fe014c4e2e57db5b6710a"
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "45d4b139efee7ea073596c27a1597043762893b4",
+      "path": "JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean",
+      "bytes": 9905,
+      "sha256": "c64015220c1841eb93d4f045d800c74394eb10cc7c864c870b0f8cc7a421e1dd",
+      "git_blob": "e5b3cb0b1d3bb61e602a01766dc8615b009fff15"
+    }
+  ],
+  "primary_API_checks": [
+    {
+      "owner": "Mathlib/Topology/Continuous.lean",
+      "declaration": "Continuous.congr",
+      "contract": "Continuous f -> (forall x, f x = g x) -> Continuous g",
+      "checked_lines": [
+        52,
+        57
+      ],
+      "orientation": "The composed addition/negation function is f; the existing affine subtraction function is g."
+    },
+    {
+      "owner": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "declaration": "ContinuousLinearMap.ext",
+      "checked_lines": [
+        183,
+        186
+      ],
+      "contract": "Pointwise equality of continuous linear maps gives map equality."
+    },
+    {
+      "owner": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "declarations": [
+        "ContinuousLinearMap.instIsAddApply",
+        "IsNegApply instance",
+        "IsSubApply instance"
+      ],
+      "checked_lines": [
+        [
+          414,
+          426
+        ],
+        [
+          825,
+          837
+        ],
+        [
+          845,
+          858
+        ]
+      ],
+      "fact": "The current root add_apply, neg_apply and sub_apply are available. Protected ContinuousLinearMap aliases are explicitly deprecated since 2026-05-20 and are not used by the repair."
+    },
+    {
+      "owner": "JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean",
+      "declaration": "stripJetOperator_directional_eq_sub",
+      "checked_lines": [
+        36,
+        51
+      ],
+      "fact": "The outer exact affine identity, full source/target spaces, weight, planes, p and symbol are unchanged; its production proof also uses the root application facts."
+    }
+  ],
+  "exact_checks": {
+    "whole_forward": true,
+    "whole_inverse": true,
+    "substitution_groups": 1,
+    "positions": 1,
+    "written_public_headers": [
+      {
+        "name": "continuous_stripJetOperator_directional_slope",
+        "bytes": 213,
+        "sha256": "977ace7f6b15dcdd01e826d4852ecc2132835ec9a0e2e83b90bf584948e70856",
+        "git_blob": "00b8ed2c636442477d4d97d6820ca4bdff7938d5",
+        "exact": true
+      },
+      {
+        "name": "exists_uniform_stripDirectional_rightInverse",
+        "bytes": 610,
+        "sha256": "0c2b008fd83b76b5e6d0ed44eb425f4cd0d0d890a6e1e437ca26e397773d6ea3",
+        "git_blob": "27f40ec0e950739b2bddd665e40c36144f52cc8c",
+        "exact": true
+      }
+    ],
+    "entire_second_theorem_to_EOF": {
+      "bytes": 1013,
+      "sha256": "b7e6f2c50540320972310f94841b673801f8a63ced7efbd70a3a52dfcfe33490",
+      "git_blob": "f3451927b6e1016effdc2eccc10018aa94f327bd",
+      "unchanged": true
+    },
+    "imports_unchanged": true,
+    "options_unchanged": true,
+    "public_hypotheses_unchanged": true,
+    "source_prefix_before_edit_unchanged": true,
+    "source_suffix_after_edit_unchanged": true,
+    "no_sorry_or_axiom": true
+  },
+  "scope": [
+    "Both complete public headers are unchanged. Fixed spaces, topology, original weight-zero completion, planes P, exponent p and symbol A are untouched.",
+    "The whole second theorem, including its original pointwise right-inverse hypothesis and compact-interval conclusion, is unchanged byte-for-byte.",
+    "No local instance, hypothesis, budget, warning suppression, kernel/audit condition, source/control pin outside this owner or theorem statement is changed.",
+    "The actual hAdd and hNeg proofs from repair3 are retained exactly. This repair changes only their final function-equality attachment.",
+    "All primary reads and literal forward/inverse checks use immutable public source. Native host is offline, so there is no Lean/syntax/build validation claim.",
+    "Only selected diagnostic identities are referenced; no full original job/incremental/index/archive/audit payload is copied or exported.",
+    "Research-only candidate; no production, workflow, trigger, cache, receipt invocation or action-status change."
+  ]
+}
