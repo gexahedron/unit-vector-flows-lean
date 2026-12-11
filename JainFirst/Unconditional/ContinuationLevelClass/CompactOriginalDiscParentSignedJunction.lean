@@ -112,7 +112,8 @@ theorem compact_original_disc_parent_signed_junction_of_actual_maximality
     change |P.scale inner (sel (ψ n))|/dist (probe n) (P.center inner (sel (ψ n))) =
       C.width 0 (κ (ψ n))/dist (probe n) (P.center inner (sel (ψ n)))
     rw [C.first]
-    simp only [Function.comp_apply,actualPackedBoundaryWidth,ite_eq_right hn]
+    dsimp only [sel,Function.comp_apply] at hn ⊢
+    simp only [actualPackedBoundaryWidth,ite_eq_right hn]
   have hHigh : RadialBelow
       (fun n ↦ dist (probe n) (P.center inner (sel (ψ n))))
       (C.width (Fin.last C.m) ∘ κ ∘ ψ) := by
@@ -121,7 +122,8 @@ theorem compact_original_disc_parent_signed_junction_of_actual_maximality
     change dist (probe n) (P.center inner (sel (ψ n)))/|P.scale outer (sel (ψ n))| =
       dist (probe n) (P.center inner (sel (ψ n)))/C.width (Fin.last C.m) (κ (ψ n))
     rw [C.last]
-    simp only [Function.comp_apply,actualPackedBoundaryWidth,ite_eq_right hn]
+    dsimp only [sel,Function.comp_apply] at hn ⊢
+    simp only [actualPackedBoundaryWidth,ite_eq_right hn]
   exact C.nearest_direct_child_probe_limit_of_endpoint_ratios
     inner outer qParent top (D' (Q.root inner)) hBrane hData Forest hNearest hParent
     (oldActual.shapes.shape inner) hEdgeIn (oldActual.shapes.anchors.anchor inner)

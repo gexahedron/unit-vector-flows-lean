@@ -133,7 +133,10 @@ theorem CompactActualForestPacking.exists_mixed_parent_junction_clock
     (hSources j).refine hκ
   have hSigned' (z : ℂ) : z ∈ Zsigned ↔
       compactBoundaryPhysicalOffset top z+(if top then Complex.I else -Complex.I) ∈ Zphys := by
-    simpa only [compactMixedBoundaryOffsetEmbedding] using hSigned z
+    have hz := hSigned z
+    change z ∈ Zsigned ↔
+      (if top then Complex.I else -Complex.I)+compactBoundaryPhysicalOffset top z ∈ Zphys at hz
+    simpa only [add_comm] using hz
   have hUniformS : TendstoLocallyUniformlyOn
       (fun n z ↦ selectedBubbleWindowMap u ((P).subsequence ∘ sel) (shift ∘ sel) n
         (boundarySourceAffine top q
@@ -152,7 +155,7 @@ theorem CompactActualForestPacking.exists_mixed_parent_junction_clock
   have hPositive : ∀ᶠ n in atTop,0 < distance n := hRatios.1
   have hOuter : Tendsto (fun n ↦ distance n/(P).scale parent (sel (τ n))) atTop (𝓝 0) := by
     apply (tendsto_zero_iff_abs_tendsto_zero _).2
-    simpa only [Function.comp_def,abs_div,abs_of_nonneg dist_nonneg] using hRatios.2.2
+    simpa only [distance,Function.comp_def,abs_div,abs_of_nonneg dist_nonneg] using hRatios.2.2
   have hParent₀ : Tendsto (fun n ↦ |(P).scale parent (sel (τ n))|) atTop (𝓝 0) := by
     simpa only [abs_zero,Function.comp_def] using
       ((A.actual.shapes.anchors.anchor parent).2.comp (hSel.comp hτ).tendsto_atTop).abs

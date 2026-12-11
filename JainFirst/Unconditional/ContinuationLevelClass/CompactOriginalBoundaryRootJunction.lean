@@ -183,7 +183,8 @@ theorem compact_original_signed_root_junction_of_actual_maximality
   have hCenterB : Tendsto (fun n ↦
       dist (P.center inner (base n)-(shift (base n):ℂ)) (LInv q)/C.width (Fin.last C.m) n)
       atTop (𝓝 0) := by
-    simpa only [C.last,base,Function.comp_def] using hCenter.comp C.strict.tendsto_atTop
+    simpa only [C.last,base,shift,q,root,Function.comp_def] using
+      hCenter.comp C.strict.tendsto_atTop
   refine ⟨sel,hSel,hOriginal,?_⟩
   intro ψ hψ probe rad hRad hSlow hAt hStrip hOutside hClosest
   let distance (n : ℕ) := dist (probe n) (P.center inner (sel (ψ n)))
@@ -229,7 +230,8 @@ theorem compact_original_signed_root_junction_of_actual_maximality
     refine hLowAbs.congr' ?_
     filter_upwards [(hτ.comp hψ).tendsto_atTop.eventually hFirstWidth] with n hn
     change |P.scale inner (sel (ψ n))|/distance n = C.width 0 (τ (ψ n))/distance n
-    rw [hn]
+    change C.width 0 (τ (ψ n)) = |P.scale inner (sel (ψ n))| at hn
+    exact congrArg (fun r : ℝ ↦ r/distance n) hn.symm
   let x (n : ℕ) := probe n-(shift (sel (ψ n)):ℂ)
   have hxStrip : ∀ᶠ n in atTop,x n ∈ complexStrip := by
     filter_upwards [hStripIm] with n hn
