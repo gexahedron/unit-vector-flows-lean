@@ -1,0 +1,248 @@
+{
+  "baseline": "5540b7a7cd6707adc3952da36af914702e7d9579",
+  "date": "2026-12-11",
+  "scope": "Read-only primary-source audit; no compile or fresh axiom receipts. No donor adopted.",
+  "realized_open_reduction": 0,
+  "sources": [
+    {
+      "id": "sivek_topological",
+      "repo": "stevensivek/1-Manifolds",
+      "commit": "d69dbf558b0c9d9aabb37149a776186bd1c3d9b3",
+      "toolchain": "v4.30.0-rc1",
+      "license": "No LICENSE in full pinned tree; redistribution not assessed",
+      "file": "OneManifold/Main.lean",
+      "lines": [
+        45,
+        64
+      ],
+      "theorems": [
+        "real_or_circle_homeomorph_of_one_manifold",
+        "real_or_circle_homeomorph_of_component"
+      ],
+      "status": "Source statement and proof inspected; fresh audit not run",
+      "contract": "generic-topology--proper-ray",
+      "blockers": [
+        "Second countability and connected charted restriction",
+        "Circle exclusion",
+        "Exact c-tail equality and theta/window/divergence adapters",
+        "Version port and license"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "atlas_smooth",
+      "repo": "Deicyde/atlas-lean",
+      "commit": "035e1808ca0c8983682b74153a02628d616d77ce",
+      "toolchain": "v4.35.0",
+      "license": "Apache text plus ML-use preamble",
+      "file": "MathlibExt/Geometry/Manifold/OneDimensional.lean",
+      "lines": [
+        3350,
+        5413
+      ],
+      "theorems": [
+        "connected_boundaryless_one_manifold_classification",
+        "compact_connected_one_manifold_with_boundary_classification"
+      ],
+      "status": "Relevant statements/proof spans inspected; file and non-Mathlib import scanned for sorry/admit/axiom with no hit; no kernel audit",
+      "contract": "generic-topology--proper-ray",
+      "blockers": [
+        "Smooth atlas and second countability",
+        "Exact c-tail/theta result",
+        "Boundary/face atlas and full carrier attachment"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "sweeney_compact_boundary",
+      "repo": "sweeneyde/1mfld",
+      "commit": "83e961ba28dd8182e7bae844756aba614eb1512e",
+      "toolchain": "v4.33.0",
+      "license": "Apache-2.0",
+      "file": "Solution.lean",
+      "lines": [
+        14
+      ],
+      "theorems": [
+        "OneMfld.homeomorph_circle_or_unitInterval"
+      ],
+      "status": "Exact theorem and actual classification source inspected; README axiom claim not rerun",
+      "blockers": [
+        "Compact full boundary manifold must already be constructed",
+        "No noncompact exact ray theorem"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "tau_path_rays",
+      "repo": "TauCetiProject/TauCeti",
+      "commit": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "toolchain": "v4.36.0",
+      "license": "Apache-2.0",
+      "file": "TauCeti/Topology/Connected/ProperRay.lean",
+      "lines": [
+        138
+      ],
+      "theorems": [
+        "exists_locallyFinite_range_path"
+      ],
+      "status": "Already-pinned source inspected",
+      "blockers": [
+        "Not injective",
+        "No prescribed c-tail equality or theta",
+        "sigma-compactness/other global hypotheses"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "atlas_fredholm",
+      "repo": "Deicyde/atlas-lean",
+      "commit": "035e1808ca0c8983682b74153a02628d616d77ce",
+      "toolchain": "v4.35.0",
+      "license": "Apache text plus ML-use preamble",
+      "file": "MathlibExt/Analysis/Normed/Operator/FredholmIndexHomotopy.lean",
+      "lines": [
+        64,
+        80,
+        89
+      ],
+      "theorems": [
+        "index_eq_of_preconnected",
+        "index_eq_of_continuousOn_Icc",
+        "index_eq_of_continuous_path"
+      ],
+      "status": "Whole short proof inspected; generic Mathlib dependencies only",
+      "contract": "continuation-maps--breaking-recovered-index-one",
+      "blockers": [
+        "Actual same-weight derivative path and endpoint identification",
+        "Fredholmness and original slice inverse required",
+        "Existing equivalent local tools"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "formalcommons",
+      "repo": "FormalCommons/symplectic-geometry",
+      "commit": "31433241a7c1630fd0d44dc26e15bb4f62096630",
+      "toolchain": "v4.37.0-rc1",
+      "license": "Apache-2.0",
+      "files": [
+        "SymplecticGeometry/Analysis/Normed/Operator/Fredholm.lean",
+        "SymplecticGeometry/Analysis/Calculus/Implicit.lean"
+      ],
+      "theorems": [
+        "ContinuousOn.isFredholm_of_isPreconnected_of_continuousLinearEquiv",
+        "HasStrictFDerivAt.exists_openPartialHomeomorph_fst_eq_snd_snd_eq"
+      ],
+      "status": "Both short proof bodies inspected",
+      "blockers": [
+        "Hilbert-equivalent target + closed range/kernel estimates at every parameter",
+        "IFT requires finite-dimensional target",
+        "Native geometric realization remains"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "tau_vortex",
+      "repo": "TauCetiProject/TauCeti",
+      "commit": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "toolchain": "v4.36.0",
+      "license": "Apache-2.0",
+      "file": "TauCeti/Analysis/PDE/Vortex/RightInverse.lean",
+      "lines": [
+        125,
+        511
+      ],
+      "status": "Exact theorem premises inspected",
+      "blockers": [
+        "Plane vortex operator differs from native CR operator",
+        "Uniform adjoint gap",
+        "Original weighted W1,p boundary inverse/readback"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "damian",
+      "repo": "t4v1/damian_formalizare",
+      "commit": "545ebb1a7d4c55299b1f59787a7ff0d4d703af27",
+      "toolchain": "v4.34.1",
+      "license": "Apache-2.0",
+      "files": [
+        "MorseFloer/Part2/Ch9.lean",
+        "MorseFloer/Part2/Ch10.lean",
+        "MorseFloer/Part2/Ch11.lean",
+        "MorseFloer/Part2/Ch16.lean"
+      ],
+      "status": "Relevant geometry-input predicates and comparison algebra inspected; fresh closure audit not run",
+      "blockers": [
+        "BrokenPairs and continuation homotopy identities supplied as hypotheses",
+        "Actual native residual, index, weighted full-boundary attachment all remain"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "gromov",
+      "repo": "psuarezserrato/gromov-genus0-compactness",
+      "commit": "d7ba91f4b0543560fc2db14e2ce038f0ad5fd7db",
+      "toolchain": "v4.35.0",
+      "license": "AGPLv3 subject to noncommercial notice",
+      "file": "GromovCompactness/Main.lean",
+      "lines": [
+        73,
+        820,
+        847,
+        880
+      ],
+      "theorems": [
+        "gromov_compactness_genus_zero_of_bounded_geometry_certs"
+      ],
+      "status": "Actual master contracts/proof bodies and core extraction premises inspected",
+      "blockers": [
+        "CP1 fixed-J not moving Lagrangian strips",
+        "UniformNormalChartCertificates",
+        "SmoothConcentrationExtractProperty includes principal convergence and defect identity",
+        "OneLevelCertificate",
+        "Full chords/classes/index/topology"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "graph_preprint",
+      "url": "https://arxiv.org/html/2602.21526v1",
+      "title": "2-dimensional unit vector flows",
+      "version": "v1",
+      "date": "2026-02-25",
+      "license": "CC BY 4.0",
+      "theorems": [
+        "Theorem1",
+        "Theorem17",
+        "Theorem29",
+        "Corollary30"
+      ],
+      "status": "Primary paper read",
+      "blockers": [
+        "Equivalence/composition not universal existence",
+        "S6 bound not S2",
+        "Universal immersion/decomposition/rank-three theorem missing"
+      ],
+      "net_open": 0
+    },
+    {
+      "id": "biran_cornea",
+      "url": "https://dms.umontreal.ca/~cornea/lcob1-JAMS.pdf",
+      "doi": "10.1090/S0894-0347-2012-00756-5",
+      "title": "Lagrangian cobordism I",
+      "theorems": [
+        "Theorem2.2.1",
+        "Remark7.1.1"
+      ],
+      "status": "Peer-reviewed mathematical theorem; exact relevant premises inspected; no matching Lean theorem located",
+      "blockers": [
+        "Uniform monotonicity includes common disc count",
+        "Current route permits curved intermediate operators",
+        "Weighted native realization and exact selected matrix attachment remain"
+      ],
+      "net_open": 0
+    }
+  ]
+}
