@@ -14,7 +14,7 @@ for the autonomous endpoint operator; no directional inverse is asserted here.
 
 @[expose] public noncomputable section
 
-open Function Manifold Set
+open Function Manifold Set TauCeti
 open scoped ContDiff Manifold
 
 namespace JainFirst.Pairwise.NativeSelectedMovingEndpointBranes
@@ -22,6 +22,7 @@ namespace JainFirst.Pairwise.NativeSelectedMovingEndpointBranes
 open Floer Floer.V4 NativeInterface.V2 GraphTrace
   CylindricalGraphBraneAttachment NativeCylindricalReindex
   NativeCylindricalSelectedComparison NativeSelectedContinuationRegularity
+  NativeCylindricalOriginalEnds
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
