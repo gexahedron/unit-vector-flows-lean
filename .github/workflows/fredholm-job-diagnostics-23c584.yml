@@ -30,20 +30,20 @@ jobs:
           
           REPOSITORY = "gexahedron/unit-vector-flows-lean"
           REPOSITORY_ID = 1477884363
-          RUN_ID = 48592382955
+          RUN_ID = 48684330548
           ATTEMPT = 1
-          JOB_ID = 149315562966
-          SOURCE = "833978c80b42e3949a52cd6f6efad283f261cac6"
-          PROOF_PARENT = "6721f0eb9af8ccec08d06a3fc4d14b1db4769fe5"
+          JOB_ID = 149643021473
+          SOURCE = "e627232d6c13abebf4d5d03aef6feb030b3bc585"
+          PROOF_PARENT = "898a8225f4e8de89e8f091da928815b45788493f"
           WORKFLOW = ".github/workflows/relative-parameter-fredholm-validation-23c584.yml"
-          WORKFLOW_BLOB = "241124fe6bf8a60ea0a8f88c2a6fc688e4269cd1"
+          WORKFLOW_BLOB = "60e0bfca2f297e217b139526cd9b42b33204423f"
           WORKFLOW_ID = 448439328
-          ARTIFACT_ID = 16427444499
-          ARTIFACT_BYTES = 16263
-          ARTIFACT_SHA256 = "a6f30124f67d79b90f54b6e37ca5f1644f876bddef23a3c99049c416d90230ea"
-          EXPECTED_PACK = {"archive": "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz",
-              "sha256": "c0a8ba0ba3ee48dbfff1d471cf7515fa9ea26d5a6cc983bc751b6f1948413610",
-              "bytes": 3905713183, "files": 107319}
+          ARTIFACT_ID = 16474828417
+          ARTIFACT_BYTES = 16200
+          ARTIFACT_SHA256 = "dc281fb0ba0726c12e710fcc92bb126aae097cc9f4084794ce675bad4114a541"
+          PACK_ARCHIVE = "/home/runner/work/unit-vector-flows-lean/unit-vector-flows-lean/.lean-ci/checkpoint.tar.gz"
+          CHECKPOINT_ARTIFACT = {"id": 16475730738, "bytes": 3992297054,
+              "sha256": "fc328412db9bf4c7ac6cbc1e45cb2c3b5e1ff323755ab2e84023205e097af436"}
           MAX_INCREMENTAL = 128 * 1024**2
           MAX_STREAM = 256 * 1024**2
           MAX_CAPTURE = 1024**2
@@ -128,16 +128,16 @@ jobs:
               # Exact expected bytes from the unchanged serializers and independently
               # reviewed source/manifest bindings; verified here against the packet.
               assert hashlib.sha256(bodies["requested-plan.json"]).hexdigest() == (
-                  "55409e67077a029c3a3aadc9120dfe730644837055448fc355516ab3e701dbcf")
+                  "e5381267ccfd3b5e1fc6d165bafd6b12d11fb5c00a85d8d0d6a40e24c826e6f8")
               assert hashlib.sha256(bodies["source-identity.json"]).hexdigest() == (
-                  "1ab1fe92c0ed417eaef5e2ec784a24f9576fc707089ad3bbdb569387905bf8c1")
+                  "5d736fc13aeace341f9a4968f563ea5d6c8c9ccaa1a5ba5ca9c87563dc9a013f")
               plan = json.loads(bodies["requested-plan.json"])
               assert json.loads(bodies["plan.json"]) == plan
               identity = json.loads(bodies["source-identity.json"])
               assert identity["source_commit"] == SOURCE and identity["proof_commit"] == PROOF_PARENT
-              assert len(identity["files"]) == 49
+              assert len(identity["files"]) == 50
               assert plan["action"] == "continuation-analysis--parameter-fredholm"
-              assert plan["source_commit"] == SOURCE and len(plan["roots"]) == 42 and len(plan["audits"]) == 6
+              assert plan["source_commit"] == SOURCE and len(plan["roots"]) == 43 and len(plan["audits"]) == 6
               assert plan["base"] is None and plan["comparison_base"] is None
               assert plan["changed_paths"] == [] and plan["whole_project"] is False
               summary = json.loads(bodies["summary.json"])
@@ -229,11 +229,13 @@ jobs:
                           value = json.loads(body)
                       except ValueError:
                           value = None
-                      if (isinstance(value, dict)
-                          and value.get("archive") == EXPECTED_PACK["archive"]):
-                          # Infrastructure tests also print /tmp pack receipts. Only
-                          # the exact final repository checkpoint can corroborate pins.
-                          assert value == EXPECTED_PACK, "Final standard pack receipt changed"
+                      if isinstance(value, dict) and value.get("archive") == PACK_ARCHIVE:
+                          # Observe only the unique final repository checkpoint receipt.
+                          # Inner bytes are not downloaded or independently verified here.
+                          assert set(value) == {"archive", "sha256", "bytes", "files"}
+                          assert isinstance(value["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", value["sha256"])
+                          assert type(value["bytes"]) is int and 0 < value["bytes"] <= CHECKPOINT_ARTIFACT["bytes"]
+                          assert type(value["files"]) is int and 0 < value["files"] <= 1000000
                           pack_receipts.append({"job_log_line": logical_line, "receipt": value})
                   line_payload.clear()
                   kind = severity(text)
@@ -345,7 +347,7 @@ jobs:
           assert run["head_sha"] == SOURCE and run["path"] == WORKFLOW
           assert run["workflow_id"] == WORKFLOW_ID
           assert run["event"] == "push"
-          assert run["head_branch"] == "codex/23c584-parameter-fredholm-final-validation"
+          assert run["head_branch"] == "codex/23c584-parameter-fredholm-validation43"
           assert run["status"] == "completed" and run["conclusion"] is not None
           assert job["id"] == JOB_ID and job["run_id"] == RUN_ID and job["name"] == "lean"
           assert job["status"] == "completed" and job["conclusion"] is not None
@@ -369,6 +371,14 @@ jobs:
                        "Upload current diagnostic receipts before checkpoint packaging",
                        "Package a portable checkpoint and complete logs", "Upload checkpoint"]:
               assert steps[name] == "success"
+          checkpoint_meta = api(f"actions/artifacts/{CHECKPOINT_ARTIFACT['id']}")
+          assert checkpoint_meta["id"] == CHECKPOINT_ARTIFACT["id"]
+          assert checkpoint_meta["name"] == "lean-checkpoint-1" and not checkpoint_meta["expired"]
+          assert checkpoint_meta["size_in_bytes"] == CHECKPOINT_ARTIFACT["bytes"]
+          assert checkpoint_meta["digest"] == "sha256:" + CHECKPOINT_ARTIFACT["sha256"]
+          assert checkpoint_meta["workflow_run"]["id"] == RUN_ID
+          assert checkpoint_meta["workflow_run"]["head_sha"] == SOURCE
+          assert checkpoint_meta["workflow_run"]["head_branch"] == run["head_branch"]
           artifact_meta, output_directory, diagnostic_report, incremental_receipt, expected_command = read_diagnostic_packet()
           
           command = ["gh", "api", "--allow-escape-sequences", "--method", "GET",
@@ -397,7 +407,12 @@ jobs:
               "schema": "relative-parameter-fredholm-job-diagnostics-v2",
               "diagnostic_artifact": artifact_meta,
               "diagnostic_zip_bytes_and_sha256_verified": True,
-              "exact_early_plan_and_49_source_bindings_verified": True,
+              "checkpoint_artifact_metadata": checkpoint_meta,
+              "checkpoint_archive_bytes_verified_by_reader": False,
+              "inner_pack_identity_basis": "observed unique receipt in authenticated completed job log; inner archive bytes not replayed",
+              "compiler_body_scope": "incremental.log only; collector may include fresh logs; completeness requires matching diagnostic counts",
+              "collector_log_paths": [entry["path"] for entry in diagnostic_report["logs"]],
+              "exact_early_plan_and_50_source_bindings_verified": True,
               "current_run": diagnostic_report["current_run"],
               "collector_diagnostics_seen": diagnostic_report["diagnostics_seen"],
               "acceptance": "diagnostics only; no proof acceptance",
