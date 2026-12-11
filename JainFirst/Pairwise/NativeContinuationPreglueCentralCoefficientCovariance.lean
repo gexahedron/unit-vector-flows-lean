@@ -195,11 +195,24 @@ private theorem componentPreglue_firstJet_covariance_of_germ
     have hF := componentToPreglueReadout_eq_frames A g W hr 0 hqC hPoint
     have hR := preglueToComponentReadout_eq_frames A g W hr 0 hqC hPoint
     have hFrameC := C.tube.frame_eq_tubeFrame_fullBoundedValue hr hqC (hBall q hqC)
-    have hFrameW := W.tube.frame_eq_tubeFrame_fullBoundedValue W.tube.zero_mem_region hqC
-      (show W.tube.fullBoundedValue (0 : StripW1p δ W.planes 4) q ∈ ball 0 W.tube.radius by
-        rw [hZeroCoordinate]; exact hBallW q hqC)
+    have hFrameW : (W.tube.frame 0 q : E ≃L[ℝ] E) =
+        W.tube.tube_frame q 0 (hBallW q hqC) := by
+      classical
+      let e (a : E) : E ≃L[ℝ] E :=
+        if ha : a ∈ ball 0 W.tube.radius then
+          W.tube.tube_frame q a ha
+        else ContinuousLinearEquiv.refl ℝ E
+      have he (a : E) (ha : a ∈ ball 0 W.tube.radius) :
+          e a = W.tube.tube_frame q a ha := by
+        simp only [e, dite_eq_left ha]
+      have hBall0 : W.tube.fullBoundedValue (0 : StripW1p δ W.planes 4) q ∈
+          ball 0 W.tube.radius := by
+        rw [hZeroCoordinate]
+        exact hBallW q hqC
+      rw [W.tube.frame_eq_tubeFrame_fullBoundedValue W.tube.zero_mem_region hqC hBall0,
+        ← he _ hBall0, hZeroCoordinate, he 0 (hBallW q hqC)]
     have hPairZero : ((0 : ℝ), (0 : ℝ)) = (0 : Point) := rfl
-    rw [hPairZero, add_zero, hFrameC, hFrameW, hZeroCoordinate] at hF hR
+    rw [hPairZero, add_zero, hFrameC, hFrameW] at hF hR
     simpa only [Fwd, Rev, η] using And.intro hF hR
   have hZeroC : C.tube.shiftedPairResidual ξ Az z 0 = 0 := by
     change C.tube.shiftedPairResidual (C.tube.fullBoundedValue x) Az z 0 = 0

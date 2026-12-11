@@ -189,6 +189,7 @@ theorem negative_central_preglueToComponent_mem_plane
   · exact preglueToComponentReadout_mem_upper_plane
       T.coefficients g (T.frames R hR) hx s hPoint v
 
+omit [FiniteDimensional ℝ Amb] in
 /-- Strict membership in the actual central region gives a full source
 germ equality in the open strip. This is local equality, not a global
 identification of the preglue with its continuation component. -/
@@ -346,6 +347,7 @@ theorem positive_central_preglueToComponent_mem_plane
   · exact preglueToComponentReadout_mem_upper_plane
       T.coefficients g (T.frames R hR) hx s hPoint v
 
+omit [FiniteDimensional ℝ Amb] in
 /-- Strict membership in the actual central region gives a full source
 germ equality in the open strip. This is local equality, not a global
 identification of the preglue with its continuation component. -/
