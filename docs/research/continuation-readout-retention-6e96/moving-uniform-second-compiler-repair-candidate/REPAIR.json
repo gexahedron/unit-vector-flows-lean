@@ -1,0 +1,172 @@
+{
+  "schema": "moving-uniform-second-compiler-repair/v1",
+  "status": "Authored source-only repair; independent review and genuine compiler validation pending",
+  "author": "evidence_review",
+  "parent": {
+    "commit": "d65120251860f4da9a3be376275d965146510b55",
+    "tree": "a3b88ff874fd723fc1810604786f11bd958d83ea"
+  },
+  "logical_path": "JainFirst/Native/StripAnalysis/StripDirectionalUniformRightInverse.lean",
+  "old": {
+    "bytes": 2970,
+    "sha256": "db7d1e7763033f53e557f49a2250d2458779e06c06fdc9e2161fa8df96032768",
+    "blob": "ba5fb61a92d7f88548740efe32c20f87d9e93ba9"
+  },
+  "candidate": {
+    "bytes": 3150,
+    "sha256": "45fdbc8a3a6e7bf81e58bc71ca04243d49c9084f9a1cd694cf9c2ef018a74afc",
+    "blob": "2841823af6c1e93b9d9d0cb849de9fb26167f13c"
+  },
+  "original_failure": {
+    "checkpoint": "bf99451fd4778dfceb2a250be7adde6a0192f29f",
+    "run": 48760495280,
+    "attempt": 1,
+    "job": 149898843152,
+    "producer": "ead43388ee62eed3b5a1a1363f99941859350195",
+    "errors": 1,
+    "warnings": 0,
+    "actual_error": "ContinuousSub (StripW1p 0 P p →L[ℝ] StripLp p) could not be synthesized at hBase.sub hSlope inside hAffine.",
+    "incremental": {
+      "bytes": 2724,
+      "sha256": "f28ead1f1de7e97352b09ab499d88ad90ad8100203e949fb990ab2d8d8e30c23",
+      "internal_only": true
+    },
+    "selected": {
+      "bytes": 192,
+      "sha256": "a122b3cad67a911ff082eb0335265c6059b8677b89f31caa5eab65d4c04c7321",
+      "original_lines": [
+        942,
+        943
+      ]
+    },
+    "selected_document": {
+      "bytes": 1166,
+      "sha256": "c27b20666878b0d38992532e4a4dca1190c20a650bc0cdc93c268470e38d6d9c",
+      "blob": "e7ebf61707c0ba5e004dbf15c16bb905fa22b820"
+    },
+    "binding_document": {
+      "bytes": 5809,
+      "sha256": "3ecbec64d82b587cfb108658dd01d4440f92c2e99af9a16b1a2c1de40f8ef761",
+      "blob": "73114567dd9582cfbefe842acd21f588167f4293"
+    },
+    "actual_incremental_progress": "CompactRightInverseBound built; this is not a full fresh/audit acceptance."
+  },
+  "exact_edit": {
+    "groups": 1,
+    "positions": 1,
+    "from": "  have hAffine : Continuous (fun α : ℝ ↦\n      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) :=\n    hBase.sub hSlope\n",
+    "to": "  have hAffine : Continuous (fun α : ℝ ↦\n      stripJetOperator 0 P p A - α • stripGrowingValueL 0 P p) := by\n    let _ : IsTopologicalAddGroup\n        (StripW1p 0 P p →L[ℝ] StripLp (E := E) p) :=\n      ContinuousLinearMap.isTopologicalAddGroup\n    simpa only [sub_eq_add_neg] using hBase.add hSlope.neg\n",
+    "position": 1491,
+    "whole_forward": true,
+    "whole_inverse": true
+  },
+  "preservation": {
+    "both_written_headers": [
+      {
+        "name": "continuous_stripJetOperator_directional_slope",
+        "bytes": 207,
+        "sha256": "182e30cab92052240b5d3a315e83670a1f46e867b23c4b8495c5419460afbfa4",
+        "blob": "c2fede759be1620391b0b7840793a7a4ef5fcf45"
+      },
+      {
+        "name": "exists_uniform_stripDirectional_rightInverse",
+        "bytes": 604,
+        "sha256": "ff9e915385643aed4812971a694f999d48180d746c4dd956e4003291f1068c65",
+        "blob": "701bc84d4ed20ccb57cf2b817d0d79e9bc381bf0"
+      }
+    ],
+    "entire_uniform_bound_theorem_exact": true,
+    "all_bytes_outside_one_block_exact": true,
+    "all_imports_options_and_variable_block_exact": true,
+    "same_planes_symbol_exponent_zero_weight_and_real_slope": true,
+    "original_closed_interval_unchanged": true,
+    "no_new_finite_dimensional_or_completeness_hypothesis": true
+  },
+  "reasoning": [
+    "The exact existing operator space has the public ContinuousLinearMap.isTopologicalAddGroup instance. The proof supplies this Prop-valued class explicitly; it constructs no alternative norm or topology.",
+    "IsTopologicalAddGroup supplies ContinuousAdd and ContinuousNeg for that same space. The candidate derives continuity with hBase.add hSlope.neg and rewrites only sub_eq_add_neg.",
+    "The literal function remains the original fixed stripJetOperator minus alpha times the original stripGrowingValueL. The unchanged production affine identity then identifies the same directional family.",
+    "No assumption is added. The first theorem still has only its original normed-space and Fact(1≤p) parameters. The second theorem retains exactly its prior CompleteSpace E premise and compact-interval conclusion.",
+    "This is a targeted alternate proof of continuity after the observed failed ContinuousSub inference. The internal cause of that inference failure has not been reproduced offline, and compiler success is not asserted.",
+    "One anonymous proof-local Prop-valued class binding is added; it introduces no named public/private contract. Existing exhaustive actual-origin and body checks must cover any elaborated products, without a predicted generated count."
+  ],
+  "primary_inputs": [
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "d65120251860f4da9a3be376275d965146510b55",
+      "path": "JainFirst/Native/StripAnalysis/StripDirectionalParametrix.lean",
+      "bytes": 9905,
+      "sha256": "c64015220c1841eb93d4f045d800c74394eb10cc7c864c870b0f8cc7a421e1dd",
+      "blob": "e5b3cb0b1d3bb61e602a01766dc8615b009fff15",
+      "scope": "The exact affine identity at fixed planes and weight; no finite-dimensional hypothesis on this theorem."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "d65120251860f4da9a3be376275d965146510b55",
+      "path": "JainFirst/NativeInterface/V2/StripSpaces.lean",
+      "bytes": 1849,
+      "sha256": "58f99553fd3f7d54ab8e19f0268226af9bcd304d338f5e953207a7741a7372d2",
+      "blob": "e90b27c98926f8815afe15662ff5900f24aa698d",
+      "scope": "Original closed submodule StripW1p and actual Lp target alias; no replacement spaces."
+    },
+    {
+      "repository": "gexahedron/unit-vector-flows-lean",
+      "ref": "d65120251860f4da9a3be376275d965146510b55",
+      "path": "JainFirst/Analysis/CompactRightInverseBound.lean",
+      "bytes": 2845,
+      "sha256": "bb56c206c5a01533a04bb814433a479724642a7b714bf6aa7599dd2a8b91d650",
+      "blob": "62524207d3fbff38c83583478bfe025acc33179e",
+      "scope": "Existing compact-parameter Neumann bound; unchanged by this repair."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+      "bytes": 27688,
+      "sha256": "e0016de03d672c9964ff329ec351e1a31fc7dc106ceb7b2d82f278fb31f77b48",
+      "blob": "3ac0180dc25e231119444f69d02b6559c9113051",
+      "scope": "Public isTopologicalAddGroup instance at75–77 for the same bounded-convergence topology; no completeness or finite dimension."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Group/Defs.lean",
+      "bytes": 6717,
+      "sha256": "dc98fc9f36ca3a88d46426a39ac940cc545d10b49ad2c59a29bd222ecab2cdb7",
+      "blob": "714d597f316ab4725ddce04d8293fcaefa2b614f",
+      "scope": "IsTopologicalAddGroup extends ContinuousAdd and ContinuousNeg; Continuous.neg API."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Topology/Algebra/Monoid/Defs.lean",
+      "bytes": 7329,
+      "sha256": "ff145aabbfa763c76137d3948492413c46be756f9c2ca0d94f695149447867cb",
+      "blob": "1b4f763e33d4172affc053638a916ee38b8f71db",
+      "scope": "ContinuousAdd and additive Continuous.mul API generating Continuous.add."
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "bytes": 24694,
+      "sha256": "04aa2e67d3eaf133fe2b1048d719c079dbfc431ed38ec3ae6514abe1bdefe190",
+      "blob": "ee472dbc24591cc2192fd804db8c0f3ab1aa3511",
+      "scope": "Operator norm structure replaces uniformity with the original topology; no weaker target topology introduced."
+    }
+  ],
+  "scope": {
+    "audit_parser_manifest_other_owners_and_controls_unchanged": true,
+    "source_only": true,
+    "production_changed": false,
+    "controller_changed": false,
+    "activation": false,
+    "native_execution": false,
+    "python_ast": false,
+    "lean_lake": false,
+    "receipt_checker_invoked": false,
+    "compiler_success": false,
+    "action": "Open"
+  },
+  "publication": "Authored source/diff/review plus exact already-public bounded selected diagnostics; no full job, incremental log, index, raw audit, archive, inherited inventory, or full checker output."
+}
