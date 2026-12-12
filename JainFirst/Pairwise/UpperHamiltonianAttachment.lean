@@ -52,6 +52,11 @@ def Attached (K : Set M)
     (∀ x y, ∃ d : Strip P x y ≃ₜ Strip B (e x) (e y),
       ∀ u, (d u).energy = u.energy ∧ ∀ z, (d u).map z = chordFlow A 0 z.2.val (u.map z)) ∧
     (∀ x y, ∃ m : StripModuli x y ≃ₜ StripModuli (e x) (e y),
+      (∀ u : {u : Strip P x y // u.Nonstationary},
+        ∃ v : {v : Strip B (e x) (e y) // v.Nonstationary},
+          m (Quotient.mk (stripTranslation x y) u) =
+            Quotient.mk (stripTranslation (e x) (e y)) v ∧
+          ∀ z, v.val.map z = chordFlow A 0 z.2.val (u.val.map z)) ∧
       ∀ q, nativeBraneModuliEvaluation β₀ β (m q) - nativeBraneModuliEvaluation β₀ β₁ q =
         g x - g y) ∧
     (∀ x y, Nonempty (IsolatedStrip x y ≃ₜ IsolatedStrip (e x) (e y))) ∧
@@ -75,7 +80,9 @@ theorem attach_image [SimplyConnectedSpace M] (J : M ≃ₜ M)
     exact ⟨upperStripHomeomorph A hω, fun u ↦
       ⟨upperStrip_energy A hω u, fun _ ↦ rfl⟩⟩
   · intro x y
-    exact ⟨upperModuliHomeomorph A hω, upperModuli_evaluation A P hω β₀ β₁⟩
+    exact ⟨upperModuliHomeomorph A hω,
+      fun u ↦ ⟨upperMovingHomeomorph A hω u, upperModuliHomeomorph_mk A hω u, fun _ ↦ rfl⟩,
+      upperModuli_evaluation A P hω β₀ β₁⟩
   · intro x y
     exact ⟨upperIsolatedHomeomorph A hω⟩
   · intro x y _ _ k _ weight

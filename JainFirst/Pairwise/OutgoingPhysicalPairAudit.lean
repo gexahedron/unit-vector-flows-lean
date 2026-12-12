@@ -16,9 +16,11 @@ public import JainFirst.Pairwise.OutgoingEdgeHamiltonian
 import all JainFirst.Pairwise.OutgoingEdgeHamiltonian
 public import JainFirst.Pairwise.OutgoingPhysicalPair
 import all JainFirst.Pairwise.OutgoingPhysicalPair
+public import JainFirst.Pairwise.OutgoingSelectedFrame
+import all JainFirst.Pairwise.OutgoingSelectedFrame
 import Lean
 
-/-! Check the physical outgoing pair on the native graph with its original integral brane. -/
+/-! Check the physical outgoing pair on the native graph with its original integral brane and the same selected cylindrical parameter. -/
 
 set_option pp.proofs true
 set_option pp.deepTerms true
@@ -82,6 +84,9 @@ set_option maxHeartbeats 5000000
 #check @JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy_homeomorph
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_ordered_pair
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_physical_pair
+#check @JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path
+#check @JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame
+#check @JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents
 
 
 section
@@ -120,7 +125,8 @@ run_cmd do
     `JainFirst.Pairwise.UpperHamiltonianWeights,
     `JainFirst.Pairwise.UpperHamiltonianAttachment,
     `JainFirst.Pairwise.OutgoingEdgeHamiltonian,
-    `JainFirst.Pairwise.OutgoingPhysicalPair]
+    `JainFirst.Pairwise.OutgoingPhysicalPair,
+    `JainFirst.Pairwise.OutgoingSelectedFrame]
   let contracts : Array (Name × Name × Bool) := #[
     (`JainFirst.Floer.V4.UpperTransport.upperInverseTangent,
       `JainFirst.Pairwise.UpperHamiltonianData, false),
@@ -237,7 +243,13 @@ run_cmd do
     (`JainFirst.Pairwise.GraphCoefficients.outgoing_ordered_pair,
       `JainFirst.Pairwise.OutgoingPhysicalPair, true),
     (`JainFirst.Pairwise.GraphCoefficients.outgoing_physical_pair,
-      `JainFirst.Pairwise.OutgoingPhysicalPair, true)]
+      `JainFirst.Pairwise.OutgoingPhysicalPair, true),
+    (`JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path,
+      `JainFirst.Pairwise.OutgoingSelectedFrame, true),
+    (`JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame,
+      `JainFirst.Pairwise.OutgoingSelectedFrame, true),
+    (`JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents,
+      `JainFirst.Pairwise.OutgoingSelectedFrame, true)]
   for owner in owners do
     unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
         env.imports.any (fun i ↦ i.module == owner && i.isExported) do
