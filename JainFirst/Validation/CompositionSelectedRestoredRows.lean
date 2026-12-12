@@ -236,7 +236,8 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
       exact (sectionGaugePhysicalMap_lower_iff WB forward T 0 (P T) q K₀).2 (hLo q)
     · rw [hj₁]
       change sectionGaugePhysicalMap WB forward T 0 (P T) (q,chordFinish) ∈ _
-      rwa [sectionGaugePhysicalMap_upper]
+      rw [sectionGaugePhysicalMap_upper WB forward T 0 (P T) q]
+      exact hHi q
   obtain ⟨T₁, _, h₀, h₁, _⟩ := hOriginal.exists
   obtain ⟨x₀, _⟩ := hL₀r (h₀ chordStart)
   obtain ⟨x₁, _⟩ := hL₁r (h₁ chordStart)
@@ -252,18 +253,24 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
       gaugeBraneAt WB forward Jlow T chordStart =
         fun q ↦ lowerBrane G φ edge P₀ (profile_smooth WB forward T q) := by
     funext q
-    simp only [gaugeBraneAt, retainedReferenceLowerGauge_eq_actualLower]
+    exact JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedReferenceLowerGauge_eq_actualLower
+      (G := G) (φ := φ) (edge := edge) (a := a) W forward T q
   have hUpper :
       gaugeBraneAt WB forward Jup T chordFinish = fun _ ↦ upperBrane edge hR s := by
     funext q
-    simp only [gaugeBraneAt, retainedReferenceUpperGauge_eq_actualUpper]
+    exact JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedReferenceUpperGauge_eq_actualUpper
+      (edge := edge) W s forward T q
   have hNative : ∃ S : FramedSectionAt (translatedData Kplus Kminus bplus bminus T c) δ
       (LowTrack T) (fun _ ↦ (upperBrane edge hR s).support)
       (fun q ↦ lowerBrane G φ edge P₀ (profile_smooth WB forward T q))
       (fun _ ↦ upperBrane edge hR s) input output AC (P T),
       ∀ z ∈ JainFirst.Floer.closedStrip, stripMap S.features z =
         augmentedFeatureAt forward T (actualSpliceBase WB forward T (P T) pstar (m T)) z := by
-    simpa only [hLower, hUpper, hTrack] using ht
+    have hSupport : (fun q ↦ (lowerBrane G φ edge P₀ (profile_smooth WB forward T q)).support) =
+        LowTrack T := funext (hTrack T)
+    rw [← hSupport]
+    rw [hLower, hUpper] at ht
+    exact ht
   obtain ⟨S, hFeatures⟩ := hNative
   have hClock : ∀ z ∈ JainFirst.Floer.closedStrip, (stripMap S.features z).2.2.1 =
       sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2) := by
