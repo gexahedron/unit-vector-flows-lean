@@ -25354,7 +25354,7 @@
       ]
     },
     "continuation-analysis--parameter-regularity": {
-      "nodeSha256": "622a7482d0f9ea9f12898aa9891e29b4e4f0ce684e855ac859b336fb8406cdfb",
+      "nodeSha256": "174ef3a481d0412062d08c6da8e690376880991dc4143fa7b71931b52da1c146",
       "reviewBasis": [
         "blueprint/evidence/open-obligation-reduction-20261210/mathematical-reconstruction.md",
         "blueprint/atomic/history/open-obligation-reduction-20261210-before.json",
@@ -25372,38 +25372,108 @@
         "docs/research/native-proof-simplification-round2-20261210/agents/fixed-index-energy-referee/report.md",
         "blueprint/atomic/history/native-proof-simplification-round2-peer230-20261210-before.json",
         "singleStatementRestoration20261211",
-        "statementSharpening20261211"
+        "statementSharpening20261211",
+        "docs/validation/moving-parameter-regularity-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/HamiltonianImageContinuationLocalRegularity.lean",
           "declaration": "exists_locally_rigid_continuationFiniteHamiltonianFamily",
           "line": 116,
-          "materialHypotheses": "Supplied state Fredholm,index0,CR tests,frame,and exact native C1 chart; only local regular parameters near one solution, not global relative homotopy transversality."
+          "materialHypotheses": "Supplied state Fredholm,index0,CR tests,frame,and exact native C1 chart; only local regular parameters near one solution, not global relative homotopy transversality.",
+          "scope": "Earlier local result for the Hamiltonian image family. Its special index hypothesis is unnecessary in the present application."
         },
         {
           "path": "JainFirst/ParametricTransversality.lean",
           "declaration": "residual_isRegularParameterOn_of_fredholm",
           "line": 135,
-          "materialHypotheses": "Banach parameter selection needs actual same-family smoothness, state Fredholmness, total surjectivity, regularity order and second countability; relative face/support hypotheses remain."
+          "materialHypotheses": "Banach parameter selection needs actual same-family smoothness, state Fredholmness, total surjectivity, regularity order and second countability; relative face/support hypotheses remain.",
+          "scope": "Provides the fixed-parameter derivative identity and the dense intersection over the full finite list of problems."
         },
         {
           "path": "JainFirst/Analysis/SeparableHilbertParameters.lean",
           "declaration": "secondCountableTopology_hilbertParameters",
           "line": 46,
-          "materialHypotheses": "Actual original Hilbert parameter topology."
+          "materialHypotheses": "Actual original Hilbert parameter topology.",
+          "scope": "Gives the countable topology on the actual Hilbert parameter space."
         },
         {
           "path": "JainFirst/Pairwise/CobordismFixedBoundaryFiniteJointSeparable.lean",
           "declaration": "cobordismFixedBoundary_finiteJointStripW1p_secondCountable",
           "line": 28,
-          "materialHypotheses": "Actual original weighted state, exponent and trace planes; products do not replace the norm."
+          "materialHypotheses": "Actual original weighted state, exponent and trace planes; products do not replace the norm.",
+          "scope": "Gives the corresponding separability result for weighted joint sources."
         },
         {
           "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityGlobal.lean",
           "declaration": "nativeCarrier_secondCountable",
           "line": 57,
-          "materialHypotheses": "Existing native continuous-map product/subtype pattern; genuine joint H neighborhoods are still owed by the Open sections producer."
+          "materialHypotheses": "Existing native continuous-map product/subtype pattern; genuine joint H neighborhoods are still owed by the Open sections producer.",
+          "scope": "Earlier regular parameter selection for fixed members. The present operator retains the additional real neck."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityLocal.lean",
+          "scope": "Gives the local exceptional set when the full derivative is onto and the fixed-parameter block is Fredholm."
+        },
+        {
+          "path": "JainFirst/Pairwise/CobordismFixedBoundaryCountableRegularityCover.lean",
+          "scope": "Passes from local tests on the second countable carrier to a dense Gδ set."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/NativeCarrier.lean",
+          "scope": "Gives the actual positive native carrier and its countable topology."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeHomotopyChartCover/Carriers.lean",
+          "scope": "Supplies finiteness of the original stages, directions and ordered full chord pairs."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingJointSection.lean",
+          "scope": "Supplies the same chosen section with the identity state derivative and positive-neck full derivative onto."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingRegularAttachment.lean",
+          "scope": "Gives Fredholmness after including the real direction at a fixed relative parameter."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeContinuationFredholm/MovingLocalZeros.lean",
+          "scope": "Identifies the actual native zeros and the original weighted section by an open chart."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Local.lean",
+          "scope": "Keeps time and state in the geometric derivative, and transports its local regularity test to the original native chart."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Global.lean",
+          "scope": "Uses countability for the positive native carrier and includes the identity face at every relative parameter."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Moving.lean",
+          "scope": "Realizes the geometric derivative and its index in the chosen moving family at the claimed solution."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Residual.lean",
+          "scope": "Gives a residual set of relative parameters for all necks and solutions of one ordered full chord pair."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Selected.lean",
+          "scope": "Intersects the residual requirements before choosing one pair inside the prescribed ball."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/MovingAudit.lean",
+          "scope": "Checks the public signatures and recursively audits all 274 owned declarations, including 197 private declarations."
+        },
+        {
+          "path": "docs/validation/moving-parameter-regularity-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/moving-parameter-regularity-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for a096af479."
+        },
+        {
+          "path": "docs/validation/moving-parameter-regularity-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ]
     },
@@ -60850,7 +60920,19 @@
     "JainFirst/Unconditional/RelativeIdentityRegularity/CompactIdentityAudit.lean": "01c2a9fc4e4be945c8999bf74203a6f2da2f4a62330a78c31f07703e73227453",
     "docs/validation/compact-identity-regularity-ea58/README.md": "e575b69b0b5dfb0677a3a5d5816b4400483721678dbec3aa29fd57ca9aaada5c",
     "docs/validation/compact-identity-regularity-ea58/checked.json": "e179fb4b1a0fb06f56f7d764e72fdd9fd181f54d3b65b92cbc6471ff72546371",
-    "docs/validation/compact-identity-regularity-ea58/audit.txt": "ad861917d55fabc42c68c6611548b9ddc712805fe715ed13c5dee1fb5d8b1360"
+    "docs/validation/compact-identity-regularity-ea58/audit.txt": "ad861917d55fabc42c68c6611548b9ddc712805fe715ed13c5dee1fb5d8b1360",
+    "JainFirst/Pairwise/CobordismFixedBoundaryCountableRegularityCover.lean": "965d18b91449e19e7e661f24f0b8673ef63bb841d3534afcaadb6f21dd9e77b0",
+    "JainFirst/Unconditional/RelativeHomotopyChartCover/NativeCarrier.lean": "6be207a862ebabf06c6ccaa37a506db3ab621f3233bfdae3f53c74cccdee90a7",
+    "JainFirst/Unconditional/RelativeHomotopyChartCover/Carriers.lean": "0c5612c83a9d8ea390c3f58fd7d2b68fd97ed5509f80f123f878d313e87851a1",
+    "JainFirst/Unconditional/RelativeParameterRegularity/Local.lean": "3a81d5b923e385d3dbe01467795f726ba7fa05356426344b2645e516154acac1",
+    "JainFirst/Unconditional/RelativeParameterRegularity/Global.lean": "77d5be9d65fd345a1aa7fef13e3821f64a6185bf23556a7af466ea9404582492",
+    "JainFirst/Unconditional/RelativeParameterRegularity/Moving.lean": "081083409e6774ccdff1fdec508c4010c283b6c2e1e5b2fd8b72341f571a400d",
+    "JainFirst/Unconditional/RelativeParameterRegularity/Residual.lean": "2c652ff334162eff3578064e4123ec59d30baea492d0de53de0498d830e727cc",
+    "JainFirst/Unconditional/RelativeParameterRegularity/Selected.lean": "297ddeca890bae7c8501b2872ddd6b1993a54a4db72e7a1383382f5b15e77c5d",
+    "JainFirst/Unconditional/RelativeParameterRegularity/MovingAudit.lean": "c389cd572bd96589fb4bb5d61a8ec03faf6003212fdd0941c0ea593c3cd2f167",
+    "docs/validation/moving-parameter-regularity-ea58/README.md": "9cf1c4d62db9cd0bfd31e6302b7abb68395e25e7e47160b83a0850743790396b",
+    "docs/validation/moving-parameter-regularity-ea58/checked.json": "d9c71dbfaa79a1ce9d4d35adba9705388214bcf619765998d7da362671193f85",
+    "docs/validation/moving-parameter-regularity-ea58/audit.txt": "77afe80d2edca8104f3c53029909a49838e259b883e1e902b64e7e3f724b2f67"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -61067,8 +61149,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 553,
-    "open": 41,
+    "proved": 554,
+    "open": 40,
     "conditional": 5
   },
   "trineCoherentCorrections": {
