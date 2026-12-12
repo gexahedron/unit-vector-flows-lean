@@ -1,0 +1,316 @@
+@JainFirst.Unconditional.RelativeContinuationFredholm.movingJointSection_boundary : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ}
+  (P :
+    JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus
+      p₀ u δ)
+  (T : ℝ),
+  have C := P.reference;
+  have tube :=
+    JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) forward C.tube p₀.1 T;
+  (∀ (v : ↥(JainFirst.NativeInterface.V2.StripW1p δ C.planes 4)) (t : JainFirst.Floer.ChordInterval),
+      (tube.map v) (JainFirst.Floer.chordStart, t) = ↑output t ∧
+        (tube.map v) (JainFirst.Floer.chordFinish, t) = ↑input t) ∧
+    (∀ v ∈ C.tube.region,
+        ∀ (r : ℝ),
+          (tube.map v) (JainFirst.Floer.stripParameter r, JainFirst.Floer.chordStart) ∈
+              JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward T
+                (JainFirst.Floer.stripParameter r) ∧
+            (tube.map v) (JainFirst.Floer.stripParameter r, JainFirst.Floer.chordFinish) ∈
+              (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ∧
+      ∀ v ∈ C.tube.core,
+        ∀ (r : ℝ)
+          (ξ :
+            (ℂ × EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) ×
+              (JainFirst.Pairwise.NativeCylindricalReindex.RemainingDart edge → EuclideanSpace ℝ (Fin 2))),
+          ((tube.frame v (r, 0)) ξ ∈ C.planes false r ↔
+              (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerSlice G φ edge
+                    (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                    (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward T
+                    (JainFirst.Floer.stripParameter r)).TangentAt
+                (JainFirst.Floer.stripMap (tube.map v) (r, 0)) ξ) ∧
+            ((tube.frame v (r, 1)) ξ ∈ C.planes true r ↔
+              (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).TangentAt
+                (JainFirst.Floer.stripMap (tube.map v) (r, 1)) ξ)
+@JainFirst.Unconditional.RelativeContinuationFredholm.movingJointSection_parameter : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ}
+  (P :
+    JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus
+      p₀ u δ),
+  HasFDerivAt (fun q => P.sectionMap (0, q)) P.parameterDerivative p₀ ∧
+    ∀ (q : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+      ↑↑(P.parameterDerivative q) =ᵐ[MeasureTheory.volume.restrict JainFirst.Floer.openStrip] fun z =>
+        Real.exp (δ * |z.1|) •
+          (fderiv ℝ
+              (fun r =>
+                ((JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube
+                        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) forward P.reference.tube p₀.1
+                        r.1).frame
+                    0 z)
+                  (JainFirst.Floer.continuationNativeResidual
+                    (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus
+                      bminus r.1 r.2)
+                    ((JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube
+                          (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) forward P.reference.tube
+                          p₀.1 r.1).map
+                      0)
+                    z))
+              p₀)
+            q
+@JainFirst.Unconditional.RelativeContinuationFredholm.exists_movingJointSection : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ} (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W p δ)
+  (hStage : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S s b)
+  (hIncoming : forward = false → edge ∉ s) (hδ : 0 ≤ δ)
+  (outgoing :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C + 1))
+      δ)
+  (incoming :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C - 2))
+      δ),
+  ∃ P,
+    JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeSectionFor hQ W s p b Kplus Kminus bplus
+        bminus p₀ u P.reference P.sectionMap P.stateDerivative P.parameterDerivative ∧
+      (p₀.1 = 0 →
+          P =
+            JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retainedMovingSection_at_regularMember hQ W s
+              p b Kplus Kminus bplus bminus p₀ u S hStage hIncoming hδ outgoing incoming) ∧
+        (0 < p₀.1 →
+            ∃ C L B,
+              ∃ (hNative :
+                JainFirst.Unconditional.RelativeContinuationFredholm.RetainedMovingNativeSectionFor hQ W s p b Kplus
+                  Kminus bplus bminus p₀ u C.reference C.sectionMap L B)
+                (hFred : L.IsFredholm),
+                P =
+                  { reference := C.reference, sectionMap := C.sectionMap, stateDerivative := L,
+                    parameterDerivative := B, properties := hNative, stateFredholm := hFred }) ∧
+          (p₀.1 = 0 → Function.Surjective ⇑(fderiv ℝ (fun v => P.sectionMap (v, p₀)) 0)) ∧
+            (0 < p₀.1 → Function.Surjective ⇑(fderiv ℝ P.sectionMap (0, p₀)))
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termTarget_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.movingJointSection_boundary","private":false,"required":true}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingTraceManifold","private":false,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termP₀","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termν_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_4","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termHUp_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termFibre_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termP₀_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.movingJointSection_parameter","private":false,"required":true}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termParameter","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termHRef_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termWB_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingTraceAtlas._proof_2","private":false,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termFibre","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termPoint_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.exists_movingJointSection","private":false,"required":true}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.«_aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termR²_1»","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termTarget","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_2","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termIT_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termModel","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termν","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termUp","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termUp_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateParameterNormedSpace._proof_2","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termWB","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_3","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Pairwise_NativeCylindricalReindex_RemainingDart_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termRD","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termK₀_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.instFactLeENNRealOfNat_jainFirst_8","private":false,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termΛ_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateParameterNormedSpace._proof_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Pairwise_NativeCylindricalGraph_compactSupport_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termΛ","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termIT","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.«termR²»","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_NativeInterface_V2_StripLp_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNeckNormedSpace","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_6","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingTraceAtlas","private":false,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termPoint","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termDatum_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termRD_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termTargetLp","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termHUp","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termK₀","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateParameterNormedSpace._proof_3","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termTargetLp_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_originalHeightData_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateParameterNormedSpace","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termDatum","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termParameter_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_5","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.termHRef","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection_0_JainFirst_Unconditional_RelativeContinuationFredholm_termModel_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingTraceAtlas._proof_1","private":false,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_MovingJointSection___unexpand_JainFirst_Unconditional_CylindricalAlignedMembers_retainedData_1","private":true,"required":false}
+MOVING_JOINT_SECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.MovingJointSection.0.JainFirst.Unconditional.RelativeContinuationFredholm.jointMovingStateNormedSpace._proof_7","private":true,"required":false}
+MOVING_JOINT_SECTION_CHECKED 69 declarations, 61 private
