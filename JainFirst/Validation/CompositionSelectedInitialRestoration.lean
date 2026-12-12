@@ -105,12 +105,14 @@ local instance compositionInitialBaseFinite : FiniteDimensional ℝ Base := by
   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
   infer_instance
 
+set_option synthInstance.maxSize 1024 in
 local instance compositionInitialJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
 local notation "ChartModel" => BoundaryCoordinates (Module.finrank ℝ (ℝ × (V → Fin 3 → ℝ)))
 local notation "Buffer" => (Set.prod (Set.Icc (-2 : ℝ) 2) (Set.Icc (0 : ℝ) 1))
 
+set_option maxRecDepth 4096 in
 /-- All objects here are produced for the same selected comparison
 pair. The chart and compactification occur once, at the initial seam.
 The two shifted maps, central cutoff, and only restored equation carry
