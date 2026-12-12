@@ -37,7 +37,8 @@ namespace JainFirst.Floer.V4
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1300000
+set_option maxHeartbeats 4200000
+set_option synthInstance.maxHeartbeats 200000
 
 private theorem nearbyFibres {Y X : Type} [TopologicalSpace Y] [TopologicalSpace X]
     [CompactSpace X] (Z : Set (Y × X)) (hz : IsClosed Z) (a : Y)
@@ -184,8 +185,9 @@ private theorem split_height (D : StripData trineProductForm) (ε : ℝ)
   refine Finset.sum_congr rfl fun v _ ↦ ?_
   change _ = D.hamiltonian (t, toTuple (blockRestrict ι v x))
   rw [hH]
-  simp [Fin.sum_univ_three, splitTorusAxes, sphereHeightComponent, EuclideanSpace.inner_single_left,
+  simp [Fin.sum_univ_three, splitTorusAxes, sphereHeightComponent,
     firstSphereHeightHamiltonian, sphereCoordinate, toTuple, blockRestrict]
+  exact mul_comm _ _
 
 private theorem split_nd (D : StripData trineProductForm) (ε : ℝ)
     (hH : ∀ t x, D.hamiltonian (t, x) = firstSphereHeightHamiltonian ε x)
@@ -274,9 +276,11 @@ theorem nearby_torus_chord_bound (D : StripData trineProductForm) (ε : ℝ)
       chordInitialPoints (sphereHeightStripData P b) G.vertexConstraint (edgeStage ∅) := by
     unfold chordInitialPoints
     rw [hf]
-  let ω := (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
+  let hSymp := (sphereProductForm_isSymplectic (Dart E)).isNondegenerate
   let e : Ch Q ≃ Ch (sphereHeightStripData P b) :=
-    ((chordInitialEquiv Q ω).trans (Equiv.setCongr hi)).trans (chordInitialEquiv _ ω).symm
+    ((chordInitialEquiv Q hSymp).trans
+      (Equiv.cast (congrArg (fun S : Set (Dart E → UnitSphere) ↦ ↥S) hi))).trans
+        (chordInitialEquiv _ hSymp).symm
   let F := (e.toEmbedding.trans j).trans (split_equiv G φ D ε hH hε hπ P).toEmbedding
   refine ⟨Finite.of_injective F F.injective, ?_⟩
   have hc := Nat.card_le_card_of_injective F F.injective

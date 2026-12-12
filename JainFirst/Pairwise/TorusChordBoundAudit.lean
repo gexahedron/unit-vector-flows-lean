@@ -15,6 +15,7 @@ open scoped Topology
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 160000
 
 example {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
     (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
