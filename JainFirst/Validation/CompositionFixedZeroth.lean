@@ -139,6 +139,7 @@ def fixedAnchorZeroth (readout : Base × Fibre → Ambient) :
   parameterZeroth (principalPhysicalReadout W readout) (fun f : Feature ↦ (0, f.1))
     (zerothAmbientStructure A) (zerothAmbientForce Kplus Kminus bplus bminus c)
 
+set_option synthInstance.maxSize 1024 in
 theorem contDiffOn_fixedAnchorZeroth
     (hω : form.IsNondegenerate) {readout : Base × Fibre → Ambient} (hr : ContDiff ℝ ∞ readout) :
     ContDiffOn ℝ ∞ (fixedAnchorZeroth W Kplus Kminus bplus bminus c readout)
@@ -249,8 +250,10 @@ theorem fixedAnchorZeroth_matches_original
         (fullAmbientNormalize (incl y))) = _
     rw [fullAmbientNormalize_inclusion, hH]
   refine ⟨hHor, ?_⟩
-  let ds := mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (1, 0)
-  let dt := mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (0, 1)
+  let ds : TangentSpace Model y :=
+    mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (1, 0)
+  let dt : TangentSpace Model y :=
+    mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (0, 1)
   have hball : x ∈ ball 0 (relativeMovingTube W forward S 0 T).radius := by
     rw [relativeMovingTube_radius]
     exact hx
@@ -262,7 +265,13 @@ theorem fixedAnchorZeroth_matches_original
             zerothAmbientForce Kplus Kminus bplus bminus c
               ((compositionHChannels T z, (0, z.2)), Q (χ z, x)))) =
     e (ds + J (dt - X))
-  rw [hRead z (Ioo_subset_Icc_self hz), hHor, hHor, hX, ← map_sub, hJ, ← map_add, hInv]
+  have hy : Q (χ z, x) = incl y := hRead z (Ioo_subset_Icc_self hz)
+  have hs : horizontal Q p (1, 0) = di ds := hHor (1, 0)
+  have ht : horizontal Q p (0, 1) = di dt := hHor (0, 1)
+  have hd : di dt - di X = di (dt - X) := (map_sub di dt X).symm
+  have ha : di ds + di (J (dt - X)) = di (ds + J (dt - X)) :=
+    (map_add di ds (J (dt - X))).symm
+  rw [hy, hs, ht, hX, hd, hJ, ha, hInv]
 
 end Match
 end JainFirst.Validation.CompositionFixedZeroth

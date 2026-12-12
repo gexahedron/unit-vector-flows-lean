@@ -904,7 +904,7 @@ theorem eventually_heldComposition_both_original_rails
   have hL (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : z.1 ≤ -1) :
       stripMap (P T) z = stripMap u₁.map (z+(T,0)) :=
     (hEq hz).trans (JainFirst.StripGluing.chartPreglue_left _ _ _ h)
-  have hR (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : 1 ≤ z.1) :
+  have hRightTail (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : 1 ≤ z.1) :
       stripMap (P T) z = stripMap u₂.map (z-(T,0)) :=
     (hEq hz).trans (JainFirst.StripGluing.chartPreglue_right _ _ _ h)
   have hRail (r t : ℝ) (ht : t = 0 ∨ t = 1) :
@@ -917,7 +917,7 @@ theorem eventually_heldComposition_both_original_rails
       · rw [hL _ hz hl, lowerTrack_left G edge hRef Up hUp WB a forward (by linarith : r ≤ T)]
         simpa only [Prod.mk_add_mk, add_zero, ← stripMap_lower] using u₁.atLower (stripParameter (r+T))
       by_cases hr : 1 ≤ r
-      · rw [hR _ hz hr, lowerTrack_right G edge hRef Up hUp WB a forward (by linarith : 1-T ≤ r)]
+      · rw [hRightTail _ hz hr, lowerTrack_right G edge hRef Up hUp WB a forward (by linarith : 1-T ≤ r)]
         simpa only [Prod.mk_sub_mk, sub_zero, ← stripMap_lower] using u₂.atLower (stripParameter (r-T))
       have hm : r ∈ Icc (1-T) T := ⟨by linarith, by linarith⟩
       have hzB : (r,0) ∈ Buffer := ⟨⟨by linarith, by linarith⟩, hz⟩
@@ -938,7 +938,7 @@ theorem eventually_heldComposition_both_original_rails
       · rw [hL _ hz hl]
         simpa only [Prod.mk_add_mk, add_zero, ← stripMap_upper] using u₁.atUpper (stripParameter (r+T))
       by_cases hr : 1 ≤ r
-      · rw [hR _ hz hr]
+      · rw [hRightTail _ hz hr]
         simpa only [Prod.mk_sub_mk, sub_zero, ← stripMap_upper] using u₂.atUpper (stripParameter (r-T))
       have hzB : (r,1) ∈ Buffer := ⟨⟨by linarith, by linarith⟩, hz⟩
       rw [hEq hz]
