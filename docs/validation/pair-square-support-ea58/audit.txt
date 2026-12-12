@@ -1,0 +1,113 @@
+@JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support : ∀
+  {D : JainFirst.Floer.StripData JainFirst.trineProductForm}
+  [inst : Fintype (JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D)]
+  (rigid :
+    (x y : JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip x y))
+  (a : JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D) (indexTwo : JainFirst.Floer.StripModuli a a → Prop)
+  (ends :
+    JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends indexTwo (fun q => q.polygonClass)
+      JainFirst.Pairwise.NativeTorusWeights.PairSquare.total JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal),
+  ∀
+    e ∈
+      ((JainFirst.Pairwise.NativeTorusWeights.PairSquare.differential rigid *
+              JainFirst.Pairwise.NativeTorusWeights.PairSquare.differential rigid)
+            a a).coeff.support,
+    JainFirst.Pairwise.NativeTorusWeights.PairSquare.Allowed e
+@JainFirst.Pairwise.NativeTorusWeights.pairSquare_six_terms : ∀
+  {D : JainFirst.Floer.StripData JainFirst.trineProductForm}
+  [inst : Fintype (JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D)]
+  (rigid :
+    (x y : JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip x y))
+  (a : JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord D) (indexTwo : JainFirst.Floer.StripModuli a a → Prop)
+  (ends :
+    JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends indexTwo (fun q => q.polygonClass)
+      JainFirst.Pairwise.NativeTorusWeights.PairSquare.total JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal),
+  ∃ c d,
+    ∀ (K : Type) [inst_1 : Field K] [inst_2 : CharP K 2] (x : Fin 3 → Kˣ),
+      (JainFirst.Pairwise.NativeTorusWeights.PairSquare.weighted rigid x *
+            JainFirst.Pairwise.NativeTorusWeights.PairSquare.weighted rigid x)
+          a a =
+        have f := ZMod.castHom (dvd_refl 2) K;
+        f (c 0) / ↑(x 0) + f (c 1) / ↑(x 1) + f (c 2) / ↑(x 2) + f (d 0) * ↑(x 0) / (↑(x 1) * ↑(x 2)) +
+            f (d 1) * ↑(x 1) / (↑(x 0) * ↑(x 2)) +
+          f (d 2) * ↑(x 2) / (↑(x 0) * ↑(x 1))
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray_escape","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.converges","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.differential","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.weighted.eq_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal._proof_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.pairSquare_six_terms","private":false,"required":true}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.neck","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.sum_supported","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.rec","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.parity","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support","private":false,"required":true}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare._aux_JainFirst_Pairwise_PairSquareSupport___unexpand_JainFirst_PolygonClass_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.native_second","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.coefficient","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Allowed","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.coefficient._proof_3","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.recOn","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.total","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare._aux_JainFirst_Pairwise_PairSquareSupport___macroRules__private_JainFirst_Pairwise_PairSquareSupport_0_JainFirst_Pairwise_NativeTorusWeights_PairSquare_termP_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord._proof_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk.noConfusion","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Broken","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.total.eq_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.ratioExp","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.evaluate.congr_simp","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.weighted","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.separate","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.broken","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.recovery","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.coefficient._proof_2","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.evaluate","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.interior","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.inverseExp.eq_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.casesOn","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk.injEq","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray_exhaust","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.moduli_ends","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.eval_single","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Fibre","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Chord","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk._flat_ctor","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal._proof_2","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ctorIdx","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal.allowed","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.inverseExp","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Laurent","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.monomial.eq_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.eval_diagonal","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray_limit","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.expand","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray_continuous","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.eval_broken","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.noConfusion","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.unique","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.glue","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.continuous","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.compact","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.monomial","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.coefficient._proof_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray._proof_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.covers","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.decompose","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends._sizeOf_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.termP","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Minimal","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends._sizeOf_inst","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk.sizeOf_spec","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray._proof_2","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.ratioExp.eq_1","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray_disjoint","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"_private.JainFirst.Pairwise.PairSquareSupport.0.JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.ray","private":true,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.differential.eq_1","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.charts","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.noConfusionType","private":false,"required":false}
+PAIR_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.PairSquareSupport","name":"JainFirst.Pairwise.NativeTorusWeights.PairSquare.Ends.mk.inj","private":false,"required":false}
+PAIR_SQUARE_CHECKED 77 declarations, 28 private

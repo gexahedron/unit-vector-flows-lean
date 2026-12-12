@@ -1,0 +1,71 @@
+@JainFirst.Pairwise.NativeRelativeContinuation.small_round_trip : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {Λ : Type} [inst_6 : NormedAddCommGroup Λ]
+  [inst_7 : NormedSpace ℝ Λ] [inst_8 : FiniteDimensional ℝ E] [CompactSpace M] (form : TauCeti.SmoothTwoForm I M),
+  ∃ δ,
+    0 < δ ∧
+      ∀ (A B : JainFirst.Floer.StripData form),
+        (∀ t ∈ Set.Ioo 0 1, ∀ (x : M), |A.hamiltonian (t, x)| ≤ δ) →
+          (∀ t ∈ Set.Ioo 0 1, ∀ (x : M), |B.hamiltonian (t, x)| ≤ δ) →
+            ∀ (P Q : Λ → JainFirst.Floer.ContinuationHamiltonian I M),
+              JainFirst.Pairwise.NativeRelativeContinuation.SmoothWindow P →
+                JainFirst.Pairwise.NativeRelativeContinuation.SmoothWindow Q →
+                  ∃ r,
+                    0 < r ∧
+                      ∀ (bf br c : Λ),
+                        ‖bf‖ < r →
+                          ‖br‖ < r →
+                            ‖c‖ < r →
+                              ∀ (Kf Kr : JainFirst.Floer.ContinuationData form),
+                                Kf = (JainFirst.Floer.cylindricalContinuationBetween A B).perturbHamiltonian (P bf) 1 →
+                                  Kr =
+                                      (JainFirst.Floer.cylindricalContinuationBetween B A).perturbHamiltonian (Q br) 1 →
+                                    (∀ (T : ↑(Set.Ici 0)),
+                                        MeasureTheory.IntegrableOn
+                                          (fun z =>
+                                            ⨆ x,
+                                              |(JainFirst.Pairwise.NativeRelativeContinuation.relativeRoundTrip A Kf Kr
+                                                      (P c) ↑T).curvature
+                                                  z x|)
+                                          JainFirst.Floer.openStrip MeasureTheory.volume) ∧
+                                      BddAbove
+                                          (Set.range fun T =>
+                                            ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip,
+                                              ⨆ x,
+                                                |(JainFirst.Pairwise.NativeRelativeContinuation.relativeRoundTrip A Kf
+                                                        Kr (P c) ↑T).curvature
+                                                    z x|) ∧
+                                        ⨆ T,
+                                            ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip,
+                                              ⨆ x,
+                                                |(JainFirst.Pairwise.NativeRelativeContinuation.relativeRoundTrip A Kf
+                                                        Kr (P c) ↑T).curvature
+                                                    z x| <
+                                          Real.pi
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"JainFirst.Pairwise.NativeRelativeContinuation.relativeRoundTrip","private":false,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"JainFirst.Pairwise.NativeRelativeContinuation.SmoothWindow","private":false,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation._aux_JainFirst_Pairwise_SmallRoundTrip___unexpand_Real_smoothTransition_1","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.Small","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.leg","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.continuous_slope","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.integrate_windows","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.shrink_abs","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.windows_area","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.splice_value","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.length_formula","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation._aux_JainFirst_Pairwise_SmallRoundTrip___macroRules__private_JainFirst_Pairwise_SmallRoundTrip_0_JainFirst_Pairwise_NativeRelativeContinuation_termR2_1","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.leg_bound","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.termR2","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.cutoff_bound","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.windows","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.shrink_window","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.cutoff_flat","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.termχ","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.paste","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation._aux_JainFirst_Pairwise_SmallRoundTrip___macroRules__private_JainFirst_Pairwise_SmallRoundTrip_0_JainFirst_Pairwise_NativeRelativeContinuation_termχ_1","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.paste_bound","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.paste.eq_1","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.cutoff_mem","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"_private.JainFirst.Pairwise.SmallRoundTrip.0.JainFirst.Pairwise.NativeRelativeContinuation.band","private":true,"required":false}
+SMALL_ROUND_TRIP_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SmallRoundTrip","name":"JainFirst.Pairwise.NativeRelativeContinuation.small_round_trip","private":false,"required":true}
+SMALL_ROUND_TRIP_CHECKED 26 declarations, 23 private

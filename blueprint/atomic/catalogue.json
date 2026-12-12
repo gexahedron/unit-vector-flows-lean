@@ -30091,16 +30091,21 @@
       "id": "generic-topology--cut-weighted-ends",
       "title": "Sum the weights by cutting off tails",
       "statement": "The sum of the assigned weights of the finitely many ends is zero in the characteristic-two coefficient ring.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "generic-topology--proper-ray"
       ],
       "files": [
         "JainFirst/Topology/ProperRay.lean",
         "JainFirst/Pairwise/NativeCylindricalWeightBoundaryParity.lean",
-        "blueprint/evidence/energy-and-ends-20261211/README.md"
+        "blueprint/evidence/energy-and-ends-20261211/README.md",
+        "JainFirst/Topology/CutWeightedEnds.lean",
+        "JainFirst/Topology/CutWeightedEndsAudit.lean",
+        "docs/validation/cut-weighted-ends-ea58/README.md",
+        "docs/validation/cut-weighted-ends-ea58/checked.json",
+        "docs/validation/cut-weighted-ends-ea58/audit.txt"
       ],
-      "evidence": "Open finite cut argument. The exact cofinal proper ray and compact boundary parity are available separately. The new lemma applies them to the complement of the open tails, with the cut points included. See blueprint/evidence/energy-and-ends-20261211/README.md.",
+      "evidence": "JainFirst.Topology.cut_weighted_ends proves the weighted sum formula for the original finite family of escaping curves, including retracing curves. Exact open tails yield the compact core and its entire cut boundary. The fresh audit of dc8b098ba (PR #330) covers fifteen declarations, fourteen private, with only propext, Classical.choice and Quot.sound. Each geometric application still needs its own end hypotheses. See docs/validation/cut-weighted-ends-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -30108,7 +30113,7 @@
       "assumptions": "Let X be a second-countable Hausdorff space locally homeomorphic to an open real interval. Give X a locally constant weight in a discrete commutative ring of characteristic two. For each end b in a finite indexing set take a continuous curve [0,∞) → X escaping every compact set, with eventual weight w_b. Distinct curves have disjoint sufficiently late tails. Every sequence has a subsequence converging in X or eventually in every prescribed tail of a single curve. Curves need not be injective."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -30120,13 +30125,18 @@
       "files": [
         "JainFirst/Floer/ContinuationEnergy.lean",
         "JainFirst/Floer/ContinuationCore.lean",
-        "blueprint/evidence/energy-and-ends-20261211/README.md"
+        "blueprint/evidence/energy-and-ends-20261211/README.md",
+        "JainFirst/Floer/ContinuationEnergyTightness.lean",
+        "JainFirst/Floer/ContinuationEnergyTightnessAudit.lean",
+        "docs/validation/continuation-energy-tightness-ea58/README.md",
+        "docs/validation/continuation-energy-tightness-ea58/checked.json",
+        "docs/validation/continuation-energy-tightness-ea58/audit.txt"
       ],
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/energy-and-ends-20261211/README.md.",
+      "evidence": "JainFirst.Floer.energy_tightness_of_even_defect chooses fixed compact sets avoiding every puncture and bounds the energy outside their translated union along the original sequence. The proof uses local integral convergence, pairwise separation and the even defect bound. For nonnegative source densities, even_energy_defect_eq_zero also proves q = 0. Both native strip domains and the explicit o(1) formulation were checked. Fresh strict roots and all ten originating declarations were audited at 636af85ff in PR #328. The index comparisons and transition integrals remain separate.",
       "assumptions": "Take finitely many nonnegative integrable densities e_j on the strip and a sequence e_n of nonnegative integrable densities there. The level centres a_j(n) separate pairwise to infinity. In each translated frame the integrals on each compact subset disjoint from a fixed finite set tend to the corresponding e_j integral. The total integrals satisfy E_n = Σ E_j + π q + o(1) with q an even integer ≤ 1. This scalar lemma takes no Floer compactness conclusion as input."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-maps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -30165,9 +30175,14 @@
         "JainFirst/Unconditional/ContinuationCollaredClass/WholeStripComparison.lean",
         "JainFirst/Floer/PlanarGraphContinuation.lean",
         "JainFirst/Floer/ContinuationPlanarCollar.lean",
-        "blueprint/evidence/energy-and-ends-20261211/README.md"
+        "blueprint/evidence/energy-and-ends-20261211/README.md",
+        "JainFirst/Floer/FixedTransitionLimit.lean",
+        "JainFirst/Floer/FixedTransitionLimitAudit.lean",
+        "docs/validation/fixed-transition-limit-ea58/README.md",
+        "docs/validation/fixed-transition-limit-ea58/checked.json",
+        "docs/validation/fixed-transition-limit-ea58/audit.txt"
       ],
-      "evidence": "Open convergence of the scalar correction before concentration is ruled out. On each bounded transition use dominated convergence away from the finite exceptional set. On a moving graph integrate the primitive separately along the boundary. The argument and its sign conventions are in blueprint/evidence/energy-and-ends-20261211/README.md.",
+      "evidence": "JainFirst.Floer.FixedTransition.fixed_transition_integral proves the limit of E−A for a fixed datum on the same matched finite chain. The proof uses dominated convergence separately for curvature and the boundary primitive, retaining the constant-clock endpoint term. The fresh audit of a2a54db65 (PR #334) covers 18 declarations, eleven private, with only propext, Classical.choice and Quot.sound. See docs/validation/fixed-transition-limit-ea58/README.md.",
       "assumptions": "Use the same selected ordinary or cylindrical comparison, the same operator, positive weight δ, parametrized chords, caps and original boundary conditions. Let A denote area including the lower collar relative to one fixed reference graph for all levels of the problem where needed. Write B=E−A. The extraction is ordered and matched at the full chords, with a fixed source index, local smooth convergence off finitely many possible concentration points, and the same completed limit maps. No energy equality, exclusion of concentration, or equality of sequence classes is assumed. The autonomous endpoint contributions include any constant-clock primitive differences. Use the actual fixed compact or moving K transition and its own end Hamiltonians.",
       "witnesses": {
         "continuationData": "continuation-data",
@@ -30291,7 +30306,7 @@
       "id": "vertex-zero--torus-chord-bound",
       "title": "Bound the number of nearby torus chords",
       "statement": "In some neighbourhood of the original split height vector the full torus chord carrier has cardinality at most 4^|V|.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "split-chords",
         "joint--base-hamiltonian",
@@ -30300,10 +30315,19 @@
       "files": [
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Pairwise/GraphNativeCount.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/TorusChordBound.lean",
+        "JainFirst/Pairwise/TorusChordBoundAudit.lean",
+        "docs/validation/torus-chord-bound-ea58/README.md",
+        "docs/validation/torus-chord-bound-ea58/checked.json",
+        "docs/validation/torus-chord-bound-ea58/audit.txt",
+        "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean",
+        "JainFirst/Pairwise/TrineHeightChords.lean",
+        "JainFirst/Pairwise/NativeLabelEquiv.lean",
+        "JainFirst/Floer/V4/Cards/GeneratorsFlow.lean"
       ],
       "assumptions": "Use the fixed vertex constraint and all equators in half-edge coordinates. The original split Hamiltonian is a sum of first-sphere heights with 0 < ε < π. Use the actual smooth endpoint map for linear heights. Chords are determined by their initial values.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.nearby_torus_chord_bound gives a single neighbourhood with finite full chord carrier of cardinality at most 4^|V| for every compatible choice of structure. The proof uses local injectivity of the endpoint equation with its height parameter and compactness of the lower and upper parametrizations. The fresh audit of f76020bd5 in PR #337 covers 53 declarations, 48 private, with only propext, Classical.choice and Quot.sound. See docs/validation/torus-chord-bound-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -30314,7 +30338,7 @@
       "id": "vertex-zero--nearby-height",
       "title": "Select a transverse height near the split height",
       "statement": "There is a height vector in the prescribed neighbourhood of the split vector transverse for all the required end pairs.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--torus-chord-bound",
         "transverse-test-image--aligned-reference-family"
@@ -30323,10 +30347,18 @@
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/NearbyTransverseHeight.lean",
+        "JainFirst/Pairwise/NearbyTransverseHeightAudit.lean",
+        "docs/validation/nearby-transverse-height-ea58/README.md",
+        "docs/validation/nearby-transverse-height-ea58/checked.json",
+        "docs/validation/nearby-transverse-height-ea58/audit.txt",
+        "JainFirst/Pairwise/TorusChordBound.lean",
+        "JainFirst/Pairwise/NativeCylindricalEndsSimultaneousImage.lean",
+        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean"
       ],
       "assumptions": "Take the fixed reference family at the first edge and all incidence orders used for this comparison. The neighbourhood lies in the submersion region about zero and inside the chosen Hamiltonian size bound. Apply the simultaneous null-set argument within this open set once, before choosing any member. Use this same vector for the common height family.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.exists_bounded_common_end_height chooses one vector in the prescribed neighbourhood of the small split height. That vector simultaneously satisfies the full torus cardinal bound and all end transversality conditions for every order and reference. Source 4d610faa2 in PR #338 has a fresh 10-declaration audit including 7 private declarations, with only propext, Classical.choice and Quot.sound. See docs/validation/nearby-transverse-height-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -30411,7 +30443,7 @@
       "id": "vertex-zero--reversed-product",
       "title": "Reverse a closed pair at M₊",
       "statement": "The two products of opposite crossing entries satisfy s₂s₄ = s₁s₃.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "native-reversal-quotient",
         "strip-reversal--weight-scalar",
@@ -30428,10 +30460,18 @@
         "JainFirst/Native/StripReversalIsolated.lean",
         "JainFirst/Native/StripReversalClass.lean",
         "JainFirst/Pairwise/NativeVertexLaurentCount.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/NativeHeightReversedProduct.lean",
+        "JainFirst/Pairwise/NativeHeightReversedProductAudit.lean",
+        "docs/validation/native-reversal-transport-ea58/README.md",
+        "docs/validation/native-reversal-transport-ea58/checked.json",
+        "docs/validation/native-reversal-transport-ea58/audit.txt",
+        "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
+        "JainFirst/Pairwise/TrineHeightChords.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertHeightFamily.lean"
       ],
       "assumptions": "Use the entire four-chord matrix for the same selected symmetric height, weight and integral evaluation. Reverse the order of the two rigid strips and apply the antipodal reversal to each. The total end chain is zero, so −ρ∗ preserves its weight. Include empty fibres.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix_reversed_product proves s₂s₄ = s₁s₃ by applying the closed-class antipodal character to each pair of opposite strips and reindexing both entire isolated fibres, including empty ones. PR #331 at 1bf0c7936 checks seven declarations with four private and only the three standard axioms. See docs/validation/native-reversal-transport-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s5",
@@ -30442,7 +30482,7 @@
       "id": "vertex-zero--common-torus-end",
       "title": "Select a common auxiliary torus end",
       "statement": "A single incoming torus end member is regular for every indicated incidence order.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--nearby-height",
         "cylindrical-test-curves--common-spectral-weight",
@@ -30454,10 +30494,18 @@
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/NearbyTransverseHeight.lean",
+        "JainFirst/Pairwise/NativeCylindricalOriginalEndSplitData.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Selection/Interfaces.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Selection/CommonTorusEnd.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Selection/CommonTorusEndAudit.lean",
+        "docs/validation/common-torus-end-ea58/README.md",
+        "docs/validation/common-torus-end-ea58/checked.json",
+        "docs/validation/common-torus-end-ea58/audit.txt"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. Use the height from the preceding selection. Take a common subcollar of the finitely many allowed collars. Before choosing δ include all resulting end weight caps, ordinary caps and δ < 1. Use one end family Q and intersect its residual parameter sets. Its torus operator uses the same labelled evaluation in half-edge coordinates, up to a change of reference caps.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. JainFirst.Unconditional.CylindricalEndData.Selection.common_regular_end_member gives one collar and one family at the supplied common height. The bound includes all ordinary and end caps and δ < 1. At every such positive weight one parameter in any prescribed open ball makes all the end tuples regular, in particular the very same incoming torus datum at (∅, false). PR #340 at e1100acd2. Fresh Lean checks cover 25 declarations, including 24 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/common-torus-end-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -30468,7 +30516,7 @@
       "id": "pair-square--degree-support",
       "title": "Restrict the diagonal to six degrees",
       "statement": "The Laurent polynomial (D²) at (M₊,M₊) has support contained in Xᵢ⁻¹ and Xᵢ/(XⱼXₖ) for {i,j,k} = {1,2,3}.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "ordinary-low-dimensional-compactification--trine-index-two-breaking",
         "class-stabilization--critical-source-class",
@@ -30496,10 +30544,40 @@
         "JainFirst/NativeInterface/V2/UnaryStripRealizationGeometry.lean",
         "JainFirst/NativeInterface/V2/Gluing.lean",
         "JainFirst/Native/SliceTorusBubbles.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/PairSquareSupport.lean",
+        "JainFirst/Pairwise/PairSquareSupportAudit.lean",
+        "docs/validation/pair-square-support-ea58/README.md",
+        "docs/validation/pair-square-support-ea58/checked.json",
+        "docs/validation/pair-square-support-ea58/audit.txt",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacket.lean",
+        "JainFirst/Pairwise/NativeLabelEquiv.lean",
+        "JainFirst/Pairwise/NativeVertexSwapIntegerDegrees.lean",
+        "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
+        "JainFirst/Pairwise/NativeTorusHemisphereWeights.lean",
+        "JainFirst/Pairwise/TrineRoundPotential.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalDiscConfiguration.lean",
+        "JainFirst/Pairwise/TrineHeightCriticalWeight.lean",
+        "JainFirst/Pairwise/NativeHeightTrineCounts.lean",
+        "JainFirst/Pairwise/NativeHeightTorusCounts.lean",
+        "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineStratum.lean",
+        "JainFirst/Unconditional/NativeInteriorCharts/RetainedTrineChart.lean",
+        "JainFirst/Unconditional/NativeInteriorLimitIdentity/RetainedTrine.lean",
+        "JainFirst/Unconditional/NativeLimitUniqueness/Main.lean",
+        "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Breaking.lean",
+        "JainFirst/Unconditional/NativeStripChainConvergence/Main.lean",
+        "JainFirst/Unconditional/DesignatedBrokenPairLimits/RetainedTrine.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Trine.lean",
+        "JainFirst/Unconditional/BrokenEndAcceptance/Consumer.lean",
+        "JainFirst/Unconditional/BrokenCollarFullConvergence/Trine.lean",
+        "JainFirst/Unconditional/NativeBreakingFaceCoverage/Trine.lean",
+        "JainFirst/Native/StripShiftQuotientTopology.lean",
+        "JainFirst/Analysis/CompactEscape.lean",
+        "JainFirst/Topology/CutWeightedEnds.lean"
       ],
       "assumptions": "Use the full fixed-end index-two quotient for the selected symmetric height datum, with its original positive weight and three integral degrees before specializing the variables Xᵢ. Compare with the stationary strip at energy 2π. For one degree outside the list cut the ordinary broken ends with weight one, over every intermediate chord. Degree stabilization precludes any bubble there. Nothing is counted at a disc end.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support restricts the Laurent diagonal to the six stated exponents. The companion pairSquare_six_terms reads its fixed binary coefficients in the full native weighted square. PR #343 source 8d4ecc1a6 passed a fresh 77-declaration audit including 28 private, using only propext, Classical.choice and Quot.sound. See docs/validation/pair-square-support-ea58/README.md.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -30510,7 +30588,7 @@
       "id": "vertex-zero--split-square",
       "title": "Compute the square at the split stage",
       "statement": "For each of these orders the complete ordinary base matrix squared is (Σᵥ qᵥ) times the identity, where qᵥ is the diagonal at M₊ with the incident weights in that order.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--reversed-product",
         "vertex-shape",
@@ -30527,10 +30605,25 @@
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Unconditional/PSS/NaryInactiveCount.lean",
         "JainFirst/Pairwise/GraphBaseCoefficientProduct.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/OrdinarySplitSquare.lean",
+        "JainFirst/Pairwise/OrdinarySplitSquareAudit.lean",
+        "docs/validation/ordinary-split-square-ea58/README.md",
+        "docs/validation/ordinary-split-square-ea58/checked.json",
+        "docs/validation/ordinary-split-square-ea58/audit.txt",
+        "JainFirst/Pairwise/SplitSquareAlgebra.lean",
+        "JainFirst/Pairwise/SplitSquareVertex.lean",
+        "JainFirst/Pairwise/NativeHeightReversedProduct.lean",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacket.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/GraphNativeInsertion.lean",
+        "JainFirst/Pairwise/GraphInsertedCoefficients.lean",
+        "JainFirst/Pairwise/HamiltonianCoefficientGauge.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. Use the product evaluation on the actual split datum. All inactive stationary points are isolated. In a different compatible evaluation use one diagonal conjugation of the full matrix. The field has characteristic two.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_split_square proves that the complete split operator squared equals the sum of the actual local M₊ diagonals times the identity, for arbitrary incidence order and the same selected symmetric height. PR #348 at e0d747d77 passed fresh checks of 56 declarations, 46 private, with only the three standard axioms. See docs/validation/ordinary-split-square-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -30541,7 +30634,7 @@
       "id": "vertex-zero--crossing-energy",
       "title": "Compute the energy of a rigid crossing",
       "statement": "Every nonzero entry of the split operator is represented by a rigid strip of energy π.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-shape",
         "split-strip-sum",
@@ -30559,10 +30652,21 @@
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
         "JainFirst/Pairwise/NativeSelectedStageChainFredholm.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/CrossingEnergy.lean",
+        "JainFirst/Pairwise/CrossingEnergyAudit.lean",
+        "docs/validation/crossing-energy-ea58/README.md",
+        "docs/validation/crossing-energy-ea58/checked.json",
+        "docs/validation/crossing-energy-ea58/audit.txt",
+        "JainFirst/Pairwise/NativeBaseStageOriginalPacket.lean",
+        "JainFirst/Pairwise/TrineKleinHilbertHeightWholeFibreFinite.lean",
+        "JainFirst/Pairwise/TrineHeightCrossCircleFinite.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/TrineReindexedEnergy.lean",
+        "JainFirst/Unconditional/PSS/NaryInactiveCount.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. Only one factor changes, by the last-two-factor swap in its own ordered model. Apply the same swap on that factor to get a return strip of equal energy. Compare the closed pair with the stationary strip at the same full chord.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_nonzero_energy produces an energy-π strip for each nonzero split entry from the same selected whole crossing fibres and the four-chord support theorem. Source 5982e8b7c in PR #341 passed fresh checks of 25 declarations including 22 private, using only propext, Classical.choice and Quot.sound. See docs/validation/crossing-energy-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -30573,7 +30677,7 @@
       "id": "vertex-zero--nilpotent",
       "title": "Exclude cycles in the homotopy error",
       "statement": "The directed support of dh + hd on the ordinary split module is acyclic.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--crossing-energy",
         "vertex-zero--small-round-trip",
@@ -30584,21 +30688,45 @@
         "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
         "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
         "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Floer/TorusHomotopyAcyclic.lean",
+        "JainFirst/Floer/TorusHomotopyAcyclicAudit.lean",
+        "docs/validation/torus-homotopy-acyclic-ea58/README.md",
+        "docs/validation/torus-homotopy-acyclic-ea58/checked.json",
+        "docs/validation/torus-homotopy-acyclic-ea58/audit.txt",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/StripFullWindowArea.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
+        "JainFirst/Floer/ContinuationCurvature.lean",
+        "JainFirst/Floer/StripOrbitEnergy.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Here d counts rigid autonomous strips and h counts state-index −1 strips of the selected relative family. For a cycle use a nonzero product summand at every arrow. Its closed string has equal numbers of both kinds of strip, with possibly different finite necks. Compare with a stationary strip, keeping all endpoint corrections.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Floer.TorusHomotopy.compact_error_acyclic rules out a nonempty cycle from the finite strip counts, the uniform curvature bound and the stationary comparison for the signed closed class. The matched-index comparison and the actual based count are geometric inputs. Source b100797f2 in PR #349 passed a fresh 29-declaration audit including 11 private declarations. See docs/validation/torus-homotopy-acyclic-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Exclude cycles in the error"
+      "label": "Exclude cycles in the error",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--crossing-energy",
+          "hypothesis": "Every nonzero ordinary differential entry has an isolated representative of energy π."
+        },
+        {
+          "node": "vertex-zero--small-round-trip",
+          "hypothesis": "The target maxima of the length curvature are integrable. Their integrals over all nonnegative necks have a bounded range and supremum below π."
+        },
+        {
+          "node": "compact-comparisons--based-homotopy-identities",
+          "hypothesis": "Use the finite state-index −1 count at the selected relative parameter and the underlying matched-index and class-area comparisons with the stationary source for every closed string of those levels and isolated rigid orbits."
+        }
+      ]
     },
     {
       "id": "vertex-zero--incidence-order",
       "title": "Prove invariance under a transposition",
       "statement": "The value q at the changed vertex is unchanged by the indicated transposition.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--split-square",
         "vertex-zero--nilpotent",
@@ -30611,15 +30739,35 @@
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexOrderComparison.lean",
+        "JainFirst/Pairwise/VertexOrderComparisonAudit.lean",
+        "docs/validation/vertex-order-invariance-ea58/README.md",
+        "docs/validation/vertex-order-invariance-ea58/checked.json",
+        "docs/validation/vertex-order-invariance-ea58/audit.txt",
+        "JainFirst/Pairwise/GraphNativeCount.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Use the same auxiliary operator Q for both orders. The acyclic support makes dh+hd nilpotent. Hence RI is invertible, and I is an isomorphism by the chord bound. Compare the two scalar squares through Q² and cancel the identical contributions from all other vertices.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.VertexOrder.incidence_order proves the cancellation of all unaffected summands after transferring both scalar squares to the same auxiliary operator. The applied comparison identities, the common end and the split square remain premises. Source 86d618919 in PR #350 passed fresh checks of all four declarations, including one private declaration. See docs/validation/vertex-order-invariance-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Prove invariance under a transposition"
+      "label": "Prove invariance under a transposition",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--split-square",
+          "hypothesis": "For both orders the ordinary square is the sum of the same four-chord diagonal function on the ordered inverse weights, times the identity."
+        },
+        {
+          "node": "vertex-zero--nilpotent",
+          "hypothesis": "In both based comparisons the actual homotopy errors have acyclic support. Use the same maps and homotopies as in the underlying based identities and chain equations."
+        },
+        {
+          "node": "vertex-zero--common-torus-end",
+          "hypothesis": "Both forward maps intertwine their ordinary operator with the identical auxiliary operator on at most 4^|V| chords."
+        }
+      ]
     },
     {
       "status": "open",
@@ -30696,15 +30844,20 @@
       "id": "continuation--splice-distance",
       "title": "Bound the distance to the two profiles",
       "statement": "The sum of the two uniform distances on the respective sides of the cut from the corrected map to the corresponding translated profile tends to zero.",
-      "status": "open",
+      "status": "proved",
       "needs": [],
       "assumptions": "Take two continuous compactified strips matching at a full chord. Both distances from the cut to their ordered centres diverge. Outside a band of fixed width the splice equals the corresponding translated map. Inside use a bounded cutoff sum in the same straightened chord chart, with continuous chart and inverse uniform in transverse time. The corrected map differs uniformly by o(1), including any relative shear.",
       "files": [
         "JainFirst/Unconditional/ContinuationLevelClass/ContinuousSquareClassSewing.lean",
         "JainFirst/Unconditional/ContinuationLevelClass/FinitePhysicalSewing.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Floer/SpliceDistance.lean",
+        "JainFirst/Floer/SpliceDistanceAudit.lean",
+        "docs/validation/splice-distance-ea58/README.md",
+        "docs/validation/splice-distance-ea58/checked.json",
+        "docs/validation/splice-distance-ea58/audit.txt"
       ],
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Floer.Splice.splice_distance proves the two-supremum formula for the same corrected map, arbitrary diverging centre gaps and bounded cutoff coefficients. The chart and inverse need continuity only at the chord and zero section. The fresh audit of acfbe6076 (PR #335) covers 32 declarations, six private, with only propext, Classical.choice and Quot.sound. See docs/validation/splice-distance-ea58/README.md.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
@@ -30715,16 +30868,21 @@
       "id": "continuation--profile-uniqueness",
       "title": "Identify a two-level limit",
       "statement": "For fixed exterior data, a sequence with two such descriptions has the same ordered pair of profiles, modulo translation of the free component.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation--splice-distance"
       ],
       "assumptions": "Assume the two half-strip distances tend to zero in each description. Centres are prescribed by the same neck, or one centre is zero and the other escapes with a profile nonconstant in s. The two distances of each cut from its centres tend to infinity. Compare like parameter limits. The fixed centre and the prescribed composition centres have no translation freedom.",
       "files": [
         "JainFirst/Unconditional/ContinuationLimitUniqueness/EndComparison.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Floer/SpliceProfileUniqueness.lean",
+        "JainFirst/Floer/SpliceProfileUniquenessAudit.lean",
+        "docs/validation/splice-profile-uniqueness-ea58/README.md",
+        "docs/validation/splice-profile-uniqueness-ea58/checked.json",
+        "docs/validation/splice-profile-uniqueness-ea58/audit.txt"
       ],
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Floer.Splice.Description.prescribed, free_left and free_right identify the compactified profiles with no shift at prescribed centres. The opposite theorem excludes readings on opposite sides of a common fixed centre. The fresh audit of 056c3fe23 (PR #336) covers 33 declarations, seventeen private, with only propext, Classical.choice and Quot.sound. See docs/validation/splice-profile-uniqueness-ea58/README.md.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
@@ -30735,7 +30893,7 @@
       "id": "vertex-zero--invariant-quadratic",
       "title": "Determine the invariant quadratic",
       "statement": "For the actual vertex values x,y,z the numerator xyz q belongs to {0, x²+xy+y²}.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "pair-square--degree-support",
         "vertex-zero--incidence-order",
@@ -30745,21 +30903,36 @@
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Pairwise/GenericGraphCirculation.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
+        "JainFirst/Pairwise/VertexInvariantQuadraticAudit.lean",
+        "docs/validation/vertex-invariant-quadratic-ea58/README.md",
+        "docs/validation/vertex-invariant-quadratic-ea58/checked.json",
+        "docs/validation/vertex-invariant-quadratic-ea58/audit.txt"
       ],
       "assumptions": "The three values are nonzero linear forms in the circuit indeterminates over 𝔽₂, with z=x+y. Thus x,y are independent coordinates. The same Laurent polynomial is evaluated in each order. Use the support restriction and the two transpositions.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.VertexQuadratic.vertex_numerator proves the alternative at the original circulation given one six-term polynomial and equality at the two transpositions. The tested differences are multiples of z² and x². The fresh audit of 80a402b5b (PR #333) covers 15 declarations, nine private, with only propext, Classical.choice and Quot.sound. The geometric support and order comparisons remain open. See docs/validation/vertex-invariant-quadratic-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Determine the invariant quadratic"
+      "label": "Determine the invariant quadratic",
+      "conditionalOn": [
+        {
+          "node": "pair-square--degree-support",
+          "hypothesis": "One binary Laurent polynomial on the six specified degrees gives the same diagonal q in all three orders of the chosen vertex data."
+        },
+        {
+          "node": "vertex-zero--incidence-order",
+          "hypothesis": "The values of that diagonal agree after (12) and (23) on the original circulation at this vertex."
+        }
+      ]
     },
     {
       "id": "vertex-zero--dual-numbers",
       "title": "Rule out the nonzero numerator",
       "statement": "The diagonal q at M₊ of the selected height matrix vanishes.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--invariant-quadratic",
         "weights--fixed-first",
@@ -30769,21 +30942,39 @@
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Pairwise/NativeHeightFiniteLaurentCount.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexDualNumbers.lean",
+        "JainFirst/Pairwise/VertexDualNumbersAudit.lean",
+        "docs/validation/vertex-dual-numbers-ea58/README.md",
+        "docs/validation/vertex-dual-numbers-ea58/checked.json",
+        "docs/validation/vertex-dual-numbers-ea58/audit.txt",
+        "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
+        "JainFirst/Pairwise/NativeHeightCompletedSwap.lean",
+        "JainFirst/Pairwise/TrineFrozenEndNeighbourhoods.lean",
+        "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean",
+        "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
+        "JainFirst/Pairwise/GenericCirculation.lean",
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
       ],
       "assumptions": "Use the preceding alternative for the same vertex. For a nonempty M₊→M₋ fibre fix u₀ in it. Put S=Σ w(u)/w(u₀) and c=w(u₀)w(Pu₀). Closed differences and a closed pair give q=c S σ(S) in 𝔽₂[x,y,1/(xyz)], with c a unit, σ fixing x and interchanging y,z. An empty fibre gives zero. Evaluate at x=1, y=ω+η, z=ω²+η over 𝔽₄[η]/(η²), with ω²+ω+1=0. Only this localized ring is specialized.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Conditional. JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero gives the vanishing product of the actual two crossing entries from the invariant numerator alternative. The order comparison underlying that alternative is still needed. The fresh PR #344 audit of ba707b38d checks 43 declarations including 35 private with only propext, Classical.choice and Quot.sound. See docs/validation/vertex-dual-numbers-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Rule out the nonzero numerator"
+      "label": "Rule out the nonzero numerator",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--invariant-quadratic",
+          "hypothesis": "For these two complete crossing entries in the original order, xyz times their product is either zero or x² + xy + y²."
+        }
+      ]
     },
     {
       "id": "vertex-zero--small-round-trip",
       "title": "Bound the torus homotopy curvature",
       "statement": "The supremum over all finite necks of the integral of maxₚ |∂ₛHτ(s,t,p)| for the ordinary torus round trip is strictly below π.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-analysis--parameter-data",
         "joint--base-hamiltonian"
@@ -30792,10 +30983,19 @@
         "JainFirst/Pairwise/NativeRelativeContinuationCompact.lean",
         "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
         "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/SmallRoundTrip.lean",
+        "JainFirst/Pairwise/SmallRoundTripAudit.lean",
+        "docs/validation/small-round-trip-ea58/README.md",
+        "docs/validation/small-round-trip-ea58/checked.json",
+        "docs/validation/small-round-trip-ea58/audit.txt",
+        "JainFirst/Unconditional/ContinuationData/Interfaces.lean",
+        "JainFirst/Unconditional/ContinuationData/PerturbationCore.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationCompactSelected.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationPerturbation.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Take both endpoint Hamiltonians sufficiently small. Use cutoff interpolation with a fixed transition, bounded C¹ perturbation operators with compact longitudinal support and sufficiently small positive-radius parameter balls fixed before regular selection. The bound is required even on overlapping windows.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.NativeRelativeContinuation.small_round_trip proves the uniform strict bound from endpoint smallness, joint smoothness, vanishing at parameter zero and the fixed support. The integral of the maximum is at most 54π/100 even on overlapping windows. The theorem exports boundedness of the range, so every individual integral lies below the real supremum. Source 757c0b37e in PR #339 has a fresh 26-declaration audit including 23 private declarations, with only propext, Classical.choice and Quot.sound. See docs/validation/small-round-trip-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
