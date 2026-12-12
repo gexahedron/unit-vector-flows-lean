@@ -2,6 +2,8 @@
 
 [Open the current blueprint](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
+The [version 2 reading guide](../docs/v2-comparisons-20261212.md) links the new comparison arguments to their uses in the proposed proof. A node’s status describes its Lean evidence. Revising the manuscript alone leaves that status unchanged.
+
 ## Views and builds
 
 The first-line header switch opens either the **Grouped** view (`index.html`,
