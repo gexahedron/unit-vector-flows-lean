@@ -200,6 +200,7 @@ variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod �
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A₀) A₀ A₀ O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
+set_option synthInstance.maxSize 1024 in
 /-- A single same-carrier common readout and radius for the given original
 physical preglue, its original two fixed embeddings and exact gauge images.
 The bounded background is the true whole compactified feature jet. Its
