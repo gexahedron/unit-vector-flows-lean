@@ -1,0 +1,88 @@
+@JainFirst.Floer.V4.sphereHeight_nearby_chord_embedding : ∀ {D A B EA HA EB HB : Type} [inst : Fintype D]
+  [inst_1 : NormedAddCommGroup EA] [inst_2 : NormedSpace ℝ EA] [FiniteDimensional ℝ EA] [inst_4 : NormedAddCommGroup EB]
+  [inst_5 : NormedSpace ℝ EB] [FiniteDimensional ℝ EB] [inst_7 : TopologicalSpace HA] [inst_8 : TopologicalSpace HB]
+  {IA : ModelWithCorners ℝ EA HA} {IB : ModelWithCorners ℝ EB HB} [inst_9 : TopologicalSpace A]
+  [inst_10 : ChartedSpace HA A] [CompactSpace A] [inst_12 : TopologicalSpace B] [inst_13 : ChartedSpace HB B]
+  [CompactSpace B] (reference : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm D))
+  (i₀ : A → D → ↑JainFirst.UnitSphere) (i₁ : B → D → ↑JainFirst.UnitSphere),
+  ContMDiff IA (JainFirst.Floer.sphereProductModel D) (↑⊤) i₀ →
+    ContMDiff IB (JainFirst.Floer.sphereProductModel D) (↑⊤) i₁ →
+      Function.Injective i₀ →
+        Function.Injective i₁ →
+          ∀ (a : D → JainFirst.Vec3),
+            JainFirst.Floer.V4.NondegenerateChordEndpoints (JainFirst.Floer.V4.sphereHeightStripData reference a) i₀
+                i₁ →
+              ∀ᶠ (b : D → JainFirst.Vec3) in nhds a,
+                Nonempty
+                  (JainFirst.Floer.HamiltonianChord (JainFirst.Floer.V4.sphereHeightStripData reference b)
+                      (Set.range i₀) (Set.range i₁) ↪
+                    JainFirst.Floer.HamiltonianChord (JainFirst.Floer.V4.sphereHeightStripData reference a)
+                      (Set.range i₀) (Set.range i₁))
+@JainFirst.Pairwise.nearby_torus_chord_bound : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [DecidableEq E]
+  (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (D : JainFirst.Floer.StripData JainFirst.trineProductForm) (ε : ℝ),
+  (∀ (t : ℝ) (x : JainFirst.TrineProduct),
+      D.hamiltonian (t, x) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε x) →
+    0 < ε →
+      ε < Real.pi →
+        ∀ᶠ (b : JainFirst.Dart E → JainFirst.Vec3) in nhds (JainFirst.Pairwise.splitTorusAxes G φ ε),
+          ∀ (Q : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+            (∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+                Q.hamiltonian (t, x) = JainFirst.Floer.V4.sphereProductHeight b x) →
+              Finite (JainFirst.Floer.HamiltonianChord Q G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) ∧
+                Nat.card (JainFirst.Floer.HamiltonianChord Q G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) ≤
+                  4 ^ Fintype.card V
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Floer_V4_termAxes_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_height","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.termIₚ","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.termIₛ","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.termCh_","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"JainFirst.Pairwise.splitTorusAxes.eq_1","private":false,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_3","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_5","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_2","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_7","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.nearbyFibres","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.sphereProductHeight.eq_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"JainFirst.Pairwise.splitTorusAxes","private":false,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Floer_V4_termσ_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_2","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.termΩ","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Pairwise_nativeStageModel_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_6","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Pairwise_termIU_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Pairwise_termCh__1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Floer_V4_termIₚ_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_nd","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Floer_V4_termIₛ_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_4","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___unexpand_JainFirst_Unconditional_PSS_vertexDartEquiv_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.termι","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Pairwise_termIᵥ_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_6","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.termIU","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_8","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Floer_V4_termAmbient_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.termAxes","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.termIᵥ","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.termAmbient","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Pairwise_termΩ_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"JainFirst.Pairwise.nearby_torus_chord_bound","private":false,"required":true}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_3","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.TorusChordBound","name":"JainFirst.Pairwise.splitTorusAxes._proof_1","private":false,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___macroRules__private_JainFirst_Pairwise_TorusChordBound_0_JainFirst_Pairwise_termι_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"JainFirst.Floer.V4.sphereHeight_nearby_chord_embedding","private":false,"required":true}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise.split_equiv._proof_4","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.chordEndpointEquiv._proof_5","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_TorusChordBound___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.termσ","private":true,"required":false}
+TORUS_CHORD_BOUND_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.TorusChordBound","name":"_private.JainFirst.Pairwise.TorusChordBound.0.JainFirst.Floer.V4.sphereHeightComponent.eq_1","private":true,"required":false}
+TORUS_CHORD_BOUND_CHECKED 53 declarations, 48 private
