@@ -78,9 +78,9 @@ local instance : IsManifold (𝓡 2) ω UnitSphere :=
   EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
 local instance : IsManifold (𝓡 2) ∞ UnitSphere :=
   IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
-local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+local instance physicalIndexTraceChart : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
-local instance : IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
+local instance physicalIndexTraceSmooth : IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
 local instance physicalIndexFeatureBaseNormedGroup : NormedAddCommGroup FeatureBase := by

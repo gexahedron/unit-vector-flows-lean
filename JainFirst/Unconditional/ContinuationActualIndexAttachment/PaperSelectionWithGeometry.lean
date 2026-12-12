@@ -52,7 +52,8 @@ in its selected-moving branch. Every other original branch is unchanged. -/
 def PaperFamilyRegularWithGeometry
     (problem : PaperContinuation hQ W ordinaryAxes F aL) (δ : ℝ) (c : Λ) : Prop :=
   match problem with
-  | .selectedMoving s _ p b _ K => SelectedMovingFamilyRegularWithGeometry hQ W s p b K δ c
+  | .selectedMoving s _ p b _ heldFamily =>
+      SelectedMovingFamilyRegularWithGeometry hQ W s p b heldFamily δ c
   | other => PaperFamilyRegular hQ W ordinaryAxes F aL other δ c
 
 /-- Forget only the added certificate. All original paper regularity
