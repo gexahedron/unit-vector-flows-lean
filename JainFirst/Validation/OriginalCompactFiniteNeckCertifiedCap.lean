@@ -153,28 +153,31 @@ theorem finiteNeck_certifiedCapAttachment
     change g.val chordFinish ∈ range j₁
     exact g.property.2.1
   let e := (partialChartFrame ψ (g.val chordStart) hψ).symm
-  obtain ⟨D,hFlow⟩ :
-        let L := P.reference
-        let data := selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2
-        let J := continuationSpatialAmbientStructure incl L.normalize data.complexStructure
-        let V (v : (HilbertParameters × Point) × Ambient) :=
-          continuationSpatialAmbientHamiltonian (form := sphereProductForm (Dart Edge))
-            incl L.normalize data.hamiltonian (v.1.2, v.2)
-        ∃ D : NormalizedEndAttachment δ P₀ P₁
-          (fun t ↦ NativeSelectedContinuationSection.principal L.readout L.clock J
-            (p₀.2, frozenFeatureJet χInf t, (0 : Fibre)))
-          (fun t ↦ fderiv ℝ (fun x : Fibre ↦
-            NativeSelectedContinuationSection.zeroth L.readout L.clock J V
-              (p₀.2, frozenFeatureJet χInf t, x)) 0),
-        ∀ t ∈ Width, ∀ v : Fibre,
-          (F.frame (endSide out,chordParameter t) (D.gauge t v) : Fibre) =
-            chordFlowTangentTransport A hω.isNondegenerate (g.val chordStart) t (e v) := by
-    simpa only [hP,C.readout_eq_compact,C.clock_eq_projection] using
-      exists_finiteNeckEndAttachment_withFlowFrame_at R A hω g
-        lower upper hj₀ hj₁ hg₀ hg₁ hGap hSpec data p₀.2 incl j₀ j₁ u.map F
-        C.physicalCompactTube out hFace hWidth.1 hWidth.2.1 hSlices.1 hSlices.2
-        C.normalize C.ambientDomain_open C.normalize_smooth C.inclusion_mem C.normalize_leftInverse
-        ψ hψ P₀ P₁ hP₀ hP₁
+  -- Transport the two coefficients and their flow witness as one proposition.
+  -- Rewriting just the attachment would leave its dependent gauge cast.
+  let hasFlow (readout : CompactReadoutFeature (Dart Edge) × Fibre → Ambient)
+      (clock : CompactReadoutFeature (Dart Edge) → Point)
+      (normalize : Ambient → Target) : Prop :=
+    let J := continuationSpatialAmbientStructure incl normalize data.complexStructure
+    let V (v : (HilbertParameters × Point) × Ambient) :=
+      continuationSpatialAmbientHamiltonian (form := sphereProductForm (Dart Edge))
+        incl normalize data.hamiltonian (v.1.2, v.2)
+    ∃ D : NormalizedEndAttachment δ P₀ P₁
+      (fun t ↦ NativeSelectedContinuationSection.principal readout clock J
+        (p₀.2, frozenFeatureJet χInf t, (0 : Fibre)))
+      (fun t ↦ fderiv ℝ (fun x : Fibre ↦
+        NativeSelectedContinuationSection.zeroth readout clock J V
+          (p₀.2, frozenFeatureJet χInf t, x)) 0),
+    ∀ t ∈ Width, ∀ v : Fibre,
+      (F.frame (endSide out,chordParameter t) (D.gauge t v) : Fibre) =
+        chordFlowTangentTransport A hω.isNondegenerate (g.val chordStart) t (e v)
+  obtain ⟨D,hFlow⟩ : hasFlow P.reference.readout P.reference.clock P.reference.normalize := by
+    rw [hP, C.readout_eq_compact, C.clock_eq_projection]
+    exact exists_finiteNeckEndAttachment_withFlowFrame_at R A hω g
+      lower upper hj₀ hj₁ hg₀ hg₁ hGap hSpec data p₀.2 incl j₀ j₁ u.map F
+      C.physicalCompactTube out hFace hWidth.1 hWidth.2.1 hSlices.1 hSlices.2
+      C.normalize C.ambientDomain_open C.normalize_smooth C.inclusion_mem C.normalize_leftInverse
+      ψ hψ P₀ P₁ hP₀ hP₁
   obtain ⟨hβ,Y,hY⟩ := P.finiteNeck_normalizedEndAttachment_sameGauge out hr χInf
     hFeature.2.1 hTail P₀ P₁ D
   refine ⟨hβ,hTail,Y,e,?_⟩
