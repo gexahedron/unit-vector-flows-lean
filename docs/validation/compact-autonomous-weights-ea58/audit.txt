@@ -1,0 +1,213 @@
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_autonomous : ∀ {V E K : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (f : E → Kˣ) (i : Finset E × Bool)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {x y :
+    JainFirst.Floer.HamiltonianChord P G.vertexConstraint
+      (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e i)}
+  (u : JainFirst.Floer.Strip P x y),
+  u.toContinuation.map = u.map ∧
+    (∀ (t : JainFirst.Floer.ChordInterval),
+        u.toContinuation.map (JainFirst.Floer.chordStart, t) = ↑y t ∧
+          u.toContinuation.map (JainFirst.Floer.chordFinish, t) = ↑x t) ∧
+      JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e i f rfl
+          u.toContinuation.polygonClass =
+        JainFirst.Pairwise.stripWeight f
+          (-(JainFirst.Pairwise.GraphCoefficients.nativeTraceEndPolygonDegrees G φ hR hsmall e)
+              ((CategoryTheory.ConcreteCategory.hom
+                  (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndPairClassMap G hR hsmall e i))
+                u.polygonClass))
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_orbit : ∀ {V E K : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (f : E → Kˣ) (i : Finset E × Bool)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {x y :
+    JainFirst.Floer.HamiltonianChord P G.vertexConstraint
+      (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e i)}
+  (u : JainFirst.Floer.Strip P x y) (hu : u.Nonstationary),
+  JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e i f rfl
+      u.toContinuation.polygonClass =
+    JainFirst.Pairwise.stripWeight f
+      (-JainFirst.Pairwise.GraphCoefficients.nativeTraceEndModuliEvaluation G φ hR hsmall e P i ⟦⟨u, hu⟩⟧)
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_stationary : ∀ {V E K : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (f : E → Kˣ) (i : Finset E × Bool)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {x y :
+    JainFirst.Floer.HamiltonianChord P G.vertexConstraint
+      (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e i)}
+  (u : JainFirst.Floer.Strip P x y),
+  ¬u.Nonstationary →
+    ∀
+      (g :
+        JainFirst.Floer.HamiltonianChord P G.vertexConstraint
+            (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e i) →
+          Kˣ),
+      x = y ∧
+        JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e i f rfl
+              u.toContinuation.polygonClass =
+            1 ∧
+          g y *
+                JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e i f rfl
+                  u.toContinuation.polygonClass *
+              (g x)⁻¹ =
+            1
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_incoming : ∀ {V E K : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (f : E → Kˣ) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {x y : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage s)}
+  (u : JainFirst.Floer.Strip P x y),
+  have g := JainFirst.Pairwise.GraphCoefficients.nativeTraceEndFalseNormalizationGauge G φ hR hsmall e P s;
+  JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e (s, false) f rfl
+      u.toContinuation.polygonClass =
+    JainFirst.Pairwise.stripWeight f (g y) * JainFirst.Pairwise.GraphCoefficients.stageStripWeight G φ f u *
+      (JainFirst.Pairwise.stripWeight f (g x))⁻¹
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_outgoing : ∀ {V E K : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (f : E → Kˣ) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  ∃ r g,
+    (∀ (x : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s)))
+        (t : JainFirst.Floer.ChordInterval),
+        ↑(r x) t = (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, ↑x t)) ∧
+      ∀ (x y : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s))),
+        ∃ m,
+          (∀ (u : { u // u.Nonstationary }),
+              ∃ v,
+                m ⟦u⟧ = ⟦v⟧ ∧
+                  ∀ (z : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval),
+                    (↑v).map z = (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (z.2, (↑u).map z)) ∧
+            ∀
+              (v :
+                JainFirst.Floer.Strip
+                  (JainFirst.Floer.V4.UpperTransport.upperFrameData
+                    (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) P
+                    (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)))
+                  (r x) (r y))
+              (hv : v.Nonstationary),
+              JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR hsmall e
+                  (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0) f rfl
+                  v.toContinuation.polygonClass =
+                JainFirst.Pairwise.stripWeight f (-g y) *
+                    JainFirst.Pairwise.stripWeight f
+                      (JainFirst.Pairwise.GraphCoefficients.stageModuliExponent G φ (m.symm ⟦⟨v, hv⟩⟧)) *
+                  (JainFirst.Pairwise.stripWeight f (-g x))⁻¹
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.cylindrical_outgoing : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E}
+  {Jref :
+    TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hRef : (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible Jref}
+  {upper :
+    Finset E × Bool →
+      TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+        (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hUpper : ∀ (i : Finset E × Bool), (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible (upper i)}
+  {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily hRef upper hUpper a U}
+  (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) {K : Type} [inst_4 : Field K]
+  (p : ↥JainFirst.Analysis.HilbertParameters) (s : Finset E) (b : ↥JainFirst.Analysis.HilbertParameters) (f : E → Kˣ)
+  {x y :
+    JainFirst.Floer.HamiltonianChord (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0))
+      G.vertexConstraint
+      (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR Fact.out edge
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0))}
+  (u : JainFirst.Floer.Strip (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0)) x y)
+  (hu : u.Nonstationary),
+  have q := ⟦⟨u, hu⟩⟧;
+  JainFirst.Unconditional.CylindricalEndBlocks.retainedMovingWeight s
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).outgoingProfile f
+      ((JainFirst.Unconditional.CylindricalEndBlocks.outgoingFullModuliHomeomorph hQ W p s b) q).polygonClass =
+    JainFirst.Pairwise.stripWeight f
+          (JainFirst.Unconditional.CylindricalEndBlocks.outgoingNativeTraceEndGauge hQ W p s y) *
+        JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR Fact.out edge
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0) f rfl u.toContinuation.polygonClass *
+      (JainFirst.Pairwise.stripWeight f
+          (JainFirst.Unconditional.CylindricalEndBlocks.outgoingNativeTraceEndGauge hQ W p s x))⁻¹
+@JainFirst.Unconditional.AutonomousContinuationWeights.Compact.cylindrical_incoming : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E}
+  {Jref :
+    TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hRef : (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible Jref}
+  {upper :
+    Finset E × Bool →
+      TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+        (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hUpper : ∀ (i : Finset E × Bool), (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible (upper i)}
+  {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily hRef upper hUpper a U}
+  (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) {K : Type} [inst_4 : Field K]
+  (p : ↥JainFirst.Analysis.HilbertParameters) (s : Finset E) (he : edge ∉ s) (b : ↥JainFirst.Analysis.HilbertParameters)
+  (i : Fin 2) (f : E → Kˣ)
+  {x y :
+    JainFirst.Floer.HamiltonianChord
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s i.succ)) G.vertexConstraint
+      (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR Fact.out edge
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s i.succ))}
+  (u : JainFirst.Floer.Strip (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s i.succ)) x y)
+  (hu : u.Nonstationary),
+  have q := ⟦⟨u, hu⟩⟧;
+  JainFirst.Unconditional.CylindricalEndBlocks.retainedMovingWeight s
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).incomingProfile f
+      ((JainFirst.Unconditional.CylindricalEndBlocks.incomingFullModuliHomeomorph hQ W p s he b i) q).polygonClass =
+    JainFirst.Pairwise.stripWeight f
+          (JainFirst.Unconditional.CylindricalEndBlocks.incomingNativeTraceEndGauge hQ W p s he i y) *
+        JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR Fact.out edge
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s i.succ) f rfl
+          u.toContinuation.polygonClass *
+      (JainFirst.Pairwise.stripWeight f
+          (JainFirst.Unconditional.CylindricalEndBlocks.incomingNativeTraceEndGauge hQ W p s he i x))⁻¹
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termHSmall","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termNewChord_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termHSmall_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termI₀_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termA_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termWB","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_autonomous","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termEndSup_","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Pairwise_GraphCoefficients_outgoingIsotopy_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.cylindrical_incoming","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termEndSup_","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___unexpand_Fact_out_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termI₀","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termEndSup__1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Pairwise_GraphCoefficients_nativeTraceEndUpperSupport_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termA","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_orbit","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termOldChord_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_outgoing","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termB","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termPhysical_","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_outgoing._abel_1_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termσ_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_endIndex_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termEndSup__1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termHσ","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termB_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termWB_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termOldChord","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Unconditional_ContinuationBoundaryWeights_compactPhysicalClassWeight_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termPhysical__1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termσ","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.termNewChord","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.physical_stationary","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_incoming","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"JainFirst.Unconditional.AutonomousContinuationWeights.Compact.cylindrical_outgoing","private":false,"required":true}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactCylindrical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactCylindrical___unexpand_JainFirst_Pairwise_GraphCoefficients_nativeTraceEndUpperSupport_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact._aux_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical___macroRules__private_JainFirst_Unconditional_AutonomousContinuationWeights_CompactPhysical_0_JainFirst_Unconditional_AutonomousContinuationWeights_Compact_termHσ_1","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical","name":"_private.JainFirst.Unconditional.AutonomousContinuationWeights.CompactPhysical.0.JainFirst.Unconditional.AutonomousContinuationWeights.Compact.ordinary_outgoing._abel_1_2","private":true,"required":false}
+COMPACT_AUTONOMOUS_WEIGHTS_CHECKED 45 declarations, 38 private
