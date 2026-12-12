@@ -1,0 +1,971 @@
+@JainFirst.Unconditional.CompactCompositionError.formula : {E H M V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                [inst_6 : NormedAddCommGroup V] →
+                  [inst_7 : NormedSpace ℝ V] →
+                    {form : TauCeti.SmoothTwoForm I M} →
+                      {P : JainFirst.Floer.StripData form} →
+                        {L₀ L₁ : Set M} →
+                          {γ : C(JainFirst.Floer.ChordInterval, M)} →
+                            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) → ℝ → ℝ × ℝ → M
+@JainFirst.Unconditional.CompactCompositionError.formula_left : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {T : ℝ} {z : ℝ × ℝ},
+  z.1 ≤ -1 → JainFirst.Unconditional.CompactCompositionError.formula C a b T z = JainFirst.Floer.stripMap a (z + (T, 0))
+@JainFirst.Unconditional.CompactCompositionError.formula_right : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {T : ℝ} {z : ℝ × ℝ},
+  1 ≤ z.1 → JainFirst.Unconditional.CompactCompositionError.formula C a b T z = JainFirst.Floer.stripMap b (z - (T, 0))
+@JainFirst.Unconditional.CompactCompositionError.raw : {E H M V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                [inst_6 : NormedAddCommGroup V] →
+                  [inst_7 : NormedSpace ℝ V] →
+                    {form : TauCeti.SmoothTwoForm I M} →
+                      {P : JainFirst.Floer.StripData form} →
+                        {L₀ L₁ : Set M} →
+                          {γ : C(JainFirst.Floer.ChordInterval, M)} →
+                            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                  ℝ → JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval → M
+@JainFirst.Unconditional.CompactCompositionError.splice : {E H M V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                [inst_6 : NormedAddCommGroup V] →
+                  [inst_7 : NormedSpace ℝ V] →
+                    {form : TauCeti.SmoothTwoForm I M} →
+                      {P : JainFirst.Floer.StripData form} →
+                        {L₀ L₁ : Set M} →
+                          {γ : C(JainFirst.Floer.ChordInterval, M)} →
+                            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                  ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)
+@JainFirst.Unconditional.CompactCompositionError.Good : {E H M V : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                [inst_6 : NormedAddCommGroup V] →
+                  [inst_7 : NormedSpace ℝ V] →
+                    {form : TauCeti.SmoothTwoForm I M} →
+                      {P : JainFirst.Floer.StripData form} →
+                        {L₀ L₁ : Set M} →
+                          {γ : C(JainFirst.Floer.ChordInterval, M)} →
+                            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) → ℝ → Prop
+@JainFirst.Unconditional.CompactCompositionError.eventually_good : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap a) JainFirst.Floer.closedStrip →
+    ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap b) JainFirst.Floer.closedStrip →
+      (∀ (t : JainFirst.Floer.ChordInterval), a (JainFirst.Floer.chordFinish, t) = γ t) →
+        (∀ (t : JainFirst.Floer.ChordInterval), b (JainFirst.Floer.chordStart, t) = γ t) →
+          ∀ᶠ (T : ℝ) in Filter.atTop, JainFirst.Unconditional.CompactCompositionError.Good C a b T
+@JainFirst.Unconditional.CompactCompositionError.splice_germ : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good C a b T →
+    ∀ {z : ℝ × ℝ},
+      z ∈ JainFirst.Floer.openStrip →
+        |z.1| ≤ 1 →
+          (JainFirst.Floer.stripMap (JainFirst.Unconditional.CompactCompositionError.splice C a b T) =ᶠ[nhds z] fun q =>
+              C.flow q.2
+                (↑C.chart.symm.toPartialEquiv
+                  (JainFirst.Unconditional.ContinuationPreglueResidual.cutoffCoordinate C a b T q))) ∧
+            ∀ᶠ (q : ℝ × ℝ) in nhds z,
+              JainFirst.Unconditional.ContinuationPreglueResidual.cutoffCoordinate C a b T q ∈ C.chart.target
+@JainFirst.Unconditional.CompactCompositionError.central_bound : ∀ {E H M V A : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace ℝ A] {form : TauCeti.SmoothTwoForm I M}
+  {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) [FiniteDimensional ℝ E] [I.Boundaryless]
+  [FiniteDimensional ℝ V] [FiniteDimensional ℝ A] (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap a) JainFirst.Floer.closedStrip →
+    ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap b) JainFirst.Floer.closedStrip →
+      (∀ (t : JainFirst.Floer.ChordInterval), a (JainFirst.Floer.chordFinish, t) = γ t) →
+        (∀ (t : JainFirst.Floer.ChordInterval), b (JainFirst.Floer.chordStart, t) = γ t) →
+          ∀ {rate K : ℝ},
+            0 < rate →
+              0 < K →
+                (∀ᶠ (s : ℝ) in Filter.atTop,
+                    ∀ t ∈ Set.Icc 0 1,
+                      C.straight a (s, t) ∈ C.chart.source ∧
+                        ‖↑C.chart.toPartialEquiv (C.straight a (s, t))‖ +
+                            ‖fderivWithin ℝ (↑C.chart.toPartialEquiv ∘ C.straight a) JainFirst.Floer.closedStrip
+                                (s, t)‖ ≤
+                          K * Real.exp (-(rate * s))) →
+                  (∀ᶠ (s : ℝ) in Filter.atBot,
+                      ∀ t ∈ Set.Icc 0 1,
+                        C.straight b (s, t) ∈ C.chart.source ∧
+                          ‖↑C.chart.toPartialEquiv (C.straight b (s, t))‖ +
+                              ‖fderivWithin ℝ (↑C.chart.toPartialEquiv ∘ C.straight b) JainFirst.Floer.closedStrip
+                                  (s, t)‖ ≤
+                            K * Real.exp (rate * s)) →
+                    ∃ B > 0,
+                      ∀ᶠ (T : ℝ) in Filter.atTop,
+                        ∀ z ∈ JainFirst.Floer.openStrip,
+                          |z.1| ≤ 1 →
+                            ∀ (D : JainFirst.Floer.ContinuationData form),
+                              D.ExactOnStripData P {z.1} →
+                                ‖have this :=
+                                      (mfderiv% ⇑i
+                                          (JainFirst.Floer.stripMap
+                                            (JainFirst.Unconditional.CompactCompositionError.splice C a b T) z))
+                                        (JainFirst.Floer.continuationNativeResidual D
+                                          (JainFirst.Unconditional.CompactCompositionError.splice C a b T) z);
+                                    this‖ ≤
+                                  B * Real.exp (-(rate * T))
+@JainFirst.Unconditional.CompactCompositionError.splice_paths : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good C a b T →
+    ∀ (t : JainFirst.Floer.ChordInterval),
+      (JainFirst.Unconditional.CompactCompositionError.splice C a b T) (JainFirst.Floer.chordStart, t) =
+          a (JainFirst.Floer.chordStart, t) ∧
+        (JainFirst.Unconditional.CompactCompositionError.splice C a b T) (JainFirst.Floer.chordFinish, t) =
+          b (JainFirst.Floer.chordFinish, t)
+@JainFirst.Unconditional.CompactCompositionError.splice_traces : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  (a b : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good C a b T →
+    (∀ (s : JainFirst.Floer.ChordInterval), a (s, JainFirst.Floer.chordStart) ∈ L₀) →
+      (∀ (s : JainFirst.Floer.ChordInterval), a (s, JainFirst.Floer.chordFinish) ∈ L₁) →
+        (∀ (s : JainFirst.Floer.ChordInterval), b (s, JainFirst.Floer.chordStart) ∈ L₀) →
+          (∀ (s : JainFirst.Floer.ChordInterval), b (s, JainFirst.Floer.chordFinish) ∈ L₁) →
+            ∀ (c : JainFirst.Floer.ChordInterval),
+              (JainFirst.Unconditional.CompactCompositionError.splice C a b T) (c, JainFirst.Floer.chordStart) ∈ L₀ ∧
+                (JainFirst.Unconditional.CompactCompositionError.splice C a b T) (c, JainFirst.Floer.chordFinish) ∈ L₁
+@JainFirst.Unconditional.CompactCompositionError.exterior_zero : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  {form : TauCeti.SmoothTwoForm I M} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {γ : C(JainFirst.Floer.ChordInterval, M)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ γ V)
+  {F G D : JainFirst.Floer.ContinuationData form} {i o : C(JainFirst.Floer.ChordInterval, M)}
+  (u : JainFirst.Floer.ContinuationStrip F (fun x => L₀) (fun x => L₁) γ o)
+  (v : JainFirst.Floer.ContinuationStrip G (fun x => L₀) (fun x => L₁) i γ) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good C u.map v.map T →
+    ∀ {z : ℝ × ℝ},
+      z ∈ JainFirst.Floer.openStrip →
+        1 < |z.1| →
+          (z.1 < -1 → JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt D F z (z.1 + T, z.2)) →
+            (1 < z.1 → JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt D G z (z.1 - T, z.2)) →
+              JainFirst.Floer.continuationNativeResidual D
+                  (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z =
+                0
+@JainFirst.Unconditional.CompactCompositionError.direction_bound : ∀ {E H M A : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup A] [inst_7 : NormedSpace ℝ A]
+  {form : TauCeti.SmoothTwoForm I M} [FiniteDimensional ℝ E] [CompactSpace M]
+  (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A),
+  form.IsNondegenerate →
+    ∀ (P : JainFirst.Floer.StripData form) (K : JainFirst.Floer.ContinuationHamiltonian I M),
+      ∃ B > 0,
+        ∀ z ∈ JainFirst.Floer.openStrip,
+          |z.1| ≤ 1 →
+            ∀ (D : JainFirst.Floer.ContinuationData form),
+              D.ExactOnStripData P {z.1} →
+                ∀ (U : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+                  ‖have this :=
+                        (mfderiv% ⇑i (JainFirst.Floer.stripMap U z))
+                          (JainFirst.Floer.continuationHamiltonianDirection D U K z);
+                      this‖ ≤
+                    B
+@JainFirst.Unconditional.CompactCompositionError.selected_off_window : ∀ {E V : Type} [inst : Fintype E]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {i o γ : C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ γ V)
+  (u : JainFirst.Floer.ContinuationStrip (Qf.family.data bf) (fun x => L₀) (fun x => L₁) γ o)
+  (v : JainFirst.Floer.ContinuationStrip (Qr.family.data br) (fun x => L₀) (fun x => L₁) i γ) {T : ℝ},
+  2 ≤ T →
+    JainFirst.Unconditional.CompactCompositionError.Good C u.map v.map T →
+      ∀ {z : ℝ × ℝ},
+        z ∈ JainFirst.Floer.openStrip →
+          1 < |z.1| →
+            JainFirst.Floer.continuationNativeResidual
+                (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c)
+                (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z =
+              0
+@JainFirst.Unconditional.CompactCompositionError.selected_middle : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br : ↥JainFirst.Analysis.HilbertParameters) {T : ℝ},
+  2 ≤ T →
+    ∀ {z : ℝ × ℝ},
+      |z.1| ≤ 1 →
+        ((JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRoundTrip Qf Qr bf br).data T).ExactOnStripData B
+          {z.1}
+@JainFirst.Unconditional.CompactCompositionError.unperturbed_decay : ∀ {E H M V A : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V]
+  [inst_8 : NormedAddCommGroup A] [inst_9 : NormedSpace ℝ A] {form : TauCeti.SmoothTwoForm I M}
+  {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ A]
+  [FiniteDimensional ℝ V] {F G : JainFirst.Floer.ContinuationData form}
+  (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ A) (↑⊤) M A) {δ : ℝ},
+  JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier P L₀ L₁ δ →
+    F.ExactOnStripData P (Set.Ici 1) →
+      G.ExactOnStripData P (Set.Iic 0) →
+        ∀ {x : JainFirst.Floer.HamiltonianChord P L₀ L₁} {a b : C(JainFirst.Floer.ChordInterval, M)}
+          (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates P L₀ L₁ (↑x) V)
+          (u : JainFirst.Floer.ContinuationStrip F (fun x => L₀) (fun x => L₁) (↑x) a)
+          (v : JainFirst.Floer.ContinuationStrip G (fun x => L₀) (fun x => L₁) b ↑x),
+          ∃ rate > 0,
+            δ < rate ∧
+              ∃ B > 0,
+                ∀ᶠ (T : ℝ) in Filter.atTop,
+                  ∀ z ∈ JainFirst.Floer.openStrip,
+                    |z.1| ≤ 1 →
+                      ∀ (D : JainFirst.Floer.ContinuationData form),
+                        D.ExactOnStripData P {z.1} →
+                          ‖have this :=
+                                (mfderiv% ⇑i
+                                    (JainFirst.Floer.stripMap
+                                      (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z))
+                                  (JainFirst.Floer.continuationNativeResidual D
+                                    (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z);
+                              this‖ ≤
+                            B * Real.exp (-(rate * T))
+@JainFirst.Unconditional.CompactCompositionError.selected_ambient_decay : ∀ {E V : Type} [inst : Fintype E]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {i o : C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x : JainFirst.Floer.HamiltonianChord B L₀ L₁}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x) V)
+  (u : JainFirst.Floer.ContinuationStrip (Qf.family.data bf) (fun x => L₀) (fun x => L₁) (↑x) o)
+  (v : JainFirst.Floer.ContinuationStrip (Qr.family.data br) (fun x => L₀) (fun x => L₁) i ↑x) {D : Type}
+  [inst_3 : NormedAddCommGroup D] [inst_4 : NormedSpace ℝ D] [FiniteDimensional ℝ D] [FiniteDimensional ℝ V]
+  (incl :
+    TauCeti.SmoothEmbedding (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (modelWithCornersSelf ℝ D) (↑⊤)
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere) D)
+  {δ : ℝ},
+  JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier B L₀ L₁ δ →
+    ∃ r > 0,
+      δ < r ∧
+        ∃ M > 0,
+          ∃ N > 0,
+            ∀ᶠ (T : ℝ) in Filter.atTop,
+              ∀ z ∈ JainFirst.Floer.openStrip,
+                |z.1| ≤ 1 →
+                  ‖have this :=
+                        (mfderiv% ⇑incl
+                            (JainFirst.Floer.stripMap
+                              (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z))
+                          (JainFirst.Floer.continuationNativeResidual
+                            ((fun T =>
+                                JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T
+                                  c)
+                              T)
+                            (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T) z);
+                      this‖ ≤
+                    M * Real.exp (-(r * T)) + JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T * N
+@JainFirst.Unconditional.CompactCompositionError.composition_bound_tendsto_zero : ∀ {r : ℝ},
+  0 < r →
+    ∀ (M N : ℝ),
+      Filter.Tendsto
+        (fun T => M * Real.exp (-(r * T)) + JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T * N)
+        Filter.atTop (nhds 0)
+@JainFirst.Unconditional.CompactCompositionError.selected_memLp : ∀ {E V : Type} [inst : Fintype E]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {i o : C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x : JainFirst.Floer.HamiltonianChord B L₀ L₁}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x) V)
+  (u : JainFirst.Floer.ContinuationStrip (Qf.family.data bf) (fun x => L₀) (fun x => L₁) (↑x) o)
+  (v : JainFirst.Floer.ContinuationStrip (Qr.family.data br) (fun x => L₀) (fun x => L₁) i ↑x) {D : Type}
+  [inst_3 : NormedAddCommGroup D] [inst_4 : NormedSpace ℝ D]
+  (incl :
+    TauCeti.SmoothEmbedding (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (modelWithCornersSelf ℝ D) (↑⊤)
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere) D)
+  (δ : ℝ) {T : ℝ},
+  2 ≤ T →
+    JainFirst.Unconditional.CompactCompositionError.Good C u.map v.map T →
+      MeasureTheory.MemLp
+        (JainFirst.Validation.HomotopyCompositionResidual.weightedPhysical δ
+          (JainFirst.Validation.CompositionWindowFourths.physicalResidual (⇑incl)
+            ((fun T => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) T)
+            (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T)))
+        4 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)
+@JainFirst.Unconditional.CompactCompositionError.selected_physical_small : ∀ {E V : Type} [inst : Fintype E]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {i o : C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x : JainFirst.Floer.HamiltonianChord B L₀ L₁}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x) V)
+  (u : JainFirst.Floer.ContinuationStrip (Qf.family.data bf) (fun x => L₀) (fun x => L₁) (↑x) o)
+  (v : JainFirst.Floer.ContinuationStrip (Qr.family.data br) (fun x => L₀) (fun x => L₁) i ↑x) {D : Type}
+  [inst_3 : NormedAddCommGroup D] [inst_4 : NormedSpace ℝ D] [FiniteDimensional ℝ D] [FiniteDimensional ℝ V]
+  (incl :
+    TauCeti.SmoothEmbedding (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (modelWithCornersSelf ℝ D) (↑⊤)
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere) D)
+  {δ ρ : ℝ},
+  0 ≤ δ →
+    JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier B L₀ L₁ ρ →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∀ᶠ (T : ℝ) in Filter.atTop,
+            JainFirst.Unconditional.CompactCompositionError.Good C u.map v.map T ∧
+              ∃ e,
+                ↑↑e =ᵐ[MeasureTheory.volume.restrict JainFirst.Floer.openStrip]
+                    JainFirst.Validation.HomotopyCompositionResidual.weightedPhysical δ
+                      (JainFirst.Validation.CompositionWindowFourths.physicalResidual (⇑incl)
+                        ((fun T =>
+                            JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c)
+                          T)
+                        (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T)) ∧
+                  ‖e‖ < ε
+@JainFirst.Unconditional.CompactCompositionError.changing_datum_bound : ∀ {X H M Amb F : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : ProperSpace X] [FiniteDimensional ℝ X]
+  [inst_4 : TopologicalSpace H] {I : ModelWithCorners ℝ X H} [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Amb] [inst_9 : NormedSpace ℝ Amb]
+  [inst_10 : NormedAddCommGroup F] [inst_11 : NormedSpace ℝ F] [inst_12 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))]
+  {form : TauCeti.SmoothTwoForm I M} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)}
+  {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb}
+  (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F),
+  ∃ B > 0,
+    ∀ (K : JainFirst.Floer.ContinuationData form)
+      (centre : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M))
+      (W :
+        JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K δ lower upper lowerBrane upperBrane input
+          output A centre),
+      ∀ z ∈ JainFirst.Floer.closedStrip,
+        ∀ (v : X),
+          ‖(W.tube.frame 0 z) v‖ ≤
+            B *
+              ‖have this := (mfderiv% ⇑incl (JainFirst.Floer.stripMap centre z)) v;
+                this‖
+@JainFirst.Unconditional.CompactCompositionError.window_section_bound : ∀ {X H M Amb F : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : ProperSpace X] [FiniteDimensional ℝ X]
+  [inst_4 : TopologicalSpace H] {I : ModelWithCorners ℝ X H} [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Amb] [inst_9 : NormedSpace ℝ Amb]
+  [inst_10 : NormedAddCommGroup F] [inst_11 : NormedSpace ℝ F] [inst_12 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))]
+  {form : TauCeti.SmoothTwoForm I M} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)}
+  {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb},
+  0 ≤ δ →
+    ∀ (A : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F),
+      ∃ B > 0,
+        ∀ (K : JainFirst.Floer.ContinuationData form)
+          (centre : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M))
+          (W :
+            JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt K δ lower upper lowerBrane upperBrane
+              input output A centre)
+          (d : ℝ),
+          0 ≤ d →
+            (∀ z ∈ JainFirst.Floer.openStrip,
+                |z.1| ≤ 1 →
+                  ‖have this :=
+                        (mfderiv% ⇑incl (JainFirst.Floer.stripMap centre z))
+                          (JainFirst.Floer.continuationNativeResidual K centre z);
+                      this‖ ≤
+                    d) →
+              (∀ z ∈ JainFirst.Floer.openStrip, 1 < |z.1| → JainFirst.Floer.continuationNativeResidual K centre z = 0) →
+                ‖W.sectionMap 0‖ ≤ B * d
+@JainFirst.Unconditional.CompactCompositionError.rate_of_transverse : ∀ {E : Type} [inst : Fintype E]
+  {B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  (m : JainFirst.Unconditional.ContinuationBreakingFrames.NondegenerateEnd B L₀ L₁),
+  JainFirst.Unconditional.ContinuationPreglueResidual.EndpointRateSupplier B L₀ L₁ 0
+@JainFirst.Unconditional.CompactCompositionError.coordinates_exist : ∀ {E : Type} [inst : Fintype E]
+  {B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  (m : JainFirst.Unconditional.ContinuationBreakingFrames.NondegenerateEnd B L₀ L₁)
+  (x : JainFirst.Floer.HamiltonianChord B L₀ L₁),
+  Nonempty
+    (JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x)
+      (JainFirst.BoundaryCoordinates (Module.finrank ℝ m.low.modelSpace)))
+@JainFirst.Unconditional.CompactCompositionError.coordinates : {E : Type} →
+  [inst : Fintype E] →
+    {B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+        (m : JainFirst.Unconditional.ContinuationBreakingFrames.NondegenerateEnd B L₀ L₁) →
+          (x : JainFirst.Floer.HamiltonianChord B L₀ L₁) →
+            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x)
+              (JainFirst.BoundaryCoordinates (Module.finrank ℝ m.low.modelSpace))
+@JainFirst.Unconditional.CompactCompositionError.selected_section_small : ∀ {E V : Type} [inst : Fintype E]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {L₀ L₁ : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {i o : C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x : JainFirst.Floer.HamiltonianChord B L₀ L₁}
+  (C : JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates B L₀ L₁ (↑x) V)
+  (u : JainFirst.Floer.ContinuationStrip (Qf.family.data bf) (fun x => L₀) (fun x => L₁) (↑x) o)
+  (v : JainFirst.Floer.ContinuationStrip (Qr.family.data br) (fun x => L₀) (fun x => L₁) i ↑x) {D : Type}
+  [inst_3 : NormedAddCommGroup D] [inst_4 : NormedSpace ℝ D] [FiniteDimensional ℝ D] [FiniteDimensional ℝ V]
+  (incl :
+    TauCeti.SmoothEmbedding (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) (modelWithCornersSelf ℝ D) (↑⊤)
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere) D)
+  {F : Type} [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℝ F] [inst_9 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))]
+  (m : JainFirst.Unconditional.ContinuationBreakingFrames.NondegenerateEnd B L₀ L₁) {δ : ℝ},
+  0 ≤ δ →
+    ∀ (A₀ : JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients incl F)
+      (low high :
+        JainFirst.Floer.ChordInterval →
+          JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+            (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+      {ε : ℝ},
+      0 < ε →
+        ∀ᶠ (T : ℝ) in Filter.atTop,
+          ∀
+            (W :
+              JainFirst.Unconditional.ContinuationBreakingFrames.FramedSectionAt
+                ((fun T => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) T)
+                δ (fun x => L₀) (fun x => L₁) low high i o A₀
+                (JainFirst.Unconditional.CompactCompositionError.splice C u.map v.map T)),
+            ‖W.sectionMap 0‖ < ε
+JainFirst.Unconditional.CompactCompositionError.RoundTrip : (E : Type) → [Fintype E] → Type 1
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Outer : {E : Type} →
+  [inst : Fintype E] → JainFirst.Unconditional.CompactCompositionError.RoundTrip E → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Middle : {E : Type} →
+  [inst : Fintype E] → JainFirst.Unconditional.CompactCompositionError.RoundTrip E → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Left : {E : Type} →
+  [inst : Fintype E] → (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) → R.Middle → R.Outer → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Right : {E : Type} →
+  [inst : Fintype E] → (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) → R.Outer → R.Middle → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.datum : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Unconditional.CompactCompositionError.RoundTrip E →
+      ℝ → JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched : {E : Type} →
+  [inst : Fintype E] → JainFirst.Unconditional.CompactCompositionError.RoundTrip E → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.chart : {E : Type} →
+  [inst : Fintype E] →
+    {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} →
+      (p : R.Matched) →
+        JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates R.middle R.lower R.upper (↑p.chord)
+          (JainFirst.BoundaryCoordinates (Module.finrank ℝ R.transverse.low.modelSpace))
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.preglue : {E : Type} →
+  [inst : Fintype E] →
+    {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} →
+      R.Matched →
+        ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.admissible : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} (p : R.Matched),
+  ∀ᶠ (T : ℝ) in Filter.atTop, JainFirst.Unconditional.CompactCompositionError.Good p.chart p.left.map p.right.map T
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.outer_chords : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} (p : R.Matched) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good p.chart p.left.map p.right.map T →
+    ∀ (t : JainFirst.Floer.ChordInterval),
+      (p.preglue T) (JainFirst.Floer.chordStart, t) = ↑p.output t ∧
+        (p.preglue T) (JainFirst.Floer.chordFinish, t) = ↑p.input t
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.boundary : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} (p : R.Matched) {T : ℝ},
+  JainFirst.Unconditional.CompactCompositionError.Good p.chart p.left.map p.right.map T →
+    ∀ (s : JainFirst.Floer.ChordInterval),
+      (p.preglue T) (s, JainFirst.Floer.chordStart) ∈ R.lower ∧ (p.preglue T) (s, JainFirst.Floer.chordFinish) ∈ R.upper
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.weighted : {E : Type} →
+  [inst : Fintype E] →
+    {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} →
+      R.Matched → ℝ → ℝ → ℝ × ℝ → JainFirst.Dart E → JainFirst.Vec3
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.Small : {E : Type} →
+  [inst : Fintype E] → {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} → R.Matched → ℝ → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.small : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} (p : R.Matched) {δ : ℝ},
+  0 ≤ δ → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (T : ℝ) in Filter.atTop, p.Small δ ε T
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall : {E : Type} →
+  [inst : Fintype E] →
+    {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} →
+      R.Matched →
+        {F : Type} →
+          [inst_1 : NormedAddCommGroup F] →
+            [inst_2 : NormedSpace ℝ F] →
+              [ProperSpace (F × (ℝ × ℝ →L[ℝ] F))] →
+                JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients
+                    (JainFirst.Pairwise.cobordismFixedBoundary_sphereProductInclusion (JainFirst.Dart E)) F →
+                  ℝ → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.framed_small : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} (p : R.Matched) {F : Type}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace ℝ F] [inst_3 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))]
+  (A :
+    JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients
+      (JainFirst.Pairwise.cobordismFixedBoundary_sphereProductInclusion (JainFirst.Dart E)) F)
+  {δ : ℝ}, 0 ≤ δ → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (T : ℝ) in Filter.atTop, p.FramedSmall A δ ε T
+@JainFirst.Unconditional.CompactCompositionError.uniform_compact_composition : ∀ {E : Type} [inst : Fintype E]
+  {ι : Type u_1} [Finite ι] (R : ι → JainFirst.Unconditional.CompactCompositionError.RoundTrip E) {P : ι → Type u_2}
+  [∀ (j : ι), Finite (P j)] (p : (j : ι) → P j → (R j).Matched) {δ : ℝ},
+  0 < δ → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (T : ℝ) in Filter.atTop, ∀ (j : ι) (b : P j), (p j b).Small δ ε T
+@JainFirst.Unconditional.CompactCompositionError.uniform_compact_framed : ∀ {E : Type} [inst : Fintype E] {ι : Type u_1}
+  [Finite ι] (R : ι → JainFirst.Unconditional.CompactCompositionError.RoundTrip E) {P : ι → Type u_2}
+  [∀ (j : ι), Finite (P j)] (p : (j : ι) → P j → (R j).Matched) {F : Type} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace ℝ F] [inst_5 : ProperSpace (F × (ℝ × ℝ →L[ℝ] F))]
+  (A :
+    (j : ι) →
+      P j →
+        JainFirst.Unconditional.ContinuationBreakingFrames.FixedCoefficients
+          (JainFirst.Pairwise.cobordismFixedBoundary_sphereProductInclusion (JainFirst.Dart E)) F)
+  {δ : ℝ}, 0 < δ → ∀ {ε : ℝ}, 0 < ε → ∀ᶠ (T : ℝ) in Filter.atTop, ∀ (j : ι) (b : P j), (p j b).FramedSmall (A j b) δ ε T
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidLeft : {E : Type} →
+  [inst : Fintype E] →
+    (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) →
+      (Z : Type) → [inst_1 : NormedAddCommGroup Z] → [NormedSpace ℝ Z] → [ProperSpace Z] → ℝ → R.Middle → R.Outer → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidRight : {E : Type} →
+  [inst : Fintype E] →
+    (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) →
+      (Z : Type) → [inst_1 : NormedAddCommGroup Z] → [NormedSpace ℝ Z] → [ProperSpace Z] → ℝ → R.Outer → R.Middle → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidPairs : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Unconditional.CompactCompositionError.RoundTrip E →
+      (Z : Type) → [inst : NormedAddCommGroup Z] → [NormedSpace ℝ Z] → [ProperSpace Z] → ℝ → Type
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.matchedPair : {E : Type} →
+  [inst : Fintype E] →
+    (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) →
+      (Z : Type) →
+        [inst_1 : NormedAddCommGroup Z] →
+          [inst_2 : NormedSpace ℝ Z] → [inst_3 : ProperSpace Z] → (δ : ℝ) → R.RigidPairs Z δ → R.Matched
+@JainFirst.Unconditional.CompactCompositionError.RoundTrip.finite_rigidPairs : ∀ {E : Type} [inst : Fintype E]
+  (R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E) (Z : Type) [inst_1 : NormedAddCommGroup Z]
+  [inst_2 : NormedSpace ℝ Z] [inst_3 : ProperSpace Z] (δ : ℝ) [Finite R.Outer] [Finite R.Middle]
+  [∀ (x : R.Middle) (o : R.Outer), Finite (R.RigidLeft Z δ x o)]
+  [∀ (i : R.Outer) (x : R.Middle), Finite (R.RigidRight Z δ i x)], Finite (R.RigidPairs Z δ)
+@JainFirst.Unconditional.CompactCompositionError.three_based_composition : ∀ {E : Type} [inst : Fintype E]
+  (R : Fin 3 → JainFirst.Unconditional.CompactCompositionError.RoundTrip E) (Z : Type) [inst_1 : NormedAddCommGroup Z]
+  [inst_2 : NormedSpace ℝ Z] [inst_3 : ProperSpace Z] {δ : ℝ},
+  0 < δ →
+    ∀ [∀ (j : Fin 3), Finite (R j).Outer] [∀ (j : Fin 3), Finite (R j).Middle]
+      [∀ (j : Fin 3) (x : (R j).Middle) (o : (R j).Outer), Finite ((R j).RigidLeft Z δ x o)]
+      [∀ (j : Fin 3) (i : (R j).Outer) (x : (R j).Middle), Finite ((R j).RigidRight Z δ i x)] {ε : ℝ},
+      0 < ε →
+        ∀ᶠ (T : ℝ) in Filter.atTop, ∀ (j : Fin 3) (p : (R j).RigidPairs Z δ), ((R j).matchedPair Z δ p).Small δ ε T
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___unexpand_JainFirst_Unconditional_CompactCompositionError_splice_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.smooth","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"JainFirst.Unconditional.CompactCompositionError.selected_memLp","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Frames_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___unexpand_JainFirst_Unconditional_CompactCompositionError_splice_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip._sizeOf_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termH_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.recOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termμ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk.inj","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.weighted._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"JainFirst.Unconditional.CompactCompositionError.splice_traces","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termJ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_6","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.noConfusionType","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termU_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.nativeResidual_zero_of_shifted_germ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Endpoint_0_JainFirst_Unconditional_CompactCompositionError_termHσ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Central_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"JainFirst.Unconditional.CompactCompositionError.window_section_bound","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Endpoint_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.ctorIdx","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_3","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.formula_left","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.chord","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.read","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Direction_0_JainFirst_Unconditional_CompactCompositionError_termIS_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Frames_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.noConfusionType","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Direction_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Endpoint_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termΛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Tails_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"JainFirst.Unconditional.CompactCompositionError.coordinates","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Exterior_0_JainFirst_Unconditional_CompactCompositionError_termIS_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.Small._proof_3","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Traces_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termXₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termJ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termΛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termXₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Central_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.three_based_composition","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termΛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termΛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched._sizeOf_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termJ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___unexpand_JainFirst_Unconditional_CompactCompositionError_splice_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termU","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.recOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termXₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termμ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"JainFirst.Unconditional.CompactCompositionError.coordinates._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termAmb_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.weighted._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Traces_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Frames_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termμ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.splice.eq_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Outer","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.rec","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Splice_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidLeft._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.preglue","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.input","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"JainFirst.Unconditional.CompactCompositionError.selected_off_window","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.boundary","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"JainFirst.Unconditional.CompactCompositionError.splice_germ","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termXₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"JainFirst.Unconditional.CompactCompositionError.splice_paths","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termAmb","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Outer._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.mk._flat_ctor","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.right","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.splice","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.finite_rigidPairs","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.transverse","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termAmb","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.rec","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Outer._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.framed_small","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termAmb_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Traces_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.left","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termJ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"JainFirst.Unconditional.CompactCompositionError.coordinates._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"JainFirst.Unconditional.CompactCompositionError.central_bound","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"JainFirst.Unconditional.CompactCompositionError.rate_of_transverse","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidRight","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termU_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.c","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"JainFirst.Unconditional.CompactCompositionError.coordinates_exist","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError.termHσ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termΛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.noConfusion","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termU","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidLeft","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.chart","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.lower","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termμ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Direction_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.Small._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Exterior_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.ctorIdx","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Direction_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.middle","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termH","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.Small","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk.noConfusion","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Direction_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"JainFirst.Unconditional.CompactCompositionError.selected_section_small","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.noConfusion","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.outer_chords","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Tails_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Splice_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termH_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.continuous","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.mk","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk.sizeOf_spec","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.bf","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"JainFirst.Unconditional.CompactCompositionError.instFactLeENNRealOfNat_jainFirst","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Frames_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termXₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Exterior_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termAmb","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip._sizeOf_inst","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.small","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError.termIS","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Left","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.termIS","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.weighted","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"JainFirst.Unconditional.CompactCompositionError.selected_middle","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termXₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termAmb_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"JainFirst.Unconditional.CompactCompositionError.composition_bound_tendsto_zero","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.Good.casesOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Traces___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Traces_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Middle","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_8","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termXₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Endpoint_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_4","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termΛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Left._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk.noConfusion","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termH_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"JainFirst.Unconditional.CompactCompositionError.unperturbed_decay","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termH","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"JainFirst.Unconditional.CompactCompositionError.changing_datum_bound","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.Small._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.formula","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_5","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termJ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.casesOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk.sizeOf_spec","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Frames","name":"_private.JainFirst.Unconditional.CompactCompositionError.Frames.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Frames___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.eventually_good","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidPairs","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termJ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Splice_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"JainFirst.Unconditional.CompactCompositionError.selected_ambient_decay","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termU","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.uniform_compact_framed","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Exterior_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.br","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termXₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Direction___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.FramedSmall._proof_7","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.upper","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termBand_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termH","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Right","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.casesOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.instFactLeENNRealOfNat_jainFirst_2","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidLeft._proof_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"JainFirst.Unconditional.CompactCompositionError.selected_physical_small","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk._flat_ctor","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.forward","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"JainFirst.Unconditional.CompactCompositionError.exterior_zero","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"_private.JainFirst.Unconditional.CompactCompositionError.Uniform.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Uniform___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Uniform_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Tails_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"JainFirst.Unconditional.CompactCompositionError.direction_bound","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Physical___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Physical_0_JainFirst_Unconditional_CompactCompositionError_termU_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched._sizeOf_inst","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk.injEq","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk.injEq","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Restored___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Restored_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Selected","name":"_private.JainFirst.Unconditional.CompactCompositionError.Selected.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Selected___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Selected_0_JainFirst_Unconditional_CompactCompositionError_termΛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Central_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.chart","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.base","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.RigidLeft._proof_3","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Direction","name":"_private.JainFirst.Unconditional.CompactCompositionError.Direction.0.JainFirst.Unconditional.CompactCompositionError.termWidth","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___unexpand_Set_prod_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.output","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Central_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Endpoint","name":"_private.JainFirst.Unconditional.CompactCompositionError.Endpoint.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Endpoint___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Endpoint_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termMₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Central","name":"_private.JainFirst.Unconditional.CompactCompositionError.Central.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Central___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"_private.JainFirst.Unconditional.CompactCompositionError.Splice.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Splice___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Splice_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Exterior","name":"_private.JainFirst.Unconditional.CompactCompositionError.Exterior.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Exterior___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Exterior_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.raw","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"_private.JainFirst.Unconditional.CompactCompositionError.Restored.0.JainFirst.Unconditional.CompactCompositionError.termΛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Traces","name":"_private.JainFirst.Unconditional.CompactCompositionError.Traces.0.JainFirst.Unconditional.CompactCompositionError.termSquare","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.mk._flat_ctor","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Restored","name":"JainFirst.Unconditional.CompactCompositionError.instFactLeENNRealOfNat_jainFirst_1","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Uniform","name":"JainFirst.Unconditional.CompactCompositionError.uniform_compact_composition","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termMₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Tails","name":"_private.JainFirst.Unconditional.CompactCompositionError.Tails.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Tails___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Tails_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termWidth_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.reverse","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.rec","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Rigid___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Rigid_0_JainFirst_Unconditional_CompactCompositionError_termIₛ_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.mk.inj","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Decay","name":"_private.JainFirst.Unconditional.CompactCompositionError.Decay.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_Decay___macroRules__private_JainFirst_Unconditional_CompactCompositionError_Decay_0_JainFirst_Unconditional_CompactCompositionError_termSquare_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError._aux_JainFirst_Unconditional_CompactCompositionError_RoundTrip___macroRules__private_JainFirst_Unconditional_CompactCompositionError_RoundTrip_0_JainFirst_Unconditional_CompactCompositionError_termPoint_1","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"_private.JainFirst.Unconditional.CompactCompositionError.RoundTrip.0.JainFirst.Unconditional.CompactCompositionError.termPoint","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"_private.JainFirst.Unconditional.CompactCompositionError.Rigid.0.JainFirst.Unconditional.CompactCompositionError.termIₛ","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.recOn","private":false,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactCompositionError.Physical","name":"_private.JainFirst.Unconditional.CompactCompositionError.Physical.0.JainFirst.Unconditional.CompactCompositionError.termBand","private":true,"required":false}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Splice","name":"JainFirst.Unconditional.CompactCompositionError.formula_right","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.Matched.admissible","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.RoundTrip","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.datum","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactCompositionError.Rigid","name":"JainFirst.Unconditional.CompactCompositionError.RoundTrip.matchedPair","private":false,"required":true}
+COMPACT_COMPOSITION_ERROR_CHECKED 375 declarations, 247 private
