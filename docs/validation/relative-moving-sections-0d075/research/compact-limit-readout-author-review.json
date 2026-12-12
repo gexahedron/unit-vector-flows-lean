@@ -1,0 +1,129 @@
+{
+  "schema": "jain-source-adapter-review/v1",
+  "status": "author source review only; source uncompiled and excluded from accepted active manifest",
+  "path": "docs/validation/relative-moving-sections-0d075/research/compact-limit-readout-author-review.json",
+  "source": {
+    "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactLimitReadout",
+    "path": "docs/validation/relative-moving-sections-0d075/research/NativeRelativeContinuationSectionCompactLimitReadout.lean",
+    "git_sha": "91ab59932fca4e9786188bc4fc1a4f67ccbbaba3",
+    "sha256": "e13b018c49a33a11a08d0da58ab8ed6deb8a626205693916f82a1c031608d601",
+    "bytes": 10320,
+    "public_heads": [
+      "RetainedCompactSectionConstruction.limit_eq_physicalReadout"
+    ]
+  },
+  "context": {
+    "merged_moving_pr": 173,
+    "merged_commit": "d053b6bc5f4c52ee5e78bf4da752a9b1a8f34231",
+    "compact_validation_source": "63c1cc1882e06dd64e0ed695a8526b888dc01300",
+    "peer_pr": 168,
+    "peer_head": "62078c2465040950d86876bb9da27bb90f6c407e",
+    "peer_read_only": true,
+    "original_action": "Open"
+  },
+  "mathematical_contract": {
+    "inputs": [
+      "The literal retained compact construction P, at its original joint parameter p₀.",
+      "A nontrivial filter l on the real source length.",
+      "An interior transverse time t ∈ (0,1).",
+      "A limit β of the exact P.reference.background(s,t) along l."
+    ],
+    "output": "The exact P.principal(p₀,β,0) and exact fibre derivative at zero of P.zeroth(p₀,β,·) equal the physical readout coefficients for the original selectedCompactRelativeData at p₀, with the original readout, clock and normalization.",
+    "kept_literal": [
+      "P and P.reference",
+      "P.principal and P.zeroth",
+      "p₀ ∈ ℝ × HilbertParameters",
+      "the actual continuation datum at p₀",
+      "cap |p₀.1|+2",
+      "the original tube, radius, boundary planes and weight",
+      "the full nonlinear displacement germ"
+    ],
+    "auxiliary_parameter_slot": "The physical frozen-data helper uses p₀.2 in its existing Hilbert slot and keeps the data fixed at the full p₀. This is a fixed-state coefficient identity, not a statement about changing or discarding the full joint parameter derivative.",
+    "no_extra_inputs": [
+      "No AdmissibleContinuationFamily.",
+      "No cap-one or independently chosen chart equality.",
+      "No assumed equality of an earlier C to a separately chosen reference.",
+      "No smoothness, spectral, closed-range, finite-kernel or Fredholm premise.",
+      "No separately assumed readout-domain condition at β.",
+      "No derivative convergence assumption."
+    ]
+  },
+  "proof": {
+    "original_pattern": {
+      "git_sha": "fcfed840b6cb3a9d3478090d6e1ed0d617480301",
+      "sha256": "7b0f30ae23075602889b05b458571941fb7486afe40ee16c2fef2d367d048154",
+      "bytes": 7456,
+      "declaration": "ContinuationSectionCoefficients.limit_eq_exact_physicalReadout",
+      "comparison": "The same nonlinear germ-equality argument is adapted to the frozen P coefficients and the arbitrary-cap native readout. This is not claimed byte-for-byte identical to the donor."
+    },
+    "steps": [
+      "Freeze the packet's actual G/F at p₀ and use their retained joint smoothness to obtain continuity in the finite feature and displacement variables.",
+      "The finite-background limit β belongs to closure(range P.reference.background). The retained background-domain condition therefore puts β in that same open coefficient domain.",
+      "The retained coefficientDomain inclusion and the positive original tube radius put (β,0) in the physical readout domain. Openness gives a whole displacement neighborhood.",
+      "p₀ lies in its original compactNeckNeighborhood. compact_exact_local_tails and ContinuationData.coefficients_at_boundedLength derive both H and J cap identities for this same datum at |p₀.1|+2.",
+      "Use Coefficients.parameterCoefficients_match_native with a constant function of the auxiliary Hilbert slot returning that actual datum. This is only a function into ContinuationData; no admissible family is asserted or constructed.",
+      "The literal P.principal_native and P.zeroth_native then give equality of the full nonlinear pairs along the actual background.",
+      "Uniqueness of limits gives equality for every displacement in one neighborhood of zero. EventuallyEq.fderiv_eq identifies the zeroth fibre derivative from that germ equality."
+    ],
+    "critical_boundary": "The proof never differentiates a pointwise-in-source limit. It first obtains equality of nonlinear functions on a displacement neighborhood."
+  },
+  "direct_imports": [
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactConstruction",
+      "git_sha": "786547bf9bd4a995ddaaf622278ca8b5a86de532",
+      "sha256": "75f68604ca279de08b9910631542905a2a813de984183e1b0d69fbeb5b2348e8",
+      "bytes": 14611,
+      "validation_note": "This exact revision 3 was reported source/receipt/output authenticated and freshly passed in compact run48456220732."
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeRelativeContinuationSectionCompactCoefficients",
+      "git_sha": "6168069e75e91e05ddd1a526a43e93d602ac6159",
+      "sha256": "ba570be2355ccd96cf70e33b533cc623630a7d07a4cdb2d401e9143bf5ac3ec5",
+      "bytes": 22044
+    },
+    {
+      "module": "JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients",
+      "git_sha": "a514e6d7f0a94d34ce2722ad795bbdde9c8cc751",
+      "sha256": "3721632355ad97d85af365833a7f89c29d5fae15cda96126ebced0402632b9f3",
+      "bytes": 16335,
+      "import_all": true
+    },
+    {
+      "module": "JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain",
+      "git_sha": "6579c2958923fbb91f2eed615989034a91712f98",
+      "sha256": "6f58e41c850f25cca87c1a2728677019f9015126aeb0b75ccedeb8e7e598d7df",
+      "bytes": 7185,
+      "import_all": true
+    }
+  ],
+  "remaining": {
+    "exact_end_composition": "Apply this theorem to the same certified reference's frozen background limits and use NormalizedEndAttachment.transferSymbols on the exact retained P coefficients. The same-C equality must come from the retained construction, not from identifying independent choices.",
+    "boundary_times": "The displayed coefficient identity is on the open transverse interval, matching the normalized-end transfer API. Closed-width smoothness/continuity remains supplied by the retained finite readout and the proved certified end data.",
+    "actual_operator": "The literal P.linearization is already defined from these fixed P coefficients. The remaining analytic assembly must use that exact definition and the known generic signed-end/core engine, avoiding the old family-specific wrapper.",
+    "not_claimed": [
+      "Fredholmness, closed range or finite-dimensional kernel of P.linearization.",
+      "A completed compact native atlas or closure of the whole parameter-sections action.",
+      "Fresh compiler or audit acceptance of this source."
+    ]
+  },
+  "validation": {
+    "source_git_sha1_and_sha256_verified": true,
+    "remote_readback_exact": true,
+    "source_no_sorry_admit_axiom_tokens": true,
+    "independent_review": "pending",
+    "local_compiler_invoked": false,
+    "strict_compiler": "pending",
+    "audit": "pending",
+    "actual_origin_count": "not inferred from source regex",
+    "cache_status": "Four direct imports are pinned; physical artifact and full import-closure qualification remain separate build-scout work.",
+    "publication_transport": "Initial create_blob returned internal error -32603. Read-only expected-SHA lookup returned 404. One identical retry succeeded and exact readback was verified; no approval rejection occurred."
+  },
+  "scope": {
+    "active_sources_changed": false,
+    "passing_compact_trio_changed": false,
+    "geometry_repair_changed": false,
+    "peer_sources_changed": false,
+    "refs_changed": false,
+    "manuscript_changed": false
+  }
+}
