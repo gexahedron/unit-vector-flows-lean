@@ -1,0 +1,169 @@
+module
+
+public import JainFirst.Unconditional.FixedContinuationEnergy.KChart
+public import JainFirst.Unconditional.FixedContinuationChain.KActual
+public import JainFirst.Unconditional.FixedContinuationChain.Autonomous
+
+/-! An end level has its original autonomous index and constant-clock collar. A continuation level uses the given one-way data and the represented state derivative. No matched index identity appears in either predicate. -/
+
+@[expose] public noncomputable section
+
+open CategoryTheory Function Manifold MeasureTheory Metric Set TauCeti
+open scoped BoundedContinuousFunction ContDiff ENNReal Manifold Topology
+
+namespace JainFirst.Pairwise.NativeCylindricalSelectedComparison
+
+open JainFirst.Unconditional.FixedContinuationChain
+open Floer Floer.V4 Analysis NativeInterface.V2 GraphTrace Native.StripAnalysis
+open NativeCylindricalReindex NativeCylindricalOriginalEnds NativeCylindricalGraph
+  CylindricalGraphBraneAttachment GraphCoefficients.NativeVertexSupport
+  NativeCylindricalCommonWeightPicker
+open JainFirst.Pairwise.NativeSelectedContinuationFredholm
+  JainFirst.Pairwise.NativeSelectedContinuationRegularity
+  JainFirst.Unconditional.ContinuationActualIndexAttachment
+open JainFirst.Unconditional.ContinuationData JainFirst.Unconditional.ContinuationEndJets
+  JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
+  JainFirst.Unconditional.CylindricalAlignedMembers
+  JainFirst.Unconditional.ContinuationCollaredMaslov
+
+open JainFirst.Unconditional.ContinuationCollaredClass
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 4096
+set_option maxSynthPendingDepth 16
+set_option synthInstance.maxHeartbeats 240000
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
+  {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
+  {R : ℝ} {hR : 0 < R} [Fact (R < 1 / 8)]
+  {axes : Dart E → Vec3} {U : Set (Dart E → UnitSphere)}
+
+local notation "RD" => RemainingDart edge
+local notation "Target" => CobordismFixedBoundaryAmbient (RD → UnitSphere)
+local notation "R²" => EuclideanSpace ℝ (Fin 2)
+local notation "Fibre" => ((ℂ × (R² × R²)) × (RD → R²))
+local notation "Ambient" => ((ℂ × (Vec3 × Vec3)) × (RD → Vec3))
+local notation "Model" => (ModelWithCorners.prod
+  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2)))
+    (sphereProductModel RD))
+local notation "Square" => ChordInterval × ChordInterval
+local notation "Point" => ℝ × ℝ
+local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion RD
+local notation "FeatureBase" => CobordismFixedBoundaryFeatures Fibre Ambient
+local notation "Feature" => Point × (ℝ × FeatureBase)
+local notation "Jet" => Feature × (Point →L[ℝ] Feature)
+local notation "ν" => (volume.restrict Floer.openStrip : Measure Point)
+local notation "edgeCoord" d:max => ite (d = true) (1 : ℝ) 0
+local notation "hRef" => Native.Slice.Block.productStructure_compatible (Dart E)
+local notation "Up" => manuscriptUpper hR edge
+local notation "hUp" => manuscriptUpper_compatible hR edge
+
+local instance chainLevelsFactFour : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
+local instance chainLevelsRealRank : Fact (Module.finrank ℝ Vec3 = 2 + 1) := ⟨by simp [Vec3]⟩
+local instance chainLevelsAnalyticSphere : IsManifold (𝓡 2) ω UnitSphere :=
+  EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
+local instance chainLevelsSmoothSphere : IsManifold (𝓡 2) ∞ UnitSphere :=
+  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+local instance chainLevelsTraceAtlas : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
+local instance chainLevelsSmoothTrace : IsManifold (𝓘(ℝ, (ℝ × ℝ) × ℝ)) ∞ (cylindricalTrace hR) :=
+  cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
+
+local instance chainLevelsFeatureBaseNormedGroup : NormedAddCommGroup FeatureBase := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance chainLevelsFeatureBaseNormedSpace : NormedSpace ℝ FeatureBase := by
+  unfold CobordismFixedBoundaryFeatures
+  infer_instance
+local instance chainLevelsFeatureNormedSpace : NormedSpace ℝ Feature := Prod.normedSpace
+local instance chainLevelsFeatureDerivativeNormedSpace : NormedSpace ℝ (Point →L[ℝ] Feature) := by
+  let _ : SMulCommClass ℝ ℝ Feature := smulCommClass_self ℝ Feature
+  exact ContinuousLinearMap.toNormedSpace
+local instance chainLevelsFeatureJetNormedSpace : NormedSpace ℝ Jet := Prod.normedSpace
+local instance chainLevelsFeatureJetProper : ProperSpace Jet := by
+  let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
+  let _ : FiniteDimensional ℝ Feature := inferInstance
+  let _ : FiniteDimensional ℝ (Point →L[ℝ] Feature) := ContinuousLinearMap.finiteDimensional
+  exact FiniteDimensional.proper ℝ Jet
+
+variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) axes U}
+  (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR axes U Q)
+  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
+
+local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
+local notation "Datum" => retainedData hQ W p s b
+local notation "LowerFibre" => compactSupport edge (originalMovedLower G hRef Up hUp axes)
+local notation "Low" => cobordismFixedBoundaryLower (NativeCylindricalTestWindow.outgoingProfile WB) LowerFibre
+local notation "High" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
+local notation "Labels" => stripLabels Low High
+local notation "Native" => originalCollaredNativeSections G φ edge hRef Up hUp hR WB axes s
+local notation "Track" v:max => movingLowerTrack G edge hRef Up hUp WB axes v
+
+
+open JainFirst.Unconditional.RelativeIdentityRegularity.Adoption
+  JainFirst.Pairwise.NativeRelativeContinuationMoving
+  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity
+  JainFirst.Pairwise.NativeCylindricalMemberCapAssembly
+  JainFirst.Unconditional.CylindricalEndData.Selection
+  JainFirst.Unconditional.CylindricalRegularity.Aligned
+
+variable (K : ∀ d : Bool, Family G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
+    (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR
+    (NativeCylindricalAdmissible.bufferedWindow W) s axes (retainedData hQ W p s b) d)
+    (a : Bool → HilbertParameters) (δ : ℝ)
+
+local notation "P₀" => originalHeightData hRef Up hUp axes (∅,false)
+local notation "hW" => contDiff_cylindricalTestProfile
+  (NativeCylindricalTestWindow.H WB) (NativeCylindricalTestWindow.C WB + 1)
+local notation "Lo" => cobordismFixedBoundary_embeddingBrane (lowerEmbedding G φ edge P₀ hW)
+local notation "Hi" => cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s)
+local notation "Key" => ℝ × (ChordInterval → Target)
+local notation "Cl" => PolygonClass (TopCat.of Target) Labels
+local notation "Clock" d:max => if d then (0 : ℝ) else 1
+local notation "End" d:max => HamiltonianChord Datum ((Track d) chordStart) High
+local notation "LoReg" d:max => profile_smooth WB d 0 chordStart
+local notation "Kcl" d:max u:max => actualCollaredClass WB (continuous_movingBoundaryClock d) u
+  LowerFibre High (fun _ ↦ rfl) (fun _ ↦ rfl)
+local notation "Zcl" d:max v:max => actualCollaredClass WB (continuous_compactClock d 0)
+  (asZeroNeck hQ W s p b (K d) (K (!d)) (a d) (a (!d)) 0 v) LowerFibre High
+    (fun _ ↦ rfl) (fun _ ↦ rfl)
+local notation "idx" d:max t:max v:max => JainFirst.Unconditional.CrossBlock.levelIndex RD
+  (lowerEmbedding G φ edge P₀ (LoReg d)) (upperEmbedding edge hR s)
+  (lowerEmbedding_range G φ edge P₀ (LoReg d)) (upperEmbedding_range edge hR s) t v
+
+
+def FixedMovingLevel (d : Bool) (o i : Key) (A : Cl) (k : ℤ) : Prop :=
+  ∃ (x : HamiltonianChord Datum ((Track d) chordFinish) High) (y : End d)
+    (u : ContinuationStrip ((K d).family.data (a d)) (Track d) (fun _ ↦ High) x.val y.val),
+    MovingAtIndex hQ W s p b (K d) δ (a d) x y u k ∧
+    o = (movingBoundaryClock d chordStart,fun t ↦ y.val t) ∧
+    i = (movingBoundaryClock d chordFinish,fun t ↦ x.val t) ∧
+    A = Kcl d u
+
+def AutonomousMovingLevel (o i : Key) (A : Cl) (k : ℤ) : Prop :=
+  ∃ (d : Bool) (r η : ℝ) (sel : RetainedMemberSelection hQ W (LoReg d) p s b r η)
+    (x y : End d) (v : Strip Datum (zeroNeckChord hQ W s p b x) (zeroNeckChord hQ W s p b y)),
+    RetainedProfileRegular hQ W (LoReg d) p s b sel δ ∧
+    o = (Clock d,fun t ↦ y.val t) ∧ i = (Clock d,fun t ↦ x.val t) ∧
+    A = Zcl d v ∧ k = idx d sel v
+
+theorem moving_level_represents
+    (ordinaryAxes : Dart E → Vec3) {ε : ℝ}
+    (H : TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : HilbertParameters)
+    (hPacket : OriginalPacketCylindricalWeight hQ W ordinaryAxes H aL δ)
+    (hδ : 0 < δ) (he : edge ∉ s) (cost : Key → ℝ) (hc : CommonCost WB Lo Hi cost)
+    {d : Bool} {o i : Key} {A : Cl} {k : ℤ}
+    (h : FixedMovingLevel hQ W s p b K a δ d o i A k ∨
+      AutonomousMovingLevel hQ W s p b K a δ o i A k) :
+    Piece.Represents WB (Native) cost o i A k := by
+  rcases h with ⟨x,y,u,hu,rfl,rfl,rfl⟩ | ⟨e,r,η,sel,x,y,v,hReg,rfl,rfl,rfl,rfl⟩
+  · exact moving_actual_piece hQ W s p b (K d) δ (a d) ordinaryAxes H aL hPacket he cost hc x y u hu
+  · exact autonomous_index_piece hQ W s p b (K e) (K (!e)) (a e) (a (!e))
+      ordinaryAxes H aL hPacket hδ he sel hReg v cost hc
+
+end JainFirst.Pairwise.NativeCylindricalSelectedComparison
