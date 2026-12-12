@@ -30058,16 +30058,21 @@
       "id": "generic-topology--cut-weighted-ends",
       "title": "Sum the weights by cutting off tails",
       "statement": "The sum of the assigned weights of the finitely many ends is zero in the characteristic-two coefficient ring.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "generic-topology--proper-ray"
       ],
       "files": [
         "JainFirst/Topology/ProperRay.lean",
         "JainFirst/Pairwise/NativeCylindricalWeightBoundaryParity.lean",
-        "blueprint/evidence/energy-and-ends-20261211/README.md"
+        "blueprint/evidence/energy-and-ends-20261211/README.md",
+        "JainFirst/Topology/CutWeightedEnds.lean",
+        "JainFirst/Topology/CutWeightedEndsAudit.lean",
+        "docs/validation/cut-weighted-ends-ea58/README.md",
+        "docs/validation/cut-weighted-ends-ea58/checked.json",
+        "docs/validation/cut-weighted-ends-ea58/audit.txt"
       ],
-      "evidence": "Open finite cut argument. The exact cofinal proper ray and compact boundary parity are available separately. The new lemma applies them to the complement of the open tails, with the cut points included. See blueprint/evidence/energy-and-ends-20261211/README.md.",
+      "evidence": "JainFirst.Topology.cut_weighted_ends proves the weighted sum formula for the original finite family of escaping curves, including retracing curves. Exact open tails yield the compact core and its entire cut boundary. The fresh audit of dc8b098ba (PR #330) covers fifteen declarations, fourteen private, with only propext, Classical.choice and Quot.sound. Each geometric application still needs its own end hypotheses. See docs/validation/cut-weighted-ends-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
