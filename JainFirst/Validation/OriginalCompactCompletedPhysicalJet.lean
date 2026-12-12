@@ -48,13 +48,12 @@ local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
 local instance compactMatchedPhysicalJetLpFour : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
-  {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
-  (C : CompletedPhysicalSection G φ axes u δ)
-
 /-- Exact identity on the original weighted source and target. The two
 radii are needed only to identify the derivative germ at zero. -/
 theorem completed_physical_state
+    {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
+    {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+    (C : CompletedPhysicalSection G φ axes u δ)
     (hH : A.hamiltonian = (mixedStageRoundData axes).hamiltonian) :
     IsPhysicalState C.tube (ContinuationData.ofStripData A) C.linearization := by
   let χ := mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame

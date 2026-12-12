@@ -47,10 +47,6 @@ local notation "core" u:max => MixedStageCompatibleCoreMap.ofStrip G u
 
 local instance compactMatchedPhysicalReadoutLpFour : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
-variable {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
-  {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
-  (C : CompletedPhysicalSection G φ axes u δ)
-
 open JainFirst.Pairwise.NativeSelectedContinuationSection
 
 private theorem two_axes_norm_bound {X : Type}
@@ -72,18 +68,20 @@ private theorem two_axes_norm_bound {X : Type}
 
 /-- Physical reader of the exact old tube and frame; its closure
 injectivity holds on the true compact square, including both ends. -/
-theorem completed_physical_reader :
+theorem completed_physical_reader {axes : D → Vec3} {A : StripData σ} {stage : Finset E}
+    {i o : mixedStageChord G A stage} {u : Strip A i o} {δ : ℝ}
+    (C : CompletedPhysicalSection G φ axes u δ) :
     Nonempty (PhysicalReadout (cobordismFixedBoundary_sphereProductInclusion D)
       C.tube (RoundGraphSpatialFeature E)) := by
   let χ := mixedStageCompatibleCoreSpatialFeatures G axes (core u) C.frame
-  have hd : ContDiffOn ℝ ∞ (stripMap χ) closedStrip :=
+  have hd : ContDiffOn ℝ ∞ (stripMap χ) JainFirst.Floer.closedStrip :=
     contDiffOn_mixedStageCompatibleCoreSpatialFeatureMap G axes (core u) C.frame
-  have hb (z : Point) (hz : z ∈ closedStrip) :
-      ‖fderivWithin ℝ (stripMap χ) closedStrip z‖ ≤ ‖C.background‖ + ‖C.background‖ := by
+  have hb (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) :
+      ‖fderivWithin ℝ (stripMap χ) JainFirst.Floer.closedStrip z‖ ≤ ‖C.background‖ + ‖C.background‖ := by
     have h := (norm_snd_le (C.background z)).trans
       (BoundedContinuousFunction.norm_coe_le_norm C.background z)
     rw [C.background_eq z hz] at h
-    let L := fderivWithin ℝ (stripMap χ) closedStrip z
+    let L := fderivWithin ℝ (stripMap χ) JainFirst.Floer.closedStrip z
     change ‖(L (1,0), L (0,1))‖ ≤ ‖C.background‖ at h
     exact two_axes_norm_bound L (norm_nonneg _)
       ((norm_fst_le (L (1,0),L (0,1))).trans h)
