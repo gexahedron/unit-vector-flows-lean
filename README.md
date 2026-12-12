@@ -12,7 +12,7 @@ The [blueprint](blueprint/index.html) has **59 Open, 4 Conditional and 536 Forma
 
 At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish, provided the comparison and compactness hypotheses hold. The proof no longer requires gluing a disc to a strip.
 
-The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. No new Lean acceptance is claimed.
+The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. The [contribution reports](docs/jain-current-20261212.md) track subsequent proofs and the remaining hypotheses of the invariant quadratic.
 
 ## Previous reconciliation
 
