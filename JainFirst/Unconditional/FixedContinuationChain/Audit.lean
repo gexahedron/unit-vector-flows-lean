@@ -100,6 +100,14 @@ public import JainFirst.Unconditional.FixedContinuationChain.CompactSummation
 import all JainFirst.Unconditional.FixedContinuationChain.CompactSummation
 public import JainFirst.Unconditional.FixedContinuationChain.CompactActualK
 import all JainFirst.Unconditional.FixedContinuationChain.CompactActualK
+public import JainFirst.Unconditional.FixedContinuationChain.CompactIdentityData
+import all JainFirst.Unconditional.FixedContinuationChain.CompactIdentityData
+public import JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary
+import all JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary
+public import JainFirst.Unconditional.FixedContinuationChain.CompactChain
+import all JainFirst.Unconditional.FixedContinuationChain.CompactChain
+public import JainFirst.Unconditional.FixedContinuationChain.Sewn
+import all JainFirst.Unconditional.FixedContinuationChain.Sewn
 import Lean
 
 /-! Audit every implementation root of the fixed continuation index comparison. -/
@@ -262,6 +270,17 @@ set_option maxHeartbeats 6000000
 #check @JainFirst.Unconditional.FixedContinuationChain.Compact.matched_indices
 #check @JainFirst.Unconditional.FixedContinuationChain.Compact.matched_indices_with_caps
 #check @JainFirst.Unconditional.FixedContinuationChain.Compact.fixed_member
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.identity_family
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.identity_jets
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.AutonomousAt
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.autonomous_at
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.autonomous_member
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.FixedLevel
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.AutonomousLevel
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.represents_fixed
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.represents_autonomous
+#check @JainFirst.Unconditional.FixedContinuationChain.Compact.compact_fixed_chain
+#check @JainFirst.Unconditional.FixedContinuationChain.Piece.sewn_eq
 
 open Lean Elab Command
 
@@ -319,7 +338,11 @@ run_cmd do
     `JainFirst.Unconditional.FixedContinuationChain.CompactIndex,
     `JainFirst.Unconditional.FixedContinuationChain.CompactRepresentative,
     `JainFirst.Unconditional.FixedContinuationChain.CompactSummation,
-    `JainFirst.Unconditional.FixedContinuationChain.CompactActualK]
+    `JainFirst.Unconditional.FixedContinuationChain.CompactActualK,
+    `JainFirst.Unconditional.FixedContinuationChain.CompactIdentityData,
+    `JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary,
+    `JainFirst.Unconditional.FixedContinuationChain.CompactChain,
+    `JainFirst.Unconditional.FixedContinuationChain.Sewn]
   let contracts : Array (Name × Name × String) := #[
     (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_finiteH_originalPhysicalRelativeIndex_withJointReadouts_of_originalPacketWeight,
       `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHDualPhysicalRelativeIndex, "theorem"),
@@ -626,7 +649,29 @@ run_cmd do
     (`JainFirst.Unconditional.FixedContinuationChain.Compact.matched_indices_with_caps,
       `JainFirst.Unconditional.FixedContinuationChain.CompactActualK, "theorem"),
     (`JainFirst.Unconditional.FixedContinuationChain.Compact.fixed_member,
-      `JainFirst.Unconditional.FixedContinuationChain.CompactActualK, "theorem")]
+      `JainFirst.Unconditional.FixedContinuationChain.CompactActualK, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.identity_family,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactIdentityData, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.identity_jets,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactIdentityData, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.AutonomousAt,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary, "definition"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.autonomous_at,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.autonomous_member,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactOrdinary, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.FixedLevel,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactChain, "definition"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.AutonomousLevel,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactChain, "definition"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.represents_fixed,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactChain, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.represents_autonomous,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactChain, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Compact.compact_fixed_chain,
+      `JainFirst.Unconditional.FixedContinuationChain.CompactChain, "theorem"),
+    (`JainFirst.Unconditional.FixedContinuationChain.Piece.sewn_eq,
+      `JainFirst.Unconditional.FixedContinuationChain.Sewn, "theorem")]
   for owner in owners do
     unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
         env.imports.any (fun i ↦ i.module == owner && i.isExported) do
