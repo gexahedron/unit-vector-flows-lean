@@ -30291,7 +30291,7 @@
       "id": "vertex-zero--torus-chord-bound",
       "title": "Bound the number of nearby torus chords",
       "statement": "In some neighbourhood of the original split height vector the full torus chord carrier has cardinality at most 4^|V|.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "split-chords",
         "joint--base-hamiltonian",
@@ -30300,10 +30300,19 @@
       "files": [
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Pairwise/GraphNativeCount.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/TorusChordBound.lean",
+        "JainFirst/Pairwise/TorusChordBoundAudit.lean",
+        "docs/validation/torus-chord-bound-ea58/README.md",
+        "docs/validation/torus-chord-bound-ea58/checked.json",
+        "docs/validation/torus-chord-bound-ea58/audit.txt",
+        "JainFirst/Pairwise/OrdinaryStageBaseEndNondegenerate.lean",
+        "JainFirst/Pairwise/TrineHeightChords.lean",
+        "JainFirst/Pairwise/NativeLabelEquiv.lean",
+        "JainFirst/Floer/V4/Cards/GeneratorsFlow.lean"
       ],
       "assumptions": "Use the fixed vertex constraint and all equators in half-edge coordinates. The original split Hamiltonian is a sum of first-sphere heights with 0 < ε < π. Use the actual smooth endpoint map for linear heights. Chords are determined by their initial values.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.nearby_torus_chord_bound gives a single neighbourhood with finite full chord carrier of cardinality at most 4^|V| for every compatible choice of structure. The proof uses local injectivity of the endpoint equation with its height parameter and compactness of the lower and upper parametrizations. The fresh audit of f76020bd5 in PR #337 covers 53 declarations, 48 private, with only propext, Classical.choice and Quot.sound. See docs/validation/torus-chord-bound-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
