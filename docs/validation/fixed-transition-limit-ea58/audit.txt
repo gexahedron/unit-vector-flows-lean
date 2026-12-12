@@ -1,0 +1,85 @@
+@JainFirst.Floer.FixedTransition.correction_eq : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I ∞ M] {form : SmoothTwoForm I M}
+  {D : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)} {σ₀ σ₁ ρ : ℝ → ℝ} {R l r : ℝ} {Hm Hp : ℝ → M → ℝ}
+  [FiniteDimensional ℝ E],
+  form.IsNondegenerate →
+    ∀ (π : C^∞⟮I, M; 𝓘(ℝ, ℝ × ℝ), ℝ × ℝ⟯),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ContDiff ℝ 1 ρ →
+            JainFirst.Floer.FixedTransition.ClockEnds ρ R l r →
+              D.CylindricalEnds R Hm Hp →
+                Continuous (uncurry Hm) →
+                  Continuous (uncurry Hp) →
+                    ∀ (u : JainFirst.Floer.ContinuationStrip D lower upper input output),
+                      u.energy - JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ ρ u =
+                        JainFirst.Floer.FixedTransition.endpoint π σ₀ σ₁ r Hp input -
+                            JainFirst.Floer.FixedTransition.endpoint π σ₀ σ₁ l Hm output +
+                          JainFirst.Floer.FixedTransition.transition π σ₀ σ₁ ρ u
+@JainFirst.Floer.FixedTransition.fixed_transition_integral : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I ∞ M] {form : SmoothTwoForm I M} {σ₀ σ₁ : ℝ → ℝ} {R : ℝ}
+  [FiniteDimensional ℝ E],
+  form.IsNondegenerate →
+    ∀ (π : C^∞⟮I, M; 𝓘(ℝ, ℝ × ℝ), ℝ × ℝ⟯),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ∀ {n : ℕ} (j : Fin n) (data : Fin n → JainFirst.Floer.ContinuationData form)
+            (lo hi : Fin n → JainFirst.Floer.ChordInterval → Set M)
+            (path : Fin (n + 1) → C(JainFirst.Floer.ChordInterval, M)) (K : Fin (n + 1) → ℝ → M → ℝ)
+            (t : Fin (n + 1) → ℝ) (clock : Fin n → ℝ → ℝ),
+            (∀ (i : Fin (n + 1)), Continuous (uncurry (K i))) →
+              (∀ (i : Fin n), ContDiff ℝ 1 (clock i)) →
+                (∀ (i : Fin n), JainFirst.Floer.FixedTransition.ClockEnds (clock i) R (t i.castSucc) (t i.succ)) →
+                  (∀ (i : Fin n), (data i).CylindricalEnds R (K i.castSucc) (K i.succ)) →
+                    (∀ (i : Fin n), i ≠ j → ∀ (z : ℝ × ℝ) (x : M), (data i).hamiltonian (z, x) = K i.castSucc z.2 x) →
+                      (∀ (i : Fin n), i ≠ j → ∀ (s : ℝ), clock i s = t i.castSucc) →
+                        (data j).CylindricalEnds R (K 0) (K (Fin.last n)) →
+                          JainFirst.Floer.FixedTransition.ClockEnds (clock j) R (t 0) (t (Fin.last n)) →
+                            ∀
+                              (v :
+                                ℕ →
+                                  JainFirst.Floer.ContinuationStrip (data j) (lo j) (hi j) (path (Fin.last n)) (path 0))
+                              (u :
+                                (i : Fin n) →
+                                  JainFirst.Floer.ContinuationStrip (data i) (lo i) (hi i) (path i.succ)
+                                    (path i.castSucc))
+                              {C : Set M},
+                              IsCompact C →
+                                (∀ (m : ℕ), MapsTo (JainFirst.Floer.stripMap (v m).map) JainFirst.Floer.closedStrip C) →
+                                  ∀ {Z : Set (ℝ × ℝ)},
+                                    Z.Finite →
+                                      (∀ z ∈ JainFirst.Floer.closedStrip,
+                                          z ∉ Z →
+                                            Tendsto (fun m => JainFirst.Floer.stripMap (v m).map z) atTop
+                                              (𝓝 (JainFirst.Floer.stripMap (u j).map z))) →
+                                        Tendsto
+                                          (fun m =>
+                                            (v m).energy -
+                                              JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (clock j) (v m))
+                                          atTop
+                                          (𝓝
+                                            (∑ i,
+                                              ((u i).energy -
+                                                JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (clock i) (u i))))
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.termPlane","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.ClockEnds.zero_deriv","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.termPathM","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition._aux_JainFirst_Floer_FixedTransitionLimit___macroRules__private_JainFirst_Floer_FixedTransitionLimit_0_JainFirst_Floer_FixedTransition_termPlane_1","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.termProjection","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.collaredArea.eq_1","private":false,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition._aux_JainFirst_Floer_FixedTransitionLimit___macroRules__private_JainFirst_Floer_FixedTransitionLimit_0_JainFirst_Floer_FixedTransition_termProjection_1","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":[],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition._aux_JainFirst_Floer_FixedTransitionLimit___macroRules__private_JainFirst_Floer_FixedTransitionLimit_0_JainFirst_Floer_FixedTransition_termPathM_1","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.collar_limit","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.ClockEnds","private":false,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.collaredArea","private":false,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.endpoint","private":false,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.transition_limit","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.transition","private":false,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.fixed_transition_integral","private":false,"required":true}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.adjacent_sum","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"_private.JainFirst.Floer.FixedTransitionLimit.0.JainFirst.Floer.FixedTransition.window_limit","private":true,"required":false}
+FIXED_TRANSITION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.FixedTransitionLimit","name":"JainFirst.Floer.FixedTransition.correction_eq","private":false,"required":true}
+FIXED_TRANSITION_CHECKED 18 declarations, 11 private
