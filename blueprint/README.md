@@ -28,7 +28,7 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **599 actions and 1,516 arrows**, with **559 Formalized, 35 Open and 5 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
+Both views contain **599 actions and 1,516 arrows**, with **560 Formalized, 34 Open and 5 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
 
 ## Previous reconciliation
 
