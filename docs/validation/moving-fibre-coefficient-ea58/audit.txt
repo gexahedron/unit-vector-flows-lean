@@ -1,0 +1,723 @@
+@JainFirst.Unconditional.HomotopyFibreCoefficient.vertical : {F X Y : Type} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] →
+      [inst : NormedAddCommGroup X] →
+        [inst_1 : NormedSpace ℝ X] →
+          [inst_2 : NormedAddCommGroup Y] → [inst_3 : NormedSpace ℝ Y] → (F × X → Y) → F × X → X →L[ℝ] Y
+@JainFirst.Unconditional.HomotopyFibreCoefficient.vertical_smooth : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {b : F × X → Y} {a : F × X},
+  ContDiffAt ℝ (↑⊤) b a → ContDiffAt ℝ (↑⊤) (JainFirst.Unconditional.HomotopyFibreCoefficient.vertical b) a
+@JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_fibre : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} [ProperSpace X],
+  IsCompact K →
+    ∀ {f : F × X → Y},
+      (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) f a) →
+        ∃ C,
+          0 ≤ C ∧ ∀ k ∈ K, ∀ x ∈ Metric.closedBall 0 r, ∀ y ∈ Metric.closedBall 0 r, ‖f (k, x) - f (k, y)‖ ≤ C * ‖x - y‖
+@JainFirst.Unconditional.HomotopyFibreCoefficient.radial_mem : ∀ {X : Type} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] {r : ℝ} {x : X},
+  x ∈ Metric.closedBall 0 r → ∀ {t : ℝ}, t ∈ Set.Icc 0 1 → t • x ∈ Metric.closedBall 0 r
+@JainFirst.Unconditional.HomotopyFibreCoefficient.radial : {F X Y : Type} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] →
+      [inst : NormedAddCommGroup X] →
+        [inst_1 : NormedSpace ℝ X] →
+          [inst_2 : NormedAddCommGroup Y] → [inst_3 : NormedSpace ℝ Y] → (F × X → Y) → F → X → X →L[ℝ] Y
+@JainFirst.Unconditional.HomotopyFibreCoefficient.radial_continuous : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {b : F × X → Y},
+  (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+    ∀ {k : F},
+      k ∈ K →
+        ∀ {x : X},
+          x ∈ Metric.closedBall 0 r →
+            ContinuousOn (fun t => JainFirst.Unconditional.HomotopyFibreCoefficient.vertical b (k, t • x))
+              (Set.uIcc 0 1)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.radial_apply : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {b : F × X → Y},
+  (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+    ∀ [CompleteSpace Y] {k : F},
+      k ∈ K →
+        ∀ {x : X},
+          x ∈ Metric.closedBall 0 r →
+            (JainFirst.Unconditional.HomotopyFibreCoefficient.radial b k x) x = b (k, x) - b (k, 0)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_radial : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {b : F × X → Y},
+  (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+    ∀ [ProperSpace X],
+      IsCompact K →
+        ∃ C,
+          0 ≤ C ∧
+            ∀ k ∈ K,
+              ∀ x ∈ Metric.closedBall 0 r,
+                ∀ y ∈ Metric.closedBall 0 r,
+                  ‖JainFirst.Unconditional.HomotopyFibreCoefficient.radial b k x -
+                        JainFirst.Unconditional.HomotopyFibreCoefficient.radial b k y‖ ≤
+                    C * ‖x - y‖
+@JainFirst.Unconditional.HomotopyFibreCoefficient.matrix : {F X Y : Type} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] →
+      [inst : NormedAddCommGroup X] →
+        [inst_1 : NormedSpace ℝ X] →
+          [inst_2 : NormedAddCommGroup Y] →
+            [inst_3 : NormedSpace ℝ Y] →
+              {J : Type} →
+                [inst_4 : NormedAddCommGroup J] →
+                  [inst_5 : NormedSpace ℝ J] → (F × X → J →L[ℝ] Y) → (F × X → Y) → F → X → J × X →L[ℝ] Y
+@JainFirst.Unconditional.HomotopyFibreCoefficient.weighted_formula : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {J : Type} [inst_6 : NormedAddCommGroup J] [inst_7 : NormedSpace ℝ J]
+  [CompleteSpace Y] (A : F × X → J →L[ℝ] Y) {b : F × X → Y},
+  (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+    ∀ {k : F},
+      k ∈ K →
+        ∀ {x : X},
+          x ∈ Metric.closedBall 0 r →
+            ∀ (j : J) (w : ℝ),
+              w • ((A (k, x)) j + b (k, x)) =
+                w • b (k, 0) + (JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k x) (w • (j, x))
+@JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_matrix : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {J : Type} [inst_6 : NormedAddCommGroup J] [inst_7 : NormedSpace ℝ J]
+  [ProperSpace X],
+  IsCompact K →
+    ∀ {A : F × X → J →L[ℝ] Y} {b : F × X → Y},
+      (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) A a) →
+        (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+          ∃ C,
+            0 ≤ C ∧
+              ∀ k ∈ K,
+                ∀ x ∈ Metric.closedBall 0 r,
+                  ∀ y ∈ Metric.closedBall 0 r,
+                    ‖JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k x -
+                          JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k y‖ ≤
+                      C * ‖x - y‖
+JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile : ℝ → ℝ → Prop
+@JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile.transition : ∀ {x y : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile x y → x.smoothTransition = y.smoothTransition
+JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered : ℝ → ℝ → Prop
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered.shift : ∀ {x y d : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered x y →
+    d ∈ Set.Icc (-2) 2 → JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile (x + d) (y + d)
+JainFirst.Unconditional.HomotopyFibreCoefficient.Represents : ℝ → ℝ → ℝ → ℝ → Prop
+@JainFirst.Unconditional.HomotopyFibreCoefficient.exists_representative : ∀ {T : ℝ},
+  0 ≤ T →
+    ∀ (s : ℝ),
+      ∃ U ∈ Set.Icc 0 8, ∃ z ∈ Set.Icc (-11) 11, JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s U z
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.scale : ∀ {T s U z σ : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s U z →
+    σ ∈ Set.Icc (-1) 1 →
+      JainFirst.Pairwise.NativeRelativeContinuation.relativeScale (T + σ) =
+        JainFirst.Pairwise.NativeRelativeContinuation.relativeScale (U + σ) * Real.exp (U - T)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.vertical_eq_slice : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {b : F × X → Y} {k : F} {x : X},
+  ContDiffAt ℝ (↑⊤) b (k, x) →
+    JainFirst.Unconditional.HomotopyFibreCoefficient.vertical b (k, x) = fderiv ℝ (fun y => b (k, y)) x
+@JainFirst.Unconditional.HomotopyFibreCoefficient.matrix_eq_of_slice : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {r : ℝ} {J : Type} [inst_6 : NormedAddCommGroup J] [inst_7 : NormedSpace ℝ J]
+  {A : F × X → J →L[ℝ] Y} {b : F × X → Y} {k k' : F},
+  (∀ x ∈ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b (k, x)) →
+    (∀ x ∈ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b (k', x)) →
+      (∀ x ∈ Metric.closedBall 0 r, (fun y => b (k, y)) =ᶠ[nhds x] fun y => b (k', y)) →
+        ∀ {x : X},
+          x ∈ Metric.closedBall 0 r →
+            A (k, x) = A (k', x) →
+              JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k x =
+                JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k' x
+@JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix : {F X Y : Type} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] →
+      [inst : NormedAddCommGroup X] →
+        [inst_1 : NormedSpace ℝ X] →
+          [inst_2 : NormedAddCommGroup Y] →
+            [inst_3 : NormedSpace ℝ Y] →
+              {J : Type} →
+                [inst_4 : NormedAddCommGroup J] →
+                  [inst_5 : NormedSpace ℝ J] → (F × X → J →L[ℝ] Y) → (F × X → Y) → F → X → Y × J × X →L[ℝ] Y
+@JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix_sub_le : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {J : Type} [inst_6 : NormedAddCommGroup J] [inst_7 : NormedSpace ℝ J]
+  (A : F × X → J →L[ℝ] Y) (b : F × X → Y) (k : F) (x y : X),
+  ‖JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix A b k x -
+        JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix A b k y‖ ≤
+    ‖JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k x -
+        JainFirst.Unconditional.HomotopyFibreCoefficient.matrix A b k y‖
+@JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix_formula : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {J : Type} [inst_6 : NormedAddCommGroup J] [inst_7 : NormedSpace ℝ J]
+  [CompleteSpace Y] (A : F × X → J →L[ℝ] Y) {b : F × X → Y},
+  (∀ a ∈ K ×ˢ Metric.closedBall 0 r, ContDiffAt ℝ (↑⊤) b a) →
+    ∀ {k : F},
+      k ∈ K →
+        ∀ {x : X},
+          x ∈ Metric.closedBall 0 r →
+            ∀ (ds : Y) (dt : J) (w : ℝ),
+              w • (ds + ((A (k, x)) dt + b (k, x))) =
+                w • b (k, 0) + (JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix A b k x) (w • (ds, dt, x))
+@JainFirst.Unconditional.HomotopyFibreCoefficient.increment_mem : ∀ {X : Type} [inst : NormedAddCommGroup X]
+  {v : X × ℝ}, v ∈ Metric.closedBall 0 1 → v.2 ∈ Set.Icc (-1) 1
+@JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_all_necks : ∀ {F X Y : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X] [inst_4 : NormedAddCommGroup Y]
+  [inst_5 : NormedSpace ℝ Y] {K : Set F} {r : ℝ} {C J : Type} [inst_6 : NormedAddCommGroup C] [inst_7 : NormedSpace ℝ C]
+  [inst_8 : NormedAddCommGroup J] [inst_9 : NormedSpace ℝ J] [ProperSpace X],
+  IsCompact K →
+    ∀ (A : (ℝ × ℝ × C × F) × X × ℝ → J →L[ℝ] Y) (b : (ℝ × ℝ × C × F) × X × ℝ → Y),
+      (∀ (a : (ℝ × ℝ × C × F) × X × ℝ), a.1.2.2.2 ∈ K → a.2 ∈ Metric.closedBall 0 r → ContDiffAt ℝ (↑⊤) A a) →
+        (∀ (a : (ℝ × ℝ × C × F) × X × ℝ), a.1.2.2.2 ∈ K → a.2 ∈ Metric.closedBall 0 r → ContDiffAt ℝ (↑⊤) b a) →
+          ∀ (c : C),
+            (∀ {T s U z : ℝ},
+                JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s U z →
+                  ∀ k ∈ K,
+                    ∀ (v : X × ℝ),
+                      v.2 ∈ Set.Icc (-1) 1 →
+                        have d := Real.exp (U - T) • c;
+                        A ((T, s, c, k), v) = A ((U, z, d, k), v) ∧ b ((T, s, c, k), v) = b ((U, z, d, k), v)) →
+              r < 1 →
+                ∃ L,
+                  0 ≤ L ∧
+                    ∀ (T : ℝ),
+                      0 ≤ T →
+                        ∀ (s : ℝ),
+                          ∀ k ∈ K,
+                            ∀ v ∈ Metric.closedBall 0 r,
+                              ∀ w ∈ Metric.closedBall 0 r,
+                                ‖JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix A b (T, s, c, k) v -
+                                      JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix A b (T, s, c, k) w‖ ≤
+                                  L * ‖v - w‖
+@JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource : {A C : Type} →
+  ((ℝ × ℝ × ℝ × C) × ℝ × ℝ) × A → ((ℝ × C) × ℝ × ℝ) × A
+@JainFirst.Unconditional.HomotopyFibreCoefficient.insertIncrement : {F E C : Type} →
+  [inst : NormedAddCommGroup F] →
+    [inst_1 : NormedSpace ℝ F] → (ℝ × ℝ × C × F × (ℝ × ℝ →L[ℝ] F)) × E × ℝ → (ℝ × ℝ × ℝ × C) × (F × (ℝ × ℝ →L[ℝ] F)) × E
+@JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_translateSource : ∀ {A C : Type} [inst : NormedAddCommGroup A]
+  [inst_1 : NormedSpace ℝ A] [inst_2 : NormedAddCommGroup C] [inst_3 : NormedSpace ℝ C],
+  ContDiff ℝ (↑⊤) JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource
+@JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_insertIncrement : ∀ {F E C : Type}
+  [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : NormedAddCommGroup C] [inst_5 : NormedSpace ℝ C],
+  ContDiff ℝ (↑⊤) JainFirst.Unconditional.HomotopyFibreCoefficient.insertIncrement
+@JainFirst.Unconditional.HomotopyFibreCoefficient.transverse : {F E A C : Type} →
+  [inst : NormedAddCommGroup F] →
+    [inst_1 : NormedSpace ℝ F] →
+      [inst_2 : NormedAddCommGroup E] →
+        [inst_3 : NormedSpace ℝ E] →
+          [inst_4 : NormedAddCommGroup A] →
+            [inst_5 : NormedSpace ℝ A] →
+              [inst_6 : NormedAddCommGroup C] →
+                [NormedSpace ℝ C] →
+                  [FiniteDimensional ℝ E] →
+                    [FiniteDimensional ℝ A] →
+                      ((ℝ × ℝ × ℝ × C) × F × E → A) →
+                        (F → ℝ × ℝ) →
+                          (((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) → (ℝ × ℝ × C × F × (ℝ × ℝ →L[ℝ] F)) × E × ℝ → E →L[ℝ] E
+@JainFirst.Unconditional.HomotopyFibreCoefficient.offset : {F E A C : Type} →
+  [inst : NormedAddCommGroup F] →
+    [inst_1 : NormedSpace ℝ F] →
+      [inst_2 : NormedAddCommGroup E] →
+        [inst_3 : NormedSpace ℝ E] →
+          [inst_4 : NormedAddCommGroup A] →
+            [inst_5 : NormedSpace ℝ A] →
+              [inst_6 : NormedAddCommGroup C] →
+                [NormedSpace ℝ C] →
+                  [FiniteDimensional ℝ E] →
+                    [FiniteDimensional ℝ A] →
+                      ((ℝ × ℝ × ℝ × C) × F × E → A) →
+                        (F → ℝ × ℝ) →
+                          (((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) →
+                            (((ℝ × C) × ℝ × ℝ) × A → A) → (ℝ × ℝ × C × F × (ℝ × ℝ →L[ℝ] F)) × E × ℝ → E
+@JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_symbols : ∀ {F E A C : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : NormedAddCommGroup A]
+  [inst_5 : NormedSpace ℝ A] [inst_6 : NormedAddCommGroup C] [inst_7 : NormedSpace ℝ C] [inst_8 : FiniteDimensional ℝ E]
+  [inst_9 : FiniteDimensional ℝ A] (q : (ℝ × ℝ × ℝ × C) × F × E → A) (clock : F → ℝ × ℝ)
+  (J : ((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) (XH : ((ℝ × C) × ℝ × ℝ) × A → A),
+  ContDiff ℝ (↑⊤) q →
+    ContDiff ℝ (↑⊤) clock →
+      ∀ {O : Set A},
+        ContDiffOn ℝ (↑⊤) J (Set.univ ×ˢ O) →
+          ContDiffOn ℝ (↑⊤) XH (Set.univ ×ˢ O) →
+            ∀ {U : Set ((F × (ℝ × ℝ →L[ℝ] F)) × E)},
+              IsOpen U →
+                (∀ (p : ℝ × ℝ × ℝ × C),
+                    ∀ v ∈ U,
+                      (p, v) ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointDomain q O) →
+                  ∀ {a : (ℝ × ℝ × C × F × (ℝ × ℝ →L[ℝ] F)) × E × ℝ},
+                    (a.1.2.2.2, a.2.1) ∈ U →
+                      ContDiffAt ℝ (↑⊤) (JainFirst.Unconditional.HomotopyFibreCoefficient.transverse q clock J) a ∧
+                        ContDiffAt ℝ (↑⊤) (JainFirst.Unconditional.HomotopyFibreCoefficient.offset q clock J XH) a
+@JainFirst.Unconditional.HomotopyFibreCoefficient.match_symbols : ∀ {F E A C : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : NormedAddCommGroup A]
+  [inst_5 : NormedSpace ℝ A] [inst_6 : NormedAddCommGroup C] [inst_7 : NormedSpace ℝ C] [inst_8 : FiniteDimensional ℝ E]
+  [inst_9 : FiniteDimensional ℝ A] (q : (ℝ × ℝ × ℝ × C) × F × E → A) (clock : F → ℝ × ℝ)
+  (J : ((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) (XH : ((ℝ × C) × ℝ × ℝ) × A → A),
+  ContDiff ℝ (↑⊤) q →
+    ∀ (p p' : ℝ × ℝ × ℝ × C) (k : F × (ℝ × ℝ →L[ℝ] F)) (x : E),
+      ((fun y => q (p, y)) =ᶠ[nhds (k.1, x)] fun y => q (p', y)) →
+        (∀ (a : A),
+            (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) ((p, clock k.1), a) =
+              (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) ((p', clock k.1), a)) →
+          (∀ (a : A),
+              (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) ((p, clock k.1), a) =
+                (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) ((p', clock k.1), a)) →
+            JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointPrincipal q clock
+                  (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) (p, k, x) =
+                JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointPrincipal q clock
+                  (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) (p', k, x) ∧
+              JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointZeroth q clock
+                  (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                  (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) (p, k, x) =
+                JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointZeroth q clock
+                  (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                  (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource) (p', k, x)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix : {F E A C : Type} →
+  [inst : NormedAddCommGroup F] →
+    [inst_1 : NormedSpace ℝ F] →
+      [inst_2 : NormedAddCommGroup E] →
+        [inst_3 : NormedSpace ℝ E] →
+          [inst_4 : NormedAddCommGroup A] →
+            [inst_5 : NormedSpace ℝ A] →
+              [inst_6 : NormedAddCommGroup C] →
+                [NormedSpace ℝ C] →
+                  [FiniteDimensional ℝ E] →
+                    [FiniteDimensional ℝ A] →
+                      ((ℝ × ℝ × ℝ × C) × F × E → A) →
+                        (F → ℝ × ℝ) →
+                          (((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) →
+                            (((ℝ × C) × ℝ × ℝ) × A → A) →
+                              ℝ → ℝ → C → F × (ℝ × ℝ →L[ℝ] F) → E × ℝ → E × E × E × ℝ →L[ℝ] E
+@JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_symbols : ∀ {F E A C : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : NormedAddCommGroup A]
+  [inst_5 : NormedSpace ℝ A] [inst_6 : NormedAddCommGroup C] [inst_7 : NormedSpace ℝ C] [inst_8 : FiniteDimensional ℝ E]
+  [inst_9 : FiniteDimensional ℝ A] (q : (ℝ × ℝ × ℝ × C) × F × E → A) (clock : F → ℝ × ℝ)
+  (J : ((ℝ × C) × ℝ × ℝ) × A → A →L[ℝ] A) (XH : ((ℝ × C) × ℝ × ℝ) × A → A),
+  ContDiff ℝ (↑⊤) q →
+    ContDiff ℝ (↑⊤) clock →
+      ∀ {O : Set A},
+        ContDiffOn ℝ (↑⊤) J (Set.univ ×ˢ O) →
+          ContDiffOn ℝ (↑⊤) XH (Set.univ ×ˢ O) →
+            ∀ {U : Set ((F × (ℝ × ℝ →L[ℝ] F)) × E)},
+              IsOpen U →
+                (∀ (p : ℝ × ℝ × ℝ × C),
+                    ∀ v ∈ U,
+                      (p, v) ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.jointDomain q O) →
+                  ∀ {K : Set (F × (ℝ × ℝ →L[ℝ] F))},
+                    IsCompact K →
+                      ∀ {ρ : ℝ},
+                        0 < ρ →
+                          K ×ˢ Metric.ball 0 ρ ⊆ U →
+                            ∀ (c : C),
+                              (∀ {T s S z : ℝ},
+                                  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+                                    ∀ k ∈ K,
+                                      ∀ σ ∈ Set.Icc (-1) 1,
+                                        have p := (s, T, T + σ, c);
+                                        have p' := (z, S, S + σ, Real.exp (S - T) • c);
+                                        (∀ (x : E), (fun y => q (p, y)) =ᶠ[nhds (k.1, x)] fun y => q (p', y)) ∧
+                                          (∀ (a : A),
+                                              (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                                                  ((p, clock k.1), a) =
+                                                (J ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                                                  ((p', clock k.1), a)) ∧
+                                            ∀ (a : A),
+                                              (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                                                  ((p, clock k.1), a) =
+                                                (XH ∘ JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+                                                  ((p', clock k.1), a)) →
+                                ∃ r,
+                                  0 < r ∧
+                                    r < ρ ∧
+                                      r < 1 ∧
+                                        ∃ L,
+                                          0 ≤ L ∧
+                                            ∀ (T : ℝ),
+                                              0 ≤ T →
+                                                ∀ (s : ℝ),
+                                                  ∀ k ∈ K,
+                                                    ∀ v ∈ Metric.closedBall 0 r,
+                                                      ∀ w ∈ Metric.closedBall 0 r,
+                                                        ‖JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix q
+                                                                clock J XH T s c k v -
+                                                              JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix
+                                                                q clock J XH T s c k w‖ ≤
+                                                          L * ‖v - w‖
+@JainFirst.Unconditional.HomotopyFibreCoefficient.ambient_eq : ∀ {E H M A C : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup A] [inst_3 : NormedSpace ℝ A] [inst_4 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} (i : M → A) (normalize : A → M) (D : ℝ × C → JainFirst.Floer.ContinuationData form)
+  {p p' : ℝ × ℝ × ℝ × C} {w : ℝ × ℝ},
+  (∀ (x : M),
+      (D p.2.2).complexStructure.tangentEndomorphism ((p.1 + w.1, w.2), x) =
+        (D p'.2.2).complexStructure.tangentEndomorphism ((p'.1 + w.1, w.2), x)) →
+    (∀ (x : M), (D p.2.2).hamiltonian ((p.1 + w.1, w.2), x) = (D p'.2.2).hamiltonian ((p'.1 + w.1, w.2), x)) →
+      (∀ (a : A),
+          (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure i normalize D ∘
+                JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+              ((p, w), a) =
+            (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure i normalize D ∘
+                JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+              ((p', w), a)) ∧
+        ∀ (a : A),
+          (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian i normalize D ∘
+                JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+              ((p, w), a) =
+            (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian i normalize
+                  D ∘
+                JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource)
+              ((p', w), a)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.plus : ∀ {T s S z d σ : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+    d ∈ Set.Icc (-1) 1 →
+      σ ∈ Set.Icc (-1) 1 →
+        JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile (s + d + (T + σ)) (z + d + (S + σ))
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.minus : ∀ {T s S z d σ : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+    d ∈ Set.Icc (-1) 1 →
+      σ ∈ Set.Icc (-1) 1 →
+        JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile (s + d - (T + σ)) (z + d - (S + σ))
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.moving_clock : ∀ {T s S z d σ : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+    d ∈ Set.Icc (-1) 1 →
+      σ ∈ Set.Icc (-1) 1 →
+        ∀ (f : Bool) (t : ℝ),
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.relativeFiniteClock f T (T + σ, s + d, t) =
+            JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.relativeFiniteClock f S (S + σ, z + d, t)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.shifted_parameter : ∀ {T s S z σ : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+    σ ∈ Set.Icc (-1) 1 →
+      ∀ (b c : ↥JainFirst.Analysis.HilbertParameters),
+        JainFirst.Pairwise.NativeRelativeContinuationMoving.shiftedParameter b (T + σ) c =
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.shiftedParameter b (S + σ) (Real.exp (S - T) • c)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile.perturbation : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kplus :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  {a b : ℝ},
+  JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile a b →
+    ∀ (c : ↥JainFirst.Analysis.HilbertParameters) (t : ℝ) (x : M),
+      (Kplus.perturbation c) ((a, t), x) = (Kplus.perturbation c) ((b, t), x)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.moving_hamiltonian : ∀ {T s S z d σ : ℝ} {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kplus Kminus :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters),
+  JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+    d ∈ Set.Icc (-1) 1 →
+      σ ∈ Set.Icc (-1) 1 →
+        ∀ (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) (t : ℝ) (x : M),
+          (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus Kminus bplus bminus (T + σ)
+                  c).hamiltonian
+              ((s + d, t), x) =
+            (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus Kminus bplus bminus (S + σ)
+                  (Real.exp (S - T) • c)).hamiltonian
+              ((z + d, t), x)
+JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime : Bool →
+  {X : Type} →
+    (X → ℝ × ℝ) → (ℝ × ℝ × ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) × X → ℝ
+JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_movingTime : ∀ (forward : Bool) {X : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (clock : X → ℝ × ℝ),
+  ContDiff ℝ (↑⊤) clock → ContDiff ℝ (↑⊤) (JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime forward clock)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.moving_readout_germ : ∀ {Index : Type} {R : ℝ} {hR : 0 < R}
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (forward : Bool) {X : Type} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] (clock : X → ℝ × ℝ)
+  (readout :
+    X × (ℂ × EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) × (Index → EuclideanSpace ℝ (Fin 2)) →
+      (ℂ × JainFirst.Vec3 × JainFirst.Vec3) × (Index → JainFirst.Vec3)),
+  ContDiff ℝ (↑⊤) clock →
+    ∀ {T s S z σ : ℝ},
+      JainFirst.Unconditional.HomotopyFibreCoefficient.Represents T s S z →
+        σ ∈ Set.Icc (-1) 1 →
+          ∀ (c c' : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) {k : X},
+            (clock k).1 = 0 →
+              ∀ (v : (ℂ × EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) × (Index → EuclideanSpace ℝ (Fin 2))),
+                (fun y =>
+                    JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.shearReadout W
+                      (JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime forward clock) readout
+                      ((s, T, T + σ, c), y)) =ᶠ[nhds (k, v)]
+                  fun y =>
+                  JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.shearReadout W
+                    (JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime forward clock) readout
+                    ((z, S, S + σ, c'), y)
+@JainFirst.Unconditional.HomotopyFibreCoefficient.moving_fibre_coefficient : ∀ {Index : Type} [inst : Fintype Index]
+  {R : ℝ} {hR : 0 < R} (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (forward : Bool) {X : Type}
+  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (clock : X → ℝ × ℝ)
+  (readout :
+    X × (ℂ × EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)) × (Index → EuclideanSpace ℝ (Fin 2)) →
+      (ℂ × JainFirst.Vec3 × JainFirst.Vec3) × (Index → JainFirst.Vec3))
+  {form :
+    TauCeti.SmoothTwoForm
+      (((modelWithCornersSelf ℝ ℂ).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+        (JainFirst.Floer.sphereProductModel Index))
+      (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (Index → ↑JainFirst.UnitSphere))},
+  form.IsNondegenerate →
+    ∀ {A : JainFirst.Floer.StripData form}
+      {O K : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (Index → ↑JainFirst.UnitSphere))}
+      (Kplus Kminus :
+        JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+          (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+      (bplus bminus : ↥JainFirst.Analysis.HilbertParameters),
+      ContDiff ℝ (↑⊤) readout →
+        ContDiff ℝ (↑⊤) clock →
+          ∀ {jets : Set (X × (ℝ × ℝ →L[ℝ] X))},
+            IsCompact jets →
+              (∀ k ∈ jets, (clock k.1).1 = 0) →
+                ∀ {ρ : ℝ},
+                  0 < ρ →
+                    jets ×ˢ Metric.ball 0 ρ ⊆
+                        JainFirst.Pairwise.NativeSelectedContinuationSection.domain readout
+                          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.ambientSphereOpen →
+                      ∀ (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+                        ∃ r,
+                          0 < r ∧
+                            r < ρ ∧
+                              r < 1 ∧
+                                ∃ L,
+                                  0 ≤ L ∧
+                                    ∀ (T : ℝ),
+                                      0 ≤ T →
+                                        ∀ (s : ℝ),
+                                          ∀ k ∈ jets,
+                                            ∀ v ∈ Metric.closedBall 0 r,
+                                              ∀ w ∈ Metric.closedBall 0 r,
+                                                ‖JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.shearReadout
+                                                          W
+                                                          (JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime
+                                                            forward clock)
+                                                          readout)
+                                                        clock
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure
+                                                          (⇑(JainFirst.Pairwise.cobordismFixedBoundary_fullAmbientInclusion
+                                                              Index))
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.fullAmbientNormalize
+                                                          fun p =>
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                            Kplus Kminus bplus bminus p.1 p.2)
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian
+                                                          (⇑(JainFirst.Pairwise.cobordismFixedBoundary_fullAmbientInclusion
+                                                              Index))
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.fullAmbientNormalize
+                                                          fun p =>
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                            Kplus Kminus bplus bminus p.1 p.2)
+                                                        T s c k v -
+                                                      JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.shearReadout
+                                                          W
+                                                          (JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime
+                                                            forward clock)
+                                                          readout)
+                                                        clock
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure
+                                                          (⇑(JainFirst.Pairwise.cobordismFixedBoundary_fullAmbientInclusion
+                                                              Index))
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.fullAmbientNormalize
+                                                          fun p =>
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                            Kplus Kminus bplus bminus p.1 p.2)
+                                                        (JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian
+                                                          (⇑(JainFirst.Pairwise.cobordismFixedBoundary_fullAmbientInclusion
+                                                              Index))
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.Readout.fullAmbientNormalize
+                                                          fun p =>
+                                                          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                            Kplus Kminus bplus bminus p.1 p.2)
+                                                        T s c k w‖ ≤
+                                                  L * ‖v - w‖
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Uniform","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_fibre","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPair","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termArgs","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial._proof_2","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.match_symbols","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termTarget_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered.shift","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termParameter_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termFibre_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___unexpand_JainFirst_Pairwise_NativeRelativeContinuationMoving_Readout_shearReadout_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termR²_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termMotion","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termIncl_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termΛ","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_movingTime","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Uniform","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.vertical","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_AllNecks___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_AllNecks_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termVal_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termAmbient","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPair","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termΛ","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termModel","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termMotion","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termR²»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termParameter","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termFibre_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termFieldAt","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Uniform","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.vertical._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termVal","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_matrix","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.matrix","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termArgs_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termMotion_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termFieldAt_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.insertIncrement","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.transverse","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termFibre","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.shifted_parameter","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Uniform","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.vertical_smooth","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termB","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Match___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Match_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termAmbient_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.offset","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termParameter_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termStructureAt_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termIncl","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termR²»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_AllNecks___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_AllNecks_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termBase_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.matrix._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.increment_mem","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.vertical_eq_slice","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_radial","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termΛ","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Unconditional_HomotopyFibreCoefficient_jetMatrix_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Match___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Match_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termArgs_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Pairwise_NativeRelativeContinuationSection_Coefficients_parameterAmbientHamiltonian_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termStructureAt","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.exists_representative","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix_sub_le","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile.transition","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termBase","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.weighted_formula","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.plus","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termMotion_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Match___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Match_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termR²_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.SameProfile.perturbation","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial_apply","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Floer.V4.continuationSpatialAmbientHamiltonian.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Match___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Match_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientStructure.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPoint_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termAmbient_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termTarget_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termModel_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.matrix_eq_of_slice","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termAmbient","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_symbols","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.AllNecks","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.uniform_all_necks","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termΛ_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.moving_clock","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termFibre","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termArgs","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termDataAt_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_translateSource","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPos(_,_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termModel","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.translateSource","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Pairwise_NativeRelativeContinuationMoving_Readout_shearReadout_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Uniform","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial_mem","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termArgs","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.ambient_eq","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.minus","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.Coefficients.parameterAmbientHamiltonian.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.scale","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_fullAmbientInclusion_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.moving_readout_germ","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPar(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termΛ_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_fullAmbientInclusion_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Represents.moving_hamiltonian","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.matrix.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Profiles","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.Buffered._proof_2","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.jetMatrix._proof_2","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Pairwise_NativeRelativeContinuationSection_Coefficients_parameterAmbientStructure_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"JainFirst.Floer.V4.continuationSpatialAmbientStructure.eq_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingProfiles___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingProfiles_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termΛ_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPair_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termIncl","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial_continuous","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termPos(_,_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termB_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«termJet(_)»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_insertIncrement","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Radial","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.radial._proof_1","private":false,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.moving_fibre_coefficient","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Bound","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Bound.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Bound_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termIncl_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Moving_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPair_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.smooth_symbols","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termJet(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Symbols.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Symbols_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termArgs_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingReadout_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termModel_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termParameter","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingProfiles.0.JainFirst.Unconditional.HomotopyFibreCoefficient._aux_JainFirst_Unconditional_HomotopyFibreCoefficient_MovingProfiles___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termPoint","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termDataAt","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Moving","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Moving.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termTarget","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Ambient.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Ambient_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Match","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Match.0.JainFirst.Unconditional.HomotopyFibreCoefficient.«_aux_JainFirst_Unconditional_HomotopyFibreCoefficient_Match___macroRules__private_JainFirst_Unconditional_HomotopyFibreCoefficient_Match_0_JainFirst_Unconditional_HomotopyFibreCoefficient_termPar(_)_1»","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.movingTime","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.Matrix.0.JainFirst.Unconditional.HomotopyFibreCoefficient.coprod_difference","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout","name":"_private.JainFirst.Unconditional.HomotopyFibreCoefficient.MovingReadout.0.JainFirst.Unconditional.HomotopyFibreCoefficient.termTarget","private":true,"required":false}
+MOVING_FIBRE_COEFFICIENT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.HomotopyFibreCoefficient.Transfer","name":"JainFirst.Unconditional.HomotopyFibreCoefficient.fullMatrix_formula","private":false,"required":true}
+MOVING_FIBRE_COEFFICIENT_CHECKED 184 declarations, 123 private
