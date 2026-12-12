@@ -56,9 +56,29 @@ public import JainFirst.Unconditional.ContinuationActualIndexAttachment.Nonnegat
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates
 public import JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
 import all JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHTraceEquivalence
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHTraceEquivalence
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenRelativeIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHCappedIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHCappedIndex
 import Lean
 
-/-! Audit every implementation origin and the public declarations for the finite moving homotopy. -/
+/-! Audit the original finite-neck state derivatives and the collared and capped Maslov formula. -/
 
 set_option pp.proofs true
 set_option pp.maxSteps 500000
@@ -107,6 +127,30 @@ set_option maxHeartbeats 6000000
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_traceProjectorRate_of_originalSignedJets_nonnegative
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets_nonnegative
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedRawTraceProfiles_of_originalSignedJets_nonnegative
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalStateJet
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.IsPhysicalState
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalStateJet_intertwines
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalState_index
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout.bounds
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_bounds
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_eq
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.SameTraces
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.center_frame
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_apply
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalFibreMap
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_leftInverse
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalFrame_index
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.absoluteLowerGauge_eq_actualLower
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.absoluteUpperGauge_eq_actualUpper
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_indexReadout
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_retainedReadout
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingFrame_reference
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_sameTraces
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_chosen_state_index
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_chosen_relative_index
+#check @JainFirst.Unconditional.ContinuationCollaredMaslov.selectedRelativeContinuation_stateIndex_cappedMaslov
 
 open Lean Elab Command
 
@@ -142,7 +186,17 @@ run_cmd do
     `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeFeatureTail,
     `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeProjectors,
     `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates,
-    `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace]
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHTraceEquivalence,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenRelativeIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHCappedIndex]
   let contracts : Array (Name × Name × String) := #[
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_originalAnalyticLoop_of_normalizedStates,
       `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHAnalyticLoop, "theorem"),
@@ -227,7 +281,55 @@ run_cmd do
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedTraceAndCoefficientRate_of_originalSignedJets_nonnegative,
       `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRates, "theorem"),
     (`JainFirst.Unconditional.ContinuationActualIndexAttachment.finiteH_fixedRawTraceProfiles_of_originalSignedJets_nonnegative,
-      `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace, "theorem")]
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.NonnegativeRawTrace, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalStateJet,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.IsPhysicalState,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalStateJet_intertwines,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateJet, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalState_index,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalStateIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout, "inductive"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout.bounds,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalReadout, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_bounds,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_eq,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameChange, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.SameTraces,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.center_frame,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_apply,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalFibreMap,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.frameChange_leftInverse,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.physicalFrame_index,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PhysicalFrameIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.absoluteLowerGauge_eq_actualLower,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.absoluteUpperGauge_eq_actualUpper,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_indexReadout,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_retainedReadout,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHFrameReadout, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingFrame_reference,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHTraceEquivalence, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_sameTraces,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHTraceEquivalence, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_chosen_state_index,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finiteH_chosen_relative_index,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHChosenRelativeIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationCollaredMaslov.selectedRelativeContinuation_stateIndex_cappedMaslov,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.FiniteHCappedIndex, "theorem")]
   for owner in owners do
     unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
         env.imports.any (fun i ↦ i.module == owner && i.isExported) do
