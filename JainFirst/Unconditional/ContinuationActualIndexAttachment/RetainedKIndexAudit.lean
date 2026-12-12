@@ -34,7 +34,8 @@ import Lean
 
 set_option pp.proofs true
 set_option pp.maxSteps 500000
-set_option pp.maxDepth 6000
+set_option pp.deepTerms true
+set_option maxHeartbeats 5000000
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry.regular
 #check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_regularWithGeometry
