@@ -74,8 +74,10 @@ private theorem vertical_augmentedReadout_base_formula
   have h₁ : HasFDerivAt (fun x : Fibre ↦ Q (f, x)) (vertical Q (f, 0)) 0 :=
     ((hQ.differentiable (by simp) (f, 0)).hasFDerivAt.comp 0 (hasFDerivAt_prodMk_right f 0))
   have h₂ : HasFDerivAt (fun x : Fibre ↦ Q (f, x))
-      ((fderiv ℝ M (readout (f.2.2.2, 0))).comp (fiberDerivative readout (f.2.2.2, 0))) 0 :=
-    (hm.differentiable (by simp) (readout (f.2.2.2, 0))).hasFDerivAt.comp 0 hv
+      ((fderiv ℝ M (readout (f.2.2.2, 0))).comp (fiberDerivative readout (f.2.2.2, 0))) 0 := by
+    change HasFDerivAt (𝕜 := ℝ) (M ∘ (fun v : Fibre ↦ readout (f.2.2.2, v))) _ (0 : Fibre)
+    exact HasFDerivAt.comp (f := fun v : Fibre ↦ readout (f.2.2.2, v)) (g := M) (0 : Fibre)
+      (hm.differentiable (by simp) (readout (f.2.2.2, 0))).hasFDerivAt hv
   exact h₁.unique h₂
 
 variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))} {A₀ : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}

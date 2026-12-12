@@ -97,9 +97,13 @@ private theorem exists_uniform_hChannel_derivatives :
       JainFirst.Floer.closedStrip z‖ ≤ M := by
     have ht : HasFDerivAt (fun w : Pt ↦ w.1 + a) (ContinuousLinearMap.fst ℝ ℝ ℝ) z :=
       hasFDerivAt_fst.add_const a
-    have hd := (((contDiff_continuationBoundedLength 2).differentiable
-      (by simp) (z.1+a)).hasFDerivAt.comp z ht).hasFDerivWithinAt
-        (s := JainFirst.Floer.closedStrip)
+    have hd : HasFDerivWithinAt (fun w : Pt ↦ continuationBoundedLength 2 (w.1+a))
+        ((fderiv ℝ (continuationBoundedLength 2) (z.1+a)).comp (ContinuousLinearMap.fst ℝ ℝ ℝ))
+        JainFirst.Floer.closedStrip z := by
+      simpa only [Function.comp_def] using
+        (((contDiff_continuationBoundedLength 2).differentiable
+          (by simp) (z.1+a)).hasFDerivAt.comp z ht).hasFDerivWithinAt
+            (s := JainFirst.Floer.closedStrip)
     rw [hd.fderivWithin (uniqueDiffOn_closedStrip' z hz)]
     exact ((ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_fst_le ..))).trans
@@ -354,7 +358,9 @@ theorem exists_actualSplice_compactAugmentedJet
     rw [movingPos_eq_actual_inverseSheared W forward T (P T) pstar (m T) q (hTransport q)]
   change fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z ∈
     closedBall (0 : Pt →L[ℝ] F) (CΦ * B₀)
-  rw [mem_closedBall_zero_iff]
+  refine Metric.mem_closedBall.mpr ?_
+  rw [dist_zero_right
+    (fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z)]
   have hb : ‖fderivWithin ℝ f JainFirst.Floer.closedStrip z‖ ≤ B₀ := by
     apply norm_fderivWithin_pair_le hz ((contDiff_hChannels T).differentiable (by simp) z).differentiableWithinAt
       ((hys.prodMk hMs).differentiableOn (by simp) z hz)
