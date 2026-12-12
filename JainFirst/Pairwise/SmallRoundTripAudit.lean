@@ -43,7 +43,7 @@ example {E H M Λ : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
       ext z
       simp [openStrip]
     rw [hu, Measure.volume_eq_prod]
-    exact Measure.set_prod_ae_eq (by filter_upwards with x using rfl) Ioo_ae_eq_Icc
+    exact Measure.set_prod_ae_eq (by filter_upwards with x using Iff.rfl) Ioo_ae_eq_Icc
   have eq (f : ℝ × ℝ → ℝ) :
       (∫ z in (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1, f z) = ∫ z in openStrip, f z :=
     setIntegral_congr_set he.symm
