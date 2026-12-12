@@ -4,7 +4,6 @@ public import JainFirst.Pairwise.SimultaneousHamiltonianImage
 public import JainFirst.Pairwise.OrdinaryStageBaseEndNondegenerate
 public import JainFirst.Pairwise.GraphEndpoint
 public import JainFirst.Pairwise.NativeLabelEquiv
-public import JainFirst.Floer.V4.Cards.Generators2Hamiltonians
 import all JainFirst.Floer.V4.Cards.Generators2Tangents
 import all JainFirst.Floer.V4.PairExistence.HeightHamiltonians
 import all JainFirst.NativeInterface.V2.Ends
@@ -200,7 +199,24 @@ private theorem split_nd (D : StripData trineProductForm) (ε : ℝ)
     rintro ⟨t, x⟩
     exact (split_height G φ D ε hH t x).trans
       (vertexProductStripData_hamiltonian G φ (fun _ ↦ D) t x).symm
-  apply (nondegenerateChordEndpoints_congr_hamiltonian _ P he _ _).mpr
+  have hflow : chordFlow (sphereHeightStripData ref (splitTorusAxes G φ ε)) 0 1 =
+      chordFlow P 0 1 := by
+    funext x
+    unfold chordFlow chordVectorField
+    rw [he]
+  have hpair : chordEndpointPairs (sphereHeightStripData ref (splitTorusAxes G φ ε))
+      (vertexBraneParam G φ) (nativeStageParam ∅) =
+      chordEndpointPairs P (vertexBraneParam G φ) (nativeStageParam ∅) := by
+    unfold chordEndpointPairs
+    rw [hflow]
+  have hdiff : chordEndpointDifference (sphereHeightStripData ref (splitTorusAxes G φ ε))
+      (vertexBraneParam G φ) (nativeStageParam ∅) =
+      chordEndpointDifference P (vertexBraneParam G φ) (nativeStageParam ∅) := by
+    funext p q
+    unfold chordEndpointDifference
+    rw [hflow]
+  unfold NondegenerateChordEndpoints
+  rw [hpair, hdiff]
   obtain ⟨h₀, h₁, _, ht⟩ :=
     OrdinaryStageBase.vertexProduct_baseStage_nondegeneratePair G φ D ε hH hε hπ
   apply (nondegenerateChordEndpoints_iff_disjoint P
@@ -214,7 +230,6 @@ private theorem split_nd (D : StripData trineProductForm) (ε : ℝ)
   rw [← LinearMap.range_comp, ← LinearMap.range_comp] at hd
   exact hd
 
-omit [DecidableEq E] in
 private def split_equiv (D : StripData trineProductForm) (ε : ℝ)
     (hH : ∀ t x, D.hamiltonian (t, x) = firstSphereHeightHamiltonian ε x)
     (hε : 0 < ε) (hπ : ε < Real.pi) (ref : StripData Ω) :
@@ -251,7 +266,10 @@ theorem nearby_torus_chord_bound (D : StripData trineProductForm) (ε : ℝ)
     rintro ⟨t, x⟩
     exact hQ t x
   have hf : chordFlow Q 0 1 = chordFlow (sphereHeightStripData P b) 0 1 :=
-    funext (chordFlow_congr_hamiltonian _ _ he 0 1)
+    by
+      funext x
+      unfold chordFlow chordVectorField
+      rw [he]
   have hi : chordInitialPoints Q G.vertexConstraint (edgeStage (∅ : Finset E)) =
       chordInitialPoints (sphereHeightStripData P b) G.vertexConstraint (edgeStage ∅) := by
     unfold chordInitialPoints
