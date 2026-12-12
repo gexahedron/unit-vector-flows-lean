@@ -1,0 +1,1032 @@
+@JainFirst.Floer.V4.UpperTransport.upperInverseTangent : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        (A : JainFirst.Floer.StripData form) →
+                          form.IsNondegenerate →
+                            (x : M) →
+                              (t : ℝ) → TangentSpace I x ≃L[ℝ] TangentSpace I (JainFirst.Floer.V4.chordFlow A t 0 x)
+@JainFirst.Floer.V4.UpperTransport.upperInverseTangent_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate) (x : M) (t : ℝ) (v : TangentSpace I x),
+  (JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hform x t) v =
+    (mfderiv% (JainFirst.Floer.V4.chordFlow A t 0) x) v
+@JainFirst.Floer.V4.UpperTransport.upperInverseTangent_symm_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate) (x : M) (t : ℝ)
+  (v : TangentSpace I (JainFirst.Floer.V4.chordFlow A t 0 x)),
+  (JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hform x t).symm v =
+    (mfderiv% (JainFirst.Floer.V4.chordFlow A 0 t) (JainFirst.Floer.V4.chordFlow A t 0 x)) v
+@JainFirst.Floer.V4.UpperTransport.upperFrameStructure : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        JainFirst.Floer.StripData form →
+                          JainFirst.Floer.StripData form →
+                            form.IsNondegenerate → M → ℝ → TauCeti.AlmostComplexStructure E
+@JainFirst.Floer.V4.UpperTransport.contMDiff_upperFrameStructureAction : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate),
+  ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I.tangent) I.tangent ↑⊤ fun p =>
+    ⟨p.2.proj, (JainFirst.Floer.V4.UpperTransport.upperFrameStructure A P hform p.2.proj p.1).toLinearMap p.2.snd⟩
+@JainFirst.Floer.V4.UpperTransport.upperFrameFamily : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        JainFirst.Floer.StripData form →
+                          JainFirst.Floer.StripData form →
+                            form.IsNondegenerate →
+                              TauCeti.ContMDiffAlmostComplexStructureFamily I M (modelWithCornersSelf ℝ ℝ) ℝ ⊤
+@JainFirst.Floer.V4.UpperTransport.upperFrameFamily_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate) (t : ℝ) (x : M) (v : TangentSpace I x),
+  ((JainFirst.Floer.V4.UpperTransport.upperFrameFamily A P hform).tangentEndomorphism (t, x)) v =
+    (JainFirst.Floer.V4.UpperTransport.upperFrameStructure A P hform x t).toLinearMap v
+@JainFirst.Floer.V4.UpperTransport.upperInverseTangent_area : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) [I.Boundaryless] (hω : form.IsSymplectic) (x : M) (t : ℝ)
+  (a b : TangentSpace I x),
+  TauCeti.SmoothBundleForm.eval₂ form (JainFirst.Floer.V4.chordFlow A t 0 x)
+      ((JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hω.isNondegenerate x t) a)
+      ((JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hω.isNondegenerate x t) b) =
+    TauCeti.SmoothBundleForm.eval₂ form x a b
+@JainFirst.Floer.V4.UpperTransport.upperFrameStructure_compatible : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [I.Boundaryless] (hω : form.IsSymplectic) (x : M) (t : ℝ),
+  (∀ (v : TangentSpace I x),
+      v ≠ 0 →
+        0 <
+          TauCeti.SmoothBundleForm.eval₂ form x v
+            ((JainFirst.Floer.V4.UpperTransport.upperFrameStructure A P hω.isNondegenerate x t).toLinearMap v)) ∧
+    ∀ (v w : TangentSpace I x),
+      TauCeti.SmoothBundleForm.eval₂ form x
+          ((JainFirst.Floer.V4.UpperTransport.upperFrameStructure A P hω.isNondegenerate x t).toLinearMap v)
+          ((JainFirst.Floer.V4.UpperTransport.upperFrameStructure A P hω.isNondegenerate x t).toLinearMap w) =
+        TauCeti.SmoothBundleForm.eval₂ form x v w
+@JainFirst.Floer.V4.UpperTransport.upperFrameData : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        JainFirst.Floer.StripData form →
+                          JainFirst.Floer.StripData form →
+                            [I.Boundaryless] → form.IsSymplectic → JainFirst.Floer.StripData form
+@JainFirst.Floer.V4.UpperTransport.upper_velocity : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [inst_9 : I.Boundaryless] (hω : form.IsSymplectic) (x : M) (t : ℝ),
+  (JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hω.isNondegenerate x t)
+      (JainFirst.Floer.V4.chordVectorField (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω) t x -
+        JainFirst.Floer.V4.chordVectorField A t x) =
+    JainFirst.Floer.V4.chordVectorField P t (JainFirst.Floer.V4.chordFlow A t 0 x)
+@JainFirst.Floer.V4.UpperTransport.upper_complex : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [inst_9 : I.Boundaryless] (hω : form.IsSymplectic) (x : M) (t : ℝ)
+  (v : TangentSpace I x),
+  have e := JainFirst.Floer.V4.UpperTransport.upperInverseTangent A hω.isNondegenerate x t;
+  e (((JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω).complexStructure.tangentEndomorphism (t, x)) v) =
+    (P.complexStructure.tangentEndomorphism (t, JainFirst.Floer.V4.chordFlow A t 0 x)) (e v)
+@JainFirst.Floer.V4.UpperTransport.upper_velocity_forward : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) (x : M) (t : ℝ),
+  JainFirst.Floer.V4.chordVectorField (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω) t
+      (JainFirst.Floer.V4.chordFlow A 0 t x) =
+    (mfderiv% (JainFirst.Floer.V4.chordFlow A 0 t) x) (JainFirst.Floer.V4.chordVectorField P t x) +
+      JainFirst.Floer.V4.chordVectorField A t (JainFirst.Floer.V4.chordFlow A 0 t x)
+@JainFirst.Floer.V4.UpperTransport.upper_flow : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) (x : M) (t : ℝ),
+  JainFirst.Floer.V4.chordFlow (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω) 0 t x =
+    JainFirst.Floer.V4.chordFlow A 0 t (JainFirst.Floer.V4.chordFlow P 0 t x)
+@JainFirst.Floer.V4.UpperTransport.upper_initial : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) (L₀ L₁ : Set M),
+  JainFirst.Floer.V4.chordInitialPoints (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω) L₀
+      (JainFirst.Floer.V4.chordFlow A 0 1 '' L₁) =
+    JainFirst.Floer.V4.chordInitialPoints P L₀ L₁
+@JainFirst.Floer.V4.UpperTransport.upperChordEquiv : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A P : JainFirst.Floer.StripData form) →
+                            (hω : form.IsSymplectic) →
+                              {L₀ L₁ : Set M} →
+                                JainFirst.Floer.HamiltonianChord P L₀ L₁ ≃
+                                  JainFirst.Floer.HamiltonianChord
+                                    (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω) L₀
+                                    (JainFirst.Floer.V4.chordFlow A 0 1 '' L₁)
+@JainFirst.Floer.V4.UpperTransport.upperChordEquiv_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  (x : JainFirst.Floer.HamiltonianChord P L₀ L₁) (t : JainFirst.Floer.ChordInterval),
+  ↑((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) x) t = JainFirst.Floer.V4.chordFlow A 0 (↑t) (↑x t)
+@JainFirst.Floer.V4.UpperTransport.forward : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        JainFirst.Floer.StripData form →
+                          form.IsNondegenerate →
+                            C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)
+@JainFirst.Floer.V4.UpperTransport.backward : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        JainFirst.Floer.StripData form →
+                          form.IsNondegenerate →
+                            C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)
+@JainFirst.Floer.V4.UpperTransport.forward_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M))
+  (q : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval),
+  (JainFirst.Floer.V4.UpperTransport.forward A hform u) q = JainFirst.Floer.V4.chordFlow A 0 (↑q.2) (u q)
+@JainFirst.Floer.V4.UpperTransport.backward_apply : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M))
+  (q : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval),
+  (JainFirst.Floer.V4.UpperTransport.backward A hform u) q = JainFirst.Floer.V4.chordFlow A (↑q.2) 0 (u q)
+@JainFirst.Floer.V4.UpperTransport.backward_forward : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  JainFirst.Floer.V4.UpperTransport.backward A hform (JainFirst.Floer.V4.UpperTransport.forward A hform u) = u
+@JainFirst.Floer.V4.UpperTransport.forward_backward : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  JainFirst.Floer.V4.UpperTransport.forward A hform (JainFirst.Floer.V4.UpperTransport.backward A hform u) = u
+@JainFirst.Floer.V4.UpperTransport.stripMap_forward : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) {z : ℝ × ℝ},
+  z ∈ JainFirst.Floer.closedStrip →
+    JainFirst.Floer.stripMap (JainFirst.Floer.V4.UpperTransport.forward A hform v) z =
+      JainFirst.Floer.V4.chordFlow A 0 z.2 (JainFirst.Floer.stripMap v z)
+@JainFirst.Floer.V4.UpperTransport.forward_smooth : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+    ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤)
+      (JainFirst.Floer.stripMap (JainFirst.Floer.V4.UpperTransport.forward A hform v)) JainFirst.Floer.closedStrip
+@JainFirst.Floer.V4.UpperTransport.backward_smooth : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) (hform : form.IsNondegenerate)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+    ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤)
+      (JainFirst.Floer.stripMap (JainFirst.Floer.V4.UpperTransport.backward A hform v)) JainFirst.Floer.closedStrip
+@JainFirst.Floer.V4.UpperTransport.forward_derivatives : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [inst_9 : I.Boundaryless] (hω : form.IsSymplectic)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+    ∀ {z : ℝ × ℝ},
+      z ∈ JainFirst.Floer.openStrip →
+        have T := mfderiv% (JainFirst.Floer.V4.chordFlow A 0 z.2) (JainFirst.Floer.stripMap v z);
+        (mfderiv% (JainFirst.Floer.stripMap (JainFirst.Floer.V4.UpperTransport.forward A hω.isNondegenerate v)) z)
+              (1, 0) =
+            T ((mfderiv% (JainFirst.Floer.stripMap v) z) (1, 0)) ∧
+          JainFirst.Floer.stripTimeDerivative (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+              (JainFirst.Floer.V4.UpperTransport.forward A hω.isNondegenerate v) z =
+            T (JainFirst.Floer.stripTimeDerivative P v z)
+@JainFirst.Floer.V4.UpperTransport.forward_equation : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [inst_9 : I.Boundaryless] (hω : form.IsSymplectic)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+    ∀ {z : ℝ × ℝ},
+      z ∈ JainFirst.Floer.openStrip →
+        (JainFirst.Floer.V4.chordFrameResidual (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+              (JainFirst.Floer.V4.UpperTransport.forward A hω.isNondegenerate v) z =
+            0 ↔
+          JainFirst.Floer.V4.chordFrameResidual P v z = 0)
+@JainFirst.Floer.V4.UpperTransport.forward_density : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M]
+  [inst_7 : BoundarylessManifold I M] [inst_8 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) [inst_9 : I.Boundaryless] (hω : form.IsSymplectic)
+  (v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+    ∀ {z : ℝ × ℝ},
+      z ∈ JainFirst.Floer.openStrip →
+        JainFirst.Floer.stripDensity (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+            (JainFirst.Floer.V4.UpperTransport.forward A hω.isNondegenerate v) z =
+          JainFirst.Floer.stripDensity P v z
+@JainFirst.Floer.V4.UpperTransport.upperStrip : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    JainFirst.Floer.Strip P input output →
+                                      JainFirst.Floer.Strip (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output)
+@JainFirst.Floer.V4.UpperTransport.lowerStrip : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    JainFirst.Floer.Strip (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output) →
+                                      JainFirst.Floer.Strip P input output
+@JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    JainFirst.Floer.Strip P input output ≃ₜ
+                                      JainFirst.Floer.Strip (JainFirst.Floer.V4.UpperTransport.upperFrameData A P hω)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output)
+@JainFirst.Floer.V4.UpperTransport.upperStrip_energy : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} (u : JainFirst.Floer.Strip P input output),
+  (JainFirst.Floer.V4.UpperTransport.upperStrip A hω u).energy = u.energy
+@JainFirst.Floer.V4.UpperTransport.upperStrip_nonstationary_iff : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} (u : JainFirst.Floer.Strip P input output),
+  (JainFirst.Floer.V4.UpperTransport.upperStrip A hω u).Nonstationary ↔ u.Nonstationary
+@JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    { u // u.Nonstationary } ≃ₜ { v // v.Nonstationary }
+@JainFirst.Floer.V4.UpperTransport.upper_translation_iff : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} (u v : { u // u.Nonstationary }),
+  (JainFirst.Floer.stripTranslation input output) u v ↔
+    (JainFirst.Floer.stripTranslation ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output))
+      ((JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph A hω) u)
+      ((JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph A hω) v)
+@JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    JainFirst.Floer.StripModuli input output ≃ₜ
+                                      JainFirst.Floer.StripModuli
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output)
+@JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph_mk : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} (u : { u // u.Nonstationary }),
+  (JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph A hω) ⟦u⟧ =
+    ⟦(JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph A hω) u⟧
+@JainFirst.Floer.V4.UpperTransport.upper_isolated_iff : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} (q : JainFirst.Floer.StripModuli input output),
+  IsOpen {(JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph A hω) q} ↔ IsOpen {q}
+@JainFirst.Floer.V4.UpperTransport.upperIsolatedHomeomorph : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [inst_8 : BoundarylessManifold I M] →
+                      [inst_9 : CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          (A : JainFirst.Floer.StripData form) →
+                            {P : JainFirst.Floer.StripData form} →
+                              (hω : form.IsSymplectic) →
+                                {L₀ L₁ : Set M} →
+                                  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                    JainFirst.Floer.SplitProduct.IsolatedStrip input output ≃ₜ
+                                      JainFirst.Floer.SplitProduct.IsolatedStrip
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+                                        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output)
+@JainFirst.Floer.V4.UpperTransport.upper_finite_isolated_iff : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A : JainFirst.Floer.StripData form) {P : JainFirst.Floer.StripData form} (hω : form.IsSymplectic) {L₀ L₁ : Set M}
+  {input output : JainFirst.Floer.HamiltonianChord P L₀ L₁},
+  Finite (JainFirst.Floer.SplitProduct.IsolatedStrip input output) ↔
+    Finite
+      (JainFirst.Floer.SplitProduct.IsolatedStrip ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) input)
+        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) output))
+@JainFirst.Floer.V4.UpperTransport.movedBrane : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [BoundarylessManifold I M] →
+                    [CompactSpace M] →
+                      {form : TauCeti.SmoothTwoForm I M} →
+                        (A : JainFirst.Floer.StripData form) →
+                          form.IsSymplectic →
+                            {L₁ : Set M} →
+                              {C : Type} →
+                                [inst_9 : AddCommGroup C] →
+                                  {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} →
+                                    JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ →
+                                      JainFirst.BackgroundBrane
+                                        (TopPair.ofSubset (JainFirst.Floer.V4.chordFlow A 0 1 '' L₁)) (↧C) χ
+@JainFirst.Floer.V4.UpperTransport.upper_endpoint_gauge : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) {L₀ L₁ : Set M} {C : Type} [inst_10 : AddCommGroup C]
+  {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} (β₀ : JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ)
+  (β₁ : JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ) [SimplyConnectedSpace M],
+  ∃ gauge,
+    ∀ {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (u : JainFirst.Floer.Strip P x y),
+      (JainFirst.PolygonClass.evaluate (JainFirst.Floer.stripLabels L₀ (JainFirst.Floer.V4.chordFlow A 0 1 '' L₁))
+              (JainFirst.Floer.V4.stripBoundaryBranes β₀ (JainFirst.Floer.V4.UpperTransport.movedBrane A hω β₁)))
+            (JainFirst.Floer.V4.UpperTransport.upperStrip A hω u).polygonClass -
+          (JainFirst.PolygonClass.evaluate (JainFirst.Floer.stripLabels L₀ L₁)
+              (JainFirst.Floer.V4.stripBoundaryBranes β₀ β₁))
+            u.polygonClass =
+        gauge x - gauge y
+@JainFirst.Floer.V4.UpperTransport.upperGauge : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [BoundarylessManifold I M] →
+                      [CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          JainFirst.Floer.StripData form →
+                            (P : JainFirst.Floer.StripData form) →
+                              form.IsSymplectic →
+                                {L₀ L₁ : Set M} →
+                                  {C : Type} →
+                                    [inst_10 : AddCommGroup C] →
+                                      {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} →
+                                        JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ →
+                                          JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ →
+                                            [SimplyConnectedSpace M] → JainFirst.Floer.HamiltonianChord P L₀ L₁ → C
+@JainFirst.Floer.V4.UpperTransport.upperModuli_evaluation : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) {L₀ L₁ : Set M} {C : Type} [inst_10 : AddCommGroup C]
+  {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} (β₀ : JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ)
+  (β₁ : JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ) [inst_11 : SimplyConnectedSpace M]
+  {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} (q : JainFirst.Floer.StripModuli x y),
+  JainFirst.Floer.V4.nativeBraneModuliEvaluation β₀ (JainFirst.Floer.V4.UpperTransport.movedBrane A hω β₁)
+        ((JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph A hω) q) -
+      JainFirst.Floer.V4.nativeBraneModuliEvaluation β₀ β₁ q =
+    JainFirst.Floer.V4.UpperTransport.upperGauge A P hω β₀ β₁ x -
+      JainFirst.Floer.V4.UpperTransport.upperGauge A P hω β₀ β₁ y
+@JainFirst.Floer.V4.UpperTransport.upper_count : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) {L₀ L₁ : Set M} {C : Type} [inst_10 : AddCommGroup C]
+  {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} (β₀ : JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ)
+  (β₁ : JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ) [inst_11 : SimplyConnectedSpace M] {k : Type}
+  [inst_12 : CommRing k] (x y : JainFirst.Floer.HamiltonianChord P L₀ L₁)
+  [inst_13 : Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip x y)]
+  [inst_14 :
+    Fintype
+      (JainFirst.Floer.SplitProduct.IsolatedStrip ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) x)
+        ((JainFirst.Floer.V4.UpperTransport.upperChordEquiv A P hω) y))]
+  (weight : Multiplicative C →* kˣ),
+  JainFirst.Floer.V4.nativeBraneIsolatedCount β₀ (JainFirst.Floer.V4.UpperTransport.movedBrane A hω β₁) weight =
+    ↑(weight
+          (Multiplicative.ofAdd
+            (JainFirst.Floer.V4.UpperTransport.upperGauge A P hω β₀ β₁ x -
+              JainFirst.Floer.V4.UpperTransport.upperGauge A P hω β₀ β₁ y))) *
+      JainFirst.Floer.V4.nativeBraneIsolatedCount β₀ β₁ weight
+@JainFirst.Floer.V4.UpperTransport.Attached : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ E H} →
+            [I.Boundaryless] →
+              [inst_5 : MetricSpace M] →
+                [inst_6 : ChartedSpace H M] →
+                  [inst_7 : IsManifold I (↑⊤) M] →
+                    [BoundarylessManifold I M] →
+                      [CompactSpace M] →
+                        {form : TauCeti.SmoothTwoForm I M} →
+                          JainFirst.Floer.StripData form →
+                            JainFirst.Floer.StripData form →
+                              form.IsSymplectic →
+                                {L₀ L₁ : Set M} →
+                                  {C : Type} →
+                                    [inst : AddCommGroup C] →
+                                      {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} →
+                                        JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ →
+                                          JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ →
+                                            (K : Set M) → JainFirst.BackgroundBrane (TopPair.ofSubset K) (↧C) χ → Prop
+@JainFirst.Floer.V4.UpperTransport.attach_image : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : BoundarylessManifold I M] [inst_9 : CompactSpace M] {form : TauCeti.SmoothTwoForm I M}
+  (A P : JainFirst.Floer.StripData form) (hω : form.IsSymplectic) {L₀ L₁ : Set M} {C : Type} [inst_10 : AddCommGroup C]
+  {χ : ↑(JainFirst.CohomologyTwo ↧C ↑↧M)} (β₀ : JainFirst.BackgroundBrane (TopPair.ofSubset L₀) (↧C) χ)
+  (β₁ : JainFirst.BackgroundBrane (TopPair.ofSubset L₁) (↧C) χ) [SimplyConnectedSpace M] (J : M ≃ₜ M)
+  (hJ : (ContinuousMap.id M).Homotopic ↑J),
+  JainFirst.Floer.V4.chordTimeOneHomeomorph A hω = J →
+    JainFirst.Floer.V4.UpperTransport.Attached A P hω β₀ β₁ (⇑J '' L₁)
+      (JainFirst.CoefficientTransport.imageBrane L₁ J hJ β₁)
+@JainFirst.Pairwise.GraphCoefficients.edgeLift : {E : Type} →
+  [inst : Fintype E] →
+    E →
+      JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+        {H : ↑JainFirst.UnitSphere × ↑JainFirst.UnitSphere → ℝ} →
+          ContMDiff
+              ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+                (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))
+              (modelWithCornersSelf ℝ ℝ) (↑⊤) H →
+            JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Pairwise.GraphCoefficients.edgeLift_project : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  (e : E) (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {H : ↑JainFirst.UnitSphere × ↑JainFirst.UnitSphere → ℝ}
+  (hH :
+    ContMDiff
+      ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))
+      (modelWithCornersSelf ℝ ℝ) (↑⊤) H)
+  (f : E) (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+  JainFirst.Pairwise.nativeEndPairRead f
+      (JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.edgeLift e P hH) 0 t x) =
+    if f = e then JainFirst.Pairwise.GraphTrace.edgeHamiltonianFlow H t (JainFirst.Pairwise.nativeEndPairRead f x)
+    else JainFirst.Pairwise.nativeEndPairRead f x
+@JainFirst.Pairwise.GraphCoefficients.rotationLift : {E : Type} →
+  [inst : Fintype E] →
+    E →
+      JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+        {R : ℝ} → 0 < R → R < 1 / 8 → JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Pairwise.GraphCoefficients.inverseShearLift : {E : Type} →
+  [inst : Fintype E] →
+    E →
+      JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+        {R : ℝ} → 0 < R → R < 1 / 8 → JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Pairwise.GraphCoefficients.edgeLift_homotopy : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  (e : E) (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))) {R : ℝ} (hR : 0 < R)
+  (hsmall : R < 1 / 8) (t : ↑unitInterval) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+  JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.inverseShearLift e P hR hsmall) 0 (↑t)
+      (JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.rotationLift e P hR hsmall) 0 (↑t) x) =
+    (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, x)
+@JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy : {E : Type} →
+  [inst : Fintype E] →
+    {R : ℝ} →
+      0 < R →
+        R < 1 / 8 →
+          E →
+            JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+              JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy_flow : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))) (t : ↑unitInterval)
+  (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+  JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) 0 (↑t) x =
+    (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, x)
+@JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy_homeomorph : ∀ {E : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  JainFirst.Floer.V4.chordTimeOneHomeomorph (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P)
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)) =
+    JainFirst.Pairwise.nativeTraceEdgeEndHomeomorph hR hsmall e
+@JainFirst.Pairwise.GraphCoefficients.outgoing_ordered_pair : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  {V : Type} (G : JainFirst.Graph V E) {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  (JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) 0 0 ''
+        G.vertexConstraint,
+      JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) 0 1 ''
+        JainFirst.Pairwise.edgeStage (insert e s)) =
+    (G.vertexConstraint,
+      JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0))
+@JainFirst.Pairwise.GraphCoefficients.outgoing_physical_pair : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  {V : Type} (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8)
+  (e : E) (s : Finset E) (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  JainFirst.Floer.V4.UpperTransport.Attached (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) P
+    (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E))
+    (JainFirst.Pairwise.GraphCoefficients.branes G φ none)
+    (JainFirst.Pairwise.GraphCoefficients.branes G φ (some (insert e s)))
+    (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperSupport hR hsmall e
+      (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0))
+    (JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperBrane G φ hR hsmall e
+      (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0))
+@JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path : ∀ {E : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E)
+  (P C : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  (t : JainFirst.Floer.ChordInterval) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+  JainFirst.Floer.V4.chordFlow C (↑t) 1
+      (JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) 0 (↑t) x) =
+    JainFirst.Floer.V4.chordFlow C (↑t) 1 ((JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, x))
+@JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  {V : Type} (G : JainFirst.Graph V E) {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  {J :
+    TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  (hJ : (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible J)
+  (upper :
+    Finset E × Bool →
+      TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+        (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+  (hupper : ∀ (i : Finset E × Bool), (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible (upper i))
+  {a : JainFirst.Dart E → JainFirst.Vec3} {W : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  (Q : JainFirst.Unconditional.CylindricalEndData.EndFamily hJ upper hupper a W)
+  (p : ↥JainFirst.Analysis.HilbertParameters),
+  have C := Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0);
+  have ψ := fun t x =>
+    JainFirst.Floer.V4.chordFlow C (↑t) 1
+      (JainFirst.Floer.V4.chordFlow (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) 0 (↑t) x);
+  (ψ 0 '' G.vertexConstraint, ψ 1 '' JainFirst.Pairwise.edgeStage (insert e s)) =
+    (JainFirst.Floer.V4.chordFinalLower
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.originalHeightData hJ upper hupper a
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0))
+        G.vertexConstraint,
+      (JainFirst.Pairwise.nativeTraceEndStageBrane hR hsmall e
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0)).support)
+@JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents_with_representatives : ∀ {E : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] {V : Type} (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  ∃ r g,
+    (∀ (x : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s)))
+        (t : JainFirst.Floer.ChordInterval),
+        ↑(r x) t = (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, ↑x t)) ∧
+      ∀ (x y : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s))),
+        ∃ m,
+          (∀ (u : { u // u.Nonstationary }),
+              ∃ v,
+                m ⟦u⟧ = ⟦v⟧ ∧
+                  ∀ (z : JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval),
+                    (↑v).map z = (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (z.2, (↑u).map z)) ∧
+            ∀ (q : JainFirst.Floer.StripModuli x y),
+              -JainFirst.Pairwise.GraphCoefficients.nativeTraceEndModuliEvaluation G φ hR hsmall e
+                      (JainFirst.Floer.V4.UpperTransport.upperFrameData
+                        (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) P
+                        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)))
+                      (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0) (m q) -
+                  JainFirst.Pairwise.GraphCoefficients.stageModuliExponent G φ q =
+                g x - g y
+@JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents : ∀ {E : Type} [inst : Fintype E]
+  [inst_1 : DecidableEq E] {V : Type} (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (s : Finset E)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  ∃ r g,
+    (∀ (x : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s)))
+        (t : JainFirst.Floer.ChordInterval),
+        ↑(r x) t = (JainFirst.Pairwise.nativeTraceEdgeEndHomotopy hR hsmall e) (t, ↑x t)) ∧
+      ∀ (x y : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage (insert e s))),
+        ∃ m,
+          ∀ (q : JainFirst.Floer.StripModuli x y),
+            -JainFirst.Pairwise.GraphCoefficients.nativeTraceEndModuliEvaluation G φ hR hsmall e
+                    (JainFirst.Floer.V4.UpperTransport.upperFrameData
+                      (JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy hR hsmall e P) P
+                      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)))
+                    (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex e s 0) (m q) -
+                JainFirst.Pairwise.GraphCoefficients.stageModuliExponent G φ q =
+              g x - g y
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData._proof_3","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Pairwise_GraphCoefficients_nativeTraceEndUpperSupport_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianMap___macroRules__private_JainFirst_Pairwise_UpperHamiltonianMap_0_JainFirst_Floer_V4_UpperTransport_termB_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Pairwise_GraphCoefficients_nativeTraceEndLabels_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termB_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.termP'","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperStrip","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termNew","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianChord___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift._proof_2","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upper_isolated_iff","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.inverseShearLift._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameStructure._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termHσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___macroRules__private_JainFirst_Pairwise_UpperHamiltonianStrips_0_JainFirst_Floer_V4_UpperTransport_termX'_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termNewChord_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.termU","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"JainFirst.Floer.V4.UpperTransport.movedBrane","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_ModuleCat_of_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift._proof_1","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Dart_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianMap___macroRules__private_JainFirst_Pairwise_UpperHamiltonianMap_0_JainFirst_Floer_V4_UpperTransport_termS_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termS₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___macroRules__private_JainFirst_Pairwise_UpperHamiltonianStrips_0_JainFirst_Floer_V4_UpperTransport_termP'_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termS₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.clockedUpper","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy_homeomorph","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termIₛ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termM₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upper_flow","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.upperClock","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.insertField","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termσedge","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termA_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termM₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___unexpand_JainFirst_Pairwise_GraphTrace_nativeTraceSphereEndData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termIₛ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.termT","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upper_initial","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_6","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.inverseShearLift","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"JainFirst.Floer.V4.UpperTransport.upperModuli_evaluation","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.lowerStrip","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.termB","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_density","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_7","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.contMDiff_upperFrameStructureAction","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termOld","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameStructure._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport.reverse_forward_tangent","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_equation","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperIsolatedHomeomorph","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termOld_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_5","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameStructure_compatible","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.insertField.eq_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip_eq_iff","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upper_translation_iff","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termZₘ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termHσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termOldChord","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termσedge_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift.congr_simp","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termIₛ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_physical_pair","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termD_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termIₛ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData._proof_1","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianChord___macroRules__private_JainFirst_Pairwise_UpperHamiltonianChord_0_JainFirst_Floer_V4_UpperTransport_termU_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.clockedUpper._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termIₛ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData._proof_4","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianAttachment","name":"JainFirst.Floer.V4.UpperTransport.Attached","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.termU","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward.congr_simp","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward_smooth","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianWeights___macroRules__private_JainFirst_Pairwise_UpperHamiltonianWeights_0_JainFirst_Floer_V4_UpperTransport_termZₘ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termN_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termI₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperStrip_nonstationary_iff","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameFamily_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.termX'","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward._proof_1","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termU","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"JainFirst.Floer.V4.UpperTransport.upper_count","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward._proof_1","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport.termNd","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termHσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termN","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_6","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.termNd","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_5","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.rotationLift._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_4","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termI₂","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termD","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift_project","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.projected_field","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termM₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termA","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termA_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianWeights___unexpand_ModuleCat_of_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upper_velocity","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___unexpand_JainFirst_Dart_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph_mk","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianWeights___macroRules__private_JainFirst_Pairwise_UpperHamiltonianWeights_0_JainFirst_Floer_V4_UpperTransport_termT_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termB","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_6","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperIsolatedHomeomorph._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward_forward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termS₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___macroRules__private_JainFirst_Pairwise_UpperHamiltonianStrips_0_JainFirst_Floer_V4_UpperTransport_termH_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward.congr_simp","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"JainFirst.Floer.V4.UpperTransport.upper_endpoint_gauge","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperInverseTangent_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upper_velocity_forward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_6","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_endIndex_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termI₂_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianAttachment","name":"_private.JainFirst.Pairwise.UpperHamiltonianAttachment.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianAttachment___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport.termQ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.insertField_eq","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianChord___macroRules__private_JainFirst_Pairwise_UpperHamiltonianChord_0_JainFirst_Floer_V4_UpperTransport_termNd_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.negative_edge_flow","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.upperChordEquiv._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameFamily","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperInverseTangent._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.termY'","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianWeights___macroRules__private_JainFirst_Pairwise_UpperHamiltonianWeights_0_JainFirst_Floer_V4_UpperTransport_termU_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport.termZₘ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_4","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.upperChordEquiv.eq_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph._proof_4","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_ordered_pair","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianChord___macroRules__private_JainFirst_Pairwise_UpperHamiltonianChord_0_JainFirst_Floer_V4_UpperTransport_termB_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData.congr_simp","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_5","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termNew_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___macroRules__private_JainFirst_Pairwise_UpperHamiltonianStrips_0_JainFirst_Floer_V4_UpperTransport_termY'_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_8","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianAttachment","name":"_private.JainFirst.Pairwise.UpperHamiltonianAttachment.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianAttachment___macroRules__private_JainFirst_Pairwise_UpperHamiltonianAttachment_0_JainFirst_Floer_V4_UpperTransport_termB_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianMap___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_4","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upper_complex","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift._proof_5","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.lowerStrip._proof_7","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upper_finite_isolated_iff","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport.termB","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termNewChord","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents_with_representatives","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_5","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperInverseTangent_symm_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termD","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___macroRules__private_JainFirst_Pairwise_OutgoingEdgeHamiltonian_0_JainFirst_Pairwise_GraphCoefficients_termD_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift_homotopy","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_V4_UpperTransport_upperFrameData_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_Insert_insert_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termI₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termU_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStripHomeomorph._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"JainFirst.Floer.V4.UpperTransport.upperGauge","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianAttachment","name":"JainFirst.Floer.V4.UpperTransport.attach_image","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termD_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termM₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameStructure","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperFrameData._proof_2","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___unexpand_JainFirst_Floer_V4_UpperTransport_upperChordEquiv_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Pairwise_GraphCoefficients_outgoingIsotopy_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.stripMap_forward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___unexpand_JainFirst_Pairwise_GraphCoefficients_outgoingIsotopy_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift._proof_3","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termD","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_7","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_8","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperStrip_energy","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.backward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperInverseTangent._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.rotationLift","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termHσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianStrips___unexpand_JainFirst_Floer_V4_UpperTransport_upperChordEquiv_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperFrameFamily._proof_2","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termA","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.termIₛ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperInverseTangent","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"JainFirst.Floer.V4.UpperTransport.upperModuliHomeomorph","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingEdgeHamiltonian___unexpand_JainFirst_Dart_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianMap___macroRules__private_JainFirst_Pairwise_UpperHamiltonianMap_0_JainFirst_Floer_V4_UpperTransport_termQ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift._proof_4","private":false,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperStrip._proof_7","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy_flow","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingPhysicalPair___macroRules__private_JainFirst_Pairwise_OutgoingPhysicalPair_0_JainFirst_Pairwise_GraphCoefficients_termM₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termHσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upperChordEquiv_apply","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingPhysicalPair","name":"_private.JainFirst.Pairwise.OutgoingPhysicalPair.0.JainFirst.Pairwise.GraphCoefficients.outgoingIsotopy._proof_4","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termM₀","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianMap___macroRules__private_JainFirst_Pairwise_UpperHamiltonianMap_0_JainFirst_Floer_V4_UpperTransport_termNd_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.termHσ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___unexpand_JainFirst_Pairwise_GraphCoefficients_labels_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_backward","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"JainFirst.Floer.V4.UpperTransport.upperChordEquiv","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termσ_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termS₀_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianChord","name":"_private.JainFirst.Pairwise.UpperHamiltonianChord.0.JainFirst.Floer.V4.UpperTransport.upperChordEquiv._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.termH","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_smooth","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianStrips","name":"_private.JainFirst.Pairwise.UpperHamiltonianStrips.0.JainFirst.Floer.V4.UpperTransport.upperMovingHomeomorph._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"_private.JainFirst.Pairwise.UpperHamiltonianData.0.JainFirst.Floer.V4.UpperTransport.upperInverseTangent._proof_3","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianData","name":"JainFirst.Floer.V4.UpperTransport.upperInverseTangent_area","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.termZₘ","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents_with_representatives._abel_1_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianWeights","name":"_private.JainFirst.Pairwise.UpperHamiltonianWeights.0.JainFirst.Floer.V4.UpperTransport._aux_JainFirst_Pairwise_UpperHamiltonianWeights___unexpand_JainFirst_Floer_ChordInterval_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"_private.JainFirst.Pairwise.OutgoingEdgeHamiltonian.0.JainFirst.Pairwise.GraphCoefficients.rotationLift._proof_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OutgoingEdgeHamiltonian","name":"JainFirst.Pairwise.GraphCoefficients.edgeLift","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"_private.JainFirst.Pairwise.UpperHamiltonianMap.0.JainFirst.Floer.V4.UpperTransport.termS","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.UpperHamiltonianMap","name":"JainFirst.Floer.V4.UpperTransport.forward_derivatives","private":false,"required":true}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OutgoingSelectedFrame","name":"_private.JainFirst.Pairwise.OutgoingSelectedFrame.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OutgoingSelectedFrame___macroRules__private_JainFirst_Pairwise_OutgoingSelectedFrame_0_JainFirst_Pairwise_GraphCoefficients_termOldChord_1","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.UpperHamiltonianAttachment","name":"_private.JainFirst.Pairwise.UpperHamiltonianAttachment.0.JainFirst.Floer.V4.UpperTransport.termB","private":true,"required":false}
+OUTGOING_PHYSICAL_PAIR_CHECKED 257 declarations, 180 private

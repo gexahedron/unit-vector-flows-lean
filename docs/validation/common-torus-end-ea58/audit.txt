@@ -1,0 +1,73 @@
+@JainFirst.Unconditional.CylindricalEndData.Selection.common_regular_end_member : ∀ {V E ι ι' : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] [Finite ι] [Finite ι'] (G : JainFirst.Graph V E)
+  (φ : ι → (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ} (hR : 0 < R) [inst_5 : Fact (R < 1 / 8)]
+  (a : JainFirst.Dart E → JainFirst.Vec3),
+  (∀ (j : ι) (i : Finset E × Bool),
+      JainFirst.Floer.V4.NondegenerateChordEndpoints
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.originalHeightData
+          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a i)
+        (JainFirst.Floer.V4.vertexBraneParam G (φ j))
+        (JainFirst.Pairwise.nativeTraceEndStageParam hR Fact.out edge i)) →
+    ∀ (original : ι) (ordinary : ι' → ℝ),
+      (∀ (j : ι'), 0 < ordinary j) →
+        ∃ U,
+          JainFirst.Unconditional.CylindricalEndData.EndCollar G edge
+              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U ∧
+            ∃ β,
+              0 < β ∧
+                ∃ Q,
+                  (∀ (j : ι),
+                      JainFirst.Unconditional.CylindricalEndData.EndMembers G (φ j) edge
+                        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U
+                        Q) ∧
+                    ∀ (δ : ℝ),
+                      0 < δ →
+                        δ < β →
+                          δ < 1 ∧
+                            (∀ (j : ι'), δ < ordinary j) ∧
+                              (∀ (j : ι),
+                                  JainFirst.Unconditional.CylindricalEndData.Selection.EndTupleWeight G (φ j) edge hR a
+                                    U Q δ) ∧
+                                ∀ (c : ↥JainFirst.Analysis.HilbertParameters) (r : ℝ),
+                                  0 < r →
+                                    ∃ p ∈ Metric.ball c r,
+                                      ∀ (j : ι),
+                                        JainFirst.Unconditional.CylindricalEndData.Selection.EndTupleRegular G (φ j)
+                                          edge
+                                          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                            hR edge)
+                                          hR a U Q p δ
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termPt_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termD","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"JainFirst.Unconditional.CylindricalEndData.Selection.common_regular_end_member","private":false,"required":true}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termIV_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termΛ","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termHJ₀","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termP_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termPt","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.common_regular_end_member._simp_1_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_originalHeightData_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termP","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termUp_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termIV","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termΛ_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termHUp","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termHJ₀_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termHUp_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___macroRules__private_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd_0_JainFirst_Unconditional_CylindricalEndData_Selection_termD_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection.termUp","private":true,"required":false}
+COMMON_TORUS_END_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd","name":"_private.JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd.0.JainFirst.Unconditional.CylindricalEndData.Selection._aux_JainFirst_Unconditional_CylindricalEndData_Selection_CommonTorusEnd___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+COMMON_TORUS_END_CHECKED 25 declarations, 24 private

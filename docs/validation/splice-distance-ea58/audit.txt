@@ -1,0 +1,106 @@
+@JainFirst.Floer.Splice.half_strip_limits : ∀ {M E : Type} [inst : MetricSpace M] [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace ℝ E] {X : Type} {p : Filter X} {c : JainFirst.Floer.ChordInterval → M}
+  {u v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} {l r m : X → ℝ}
+  {g w : X → ℝ → JainFirst.Floer.ChordInterval → M},
+  (∀ (t : JainFirst.Floer.ChordInterval), u (JainFirst.Floer.chordFinish, t) = c t) →
+    (∀ (t : JainFirst.Floer.ChordInterval), v (JainFirst.Floer.chordStart, t) = c t) →
+      Filter.Tendsto (fun n => m n - l n) p Filter.atTop →
+        Filter.Tendsto (fun n => r n - m n) p Filter.atTop →
+          ∀ (P : JainFirst.Floer.Splice.Tube c E) (W B : ℝ),
+            0 < B →
+              (∀ᶠ (n : X) in p,
+                  ∀ s < m n - W,
+                    ∀ (t : JainFirst.Floer.ChordInterval), w n s t = JainFirst.Floer.Splice.profile u (l n) s t) →
+                (∀ᶠ (n : X) in p,
+                    ∀ s > m n + W,
+                      ∀ (t : JainFirst.Floer.ChordInterval), w n s t = JainFirst.Floer.Splice.profile v (r n) s t) →
+                  (∀ᶠ (n : X) in p,
+                      ∀ s ∈ Set.Icc (m n - W) (m n + W),
+                        ∀ (t : JainFirst.Floer.ChordInterval),
+                          ∃ a b,
+                            |a| ≤ B ∧
+                              |b| ≤ B ∧
+                                w n s t =
+                                  P.restore t
+                                    (a • P.coord t (JainFirst.Floer.Splice.profile u (l n) s t) +
+                                      b • P.coord t (JainFirst.Floer.Splice.profile v (r n) s t))) →
+                    0 ≤ W →
+                      (∀ ε > 0,
+                          ∀ᶠ (n : X) in p,
+                            ∀ (s : ℝ) (t : JainFirst.Floer.ChordInterval), dist (g n s t) (w n s t) < ε) →
+                        ∀ ε > 0,
+                          ∀ᶠ (n : X) in p,
+                            (∀ s ≤ m n,
+                                ∀ (t : JainFirst.Floer.ChordInterval),
+                                  dist (g n s t) (JainFirst.Floer.Splice.profile u (l n) s t) < ε) ∧
+                              ∀ s ≥ m n,
+                                ∀ (t : JainFirst.Floer.ChordInterval),
+                                  dist (g n s t) (JainFirst.Floer.Splice.profile v (r n) s t) < ε
+@JainFirst.Floer.Splice.splice_distance : ∀ {M E : Type} [inst : MetricSpace M] [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace ℝ E] {X : Type} {p : Filter X} {c : JainFirst.Floer.ChordInterval → M}
+  {u v : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} {l r m : X → ℝ}
+  {g w : X → ℝ → JainFirst.Floer.ChordInterval → M},
+  (∀ (t : JainFirst.Floer.ChordInterval), u (JainFirst.Floer.chordFinish, t) = c t) →
+    (∀ (t : JainFirst.Floer.ChordInterval), v (JainFirst.Floer.chordStart, t) = c t) →
+      Filter.Tendsto (fun n => m n - l n) p Filter.atTop →
+        Filter.Tendsto (fun n => r n - m n) p Filter.atTop →
+          ∀ (P : JainFirst.Floer.Splice.Tube c E) (W B : ℝ),
+            0 < B →
+              (∀ᶠ (n : X) in p,
+                  ∀ s < m n - W,
+                    ∀ (t : JainFirst.Floer.ChordInterval), w n s t = JainFirst.Floer.Splice.profile u (l n) s t) →
+                (∀ᶠ (n : X) in p,
+                    ∀ s > m n + W,
+                      ∀ (t : JainFirst.Floer.ChordInterval), w n s t = JainFirst.Floer.Splice.profile v (r n) s t) →
+                  (∀ᶠ (n : X) in p,
+                      ∀ s ∈ Set.Icc (m n - W) (m n + W),
+                        ∀ (t : JainFirst.Floer.ChordInterval),
+                          ∃ a b,
+                            |a| ≤ B ∧
+                              |b| ≤ B ∧
+                                w n s t =
+                                  P.restore t
+                                    (a • P.coord t (JainFirst.Floer.Splice.profile u (l n) s t) +
+                                      b • P.coord t (JainFirst.Floer.Splice.profile v (r n) s t))) →
+                    0 ≤ W →
+                      (∀ ε > 0,
+                          ∀ᶠ (n : X) in p,
+                            ∀ (s : ℝ) (t : JainFirst.Floer.ChordInterval), dist (g n s t) (w n s t) < ε) →
+                        Filter.Tendsto
+                          (fun n =>
+                            JainFirst.Floer.Splice.errorOn (g n) u (l n) (Set.Iic (m n)) +
+                              JainFirst.Floer.Splice.errorOn (g n) v (r n) (Set.Ici (m n)))
+                          p (nhds 0)
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk.noConfusion","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":[],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice._aux_JainFirst_Floer_SpliceDistance___unexpand_JainFirst_Floer_ChordInterval_1","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube._sizeOf_1","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.noConfusion","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.ofContinuous._proof_2","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.ofContinuous","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk._flat_ctor","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.profile","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube._sizeOf_inst","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice.errorOn_bounds","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.ofContinuous._proof_1","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.noConfusionType","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":[],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice.termT","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.errorOn","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.rec","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.small","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":[],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice._aux_JainFirst_Floer_SpliceDistance___macroRules__private_JainFirst_Floer_SpliceDistance_0_JainFirst_Floer_Splice_termT_1","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.ctorIdx","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.coord","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.casesOn","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.restore","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk.inj","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice.mix_close","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.splice_distance","private":false,"required":true}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"_private.JainFirst.Floer.SpliceDistance.0.JainFirst.Floer.Splice.uniform_at_graph","private":true,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.close","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk.injEq","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.half_strip_limits","private":false,"required":true}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.recOn","private":false,"required":false}
+SPLICE_DISTANCE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.SpliceDistance","name":"JainFirst.Floer.Splice.Tube.mk.sizeOf_spec","private":false,"required":false}
+SPLICE_DISTANCE_CHECKED 32 declarations, 6 private
