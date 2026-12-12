@@ -1,0 +1,28 @@
+@JainFirst.Pairwise.VertexOrder.nilpotent_of_acyclic : ∀ {X K : Type} [inst : Field K] [inst_1 : Fintype X]
+  [inst_2 : DecidableEq X] (B : Matrix X X K),
+  (∀ (x : X), ¬Relation.TransGen (fun u v => B v u ≠ 0) x x) → IsNilpotent B
+@JainFirst.Pairwise.VertexOrder.comparison_bijective : ∀ {X Y K : Type} [inst : Field K] [inst_1 : Fintype X]
+  [inst_2 : DecidableEq X] [inst_3 : Fintype Y] (d h : Matrix X X K) (I : Matrix Y X K) (R : Matrix X Y K),
+  R * I = 1 + (d * h + h * d) →
+    (∀ (x : X), ¬Relation.TransGen (fun u v => (d * h + h * d) v u ≠ 0) x x) →
+      Fintype.card Y ≤ Fintype.card X → Bijective I.mulVec
+@JainFirst.Pairwise.VertexOrder.incidence_order : ∀ {X X' Y V K : Type} [inst : Field K] [inst_1 : Fintype X]
+  [inst_2 : DecidableEq X] [inst_3 : Fintype X'] [inst_4 : DecidableEq X'] [inst_5 : Fintype Y] [inst_6 : Fintype V]
+  {U : Type} [Nonempty X] (v : V) (q : (Fin 3 → U) → K) (a b : V → Fin 3 → U),
+  (∀ (w : V), w ≠ v → a w = b w) →
+    ∀ (d h : Matrix X X K) (I : Matrix Y X K) (R : Matrix X Y K) (d' h' : Matrix X' X' K) (I' : Matrix Y X' K)
+      (R' : Matrix X' Y K) (Q : Matrix Y Y K),
+      Q * I = I * d →
+        Q * I' = I' * d' →
+          R * I = 1 + (d * h + h * d) →
+            R' * I' = 1 + (d' * h' + h' * d') →
+              (∀ (x : X), ¬Relation.TransGen (fun u w => (d * h + h * d) w u ≠ 0) x x) →
+                (∀ (x : X'), ¬Relation.TransGen (fun u w => (d' * h' + h' * d') w u ≠ 0) x x) →
+                  Fintype.card Y ≤ Fintype.card X →
+                    Fintype.card Y ≤ Fintype.card X' →
+                      d * d = (∑ w, q (a w)) • 1 → d' * d' = (∑ w, q (b w)) • 1 → q (a v) = q (b v)
+INCIDENCE_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexOrderComparison","name":"_private.JainFirst.Pairwise.VertexOrderComparison.0.JainFirst.Pairwise.VertexOrder.transport","private":true,"required":false}
+INCIDENCE_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexOrderComparison","name":"JainFirst.Pairwise.VertexOrder.comparison_bijective","private":false,"required":true}
+INCIDENCE_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexOrderComparison","name":"JainFirst.Pairwise.VertexOrder.nilpotent_of_acyclic","private":false,"required":true}
+INCIDENCE_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexOrderComparison","name":"JainFirst.Pairwise.VertexOrder.incidence_order","private":false,"required":true}
+INCIDENCE_ORDER_CHECKED 4 declarations, 1 private
