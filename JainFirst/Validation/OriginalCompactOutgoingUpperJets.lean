@@ -102,11 +102,11 @@ theorem upperFrameData_endJets_of_ordinary_witness
   let A' := chordFinalFrameData P hω
   let L₀' := chordFinalLowerBrane P lower
   let w := backward A hnd u.map
-  have hw_smooth : ContMDiffOn Iₚ I ∞ (stripMap w) closedStrip :=
+  have hw_smooth : ContMDiffOn Iₚ I ∞ (stripMap w) JainFirst.Floer.closedStrip :=
     backward_smooth A hnd u.map u.smooth
   let vMap := chordToFinalMap P hnd w
   let v := stripMap vMap
-  have hv_smooth : ContMDiffOn Iₚ I ∞ v closedStrip := chordToFinalMap_smooth P hnd w hw_smooth
+  have hv_smooth : ContMDiffOn Iₚ I ∞ v JainFirst.Floer.closedStrip := chordToFinalMap_smooth P hnd w hw_smooth
   have hu_face (t : ChordInterval) :
       u.map (if out then chordStart else chordFinish, t) = g'.val t := by
     cases out
