@@ -179,7 +179,8 @@ theorem movingJointSection_parameter {δ : ℝ}
       P.parameterDerivative := by
     apply ContinuousLinearMap.ext
     intro q
-    simp [ι]
+    change P.stateDerivative 0 + P.parameterDerivative q = P.parameterDerivative q
+    rw [map_zero, zero_add]
   rw [he] at hComp
   exact hComp
 
