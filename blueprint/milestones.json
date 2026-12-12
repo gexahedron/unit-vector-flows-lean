@@ -14668,7 +14668,7 @@
       "id": "vertex-zero--nilpotent",
       "title": "Exclude cycles in the homotopy error",
       "statement": "The directed support of dh + hd on the ordinary split module is acyclic.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--crossing-energy",
         "vertex-zero--small-round-trip",
@@ -14679,15 +14679,39 @@
         "JainFirst/Pairwise/NativeRelativeContinuationCompactRelative.lean",
         "JainFirst/Unconditional/ContinuationData/CompactPairs.lean",
         "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Floer/TorusHomotopyAcyclic.lean",
+        "JainFirst/Floer/TorusHomotopyAcyclicAudit.lean",
+        "docs/validation/torus-homotopy-acyclic-ea58/README.md",
+        "docs/validation/torus-homotopy-acyclic-ea58/checked.json",
+        "docs/validation/torus-homotopy-acyclic-ea58/audit.txt",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Pairwise/StripFullWindowArea.lean",
+        "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
+        "JainFirst/Floer/ContinuationCurvature.lean",
+        "JainFirst/Floer/StripOrbitEnergy.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Here d counts rigid autonomous strips and h counts state-index −1 strips of the selected relative family. For a cycle use a nonzero product summand at every arrow. Its closed string has equal numbers of both kinds of strip, with possibly different finite necks. Compare with a stationary strip, keeping all endpoint corrections.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Floer.TorusHomotopy.compact_error_acyclic rules out a nonempty cycle from the finite strip counts, the uniform curvature bound and the stationary comparison for the signed closed class. The matched-index comparison and the actual based count are geometric inputs. Source b100797f2 in PR #349 passed a fresh 29-declaration audit including 11 private declarations. See docs/validation/torus-homotopy-acyclic-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Exclude cycles in the error"
+      "label": "Exclude cycles in the error",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--crossing-energy",
+          "hypothesis": "Every nonzero ordinary differential entry has an isolated representative of energy π."
+        },
+        {
+          "node": "vertex-zero--small-round-trip",
+          "hypothesis": "The target maxima of the length curvature are integrable. Their integrals over all nonnegative necks have a bounded range and supremum below π."
+        },
+        {
+          "node": "compact-comparisons--based-homotopy-identities",
+          "hypothesis": "Use the finite state-index −1 count at the selected relative parameter and the underlying matched-index and class-area comparisons with the stationary source for every closed string of those levels and isolated rigid orbits."
+        }
+      ]
     },
     {
       "id": "continuation-homotopies",
