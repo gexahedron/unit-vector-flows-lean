@@ -53,7 +53,7 @@ private theorem factor_sum (v : V) (M : Matrix A A K) (y x : X) :
       ∑ a : A, if y = changeAt e x v a then M a (e x v) else 0 := by
   rw [factor_apply, Finset.sum_eq_single (e y v)]
   · intro a _ ha
-    apply if_neg
+    apply ite_eq_right
     intro hy
     apply ha
     rw [hy, changeAt, e.apply_symm_apply, update_self]
@@ -79,7 +79,7 @@ private theorem factor_commute (v w : V) (h : v ≠ w) (M N : Matrix A A K) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
   simp only [changeAt, e.apply_symm_apply, update_of_ne h, update_of_ne h.symm,
-    update_comm h, ite_mul, zero_mul, mul_comm]
+    update_comm h, mul_ite, zero_mul, mul_comm]
 
 private theorem factor_mul (v : V) (M : Matrix A A K) :
     factor e v M * factor e v M = factor e v (M * M) := by
@@ -87,7 +87,11 @@ private theorem factor_mul (v : V) (M : Matrix A A K) :
   rw [mul_factor]
   simp only [factor_apply, changeAt, e.apply_symm_apply, update_self, update_idem,
     Matrix.mul_apply]
-  split <;> simp_all
+  by_cases hy : y = e.symm (update (e x) v (e y v))
+  · simp only [ite_eq_left hy]
+    exact (ite_eq_left hy).symm
+  · simp only [ite_eq_right hy, zero_mul, Finset.sum_const_zero]
+    exact (ite_eq_right hy).symm
 
 private theorem factor_square (v : V) (M : Matrix A A K) (q : K)
     (h : ∀ y x, (M * M) y x = if y = x then q else 0)
@@ -98,10 +102,10 @@ private theorem factor_square (v : V) (M : Matrix A A K) (q : K)
   by_cases hy : y = x
   · subst y
     simp
-  rw [if_neg hy]
+  rw [ite_eq_right hy]
   split
   · rename_i hrest
-    apply if_neg
+    apply ite_eq_right
     intro hv
     apply hy
     apply e.injective
@@ -159,8 +163,7 @@ theorem square_of_factors (D : Matrix X X K) (M : V → Matrix A A K)
   unfold B
   rw [sum_square, Matrix.sum_apply]
   have hs (v : V) := factor_square e v (M v) (q v) (hM v) y x
-  by_cases hy : y = x
-  · simp [hs, hy]
-  · simp [hs, hy]
+  simp only [hs]
+  by_cases hy : y = x <;> simp [hy]
 
 end JainFirst.Pairwise.SplitSquare
