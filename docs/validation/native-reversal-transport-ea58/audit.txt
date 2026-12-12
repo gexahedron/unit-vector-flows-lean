@@ -1,0 +1,97 @@
+@JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal_pair_weight : ∀ {K : Type} [inst : Field K] (ε : ℝ)
+  (D : JainFirst.Floer.StripData JainFirst.trineProductForm)
+  (hH :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct),
+      D.hamiltonian (t, p) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε p)
+  (hρ :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct)
+      (v :
+        TangentSpace
+          ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))))
+          p),
+      (D.complexStructure.tangentEndomorphism (t, JainFirst.Pairwise.TrineAmbient.ambientAntipode p))
+          ((mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p) v) =
+        -(mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p)
+            ((D.complexStructure.tangentEndomorphism (t, p)) v))
+  {x y :
+    JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+      (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)}
+  (lambda : Fin 3 → Kˣ) (q : JainFirst.Floer.SplitProduct.IsolatedStrip x y)
+  (r : JainFirst.Floer.SplitProduct.IsolatedStrip y x),
+  JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lambda
+        ↑((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).isolatedStripHomeomorph q) *
+      JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lambda
+        ↑((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).isolatedStripHomeomorph r) =
+    JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lambda ↑q *
+      JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lambda ↑r
+@JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal_pair_count : ∀ {K : Type} [inst : Field K] (ε : ℝ)
+  (D : JainFirst.Floer.StripData JainFirst.trineProductForm)
+  (hH :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct),
+      D.hamiltonian (t, p) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε p)
+  (hρ :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct)
+      (v :
+        TangentSpace
+          ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))))
+          p),
+      (D.complexStructure.tangentEndomorphism (t, JainFirst.Pairwise.TrineAmbient.ambientAntipode p))
+          ((mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p) v) =
+        -(mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p)
+            ((D.complexStructure.tangentEndomorphism (t, p)) v))
+  [rigid :
+    (input output :
+        JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip input output)]
+  (lambda : Fin 3 → Kˣ)
+  (x y :
+    JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+      (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)),
+  JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteCount D lambda x y *
+      JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteCount D lambda y x =
+    JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteCount D lambda
+        ((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).chord x)
+        ((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).chord y) *
+      JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteCount D lambda
+        ((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).chord y)
+        ((JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal ε D hH hρ).chord x)
+@JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix_reversed_product : ∀ {K : Type} [inst : Field K] (ε : ℝ)
+  (D : JainFirst.Floer.StripData JainFirst.trineProductForm)
+  (hH :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct),
+      D.hamiltonian (t, p) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε p),
+  (∀ (t : ℝ) (p : JainFirst.TrineProduct)
+      (v :
+        TangentSpace
+          ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))))
+          p),
+      (D.complexStructure.tangentEndomorphism (t, JainFirst.Pairwise.TrineAmbient.ambientAntipode p))
+          ((mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p) v) =
+        -(mfderiv% JainFirst.Pairwise.TrineAmbient.ambientAntipode p)
+            ((D.complexStructure.tangentEndomorphism (t, p)) v)) →
+    ∀
+      [rigid :
+        (input output :
+            JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+              (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+          Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip input output)]
+      (lambda : Fin 3 → Kˣ) (o : Bool),
+      JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε D hH lambda (!o, false) (o, false) *
+          JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε D hH lambda (o, false) (!o, false) =
+        JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε D hH lambda (!o, true) (o, true) *
+          JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε D hH lambda (o, true) (!o, true)
+HEIGHT_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"_private.JainFirst.Pairwise.NativeHeightReversedProduct.0.JainFirst.Pairwise.NativeTorusWeights.termI₃","private":true,"required":false}
+HEIGHT_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal_pair_count","private":false,"required":true}
+HEIGHT_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"_private.JainFirst.Pairwise.NativeHeightReversedProduct.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_NativeHeightReversedProduct___macroRules__private_JainFirst_Pairwise_NativeHeightReversedProduct_0_JainFirst_Pairwise_NativeTorusWeights_termI₃_1","private":true,"required":false}
+HEIGHT_PAIR_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"_private.JainFirst.Pairwise.NativeHeightReversedProduct.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_NativeHeightReversedProduct___unexpand_ModelWithCorners_prod_1","private":true,"required":false}
+HEIGHT_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"_private.JainFirst.Pairwise.NativeHeightReversedProduct.0.JainFirst.Pairwise.NativeTorusWeights.native_moduli_ends","private":true,"required":false}
+HEIGHT_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix_reversed_product","private":false,"required":true}
+HEIGHT_PAIR_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeHeightReversedProduct","name":"JainFirst.Pairwise.NativeTorusWeights.nativeHeightReversal_pair_weight","private":false,"required":true}
+HEIGHT_PAIR_CHECKED 7 declarations, 4 private
