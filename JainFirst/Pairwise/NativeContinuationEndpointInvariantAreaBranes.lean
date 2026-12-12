@@ -106,10 +106,10 @@ local notation "L₀" => cobordismFixedBoundaryLower W.outgoingProfile
   (compactSupport edge (originalMovedLower G hRef upper hUpper axes))
 local notation "L₁" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
-local instance : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
+local instance cappedAreaTraceAtlas : ChartedSpace ((ℝ × ℝ) × ℝ) (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas hR (Fact.out (p := R < 1 / 8))
 
-local instance : IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=
+local instance cappedAreaTraceSmooth : IsManifold 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (cylindricalTrace hR) :=
   cylindricalTraceSmoothAtlas_isManifold hR (Fact.out (p := R < 1 / 8))
 
 /-- The invariant area character of the literal original fixed lower and
