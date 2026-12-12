@@ -10,7 +10,19 @@ same complete mathematical DAG, node details, status legend, hover colors and
 zoom controls. The dependency tree uses one top-down layout without area or
 panel boxes; it retains every dependency, including shared prerequisites.
 
-Ordinary builds reuse both frozen layouts:
+Hovering over a node highlights its inputs in blue and outputs in orange.
+The two colors must never share a stretch of line or curve, even if they
+travel in the same direction. Single crossings are allowed. Each build
+checks every input and output pair on the rendered paths in both views.
+Unrelated arrows may use a shared lane only in the same direction.
+
+For an authorized change to arrow routes, preserve all saved positions with
+
+```sh
+python3 blueprint/build.py --relayout 'Describe the requested arrow change' --routes-only
+```
+
+Ordinary builds reuse both frozen layouts.
 
 ```sh
 python3 blueprint/build.py
@@ -28,7 +40,7 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **599 actions and 1,516 arrows**, with **531 Formalized, 65 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
+Both views contain **599 actions and 1,516 arrows**, with **562 Formalized, 32 Open and 5 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
 
 ## Previous reconciliation
 

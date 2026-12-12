@@ -1,0 +1,74 @@
+@JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_nonzero_energy : ∀ {V E K : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : Field K] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (D : JainFirst.Floer.StripData JainFirst.trineProductForm) (ε : ℝ)
+  (hD :
+    ∀ (t : ℝ) (p : JainFirst.TrineProduct),
+      D.hamiltonian (t, p) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε p)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  (∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+      P.hamiltonian (t, x) =
+        0 +
+          ∑ v,
+            (JainFirst.Pairwise.TrineReindex.piData D).hamiltonian
+              (t, JainFirst.Unconditional.PSS.blockRestrict (JainFirst.Unconditional.PSS.vertexDartEquiv G φ) v x)) →
+    (∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere)
+        (w : TangentSpace (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) x) (v : V) (i : Fin 3),
+        (P.complexStructure.tangentEndomorphism (t, x)) w ((JainFirst.Unconditional.PSS.vertexDartEquiv G φ) ⟨v, i⟩) =
+          ((JainFirst.Pairwise.TrineReindex.piData D).complexStructure.tangentEndomorphism
+              (t, JainFirst.Unconditional.PSS.blockRestrict (JainFirst.Unconditional.PSS.vertexDartEquiv G φ) v x))
+            (fun j => w ((JainFirst.Unconditional.PSS.vertexDartEquiv G φ) ⟨v, j⟩)) i) →
+      0 < ε →
+        ε < Real.pi →
+          ∀
+            (rigid :
+              (a b :
+                  JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                    (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip a b))
+            (f : E → Kˣ),
+            (∀ (v : V) (j i : Bool × Bool),
+                j ≠ (!i.1, i.2) →
+                  JainFirst.Pairwise.GraphCoefficients.crossingEntry D rigid (fun k => (f (↑((φ v) k)).1)⁻¹)
+                      (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv
+                        (JainFirst.Pairwise.TrineAmbient.prescribedHeightChord D ε hD i.1 i.2))
+                      (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv
+                        (JainFirst.Pairwise.TrineAmbient.prescribedHeightChord D ε hD j.1 j.2)) =
+                    0) →
+              (∀ (o b : Bool)
+                  (q :
+                    JainFirst.Floer.SplitProduct.IsolatedStrip
+                      (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv
+                        (JainFirst.Pairwise.TrineAmbient.prescribedHeightChord D ε hD o b))
+                      (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv
+                        (JainFirst.Pairwise.TrineAmbient.prescribedHeightChord D ε hD (!o) b))),
+                  (↑q).energy = Real.pi) →
+                ∀ (x y : JainFirst.Floer.HamiltonianChord P G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅))
+                  [inst : Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip x y)],
+                  ∑ q, ↑(JainFirst.Pairwise.GraphCoefficients.stageModuliWeight G φ f ↑q) ≠ 0 →
+                    ∃ q, (↑q).energy = Real.pi
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termLocalChord_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termCr_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termι","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.CrossingEnergy","name":"JainFirst.Pairwise.GraphCoefficients.crossingEntry","private":false,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termT_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termGlobalChord","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Pairwise_mem_base_torus_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termι_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Unconditional_PSS_vertexDartEquiv_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termL_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.CrossingEnergy","name":"JainFirst.Pairwise.GraphCoefficients.crossingEntry._proof_1","private":false,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termCr","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termL","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termCh__","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Unconditional_PSS_mem_vertexConstraint_iff_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termCh___1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termLocalChord","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termT","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___unexpand_JainFirst_Unconditional_PSS_chordRestrict_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termA_1","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients.termA","private":true,"required":false}
+CROSSING_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.CrossingEnergy","name":"JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_nonzero_energy","private":false,"required":true}
+CROSSING_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.CrossingEnergy","name":"_private.JainFirst.Pairwise.CrossingEnergy.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_CrossingEnergy___macroRules__private_JainFirst_Pairwise_CrossingEnergy_0_JainFirst_Pairwise_GraphCoefficients_termGlobalChord_1","private":true,"required":false}
+CROSSING_ENERGY_CHECKED 25 declarations, 22 private
