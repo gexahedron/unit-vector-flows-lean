@@ -76,7 +76,7 @@ private theorem vertical_augmentedReadout_base_formula
     (hm.differentiable (by simp) (readout (f.2.2.2, 0))).hasFDerivAt.comp 0 hv
   exact h₁.unique h₂
 
-variable {form : SmoothTwoForm Model Target} {A₀ : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))} {A₀ : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A₀) A₀ A₀ O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 

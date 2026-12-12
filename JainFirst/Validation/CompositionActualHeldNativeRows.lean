@@ -160,19 +160,21 @@ theorem rawRotation_bound (hF : SpliceFixed Tu Tv c f)
 
 end Coordinate
 
-section Family
+section CenteredSphereRows
 
 variable {E : Type} [Fintype E]
-local notation "Family" => C(Square,E → UnitSphere)
-variable {a b : Family}
+variable {a b : C(Square, E → UnitSphere)}
   {Ta : ∀ d, SphereStripTransport (stripSphereCoordinate a d)}
   {Tb : ∀ d, SphereStripTransport (stripSphereCoordinate b d)}
   {c : E → UnitSphere}
 
 /-- A coordinate of the true 2τ, centred-at-zero splice. No shift of
 the weight, nor any secondary parameter, appears here. -/
-def centeredData {Y : Family} {τ : ℝ} (hN : NeckSplice Y a b (2*τ) 0) (d : E) :
-    SpliceData (stripSphereCoordinate a d) (stripSphereCoordinate b d) where
+def centeredData {Y : C(Square, E → UnitSphere)} {τ : ℝ}
+    (hN : JainFirst.Unconditional.ContinuationBreakingFrames.NeckSplice
+      (D := E) Y a b (2 * τ) 0) (d : E) :
+    JainFirst.Unconditional.StageGluing.Frames.Transport.SpliceData
+      (stripSphereCoordinate a d) (stripSphereCoordinate b d) where
   U := stripSphereCoordinate Y d
   R := τ
   left q hq := by
@@ -189,7 +191,7 @@ def centeredData {Y : Family} {τ : ℝ} (hN : NeckSplice Y a b (2*τ) 0) (d : E
 all columns are retained on the entire strip, not just on its ends. -/
 structure RawLaws (Ta : ∀ d, SphereStripTransport (stripSphereCoordinate a d))
     (Tb : ∀ d, SphereStripTransport (stripSphereCoordinate b d)) (c : E → UnitSphere)
-    (Y : ℝ → Family) (τ : ℝ) (M : C(Square, E → M₃)) : Prop where
+    (Y : ℝ → C(Square, E → UnitSphere)) (τ : ℝ) (M : C(Square, E → M₃)) : Prop where
   smooth : ContDiffOn ℝ ∞ (stripMap M) S₀
   orthogonal : ∀ q d, M q d ∈ SO₃
   carries : ∀ q d, M q d *ᵥ rawPt (c d) = rawPt (Y τ q d)
@@ -201,8 +203,8 @@ structure RawLaws (Ta : ∀ d, SphereStripTransport (stripSphereCoordinate a d))
   right : ∀ d (q : Square), (stripParameter 1 : ℝ) ≤ q.1 →
     M q d = (Tb d).matrix (lengthShift (-τ) q.1,q.2) * (endRight (Tb d))ᵀ
 
-theorem centered_raw_laws (Y : ℝ → Family) {τ : ℝ}
-    (hN : NeckSplice (Y τ) a b (2*τ) 0)
+theorem centered_raw_laws (Y : ℝ → C(Square, E → UnitSphere)) {τ : ℝ}
+    (hN : NeckSplice (D := E) (Y τ) a b (2 * τ) 0)
     (hF : ∀ d, SpliceFixed (Ta d) (Tb d) (c d) (unitOrtho (c d)))
     (hG : ∀ d, (centeredData hN d).Good (Ta d) (Tb d) (c d) (unitOrtho (c d))) :
     ∃ M : C(Square,E → M₃), RawLaws Ta Tb c Y τ M ∧
@@ -237,7 +239,8 @@ theorem exists_centered_raw_family
     (hBb : ∀ d, ∀ z ∈ S₀,
       ‖fderivWithin ℝ (fun z ↦ rawPt (stripMap (stripSphereCoordinate b d) z)) S₀ z‖ ≤ Bb)
     (hea : ∀ t, a (chordFinish,t) = c) (heb : ∀ t, b (chordStart,t) = c)
-    (Y : ℝ → Family) (hN : ∀ᶠ τ in atTop, NeckSplice (Y τ) a b (2*τ) 0)
+    (Y : ℝ → C(Square, E → UnitSphere))
+    (hN : ∀ᶠ τ in atTop, NeckSplice (D := E) (Y τ) a b (2 * τ) 0)
     (hclose : ∀ η : ℝ, 0 < η → ∀ᶠ τ in atTop, ∀ z ∈ S₀, |z.1| ≤ 1 →
       dist (stripMap (Y τ) z) c ≤ η)
     {B : ℝ} (hB : ∀ᶠ τ in atTop, ∀ d, ∀ z ∈ S₀,
@@ -294,7 +297,7 @@ theorem exists_centered_raw_family
 #guard_msgs (whitespace := lax) in
 #print axioms exists_centered_raw_family
 
-end Family
+end CenteredSphereRows
 
 /-!
 # A held round-trip preglue: uniform physical range, two translated jets
@@ -389,7 +392,7 @@ theorem held_buffer (hY : HeldCut C a b Y)
   · rw [StripGluing.chartPreglue_right _ _ _ hr, TauCeti.Floer.pregluingCutoff_of_one_le hr,
       TauCeti.Floer.pregluingCutoff_of_le_neg_one (by linarith),zero_smul,one_smul,zero_add,
       ψ.left_inv hv]
-  simp only [StripGluing.chartPreglue,hl,hr,↓reduceIte,TauCeti.Floer.preglue,comp_apply,
+  simp only [StripGluing.chartPreglue,hl,hr,↓reduceIte,TauCeti.Floer.preglue,Function.comp_apply,
     sub_zero,zero_add]
 
 /-- info: 'JainFirst.Pairwise.NativeRelativeContinuationMoving.CompositionTransition.held_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -594,16 +597,13 @@ end Physical
 section Moving
 
 variable {D : Type} [Fintype D]
-local notation "IM" => (ModelWithCorners.prod
-  (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D))
-local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
-local notation "incl" => cobordismFixedBoundary_fullAmbientInclusion D
 
-variable {form : SmoothTwoForm IM Target} {P : StripData form}
-  {L₀ L₁ : Set Target} {γ : C(ChordInterval,Target)}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))} {P : StripData form}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {γ : C(ChordInterval,(CobordismFixedBoundaryAmbient (D → UnitSphere)))}
   {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {C : ChordFlowCoordinates P L₀ L₁ γ V}
-  {a b : C(Square,Target)} {Y : ℝ → C(Square,Target)}
+  {a b : C(Square,(CobordismFixedBoundaryAmbient (D → UnitSphere)))} {Y : ℝ → C(Square,(CobordismFixedBoundaryAmbient (D → UnitSphere)))}
 
 /-- The original full chord and the held physical formula produce the
 compact set, both complete shifts, the raw sphere first-jet cap and
@@ -613,21 +613,24 @@ theorem held_moving_cut_inputs
     (hH : ∀ t x, P.hamiltonian (t,x) = 0)
     (hea : ∀ t, a (chordFinish,t) = γ t)
     (heb : ∀ t, b (chordStart,t) = γ t)
-    (ha : ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap a) S₀)
-    (hb : ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap b) S₀)
+    (ha : ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap a) S₀)
+    (hb : ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap b) S₀)
     {Ba Bb : ℝ}
-    (hBa : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ incl (stripMap a w)) S₀ z‖ ≤ Ba)
-    (hBb : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ incl (stripMap b w)) S₀ z‖ ≤ Bb) :
-    ∃ (KP : Set Target) (B : ℝ), IsCompact KP ∧ range a ⊆ KP ∧ range b ⊆ KP ∧
+    (hBa : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap a w)) S₀ z‖ ≤ Ba)
+    (hBb : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap b w)) S₀ z‖ ≤ Bb) :
+    ∃ (KP : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))) (B : ℝ), IsCompact KP ∧ range a ⊆ KP ∧ range b ⊆ KP ∧
       (∀ t, sphereCoordsC a (chordFinish,t) = sphereCoords (γ chordStart)) ∧
       (∀ t, sphereCoordsC b (chordStart,t) = sphereCoords (γ chordStart)) ∧
       (∀ η : ℝ, 0 < η → ∀ᶠ τ in atTop, ∀ z ∈ S₀, |z.1| ≤ 1 →
         dist (stripMap (sphereCoordsC (Y τ)) z) (sphereCoords (γ chordStart)) ≤ η) ∧
       ∀ᶠ τ in atTop,
         (∀ p, Y τ p ∈ KP) ∧
-        ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap (Y τ)) S₀ ∧
-        (∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ incl (stripMap (Y τ) w)) S₀ z‖ ≤ B) ∧
-        NeckSplice (sphereCoordsC (Y τ)) (sphereCoordsC a) (sphereCoordsC b) (2*τ) 0 ∧
+        ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap (Y τ)) S₀ ∧
+        (∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap (Y τ) w)) S₀ z‖ ≤ B) ∧
+        NeckSplice (D := Bool ⊕ D) (sphereCoordsC (Y τ)) (sphereCoordsC a) (sphereCoordsC b) (2*τ) 0 ∧
         ∀ i, ∀ z ∈ S₀,
           ‖fderivWithin ℝ (fun w ↦ rawPt (stripMap (sphereCoordsC (Y τ)) w i)) S₀ z‖ ≤
             sphereProjBound D * max B 0 := by
@@ -636,7 +639,7 @@ theorem held_moving_cut_inputs
   have ea := fun t ↦ (hea t).trans (hc t)
   have eb := fun t ↦ (heb t).trans (hc t)
   obtain ⟨KP,hK,hKa,hKb,hKY⟩ := held_compact hY ea eb
-  obtain ⟨B,hB⟩ := held_jet incl hY ea eb ha hb hBa hBb
+  obtain ⟨B,hB⟩ := held_jet (cobordismFixedBoundary_fullAmbientInclusion D) hY ea eb ha hb hBa hBb
   have hclose : ∀ η : ℝ, 0 < η → ∀ᶠ τ in atTop, ∀ z ∈ S₀, |z.1 - (0:ℝ)| ≤ 1 →
       dist (stripMap (Y τ) z) (γ chordStart) ≤ η := by
     simpa only [sub_zero] using held_neck_close hY ea eb
@@ -647,7 +650,8 @@ theorem held_moving_cut_inputs
     fun t ↦ congrArg sphereCoords (eb t),?_,?_⟩
   · simpa only [sub_zero] using sphereCoords_close (Y := Y) (fun _ ↦ 0) (γ chordStart) hclose
   filter_upwards [hKY,hB,hsm,held_exterior hY] with τ hk hj hs he
-  have hSY : ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap (Y τ)) S₀ :=
+  have hSY : ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap (Y τ)) S₀ :=
     (hs.mono (show S₀ ⊆ (univ : Set ℝ) ×ˢ Width from
       fun z hz ↦ ⟨mem_univ z.1,hz⟩)).congr he.1
   refine ⟨hk,hSY,hj,⟨fun q hq ↦ ?_,fun q hq ↦ ?_,fun i ↦ ?_⟩,?_⟩
@@ -668,9 +672,6 @@ theorem held_moving_cut_inputs
 #guard_msgs (whitespace := lax) in
 #print axioms held_moving_cut_inputs
 
-local notation "Amb" => ((ℂ × (Vec3 × Vec3)) × (D → Vec3))
-local notation "Ix" => (Bool ⊕ D)
-local notation "Mat" => C(Square,Ix → M₃)
 
 /-- Literal compact physical jet and one fixed-anchor raw matrix family.
 Keep the same transports and complete outer faces. In particular there
@@ -681,36 +682,39 @@ theorem held_moving_rawPhysicalJets
     (hH : ∀ t x, P.hamiltonian (t,x) = 0)
     (hea : ∀ t, a (chordFinish,t) = γ t)
     (heb : ∀ t, b (chordStart,t) = γ t)
-    (ha : ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap a) S₀)
-    (hb : ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap b) S₀)
+    (ha : ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap a) S₀)
+    (hb : ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap b) S₀)
     {Ba Bb : ℝ}
-    (hBa : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ incl (stripMap a w)) S₀ z‖ ≤ Ba)
-    (hBb : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ incl (stripMap b w)) S₀ z‖ ≤ Bb)
+    (hBa : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap a w)) S₀ z‖ ≤ Ba)
+    (hBb : ∀ z ∈ S₀, ‖fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap b w)) S₀ z‖ ≤ Bb)
     (Ta : ∀ d, SphereStripTransport (stripSphereCoordinate (sphereCoordsC a) d))
     (Tb : ∀ d, SphereStripTransport (stripSphereCoordinate (sphereCoordsC b) d))
     (hTa : ∀ d, SphereStripCertifiedTails (stripSphereCoordinate (sphereCoordsC a) d) (Ta d).matrix)
     (hTb : ∀ d, SphereStripCertifiedTails (stripSphereCoordinate (sphereCoordsC b) d) (Tb d).matrix) :
-    ∃ (JP : Set (Amb × (Point →L[ℝ] Amb))) (BM : ℝ) (m : ℝ → Mat),
+    ∃ (JP : Set (((ℂ × (Vec3 × Vec3)) × (D → Vec3)) × (Point →L[ℝ] ((ℂ × (Vec3 × Vec3)) × (D → Vec3))))) (BM : ℝ) (m : ℝ → C(Square, (Bool ⊕ D) → M₃)),
       IsCompact JP ∧ 0 ≤ BM ∧
-      (∀ᶠ τ in atTop, ∀ z ∈ S₀, (incl (stripMap (Y τ) z),
-        fderivWithin ℝ (fun w ↦ incl (stripMap (Y τ) w)) S₀ z) ∈ JP) ∧
-      (∀ᶠ τ in atTop, (∀ q, m τ q ∈ rotationFamilies Ix) ∧
+      (∀ᶠ τ in atTop, ∀ z ∈ S₀, ((cobordismFixedBoundary_fullAmbientInclusion D) (stripMap (Y τ) z),
+        fderivWithin ℝ (fun w ↦ (cobordismFixedBoundary_fullAmbientInclusion D) (stripMap (Y τ) w)) S₀ z) ∈ JP) ∧
+      (∀ᶠ τ in atTop, (∀ q, m τ q ∈ rotationFamilies (Bool ⊕ D)) ∧
         (∀ q d, m τ q d *ᵥ rawPt (sphereCoords (γ chordStart) d) =
           rawPt (sphereCoords (Y τ q) d)) ∧
         ContDiffOn ℝ ∞ (stripMap (m τ)) S₀ ∧
         ∀ z ∈ S₀, ‖fderivWithin ℝ (stripMap (m τ)) S₀ z‖ ≤ BM) ∧
       ∀ᶠ τ in atTop, RawLaws Ta Tb (sphereCoords (γ chordStart))
         (fun r ↦ sphereCoordsC (Y r)) τ (m τ) ∧
-        ContMDiffOn 𝓘(ℝ,Point) IM ∞ (stripMap (Y τ)) S₀ ∧
+        ContMDiffOn 𝓘(ℝ,Point) (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ)
+        (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) ∞ (stripMap (Y τ)) S₀ ∧
         ∀ t, Y τ (chordStart,t) = a (chordStart,t) ∧
           Y τ (chordFinish,t) = b (chordFinish,t) := by
   classical
   obtain ⟨KP,B,hK,_,_,ea,eb,hcl,hYB⟩ := held_moving_cut_inputs hY hH hea heb ha hb hBa hBb
-  let JP : Set (Amb × (Point →L[ℝ] Amb)) :=
-    (incl '' KP) ×ˢ closedBall (0 : Point →L[ℝ] Amb) (max B 0)
+  let JP : Set (((ℂ × (Vec3 × Vec3)) × (D → Vec3)) × (Point →L[ℝ] ((ℂ × (Vec3 × Vec3)) × (D → Vec3)))) :=
+    ((cobordismFixedBoundary_fullAmbientInclusion D) '' KP) ×ˢ closedBall (0 : Point →L[ℝ] ((ℂ × (Vec3 × Vec3)) × (D → Vec3))) (max B 0)
   have hJP : IsCompact JP := by
-    let _ : FiniteDimensional ℝ (Point →L[ℝ] Amb) := ContinuousLinearMap.finiteDimensional
-    exact (hK.image (incl).contMDiff.continuous).prod (isCompact_closedBall _ _)
+    let _ : FiniteDimensional ℝ (Point →L[ℝ] ((ℂ × (Vec3 × Vec3)) × (D → Vec3))) := ContinuousLinearMap.finiteDimensional
+    exact (hK.image ((cobordismFixedBoundary_fullAmbientInclusion D)).contMDiff.continuous).prod (isCompact_closedBall _ _)
   have hπ := sphereProjBound_nonneg D
   obtain ⟨BM,hBM,hM⟩ := exists_centered_raw_family hTa hTb
     (sphereCoordsC_coordinate_smooth a ha) (sphereCoordsC_coordinate_smooth b hb)
@@ -722,7 +726,7 @@ theorem held_moving_rawPhysicalJets
     (c := sphereCoords (γ chordStart)) ea eb (fun r ↦ sphereCoordsC (Y r)) (hYB.mono fun _ h ↦ h.2.2.2.1) hcl
     (B := sphereProjBound D * max B 0) (hYB.mono fun _ h ↦ h.2.2.2.2)
   obtain ⟨T,hT⟩ := eventually_atTop.mp hM
-  let m : ℝ → Mat := fun τ ↦ if ht : T ≤ τ then (hT τ ht).choose else 0
+  let m : ℝ → C(Square, (Bool ⊕ D) → M₃) := fun τ ↦ if ht : T ≤ τ then (hT τ ht).choose else 0
   have hm (τ : ℝ) (ht : T ≤ τ) :
       RawLaws Ta Tb (sphereCoords (γ chordStart)) (fun r ↦ sphereCoordsC (Y r)) τ (m τ) ∧
       ∀ z ∈ S₀, ‖fderivWithin ℝ (stripMap (m τ)) S₀ z‖ ≤ BM := by
@@ -822,7 +826,6 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
 local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
-local notation "TopSide" => (upperBrane edge hR s).support
 
 local notation "RoundTrack" => lowerTrack G edge hRef Up hUp WB a forward
 
@@ -845,35 +848,35 @@ private theorem inner_chartPreglue_mem
   have hp' : TauCeti.Floer.preglue (fun _ ↦ (0 : B)) (ψ ∘ u) (ψ ∘ v) T (s,t) ∈ Q := by
     rw [hValue]
     exact Q.add_mem (Q.smul_mem _ hU) (Q.smul_mem _ hV)
-  rw [JainFirst.StripGluing.chartPreglue, if_neg (not_le.mpr hL), if_neg (not_le.mpr hR)]
+  rw [JainFirst.StripGluing.chartPreglue, ite_eq_right (not_le.mpr hL), ite_eq_right (not_le.mpr hR)]
   exact (hQ (ψ.map_target hxy)).1 (by rwa [ψ.right_inv hxy])
 
 theorem eventually_heldComposition_both_original_rails
-    (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-    (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ)
-    (g : HamiltonianChord Datum (Track forward chordFinish) TopSide)
-    {uOut : HamiltonianChord Datum (Track forward chordStart) TopSide}
-    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) TopSide}
-    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ TopSide)
+    (g : HamiltonianChord Datum (Track forward chordFinish) ((upperBrane edge hR s).support))
+    {uOut : HamiltonianChord Datum (Track forward chordStart) ((upperBrane edge hR s).support)}
+    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) ((upperBrane edge hR s).support)}
+    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ ((upperBrane edge hR s).support))
       g.val uOut.val)
-    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ TopSide)
+    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ ((upperBrane edge hR s).support))
       uIn.val g.val)
     {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
     (ψ : PartialDiffeomorph Model 𝓘(ℝ, B) Target B ∞)
     (hψmem : g.val chordStart ∈ ψ.source) (hψzero : ψ (g.val chordStart) = 0)
     (Q₀ Q₁ : Submodule ℝ B)
     (hψ₀ : ψ.toOpenPartialHomeomorph.IsImage (Track forward chordFinish) Q₀)
-    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage TopSide Q₁)
+    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage ((upperBrane edge hR s).support) Q₁)
     (P : ℝ → C(Square, Target))
     (hLiteral : ∀ᶠ T : ℝ in atTop,
       EqOn (stripMap (P T))
         (JainFirst.StripGluing.chartPreglue ψ.toOpenPartialHomeomorph
-          (stripMap u₁.map) (stripMap u₂.map) T) closedStrip ∧
+          (stripMap u₁.map) (stripMap u₂.map) T) JainFirst.Floer.closedStrip ∧
       ∀ t, P T (chordStart,t) = uOut.val t ∧ P T (chordFinish,t) = uIn.val t) :
     ∀ᶠ T : ℝ in atTop,
       (∀ q, P T (q,chordStart) ∈ RoundTrack T q) ∧
-      (∀ q, P T (q,chordFinish) ∈ TopSide) := by
+      (∀ q, P T (q,chordFinish) ∈ ((upperBrane edge hR s).support)) := by
   have hg (t : ChordInterval) : g.val t = g.val chordStart :=
     Native.Gluing.chord_constant_of_zeroHamiltonian Datum
       (retainedData_hamiltonian_zero hQ W s p b) g t
@@ -891,18 +894,18 @@ theorem eventually_heldComposition_both_original_rails
     cases forward <;> rfl
   filter_upwards [hLiteral, hBuf, eventually_ge_atTop (3 : ℝ)] with T hP hb hT
   obtain ⟨hEq, hEnds⟩ := hP
-  have hL (z : Point) (hz : z ∈ closedStrip) (h : z.1 ≤ -1) :
+  have hL (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : z.1 ≤ -1) :
       stripMap (P T) z = stripMap u₁.map (z+(T,0)) :=
     (hEq hz).trans (JainFirst.StripGluing.chartPreglue_left _ _ _ h)
-  have hR (z : Point) (hz : z ∈ closedStrip) (h : 1 ≤ z.1) :
+  have hR (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : 1 ≤ z.1) :
       stripMap (P T) z = stripMap u₂.map (z-(T,0)) :=
     (hEq hz).trans (JainFirst.StripGluing.chartPreglue_right _ _ _ h)
   have hRail (r t : ℝ) (ht : t = 0 ∨ t = 1) :
       stripMap (P T) (r,t) ∈
-        (if t = 0 then RoundTrack T (stripParameter r) else TopSide) := by
+        (if t = 0 then RoundTrack T (stripParameter r) else ((upperBrane edge hR s).support)) := by
     rcases ht with ht | ht <;> subst t
-    · have hz : (r,0) ∈ closedStrip := ⟨le_rfl, zero_le_one⟩
-      rw [if_pos rfl]
+    · have hz : (r,0) ∈ JainFirst.Floer.closedStrip := ⟨le_rfl, zero_le_one⟩
+      rw [ite_eq_left rfl]
       by_cases hl : r ≤ -1
       · rw [hL _ hz hl, lowerTrack_left G edge hRef Up hUp WB a forward (by linarith : r ≤ T)]
         simpa only [Prod.mk_add_mk, add_zero, ← stripMap_lower] using u₁.atLower (stripParameter (r+T))
@@ -922,8 +925,8 @@ theorem eventually_heldComposition_both_original_rails
         rw [Kminus.lower_negative_collar (stripParameter (r-T)) (Or.inr ⟨_, by linarith, rfl⟩),
           ← Kminus.lower_negative_collar chordStart (Or.inl rfl), hMiddleLow] at h
         simpa only [Prod.mk_sub_mk, sub_zero, ← stripMap_lower] using h
-    · have hz : (r,1) ∈ closedStrip := ⟨zero_le_one, le_rfl⟩
-      rw [if_neg (by norm_num : (1 : ℝ) ≠ 0)]
+    · have hz : (r,1) ∈ JainFirst.Floer.closedStrip := ⟨zero_le_one, le_rfl⟩
+      rw [ite_eq_right (by norm_num : (1 : ℝ) ≠ 0)]
       by_cases hl : r ≤ -1
       · rw [hL _ hz hl]
         simpa only [Prod.mk_add_mk, add_zero, ← stripMap_upper] using u₁.atUpper (stripParameter (r+T))
@@ -944,7 +947,7 @@ theorem eventually_heldComposition_both_original_rails
     · rw [h, (hEnds chordStart).2, lowerTrack_chordFinish, ← hEndsLow]
       exact uIn.property.1
     · rw [h, ← stripMap_lower]
-      simpa only [if_pos rfl] using hRail r 0 (Or.inl rfl)
+      simpa only [ite_eq_left rfl] using hRail r 0 (Or.inl rfl)
   · intro q
     rcases chordInterval_cases q with h | h | ⟨r,h⟩
     · rw [h, (hEnds chordFinish).1]
@@ -952,7 +955,7 @@ theorem eventually_heldComposition_both_original_rails
     · rw [h, (hEnds chordFinish).2]
       exact uIn.property.2.1
     · rw [h, ← stripMap_upper]
-      simpa only [if_neg (by norm_num : (1 : ℝ) ≠ 0)] using hRail r 1 (Or.inr rfl)
+      simpa only [ite_eq_right (by norm_num : (1 : ℝ) ≠ 0)] using hRail r 1 (Or.inr rfl)
 
 end JainFirst.Private.OriginalCompositionHeldBothRails
 
@@ -1031,8 +1034,7 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
-local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
-local notation "TopSide" => (upperBrane edge hR s).support
+local notation "Track" => NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a
 
 local notation "RoundTrack" => lowerTrack G edge hRef Up hUp WB a forward
 
@@ -1041,23 +1043,23 @@ compactified endpoints. The extra two clauses expose incidence in the SAME
 original gauge-image BraneData with their literal carriers and embeddings.
 No cstar is set to zero: these tracks are independent of that parameter. -/
 theorem heldCut_both_hPre_rails_and_full_original_branedata
-    (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-    (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ)
-    (g : HamiltonianChord Datum (Track forward chordFinish) TopSide)
-    {uOut : HamiltonianChord Datum (Track forward chordStart) TopSide}
-    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) TopSide}
-    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ TopSide)
+    (g : HamiltonianChord Datum (Track forward chordFinish) ((upperBrane edge hR s).support))
+    {uOut : HamiltonianChord Datum (Track forward chordStart) ((upperBrane edge hR s).support)}
+    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) ((upperBrane edge hR s).support)}
+    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ ((upperBrane edge hR s).support))
       g.val uOut.val)
-    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ TopSide)
+    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ ((upperBrane edge hR s).support))
       uIn.val g.val)
     {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
-    (C : ChordFlowCoordinates Datum (Track forward chordFinish) TopSide g.val B)
+    (C : ChordFlowCoordinates Datum (Track forward chordFinish) ((upperBrane edge hR s).support) g.val B)
     (Y : ℝ → C(Square, Target))
     (hY : HeldCut C u₁.map u₂.map Y) :
     ∀ᶠ T : ℝ in atTop,
       (∀ q, Y T (q,chordStart) ∈ RoundTrack T q) ∧
-      (∀ q, Y T (q,chordFinish) ∈ TopSide) ∧
+      (∀ q, Y T (q,chordFinish) ∈ ((upperBrane edge hR s).support)) ∧
       (∀ q, Y T (q,chordStart) ∈
         ((cobordismFixedBoundary_embeddingBrane
           (lowerEmbedding G φ edge (originalHeightData hRef Up hUp a (∅, false))
@@ -1068,17 +1070,17 @@ theorem heldCut_both_hPre_rails_and_full_original_branedata
           continuationGaugeImage
             ((relativeContinuationTubeGauge WB forward 0 T).action (q,chordFinish))).support := by
   have hH := retainedData_hamiltonian_zero hQ W s p b
-  have hFlow : C.flow 1 ⁻¹' TopSide = TopSide := by
+  have hFlow : C.flow 1 ⁻¹' ((upperBrane edge hR s).support) = ((upperBrane edge hR s).support) := by
     ext x
-    change C.flow 1 x ∈ TopSide ↔ x ∈ TopSide
+    change C.flow 1 x ∈ ((upperBrane edge hR s).support) ↔ x ∈ ((upperBrane edge hR s).support)
     rw [C.hamiltonian_flow.eq_id_of_zero Datum hH
       (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩) x]
-  have hUpper : C.chart.toOpenPartialHomeomorph.IsImage TopSide C.upperPlane := by
+  have hUpper : C.chart.toOpenPartialHomeomorph.IsImage ((upperBrane edge hR s).support) C.upperPlane := by
     simpa only [hFlow] using C.upper_image
   have hLiteral : ∀ᶠ T : ℝ in atTop,
       EqOn (stripMap (Y T))
         (JainFirst.StripGluing.chartPreglue C.chart.toOpenPartialHomeomorph
-          (stripMap u₁.map) (stripMap u₂.map) T) closedStrip ∧
+          (stripMap u₁.map) (stripMap u₂.map) T) JainFirst.Floer.closedStrip ∧
       ∀ t, Y T (chordStart,t) = uOut.val t ∧
         Y T (chordFinish,t) = uIn.val t := by
     filter_upwards [held_exterior hY] with T he
@@ -1293,8 +1295,7 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
-local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
-local notation "TopSide" => (upperBrane edge hR s).support
+local notation "Track" => NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a
 
 local notation "RoundTrack" => lowerTrack G edge hRef Up hUp WB a forward
 local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
@@ -1312,27 +1313,27 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
     (incoming : EdgeMemberSpectralRateWeight hQ W s
       (contDiff_cylindricalTestProfile (NativeCylindricalAdmissible.bufferedWindow W).H
         (-(NativeCylindricalAdmissible.bufferedWindow W).C - 2)) δ)
-    (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
-    (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
+    (Kplus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum forward)
+    (Kminus : NativeCylindricalSelectedComparison.Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ) (c : Λ × Λ)
-    (g : HamiltonianChord Datum (Track forward chordFinish) TopSide)
-    {uOut : HamiltonianChord Datum (Track forward chordStart) TopSide}
-    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) TopSide}
-    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ TopSide)
+    (g : HamiltonianChord Datum (Track forward chordFinish) ((upperBrane edge hR s).support))
+    {uOut : HamiltonianChord Datum (Track forward chordStart) ((upperBrane edge hR s).support)}
+    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) ((upperBrane edge hR s).support)}
+    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ ((upperBrane edge hR s).support))
       g.val uOut.val)
-    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ TopSide)
+    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ ((upperBrane edge hR s).support))
       uIn.val g.val)
     {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
     (ψ : PartialDiffeomorph Model 𝓘(ℝ, B) Target B ∞)
     (hψmem : g.val chordStart ∈ ψ.source) (hψzero : ψ (g.val chordStart) = 0)
     (Q₀ Q₁ : Submodule ℝ B)
     (hψ₀ : ψ.toOpenPartialHomeomorph.IsImage (Track forward chordFinish) Q₀)
-    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage TopSide Q₁)
+    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage ((upperBrane edge hR s).support) Q₁)
     (Y : ℝ → C(Square, Target))
     (hLiteral : ∀ᶠ T : ℝ in atTop,
       EqOn (stripMap (Y T))
         (JainFirst.StripGluing.chartPreglue ψ.toOpenPartialHomeomorph
-          (stripMap u₁.map) (stripMap u₂.map) T) closedStrip ∧
+          (stripMap u₁.map) (stripMap u₂.map) T) JainFirst.Floer.closedStrip ∧
       ∀ t, Y T (chordStart,t) = uOut.val t ∧ Y T (chordFinish,t) = uIn.val t) :
     ∃ (Tu : ∀ d : J, SphereStripTransport (stripSphereCoordinate (sphereCoordsC u₁.map) d))
       (Tv : ∀ d : J, SphereStripTransport (stripSphereCoordinate (sphereCoordsC u₂.map) d))
@@ -1343,17 +1344,17 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
       (∀ d, SphereStripCertifiedTails (stripSphereCoordinate (sphereCoordsC u₂.map) d)
         (Tv d).matrix) ∧
       0 ≤ BM ∧ IsCompact JP ∧ IsCompact KP ∧
-      (∀ᶠ τ in atTop, ∀ z ∈ closedStrip, (incl (stripMap (Y τ) z),
-        fderivWithin ℝ (fun w ↦ incl (stripMap (Y τ) w)) closedStrip z) ∈ JP) ∧
+      (∀ᶠ τ in atTop, ∀ z ∈ JainFirst.Floer.closedStrip, (incl (stripMap (Y τ) z),
+        fderivWithin ℝ (fun w ↦ incl (stripMap (Y τ) w)) JainFirst.Floer.closedStrip z) ∈ JP) ∧
       (∀ᶠ τ in atTop, (∀ q, m τ q ∈ rotationFamilies J) ∧
         (∀ q d, m τ q d *ᵥ rawPt (sphereCoords (g.val chordStart) d) =
           rawPt (sphereCoords (Y τ q) d)) ∧
-        ContDiffOn ℝ ∞ (stripMap (m τ)) closedStrip ∧
-        ∀ z ∈ closedStrip, ‖fderivWithin ℝ (stripMap (m τ)) closedStrip z‖ ≤ BM) ∧
+        ContDiffOn ℝ ∞ (stripMap (m τ)) JainFirst.Floer.closedStrip ∧
+        ∀ z ∈ JainFirst.Floer.closedStrip, ‖fderivWithin ℝ (stripMap (m τ)) JainFirst.Floer.closedStrip z‖ ≤ BM) ∧
       (∀ᶠ τ in atTop, RawLaws Tu Tv (sphereCoords (g.val chordStart))
         (fun r ↦ sphereCoordsC (Y r)) τ (m τ)) ∧
       ∀ᶠ T : ℝ in atTop,
-        ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap (Y T)) closedStrip ∧
+        ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap (Y T)) JainFirst.Floer.closedStrip ∧
         (∀ q, Y T q ∈ KP) ∧
         (∀ q, Y T (q, chordStart) ∈ RoundTrack T q) ∧
         (∀ q, Y T (q, chordFinish) ∈ (upperBrane edge hR s).support) ∧
@@ -1379,7 +1380,7 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
       rw [JainFirst.Native.BlockG2.lengthShift_finish]
       exact (ht.2 t).2.trans (u₂.atInput t).symm
     · rw [compactifyStrip_finite]
-      have hfinite := ht.1 (show (r,(t : ℝ)) ∈ closedStrip from t.property)
+      have hfinite := ht.1 (show (r,(t : ℝ)) ∈ JainFirst.Floer.closedStrip from t.property)
       change Y T (stripParameter r,chordParameter (t : ℝ)) =
         JainFirst.StripGluing.chartPreglue ψ.toOpenPartialHomeomorph
           (stripMap u₁.map) (stripMap u₂.map) T (r,(t : ℝ)) at hfinite
@@ -1389,7 +1390,7 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
     rw [Kplus.lower_positive_collar chordFinish (Or.inl rfl),
       Kminus.lower_negative_collar chordStart (Or.inl rfl)]
     cases forward <;> rfl
-  let g' : HamiltonianChord Datum (Track (!forward) chordStart) TopSide :=
+  let g' : HamiltonianChord Datum (Track (!forward) chordStart) ((upperBrane edge hR s).support) :=
     ⟨g.val, hMid ▸ g.property.1, g.property.2.1, g.property.2.2.1, g.property.2.2.2⟩
   have hFull₁ := selectedContinuation_fullEndJets_of_retainedRates hQ W s p b
     outgoing incoming Kplus bplus (input := g) (output := uOut) u₁

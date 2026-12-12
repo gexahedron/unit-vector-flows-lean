@@ -71,8 +71,8 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
-local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
-local notation "TopSide" => (upperBrane edge hR s).support
+local notation "Track" => JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a
+
 local notation "ChartModel" => BoundaryCoordinates (Module.finrank ℝ (ℝ × (V → Fin 3 → ℝ)))
 
 /-- From the original supplied comparison pair, choose the one original
@@ -85,33 +85,33 @@ theorem exists_selectedComposition_originalChart_andPreglue
     (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
     (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ)
-    (g : HamiltonianChord Datum (Track forward chordFinish) TopSide)
-    {uOut : HamiltonianChord Datum (Track forward chordStart) TopSide}
-    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) TopSide}
-    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ TopSide)
+    (g : HamiltonianChord Datum (Track forward chordFinish) (upperBrane edge hR s).support)
+    {uOut : HamiltonianChord Datum (Track forward chordStart) (upperBrane edge hR s).support}
+    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) (upperBrane edge hR s).support}
+    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ (upperBrane edge hR s).support)
       g.val uOut.val)
-    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ TopSide)
+    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ (upperBrane edge hR s).support)
       uIn.val g.val) :
     ∃ (ψ : PartialDiffeomorph Model 𝓘(ℝ, ChartModel) Target ChartModel ∞)
       (Q₀ Q₁ : Submodule ℝ ChartModel) (P : ℝ → C(Square, Target)),
       g.val chordStart ∈ ψ.source ∧ ψ (g.val chordStart) = 0 ∧
       ψ.toOpenPartialHomeomorph.IsImage (Track forward chordFinish) Q₀ ∧
-      ψ.toOpenPartialHomeomorph.IsImage TopSide Q₁ ∧
+      ψ.toOpenPartialHomeomorph.IsImage (upperBrane edge hR s).support Q₁ ∧
       ∀ᶠ T : ℝ in atTop,
         let U := JainFirst.StripGluing.chartPreglue ψ.toOpenPartialHomeomorph
           (stripMap u₁.map) (stripMap u₂.map) T
-        EqOn (stripMap (P T)) U closedStrip ∧
+        EqOn (stripMap (P T)) U JainFirst.Floer.closedStrip ∧
         (∀ t, P T (chordStart,t) = uOut.val t ∧ P T (chordFinish,t) = uIn.val t) ∧
-        ∀ v : C(Square, Target), EqOn (stripMap v) U closedStrip → v = P T := by
+        ∀ v : C(Square, Target), EqOn (stripMap v) U JainFirst.Floer.closedStrip → v = P T := by
   have hH := retainedData_hamiltonian_zero hQ W s p b
   obtain ⟨C⟩ := nonempty_movingCollarCoordinates G φ edge hR hRef Up hUp WB a (paperEnd hQ)
     Datum hH s he forward chordFinish forward
     (track_finish_eq G φ edge hR hRef Up hUp WB a forward Kplus.lower_positive_collar) g
-  have hFlow : C.flow 1 ⁻¹' TopSide = TopSide := by
+  have hFlow : C.flow 1 ⁻¹' (upperBrane edge hR s).support = (upperBrane edge hR s).support := by
     ext x
-    change C.flow 1 x ∈ TopSide ↔ x ∈ TopSide
+    change C.flow 1 x ∈ (upperBrane edge hR s).support ↔ x ∈ (upperBrane edge hR s).support
     rw [C.hamiltonian_flow.eq_id_of_zero Datum hH (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩) x]
-  have hUpper : C.chart.toOpenPartialHomeomorph.IsImage TopSide C.upperPlane := by
+  have hUpper : C.chart.toOpenPartialHomeomorph.IsImage (upperBrane edge hR s).support C.upperPlane := by
     simpa only [hFlow] using C.upper_image
   have hG (t : ChordInterval) : g.val t = g.val chordStart :=
     Native.Gluing.chord_constant_of_zeroHamiltonian Datum hH g t
@@ -126,19 +126,21 @@ theorem exists_selectedComposition_originalChart_andPreglue
       (stripMap u₁.map) (stripMap u₂.map) T
   let left (T : ℝ) := compactStripShift T u₁.map
   let right (T : ℝ) := compactStripShift (-T) u₂.map
-  have hTailL (T : ℝ) (z : Point) (_ : z ∈ closedStrip) (hz : z.1 ≤ -1) :
+  have hTailL (T : ℝ) (z : Point) (_ : z ∈ JainFirst.Floer.closedStrip) (hz : z.1 ≤ -1) :
       cut T z = stripMap (left T) z := by
-    rw [cut, JainFirst.StripGluing.chartPreglue_left _ _ _ hz, left, stripMap_compactStripShift]
+    dsimp only [cut, left]
+    rw [JainFirst.StripGluing.chartPreglue_left _ _ _ hz, stripMap_compactStripShift]
     exact congrArg (stripMap u₁.map) (Prod.ext rfl (add_zero _))
-  have hTailR (T : ℝ) (z : Point) (_ : z ∈ closedStrip) (hz : 1 ≤ z.1) :
+  have hTailR (T : ℝ) (z : Point) (_ : z ∈ JainFirst.Floer.closedStrip) (hz : 1 ≤ z.1) :
       cut T z = stripMap (right T) z := by
-    rw [cut, JainFirst.StripGluing.chartPreglue_right _ _ _ hz, right, stripMap_compactStripShift]
+    dsimp only [cut, right]
+    rw [JainFirst.StripGluing.chartPreglue_right _ _ _ hz, stripMap_compactStripShift]
     exact congrArg (stripMap u₂.map) (Prod.ext (sub_eq_add_neg _ _) (sub_zero _))
   have hS := JainFirst.StripGluing.eventually_contMDiffOn_chartPreglue C.chart
     C.center_mem C.center_zero hS₁ hS₂ hLimL hLimR
   obtain ⟨T₀, hT₀⟩ := eventually_atTop.1 hS
   have hCont (T : ℝ) (hT : T₀ ≤ T) : Continuous (compactifyStrip (cut T) (left T) (right T)) := by
-    have hCT : ContinuousOn (cut T) closedStrip :=
+    have hCT : ContinuousOn (cut T) JainFirst.Floer.closedStrip :=
       (hT₀ T hT).continuousOn.mono (fun _ hz ↦ ⟨mem_univ _, hz⟩)
     exact continuous_compactifyStrip hCT (hTailL T) (hTailR T)
   let P (T : ℝ) : C(Square, Target) :=
@@ -146,26 +148,31 @@ theorem exists_selectedComposition_originalChart_andPreglue
   refine ⟨C.chart, C.lowerPlane, C.upperPlane, P, C.center_mem, C.center_zero,
     C.lower_image, hUpper, ?_⟩
   filter_upwards [eventually_ge_atTop T₀] with T hT
-  change EqOn (stripMap (P T)) (cut T) closedStrip ∧ _ ∧ _
-  have hP : EqOn (stripMap (P T)) (cut T) closedStrip := by
+  change EqOn (stripMap (P T)) (cut T) JainFirst.Floer.closedStrip ∧ _ ∧ _
+  have hP : EqOn (stripMap (P T)) (cut T) JainFirst.Floer.closedStrip := by
     intro z hz
-    rw [P, dif_pos hT]
+    dsimp only [P]
+    rw [dite_eq_left hT]
     exact compactifyStrip_stripParameter (cut T) (left T) (right T) hz
   refine ⟨hP, ?_, ?_⟩
   · intro t
     constructor
-    · rw [P, dif_pos hT]
+    · dsimp only [P]
+      rw [dite_eq_left hT]
       change compactifyStrip (cut T) (left T) (right T) (chordStart,t) = _
-      rw [compactifyStrip_start, left, compactStripShift_apply, lengthShift_start]
+      dsimp only [left]
+      rw [compactifyStrip_start, compactStripShift_apply, lengthShift_start]
       exact u₁.atOutput t
-    · rw [P, dif_pos hT]
+    · dsimp only [P]
+      rw [dite_eq_left hT]
       change compactifyStrip (cut T) (left T) (right T) (chordFinish,t) = _
-      rw [compactifyStrip_finish, right, compactStripShift_apply, lengthShift_finish]
+      dsimp only [right]
+      rw [compactifyStrip_finish, compactStripShift_apply, lengthShift_finish]
       exact u₂.atInput t
   · intro v hv
     apply compactStripMap_ext
     intro s t
-    have hzt : (s,(t : ℝ)) ∈ closedStrip := t.property
+    have hzt : (s,(t : ℝ)) ∈ JainFirst.Floer.closedStrip := t.property
     have hfinite := (hv hzt).trans (hP hzt).symm
     change v (stripParameter s,chordParameter (t : ℝ)) =
       P T (stripParameter s,chordParameter (t : ℝ)) at hfinite

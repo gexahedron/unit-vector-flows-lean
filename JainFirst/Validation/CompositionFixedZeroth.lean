@@ -15,7 +15,7 @@ data; no bound on that background over the whole strip is claimed.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti
-open scoped ContDiff ENNReal Manifold
+open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Validation.CompositionFixedZeroth
 
@@ -59,20 +59,20 @@ private theorem horizontal_of_exact_tube_readout
     (S : SpatialStripTube I (M := M) δ planes)
     (i : M → A) (hi : ContMDiff I 𝓘(ℝ, A) ∞ i)
     (readout : X × E → A) (hr : ContDiff ℝ ∞ readout)
-    (χ : Point → X) (hχ : ContDiffOn ℝ ∞ χ closedStrip)
+    (χ : Point → X) (hχ : ContDiffOn ℝ ∞ χ JainFirst.Floer.closedStrip)
     {z : Point} (hz : z ∈ openStrip)
     {x : E} (hx : x ∈ ball 0 S.radius)
-    (hRead : ∀ w ∈ closedStrip, readout (χ w, x) = i (S.tube (w, x)))
+    (hRead : ∀ w ∈ JainFirst.Floer.closedStrip, readout (χ w, x) = i (S.tube (w, x)))
     (u : Point) :
-    horizontal readout ((χ z, fderivWithin ℝ χ closedStrip z), x) u =
+    horizontal readout ((χ z, fderivWithin ℝ χ JainFirst.Floer.closedStrip z), x) u =
       mfderiv I 𝓘(ℝ, A) i (S.tube (z, x))
         (mfderiv 𝓘(ℝ, Point) I (fun w ↦ S.tube (w, x)) z u) := by
   let tube (w : Point) := S.tube (w, x)
-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
-  have hn : closedStrip ∈ 𝓝 z :=
+  have hzC : z ∈ JainFirst.Floer.closedStrip := Ioo_subset_Icc_self hz
+  have hn : JainFirst.Floer.closedStrip ∈ 𝓝 z :=
     mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)
       (fun _ hw ↦ Ioo_subset_Icc_self hw)
-  have hTube : ContMDiffOn 𝓘(ℝ, Point) I ∞ tube closedStrip :=
+  have hTube : ContMDiffOn 𝓘(ℝ, Point) I ∞ tube JainFirst.Floer.closedStrip :=
     S.tube_smooth.comp (contDiff_id.prodMk contDiff_const).contMDiff.contMDiffOn
       (fun _ h ↦ ⟨h, hx⟩)
   have ht := ((hTube z hzC).contMDiffAt hn).mdifferentiableAt (by simp)
@@ -86,7 +86,7 @@ private theorem horizontal_of_exact_tube_readout
   have hD := mfderiv_comp z hi' ht
   rw [mfderiv_eq_fderiv] at hD
   have hEq := DFunLike.congr_fun (hF.fderiv.symm.trans hD) u
-  change fderiv ℝ readout (χ z, x) (fderivWithin ℝ χ closedStrip z u, 0) = _
+  change fderiv ℝ readout (χ z, x) (fderivWithin ℝ χ JainFirst.Floer.closedStrip z u, 0) = _
   rwa [fderivWithin_of_mem_nhds hn]
 
 end Horizontal
@@ -104,7 +104,7 @@ local notation "Jet" => (Feature × (Point →L[ℝ] Feature))
 local notation "incl" => (cobordismFixedBoundary_fullAmbientInclusion Index)
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
-variable {form : SmoothTwoForm Model Target} {A : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) (CobordismFixedBoundaryAmbient (Index → UnitSphere))} {A : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
 variable (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
@@ -113,10 +113,10 @@ def roundTripFeature (forward : Bool) (T : ℝ) (base : C(Square, Base)) (z : Po
   (z.2, sectionGaugeClock forward 0 T q, base q)
 
 theorem contDiffOn_roundTripFeature (forward : Bool) (T : ℝ) (base : C(Square, Base))
-    (hBase : ContDiffOn ℝ ∞ (stripMap base) closedStrip) :
-    ContDiffOn ℝ ∞ (roundTripFeature forward T base) closedStrip := by
+    (hBase : ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip) :
+    ContDiffOn ℝ ∞ (roundTripFeature forward T base) JainFirst.Floer.closedStrip := by
   have hClock : ContDiffOn ℝ ∞ (fun z : Point ↦ sectionGaugeClock forward 0 T
-      (stripParameter z.1, chordParameter z.2)) closedStrip :=
+      (stripParameter z.1, chordParameter z.2)) JainFirst.Floer.closedStrip :=
     (contDiffOn_sectionGaugeClock_spatial forward 0).comp
       (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ hz ↦ ⟨mem_univ _, hz⟩)
   exact contDiff_snd.contDiffOn.prodMk (hClock.prodMk hBase)
@@ -167,9 +167,9 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {v : C(Square, Target)} {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+  {j₀ : SmoothEmbedding I₀ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₀ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₁ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {v : C(Square, (CobordismFixedBoundaryAmbient (Index → UnitSphere)))} {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ ((ℂ × (R2 × R2)) × (Index → R2))}
 
 /-- Both horizontal slots and the literal native zeroth coefficient on the
 same displaced tube. All compactness and quantitative background bounds
@@ -177,7 +177,7 @@ are separate from this identity. -/
 theorem fixedAnchorZeroth_matches_original
     (forward : Bool) {T : ℝ} (hT : 1 ≤ T)
     (Fr : CobordismFixedBoundaryAmbientFrame incl v)
-    (hv : ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap v) closedStrip)
+    (hv : ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap v) JainFirst.Floer.closedStrip)
     (TC : CobordismFixedBoundaryCompactTube incl j₀ j₁ v Fr.matrix)
     (readout : Base × Fibre → Ambient) (hCommon : TC.smoothReadout = readout)
     (S : SpatialStripTube Model (M := Target) δ planes)
@@ -185,7 +185,7 @@ theorem fixedAnchorZeroth_matches_original
     {z : Point} (hz : z ∈ openStrip) {x : Fibre} (hx : x ∈ ball 0 S.radius) :
     let P := relativeMovingTube W forward S 0 T
     let χ := roundTripFeature forward T (cobordismFixedBoundaryFeature incl v Fr.matrix)
-    let q := ((χ z, fderivWithin ℝ χ closedStrip z), x)
+    let q := ((χ z, fderivWithin ℝ χ JainFirst.Floer.closedStrip z), x)
     let y := P.tube (z, x)
     let D := translatedData Kplus Kminus bplus bminus T c
     (∀ u : Point, horizontal (principalPhysicalReadout W readout) q u =
@@ -197,7 +197,7 @@ theorem fixedAnchorZeroth_matches_original
   let P := relativeMovingTube W forward S 0 T
   let base := cobordismFixedBoundaryFeature incl v Fr.matrix
   let χ := roundTripFeature forward T base
-  let p : Jet × Fibre := ((χ z, fderivWithin ℝ χ closedStrip z), x)
+  let p : Jet × Fibre := ((χ z, fderivWithin ℝ χ JainFirst.Floer.closedStrip z), x)
   let y := P.tube (z, x)
   let di := mfderiv Model 𝓘(ℝ, Ambient) incl y
   let D := translatedData Kplus Kminus bplus bminus T c
@@ -208,10 +208,10 @@ theorem fixedAnchorZeroth_matches_original
   have hxP : x ∈ ball 0 P.radius := hx
   let e := P.tube_frame z x hxP
   have hr : ContDiff ℝ ∞ readout := hCommon ▸ TC.readout_smooth
-  have hBase : ContDiffOn ℝ ∞ (stripMap base) closedStrip :=
+  have hBase : ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip :=
     contDiffOn_cobordismFixedBoundary_physicalFeatures incl v Fr hv
-  have hχ : ContDiffOn ℝ ∞ χ closedStrip := contDiffOn_roundTripFeature forward T base hBase
-  have hRead (w : Point) (hw : w ∈ closedStrip) : Q (χ w, x) = incl (P.tube (w, x)) :=
+  have hχ : ContDiffOn ℝ ∞ χ JainFirst.Floer.closedStrip := contDiffOn_roundTripFeature forward T base hBase
+  have hRead (w : Point) (hw : w ∈ JainFirst.Floer.closedStrip) : Q (χ w, x) = incl (P.tube (w, x)) :=
     (fixedAnchorPrincipal_matches_original W A forward T Kplus Kminus bplus bminus c
       TC readout hCommon S hRetain hRadius hw hx).1
   have hTyped := fixedAnchorPrincipal_matches_original W A forward T Kplus Kminus bplus bminus c

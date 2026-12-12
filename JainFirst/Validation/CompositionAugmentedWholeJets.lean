@@ -44,11 +44,11 @@ local notation "R2" => EuclideanSpace ℝ (Fin 2)
 
 private theorem norm_fderivWithin_pair_le {X Y : Type}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {f : Pt → X} {g : Pt → Y} {z : Pt} (hz : z ∈ closedStrip)
-    (hf : DifferentiableWithinAt ℝ f closedStrip z)
-    (hg : DifferentiableWithinAt ℝ g closedStrip z) {B : ℝ}
-    (hfn : ‖fderivWithin ℝ f closedStrip z‖ ≤ B) (hgn : ‖fderivWithin ℝ g closedStrip z‖ ≤ B) :
-    ‖fderivWithin ℝ (fun w ↦ (f w, g w)) closedStrip z‖ ≤ B := by
+    {f : Pt → X} {g : Pt → Y} {z : Pt} (hz : z ∈ JainFirst.Floer.closedStrip)
+    (hf : DifferentiableWithinAt ℝ f JainFirst.Floer.closedStrip z)
+    (hg : DifferentiableWithinAt ℝ g JainFirst.Floer.closedStrip z) {B : ℝ}
+    (hfn : ‖fderivWithin ℝ f JainFirst.Floer.closedStrip z‖ ≤ B) (hgn : ‖fderivWithin ℝ g JainFirst.Floer.closedStrip z‖ ≤ B) :
+    ‖fderivWithin ℝ (fun w ↦ (f w, g w)) JainFirst.Floer.closedStrip z‖ ≤ B := by
   rw [(hf.hasFDerivWithinAt.prodMk hg.hasFDerivWithinAt).fderivWithin
     (uniqueDiffOn_closedStrip' z hz), ContinuousLinearMap.opNorm_prod, Prod.norm_def]
   exact max_le hfn hgn
@@ -79,14 +79,14 @@ private theorem contDiff_hChannels (T : ℝ) : ContDiff ℝ ∞ (compositionHCha
       (contDiff_const.prodMk contDiff_snd)
 
 private theorem exists_uniform_hChannel_derivatives :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ) (z : Pt), z ∈ closedStrip →
-      ‖fderivWithin ℝ (compositionHChannels T) closedStrip z‖ ≤ C := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ) (z : Pt), z ∈ JainFirst.Floer.closedStrip →
+      ‖fderivWithin ℝ (compositionHChannels T) JainFirst.Floer.closedStrip z‖ ≤ C := by
   obtain ⟨C, hC0, hC⟩ := exists_bound_fderiv_clippedLength
   let M := max C 1
   have hM : 0 ≤ M := hC0.trans (le_max_left _ _)
   refine ⟨M, hM, fun T z hz ↦ ?_⟩
   have hu (a : ℝ) : ‖fderivWithin ℝ (fun w : Pt ↦ continuationBoundedLength 2 (w.1+a))
-      closedStrip z‖ ≤ M := by
+      JainFirst.Floer.closedStrip z‖ ≤ M := by
     have ht : HasFDerivAt (fun w : Pt ↦ w.1 + a) (ContinuousLinearMap.fst ℝ ℝ ℝ) z :=
       hasFDerivAt_fst.add_const a
     have hd := (((contDiff_continuationBoundedLength 2).differentiable
@@ -100,16 +100,16 @@ private theorem exists_uniform_hChannel_derivatives :
     ((contDiff_continuationBoundedLength 2).comp (contDiff_fst.add contDiff_const)).prodMk
       ((contDiff_continuationBoundedLength 2).comp (contDiff_fst.sub contDiff_const))
   have hA' : ‖fderivWithin ℝ (fun w : Pt ↦
-      (continuationBoundedLength 2 (w.1+T), continuationBoundedLength 2 (w.1-T))) closedStrip z‖ ≤ M :=
+      (continuationBoundedLength 2 (w.1+T), continuationBoundedLength 2 (w.1-T))) JainFirst.Floer.closedStrip z‖ ≤ M :=
     norm_fderivWithin_pair_le hz
       (((contDiff_continuationBoundedLength 2).comp
         (contDiff_fst.add contDiff_const)).differentiable (by simp) z).differentiableWithinAt
       (((contDiff_continuationBoundedLength 2).comp
         (contDiff_fst.sub contDiff_const)).differentiable (by simp) z).differentiableWithinAt
       (hu T) (by simpa only [sub_eq_add_neg] using hu (-T))
-  have hB : ContDiff ℝ ∞ (fun w : Pt ↦ (relativeScale T, w.2)) :=
+  have hB : ContDiff ℝ ∞ (fun w : Pt ↦ (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, w.2)) :=
     contDiff_const.prodMk contDiff_snd
-  have hB' : ‖fderivWithin ℝ (fun w : Pt ↦ (relativeScale T, w.2)) closedStrip z‖ ≤ M := by
+  have hB' : ‖fderivWithin ℝ (fun w : Pt ↦ (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, w.2)) JainFirst.Floer.closedStrip z‖ ≤ M := by
     refine norm_fderivWithin_pair_le hz (differentiableWithinAt_const _)
       (hasFDerivAt_snd.hasFDerivWithinAt.differentiableWithinAt) ?_ ?_
     · rw [fderivWithin_const_apply, norm_zero]
@@ -146,7 +146,7 @@ private theorem contDiff_pushedClockFromChannels (forward : Bool) :
   · exact (contDiff_const.sub contDiff_snd.snd).mul hs.neg
   · exact (contDiff_const.sub contDiff_snd.snd).mul hs
 
-private theorem pushedClock_eq (forward : Bool) (T : ℝ) {z : Pt} (hz : z ∈ closedStrip) :
+private theorem pushedClock_eq (forward : Bool) (T : ℝ) {z : Pt} (hz : z ∈ JainFirst.Floer.closedStrip) :
     pushedClockFromChannels forward (compositionHChannels T z) =
       sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2) := by
   have ht : (chordParameter z.2 : ℝ) = z.2 :=
@@ -250,22 +250,22 @@ theorem exists_actualSplice_compactAugmentedJet
     (JP : Set (Ambient × (Pt →L[ℝ] Ambient))) (hJP : IsCompact JP)
     {BM : ℝ} (hBM : 0 ≤ BM)
     (hP : ∀ᶠ T : ℝ in atTop,
-      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (P T)) closedStrip ∧
-      ∀ z ∈ closedStrip, (incl (stripMap (P T) z),
-        fderivWithin ℝ (fun w ↦ incl (stripMap (P T) w)) closedStrip z) ∈ JP)
+      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (P T)) JainFirst.Floer.closedStrip ∧
+      ∀ z ∈ JainFirst.Floer.closedStrip, (incl (stripMap (P T) z),
+        fderivWithin ℝ (fun w ↦ incl (stripMap (P T) w)) JainFirst.Floer.closedStrip z) ∈ JP)
     (hM : ∀ᶠ T : ℝ in atTop,
       (∀ q, m T q ∈ rotationFamilies (Bool ⊕ D)) ∧
       (∀ q d, m T q d *ᵥ rawPt (pstar d) = rawPt (sphereCoords (P T q) d)) ∧
-      ContDiffOn ℝ ∞ (stripMap (m T)) closedStrip ∧
-      ∀ z ∈ closedStrip, ‖fderivWithin ℝ (stripMap (m T)) closedStrip z‖ ≤ BM) :
+      ContDiffOn ℝ ∞ (stripMap (m T)) JainFirst.Floer.closedStrip ∧
+      ∀ z ∈ JainFirst.Floer.closedStrip, ‖fderivWithin ℝ (stripMap (m T)) JainFirst.Floer.closedStrip z‖ ≤ BM) :
     ∃ (K : Set F) (Kc : Set ℂ) (B : ℝ), IsCompact K ∧ IsCompact Kc ∧ 0 ≤ B ∧
       (∀ x ∈ K, x.2.2.2 ∈ movingFeatures pstar Kc) ∧
       ∀ᶠ T : ℝ in atTop,
         let base := actualSpliceBase W forward T (P T) pstar (m T)
-        ContDiffOn ℝ ∞ (stripMap base) closedStrip ∧
-        ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip ∧
-        ∀ z ∈ closedStrip, (augmentedFeatureAt forward T base z,
-          fderivWithin ℝ (augmentedFeatureAt forward T base) closedStrip z) ∈
+        ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip ∧
+        ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip ∧
+        ∀ z ∈ JainFirst.Floer.closedStrip, (augmentedFeatureAt forward T base z,
+          fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) ∈
           K ×ˢ closedBall (0 : Pt →L[ℝ] F) B := by
   obtain ⟨KC, hKC, hClockMem⟩ := exists_compact_compositionHChannels
   obtain ⟨BC, hBC0, hBC⟩ := exists_uniform_hChannel_derivatives
@@ -297,13 +297,13 @@ theorem exists_actualSplice_compactAugmentedJet
   let base := actualSpliceBase W forward T (P T) pstar (m T)
   let f : Pt → Clock × Ambient × Matrices :=
     fun z ↦ (compositionHChannels T z, (incl (stripMap (P T) z), stripMap (m T) z))
-  have hys : ContDiffOn ℝ ∞ (fun z ↦ incl (stripMap (P T) z)) closedStrip :=
+  have hys : ContDiffOn ℝ ∞ (fun z ↦ incl (stripMap (P T) z)) JainFirst.Floer.closedStrip :=
     (incl.contMDiff.comp_contMDiffOn hPs).contDiffOn
-  have hf : ContDiffOn ℝ ∞ f closedStrip :=
+  have hf : ContDiffOn ℝ ∞ f JainFirst.Floer.closedStrip :=
     (contDiff_hChannels T).contDiffOn.prodMk (hys.prodMk hMs)
-  have hMem (z : Pt) (hz : z ∈ closedStrip) : f z ∈ K₀ :=
+  have hMem (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) : f z ∈ K₀ :=
     ⟨hClockMem T hT z hz, ⟨_, hPJ z hz, rfl⟩, hMS _⟩
-  have hEq : EqOn (augmentedFeatureAt forward T base) (Φ ∘ f) closedStrip := by
+  have hEq : EqOn (augmentedFeatureAt forward T base) (Φ ∘ f) JainFirst.Floer.closedStrip := by
     intro z hz
     let q : Sq := (stripParameter z.1, chordParameter z.2)
     have htime : (q.2 : ℝ) = z.2 := congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
@@ -322,9 +322,9 @@ theorem exists_actualSplice_compactAugmentedJet
       (z.2, planarGaugeAmbientMotion W (-pushedClockFromChannels forward (compositionHChannels T z))
         (incl (P T q)), movingAssemble pstar (m T q)))))
     rw [htime, hh, pushedClock_eq forward T hz]
-  have hAug : ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip :=
+  have hAug : ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip :=
     (hΦ.comp_contDiffOn hf).congr fun z hz ↦ hEq hz
-  have hBase : ContDiffOn ℝ ∞ (stripMap base) closedStrip :=
+  have hBase : ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip :=
     (contDiff_snd.snd.snd.comp_contDiffOn hAug)
   refine ⟨hBase, hAug, fun z hz ↦ ⟨⟨⟨f z, hMem z hz, (hEq hz).symm⟩, ?_⟩, ?_⟩⟩
   · let q : Sq := (stripParameter z.1, chordParameter z.2)
@@ -341,7 +341,7 @@ theorem exists_actualSplice_compactAugmentedJet
       ((q.2 : ℝ), incl (v q), movingAssemble pstar (m T q))
     rw [movingPos_eq_actual_inverseSheared W forward T (P T) pstar (m T) q (hTransport q)]
   apply mem_closedBall_zero_iff.mpr
-  have hb : ‖fderivWithin ℝ f closedStrip z‖ ≤ B₀ := by
+  have hb : ‖fderivWithin ℝ f JainFirst.Floer.closedStrip z‖ ≤ B₀ := by
     apply norm_fderivWithin_pair_le hz ((contDiff_hChannels T).differentiable (by simp) z).differentiableWithinAt
       ((hys.prodMk hMs).differentiableOn (by simp) z hz)
       ((hBC T z hz).trans (le_max_left _ _))

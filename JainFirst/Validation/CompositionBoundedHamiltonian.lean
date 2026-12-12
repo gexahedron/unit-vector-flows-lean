@@ -37,12 +37,12 @@ local notation "Λ" => HilbertParameters
 /-- The actual input is (left clock, right clock, relative scale, time). -/
 def compositionHChannels (T : ℝ) (z : Point) : Clock :=
   ((continuationBoundedLength 2 (z.1 + T), continuationBoundedLength 2 (z.1 - T)),
-    (relativeScale T, z.2))
+    (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, z.2))
 
 /-- A single compact carrier is valid for both moving clocks, independently
 of the unbounded neck and the physical longitudinal coordinate. -/
 theorem exists_compact_compositionHChannels :
-    ∃ C : Set Clock, IsCompact C ∧ ∀ (T : ℝ), 1 ≤ T → ∀ z ∈ closedStrip,
+    ∃ C : Set Clock, IsCompact C ∧ ∀ (T : ℝ), 1 ≤ T → ∀ z ∈ JainFirst.Floer.closedStrip,
       compositionHChannels T z ∈ C := by
   obtain ⟨ℓ, hℓ, _, _⟩ :=
     exists_continuationBoundedLength_compactification (R := 2) (by norm_num)
@@ -52,7 +52,7 @@ theorem exists_compact_compositionHChannels :
     (hL.prod hL).prod (isCompact_Icc.prod isCompact_Icc), ?_⟩
   intro T hT z hz
   exact ⟨⟨⟨stripParameter (z.1 + T), hℓ _⟩, ⟨stripParameter (z.1 - T), hℓ _⟩⟩,
-    ⟨⟨relativeScale_nonneg T, relativeScale_le_one (zero_le_one.trans hT)⟩, hz⟩⟩
+    ⟨⟨JainFirst.Pairwise.NativeRelativeContinuation.relativeScale_nonneg T, JainFirst.Pairwise.NativeRelativeContinuation.relativeScale_le_one (zero_le_one.trans hT)⟩, hz⟩⟩
 
 section Formula
 
@@ -129,8 +129,8 @@ local notation "Model" => (ModelWithCorners.prod
   (sphereProductModel Index))
 local notation "incl" => (cobordismFixedBoundary_fullAmbientInclusion Index)
 
-variable {form : SmoothTwoForm Model Target}
-  {A : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {A : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
@@ -217,7 +217,7 @@ theorem exists_fixedFullHamiltonianVector_readout
         (fullAmbientNormalize (incl y))) = _
     rw [fullAmbientNormalize_inclusion, hEq]
 
-end Ambient
+end «Ambient»
 end JainFirst.Validation.CompositionBoundedHamiltonian
 
 /--

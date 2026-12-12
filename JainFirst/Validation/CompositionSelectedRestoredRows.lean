@@ -101,7 +101,7 @@ local notation "Jlow" => lowerEmbedding G φ edge P₀ (profile_smooth WB forwar
 local notation "Jup" => upperEmbedding edge hR s
 local notation "LowTrack" => lowerTrack G edge hRef Up hUp WB a forward
 
-variable {form : SmoothTwoForm Model Target} {A₀ : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel (RemainingDart edge))) (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))} {A₀ : StripData form} {O K : Set (CobordismFixedBoundaryAmbient ((RemainingDart edge) → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A₀) A₀ A₀ O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
@@ -120,13 +120,13 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
     {B : ℝ} (hB : 0 ≤ B)
     (hJet : ∀ᶠ T : ℝ in atTop,
       let base := actualSpliceBase WB forward T (P T) pstar (m T)
-      ContDiffOn ℝ ∞ (stripMap base) closedStrip ∧
-      ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip ∧
-      ∀ z ∈ closedStrip, (augmentedFeatureAt forward T base z,
-        fderivWithin ℝ (augmentedFeatureAt forward T base) closedStrip z) ∈
+      ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip ∧
+      ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip ∧
+      ∀ z ∈ JainFirst.Floer.closedStrip, (augmentedFeatureAt forward T base z,
+        fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) ∈
         KF ×ˢ closedBall (0 : Pt →L[ℝ] F) B)
     (hPre : ∀ᶠ T : ℝ in atTop,
-      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (P T)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (P T)) JainFirst.Floer.closedStrip ∧
       (∀ q, P T q ∈ KP) ∧
       (∀ q, P T (q, chordStart) ∈ LowTrack T q) ∧
       (∀ q, P T (q, chordFinish) ∈ (upperBrane edge hR s).support) ∧
@@ -147,17 +147,17 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
           (LowTrack T) (fun _ ↦ (upperBrane edge hR s).support)
           (fun q ↦ lowerBrane G φ edge P₀ (profile_smooth WB forward T q))
           (fun _ ↦ upperBrane edge hR s) input output AC (P T),
-          (∀ z ∈ closedStrip, stripMap S.features z =
+          (∀ z ∈ JainFirst.Floer.closedStrip, stripMap S.features z =
             augmentedFeatureAt forward T (actualSpliceBase WB forward T (P T) pstar (m T)) z) ∧
-          (∀ z ∈ closedStrip, (stripMap S.features z).2.2.1 =
+          (∀ z ∈ JainFirst.Floer.closedStrip, (stripMap S.features z).2.2.1 =
             sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2)) ∧
-          (∀ z ∈ closedStrip, ∀ w ∈ ball (0 : Fibre) AC.radius,
+          (∀ z ∈ JainFirst.Floer.closedStrip, ∀ w ∈ ball (0 : Fibre) AC.radius,
             planarGaugeAmbientMotion WB
               (sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2))
               (N.baseReadout ((stripMap S.features z).2.2.2, w)) =
                 incl (S.tube.tube (z, w))) ∧
           ContMDiffOn 𝓘(ℝ, Pt) Model ∞
-            (stripMap (sectionGaugePhysicalMap WB forward T 0 (P T))) closedStrip ∧
+            (stripMap (sectionGaugePhysicalMap WB forward T 0 (P T))) JainFirst.Floer.closedStrip ∧
           (∀ q, incl (sectionGaugePhysicalMap WB forward T 0 (P T) (q,chordStart)) ∈ L₀) ∧
           (∀ q, incl (sectionGaugePhysicalMap WB forward T 0 (P T) (q,chordFinish)) ∈ L₁) ∧
           (∀ t, P T (chordStart,t) = output t ∧ P T (chordFinish,t) = input t) ∧
@@ -193,7 +193,7 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
     rintro _ ⟨y, ⟨_,x,rfl⟩, rfl⟩
     exact ⟨x,rfl⟩
   have hOriginal : ∀ᶠ T : ℝ in atTop,
-      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) JainFirst.Floer.closedStrip ∧
       (∀ q, incl (v T (q,chordStart)) ∈ L₀) ∧ (∀ q, incl (v T (q,chordFinish)) ∈ L₁) ∧
       (∀ t, P T (chordStart,t) = output t ∧ P T (chordFinish,t) = input t) ∧
       ∀ z ∈ openStrip, z.1 ∉ Icc (-T) (T+1) →
@@ -212,7 +212,7 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
       exact (mul_le_mul ht₁ hc (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
     have hPos' (q : Sq) : v T q ∈ Kv :=
       ⟨(sectionGaugeClock forward T 0 q, P T q), ⟨hs q, hPos q⟩, rfl⟩
-    have hSmooth : ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) closedStrip :=
+    have hSmooth : ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) JainFirst.Floer.closedStrip :=
       (sectionGaugePhysicalMap_jointSmooth WB forward T (P T) hP).comp
         (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn (fun _ hz ↦ ⟨mem_univ _, hz⟩)
     refine ⟨hSmooth, fun q ↦ ⟨_, ⟨hPos' _, ?_⟩, rfl⟩,
@@ -246,11 +246,11 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
       (LowTrack T) (fun _ ↦ (upperBrane edge hR s).support)
       (fun q ↦ lowerBrane G φ edge P₀ (profile_smooth WB forward T q))
       (fun _ ↦ upperBrane edge hR s) input output AC (P T),
-      ∀ z ∈ closedStrip, stripMap S.features z =
+      ∀ z ∈ JainFirst.Floer.closedStrip, stripMap S.features z =
         augmentedFeatureAt forward T (actualSpliceBase WB forward T (P T) pstar (m T)) z := by
     simpa only [hLower, hUpper, hTrack] using ht
   obtain ⟨S, hFeatures⟩ := hNative
-  have hClock : ∀ z ∈ closedStrip, (stripMap S.features z).2.2.1 =
+  have hClock : ∀ z ∈ JainFirst.Floer.closedStrip, (stripMap S.features z).2.2.1 =
       sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2) := by
     intro z hz
     rw [hFeatures z hz]

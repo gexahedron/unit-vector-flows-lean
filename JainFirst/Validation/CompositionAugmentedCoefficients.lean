@@ -57,7 +57,7 @@ local notation "FullJet" => (F × (Point →L[ℝ] F))
 local notation "incl" => (cobordismFixedBoundary_fullAmbientInclusion Index)
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
-variable {form : SmoothTwoForm Model Target} {A : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) (CobordismFixedBoundaryAmbient (Index → UnitSphere))} {A : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
 variable (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A) A A O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
@@ -133,12 +133,12 @@ private theorem contDiff_compositionHChannels (T : ℝ) :
       (contDiff_const.prodMk contDiff_snd)
 
 theorem projectJet_augmentedFeatureAt (forward : Bool) (T : ℝ) (base : C(Square, Base))
-    (hBase : ContDiffOn ℝ ∞ (stripMap base) closedStrip) {z : Point} (hz : z ∈ closedStrip) :
+    (hBase : ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip) {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) :
     projectJet ((augmentedFeatureAt forward T base z),
-      fderivWithin ℝ (augmentedFeatureAt forward T base) closedStrip z) =
+      fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) =
       (roundTripFeature forward T base z,
-        fderivWithin ℝ (roundTripFeature forward T base) closedStrip z) := by
-  have hφ : ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip :=
+        fderivWithin ℝ (roundTripFeature forward T base) JainFirst.Floer.closedStrip z) := by
+  have hφ : ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip :=
     (contDiff_compositionHChannels T).contDiffOn.prodMk (contDiffOn_roundTripFeature forward T base hBase)
   let L := ContinuousLinearMap.snd ℝ Clock Feature
   have hD := (L.hasFDerivAt.comp_hasFDerivWithinAt z
@@ -155,9 +155,9 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {v : C(Square, Target)} {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
+  {j₀ : SmoothEmbedding I₀ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₀ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₁ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {v : C(Square, (CobordismFixedBoundaryAmbient (Index → UnitSphere)))} {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ ((ℂ × (R2 × R2)) × (Index → R2))}
 
 /-- Exactly the same-tube readback and the two native coefficient clauses,
 on the actual augmented jet. At zero the unchanged weighted value is the
@@ -165,7 +165,7 @@ native framed centre residual, with no new offset or measure convention. -/
 theorem augmentedCoefficients_match_original
     (forward : Bool) {T : ℝ} (hT : 1 ≤ T)
     (Fr : CobordismFixedBoundaryAmbientFrame incl v)
-    (hv : ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap v) closedStrip)
+    (hv : ContMDiffOn 𝓘(ℝ, Point) Model ∞ (stripMap v) JainFirst.Floer.closedStrip)
     (TC : CobordismFixedBoundaryCompactTube incl j₀ j₁ v Fr.matrix)
     (readout : Base × Fibre → Ambient) (hCommon : TC.smoothReadout = readout)
     (S : SpatialStripTube Model (M := Target) δ planes)
@@ -173,7 +173,7 @@ theorem augmentedCoefficients_match_original
     {z : Point} (hz : z ∈ openStrip) {x : Fibre} (hx : x ∈ ball 0 S.radius) :
     let P := relativeMovingTube W forward S 0 T
     let φ := augmentedFeatureAt forward T (cobordismFixedBoundaryFeature incl v Fr.matrix)
-    let jet := (φ z, fderivWithin ℝ φ closedStrip z)
+    let jet := (φ z, fderivWithin ℝ φ JainFirst.Floer.closedStrip z)
     let D := translatedData Kplus Kminus bplus bminus T c
     augmentedReadout W readout (φ z, x) = incl (P.tube (z, x)) ∧
       augmentedPrincipal W A readout (jet, x) = P.continuationPrincipalInFrame D z x ∧
@@ -187,16 +187,16 @@ theorem augmentedCoefficients_match_original
   let base := cobordismFixedBoundaryFeature incl v Fr.matrix
   let φ := augmentedFeatureAt forward T base
   let χ := roundTripFeature forward T base
-  let jet := (φ z, fderivWithin ℝ φ closedStrip z)
+  let jet := (φ z, fderivWithin ℝ φ JainFirst.Floer.closedStrip z)
   let D := translatedData Kplus Kminus bplus bminus T c
-  have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
-  have hBase : ContDiffOn ℝ ∞ (stripMap base) closedStrip :=
+  have hzC : z ∈ JainFirst.Floer.closedStrip := Ioo_subset_Icc_self hz
+  have hBase : ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip :=
     contDiffOn_cobordismFixedBoundary_physicalFeatures incl v Fr hv
   have hP := fixedAnchorPrincipal_matches_original W A forward T Kplus Kminus bplus bminus c
     TC readout hCommon S hRetain hRadius hzC hx
   have hF := (fixedAnchorZeroth_matches_original W Kplus Kminus bplus bminus c
     forward hT Fr hv TC readout hCommon S hRetain hRadius hz hx).2
-  have hProj : projectJet jet = (χ z, fderivWithin ℝ χ closedStrip z) :=
+  have hProj : projectJet jet = (χ z, fderivWithin ℝ χ JainFirst.Floer.closedStrip z) :=
     projectJet_augmentedFeatureAt forward T base hBase hzC
   have hzF : augmentedZeroth W Kplus Kminus bplus bminus c readout (jet, x) =
       P.continuationZerothResidualInFrame D z x := by

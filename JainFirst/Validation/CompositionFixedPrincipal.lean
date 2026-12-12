@@ -17,7 +17,7 @@ separate full-H force and both horizontal derivatives are not changed.
 @[expose] public noncomputable section
 
 open Filter Function Manifold Metric Set TauCeti
-open scoped ContDiff ENNReal Manifold
+open scoped ContDiff ENNReal Manifold Topology
 
 namespace JainFirst.Validation.CompositionFixedPrincipal
 
@@ -55,7 +55,7 @@ private theorem vertical_of_exact_fibre_readout
     (S : SpatialStripTube I (M := M) δ planes)
     (i : M → A) (hi : ContMDiff I 𝓘(ℝ, A) ∞ i)
     (readout : X × E → A) (hr : ContDiff ℝ ∞ readout)
-    (χ : Point → X) {z : Point} (hz : z ∈ closedStrip)
+    (χ : Point → X) {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip)
     (hRead : ∀ u ∈ ball (0 : E) S.radius, readout (χ z, u) = i (S.tube (z, u)))
     {x : E} (hx : x ∈ ball 0 S.radius) (v : E) :
     vertical readout (χ z, x) v =
@@ -94,7 +94,7 @@ local notation "Feature" => (ℝ × (ℝ × Base))
 local notation "incl" => (cobordismFixedBoundary_fullAmbientInclusion Index)
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
-variable {form : SmoothTwoForm Model Target} (A : StripData form)
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) (CobordismFixedBoundaryAmbient (Index → UnitSphere))} (A : StripData form)
 
 /-- Features are time, actual shear clock, and the same compact base
 feature. The vertical derivative holds all three fixed. -/
@@ -142,11 +142,11 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
   [TopologicalSpace N₀] [ChartedSpace H₀ N₀]
   [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
-  {j₀ : SmoothEmbedding I₀ Model ∞ N₀ Target}
-  {j₁ : SmoothEmbedding I₁ Model ∞ N₁ Target}
-  {v : C(Square, Target)} {M : C(Square, Fibre →L[ℝ] Ambient)}
-  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ Fibre}
-  {O K : Set Target}
+  {j₀ : SmoothEmbedding I₀ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₀ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {j₁ : SmoothEmbedding I₁ (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel Index)) ∞ N₁ (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
+  {v : C(Square, (CobordismFixedBoundaryAmbient (Index → UnitSphere)))} {M : C(Square, ((ℂ × (R2 × R2)) × (Index → R2)) →L[ℝ] ((ℂ × (Vec3 × Vec3)) × (Index → Vec3)))}
+  {δ : ℝ} {planes : Bool → ℝ → Submodule ℝ ((ℂ × (R2 × R2)) × (Index → R2))}
+  {O K : Set (CobordismFixedBoundaryAmbient (Index → UnitSphere))}
 
 /-- Same compact tube, same completed tube from preserving its compact
 map, same radius bound. The displayed inverse is the ambient left
@@ -159,7 +159,7 @@ theorem fixedAnchorPrincipal_matches_original
     (readout : Base × Fibre → Ambient) (hCommon : TC.smoothReadout = readout)
     (S : SpatialStripTube Model (M := Target) δ planes)
     (hRetain : S.compactTube = TC.tube) (hRadius : S.radius ≤ TC.radius)
-    {z : Point} (hz : z ∈ closedStrip) {x : Fibre} (hx : x ∈ ball 0 S.radius) :
+    {z : Point} (hz : z ∈ JainFirst.Floer.closedStrip) {x : Fibre} (hx : x ∈ ball 0 S.radius) :
     let P := relativeMovingTube W forward S 0 T
     let q : Square := (stripParameter z.1, chordParameter z.2)
     let f : Feature := (z.2, sectionGaugeClock forward 0 T q,

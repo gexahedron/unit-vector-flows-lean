@@ -90,8 +90,8 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
-local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
-local notation "TopSide" => (upperBrane edge hR s).support
+local notation "Track" => JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a
+
 
 local notation "RoundTrack" => lowerTrack G edge hRef Up hUp WB a forward
 local notation "P₀" => originalHeightData hRef Up hUp a (∅, false)
@@ -123,24 +123,24 @@ theorem exists_original_literal_pair_single_restoration
     (Kplus : Family G φ edge hRef Up hUp hR WB s a Datum forward)
     (Kminus : Family G φ edge hRef Up hUp hR WB s a Datum (!forward))
     (bplus bminus : Λ) (c : Λ × Λ)
-    (g : HamiltonianChord Datum (Track forward chordFinish) TopSide)
-    {uOut : HamiltonianChord Datum (Track forward chordStart) TopSide}
-    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) TopSide}
-    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ TopSide)
+    (g : HamiltonianChord Datum (Track forward chordFinish) (upperBrane edge hR s).support)
+    {uOut : HamiltonianChord Datum (Track forward chordStart) (upperBrane edge hR s).support}
+    {uIn : HamiltonianChord Datum (Track (!forward) chordFinish) (upperBrane edge hR s).support}
+    (u₁ : ContinuationStrip (Kplus.family.data bplus) (Track forward) (fun _ ↦ (upperBrane edge hR s).support)
       g.val uOut.val)
-    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ TopSide)
+    (u₂ : ContinuationStrip (Kminus.family.data bminus) (Track (!forward)) (fun _ ↦ (upperBrane edge hR s).support)
       uIn.val g.val)
     {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
     (ψ : PartialDiffeomorph Model 𝓘(ℝ, B) Target B ∞)
     (hψmem : g.val chordStart ∈ ψ.source) (hψzero : ψ (g.val chordStart) = 0)
     (Q₀ Q₁ : Submodule ℝ B)
     (hψ₀ : ψ.toOpenPartialHomeomorph.IsImage (Track forward chordFinish) Q₀)
-    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage TopSide Q₁)
+    (hψ₁ : ψ.toOpenPartialHomeomorph.IsImage (upperBrane edge hR s).support Q₁)
     (Y : ℝ → C(Square, Target))
     (hLiteral : ∀ᶠ T : ℝ in atTop,
       EqOn (stripMap (Y T))
         (JainFirst.StripGluing.chartPreglue ψ.toOpenPartialHomeomorph
-          (stripMap u₁.map) (stripMap u₂.map) T) closedStrip ∧
+          (stripMap u₁.map) (stripMap u₂.map) T) JainFirst.Floer.closedStrip ∧
       ∀ t, Y T (chordStart,t) = uOut.val t ∧ Y T (chordFinish,t) = uIn.val t) :
     ∃ (Tu : ∀ d : J, SphereStripTransport (stripSphereCoordinate (sphereCoordsC u₁.map) d))
       (Tv : ∀ d : J, SphereStripTransport (stripSphereCoordinate (sphereCoordsC u₂.map) d))
@@ -161,28 +161,28 @@ theorem exists_original_literal_pair_single_restoration
       L₀ ⊆ range (incl ∘ Jlow) ∧ L₁ ⊆ range (incl ∘ Jup) ∧
       3 ≤ T₀ ∧ ∀ T : ℝ, T₀ ≤ T →
         RawLaws Tu Tv (sphereCoords (g.val chordStart)) (fun r ↦ sphereCoordsC (Y r)) T (m T) ∧
-        (∀ z ∈ closedStrip, ‖fderivWithin ℝ (stripMap (m T)) closedStrip z‖ ≤ BM) ∧
+        (∀ z ∈ JainFirst.Floer.closedStrip, ‖fderivWithin ℝ (stripMap (m T)) JainFirst.Floer.closedStrip z‖ ≤ BM) ∧
         (let base := actualSpliceBase WB forward T (Y T) (sphereCoords (g.val chordStart)) (m T)
-         ContDiffOn ℝ ∞ (stripMap base) closedStrip ∧
-         ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip ∧
-         ∀ z ∈ closedStrip, (augmentedFeatureAt forward T base z,
-           fderivWithin ℝ (augmentedFeatureAt forward T base) closedStrip z) ∈
+         ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip ∧
+         ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip ∧
+         ∀ z ∈ JainFirst.Floer.closedStrip, (augmentedFeatureAt forward T base z,
+           fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) ∈
            KF ×ˢ closedBall (0 : Point →L[ℝ] F) L) ∧
         ∃ S : FramedSectionAt (translatedData Kplus.family Kminus.family bplus bminus T c) δ
           (RoundTrack T) (fun _ ↦ (upperBrane edge hR s).support)
           (fun q ↦ lowerBrane G φ edge P₀ (profile_smooth WB forward T q))
           (fun _ ↦ upperBrane edge hR s) uIn.val uOut.val AC (Y T),
-          (∀ z ∈ closedStrip, stripMap S.features z =
+          (∀ z ∈ JainFirst.Floer.closedStrip, stripMap S.features z =
             augmentedFeatureAt forward T (actualSpliceBase WB forward T (Y T) (sphereCoords (g.val chordStart)) (m T)) z) ∧
-          (∀ z ∈ closedStrip, (stripMap S.features z).2.2.1 =
+          (∀ z ∈ JainFirst.Floer.closedStrip, (stripMap S.features z).2.2.1 =
             sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2)) ∧
-          (∀ z ∈ closedStrip, ∀ w ∈ ball (0 : Fibre) AC.radius,
+          (∀ z ∈ JainFirst.Floer.closedStrip, ∀ w ∈ ball (0 : Fibre) AC.radius,
             planarGaugeAmbientMotion WB
               (sectionGaugeClock forward 0 T (stripParameter z.1, chordParameter z.2))
               (N.baseReadout ((stripMap S.features z).2.2.2, w)) =
                 incl (S.tube.tube (z, w))) ∧
           ContMDiffOn 𝓘(ℝ, Point) Model ∞
-            (stripMap (sectionGaugePhysicalMap WB forward T 0 (Y T))) closedStrip ∧
+            (stripMap (sectionGaugePhysicalMap WB forward T 0 (Y T))) JainFirst.Floer.closedStrip ∧
           (∀ q, incl (sectionGaugePhysicalMap WB forward T 0 (Y T) (q,chordStart)) ∈ L₀) ∧
           (∀ q, incl (sectionGaugePhysicalMap WB forward T 0 (Y T) (q,chordFinish)) ∈ L₁) ∧
           (∀ t, Y T (chordStart,t) = uOut.val t ∧ Y T (chordFinish,t) = uIn.val t) ∧
@@ -197,9 +197,9 @@ theorem exists_original_literal_pair_single_restoration
       outgoing incoming Kplus Kminus bplus bminus c g (uOut := uOut) (uIn := uIn) u₁ u₂
       ψ hψmem hψzero Q₀ Q₁ hψ₀ hψ₁ Y hLiteral
   let pstar := sphereCoords (g.val chordStart)
-  have hs : ∀ᶠ T : ℝ in atTop, ContMDiffOn 𝓘(ℝ,Point) Model ∞ (stripMap (Y T)) closedStrip ∧
-      ∀ z ∈ closedStrip, (incl (stripMap (Y T) z),
-        fderivWithin ℝ (fun w ↦ incl (stripMap (Y T) w)) closedStrip z) ∈ JP := by
+  have hs : ∀ᶠ T : ℝ in atTop, ContMDiffOn 𝓘(ℝ,Point) Model ∞ (stripMap (Y T)) JainFirst.Floer.closedStrip ∧
+      ∀ z ∈ JainFirst.Floer.closedStrip, (incl (stripMap (Y T) z),
+        fderivWithin ℝ (fun w ↦ incl (stripMap (Y T) w)) JainFirst.Floer.closedStrip z) ∈ JP := by
     filter_upwards [hPre, hPhysical] with T hp hj
     exact ⟨hp.1, hj⟩
   obtain ⟨KF, Kc, L, hKF, _, hL, hKbase, hJet⟩ :=

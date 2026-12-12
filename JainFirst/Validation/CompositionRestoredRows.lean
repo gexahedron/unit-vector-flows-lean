@@ -130,32 +130,32 @@ private theorem denseRange_stripParameter_composition : DenseRange stripParamete
 membership statement is global on the compactified square. -/
 private theorem exists_compactified_augmentedFeature (forward : Bool) (T : ℝ)
     (base : C(Sq, Base)) {KF : Set F} (hKF : IsClosed KF)
-    (hMem : ∀ z ∈ closedStrip, augmentedFeatureAt forward T base z ∈ KF) :
-    ∃ χ : C(Sq, F), (∀ z ∈ closedStrip, stripMap χ z = augmentedFeatureAt forward T base z) ∧
+    (hMem : ∀ z ∈ JainFirst.Floer.closedStrip, augmentedFeatureAt forward T base z ∈ KF) :
+    ∃ χ : C(Sq, F), (∀ z ∈ JainFirst.Floer.closedStrip, stripMap χ z = augmentedFeatureAt forward T base z) ∧
       (∀ q, (χ q).2.2.2 = base q) ∧ ∀ q, χ q ∈ KF := by
   obtain ⟨ℓ, hℓ, _, _⟩ := exists_continuationBoundedLength_compactification (R := 2) (by norm_num)
   let τ : C(Sq, ℝ) := ⟨fun q ↦ (q.2 : ℝ), continuous_subtype_val.comp continuous_snd⟩
   let σ : C(Sq, ℝ) := ⟨sectionGaugeClock forward 0 T, continuous_sectionGaugeClock forward 0 T⟩
   let L (a : ℝ) : C(Sq, ℝ) := ⟨fun q ↦ ℓ (lengthShift a q.1),
     ℓ.continuous.comp ((continuous_lengthShift.comp (continuous_const.prodMk continuous_fst)))⟩
-  let α : C(Sq, ℝ) := ⟨fun _ ↦ relativeScale T, continuous_const⟩
+  let α : C(Sq, ℝ) := ⟨fun _ ↦ JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, continuous_const⟩
   let χ : C(Sq, F) := (((L T).prodMk (L (-T))).prodMk (α.prodMk τ)).prodMk
     (τ.prodMk (σ.prodMk base))
-  have he (z : Pt) (hz : z ∈ closedStrip) :
+  have he (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) :
       stripMap χ z = augmentedFeatureAt forward T base z := by
     let q : Sq := (stripParameter z.1, chordParameter z.2)
     have ht : (q.2 : ℝ) = z.2 := congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
-    change (((ℓ (lengthShift T q.1), ℓ (lengthShift (-T) q.1)), (relativeScale T, (q.2 : ℝ))),
+    change (((ℓ (lengthShift T q.1), ℓ (lengthShift (-T) q.1)), (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, (q.2 : ℝ))),
       ((q.2 : ℝ), (sectionGaugeClock forward 0 T q, base q))) =
       (((continuationBoundedLength 2 (z.1+T), continuationBoundedLength 2 (z.1-T)),
-        (relativeScale T, z.2)), (z.2, (sectionGaugeClock forward 0 T q, base q)))
+        (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, z.2)), (z.2, (sectionGaugeClock forward 0 T q, base q)))
     simp only [q, lengthShift_stripParameter, hℓ, ht, sub_eq_add_neg]
   refine ⟨χ, he, (fun _ ↦ rfl), fun q ↦ ?_⟩
   have hC : IsClosed ((fun t : ChordInterval ↦ χ (t,q.2)) ⁻¹' KF) :=
     hKF.preimage (χ.continuous.comp (continuous_id.prodMk continuous_const))
   have hS : range stripParameter ⊆ ((fun t : ChordInterval ↦ χ (t,q.2)) ⁻¹' KF) := by
     rintro _ ⟨s, rfl⟩
-    have hz : (s, (q.2 : ℝ)) ∈ closedStrip := q.2.property
+    have hz : (s, (q.2 : ℝ)) ∈ JainFirst.Floer.closedStrip := q.2.property
     have hh := hMem _ hz
     rw [← he _ hz] at hh
     simpa only [stripMap, chordParameter_val] using hh
@@ -190,7 +190,7 @@ private theorem sectionGaugeMotion_mem_gaugeBraneAt {B H N : Type}
   rcases hx with ⟨y, rfl⟩
   exact ⟨y, rfl⟩
 
-variable {form : SmoothTwoForm Model Target} {A₀ : StripData form} {O K : Set Target}
+variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod 𝓘(ℝ, ℂ) (ModelWithCorners.prod (𝓡 2) (𝓡 2))) (sphereProductModel D)) (CobordismFixedBoundaryAmbient (D → UnitSphere))} {A₀ : StripData form} {O K : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))}
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A₀) A₀ A₀ O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
@@ -211,14 +211,14 @@ theorem exists_originalComposition_sameCarrier_framedSections
     {B : ℝ} (hB : 0 ≤ B)
     (hJet : ∀ᶠ T : ℝ in atTop,
       let base := actualSpliceBase W forward T (P T) pstar (m T)
-      ContDiffOn ℝ ∞ (stripMap base) closedStrip ∧
-      ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) closedStrip ∧
-      ∀ z ∈ closedStrip, (augmentedFeatureAt forward T base z,
-        fderivWithin ℝ (augmentedFeatureAt forward T base) closedStrip z) ∈
+      ContDiffOn ℝ ∞ (stripMap base) JainFirst.Floer.closedStrip ∧
+      ContDiffOn ℝ ∞ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip ∧
+      ∀ z ∈ JainFirst.Floer.closedStrip, (augmentedFeatureAt forward T base z,
+        fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) ∈
         KF ×ˢ closedBall (0 : Pt →L[ℝ] F) B)
     (hOriginal : ∀ᶠ T : ℝ in atTop,
       let v := sectionGaugePhysicalMap W forward T 0 (P T)
-      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap v) closedStrip ∧
+      ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap v) JainFirst.Floer.closedStrip ∧
       (∀ q, incl (v (q, chordStart)) ∈ L₀) ∧
       (∀ q, incl (v (q, chordFinish)) ∈ L₁) ∧
       (∀ t, P T (chordStart,t) = output t ∧ P T (chordFinish,t) = input t) ∧
@@ -231,7 +231,7 @@ theorem exists_originalComposition_sameCarrier_framedSections
         let hi := gaugeBraneAt W forward j₁ T chordFinish
         ∃ S : FramedSectionAt (translatedData Kplus Kminus bplus bminus T c) δ
           (fun q ↦ (lo q).support) (fun q ↦ (hi q).support) lo hi input output A (P T),
-          ∀ z ∈ closedStrip, stripMap S.features z =
+          ∀ z ∈ JainFirst.Floer.closedStrip, stripMap S.features z =
             augmentedFeatureAt forward T (actualSpliceBase W forward T (P T) pstar (m T)) z := by
   let pr : F → Base := fun f ↦ f.2.2.2
   let Kbase := pr '' KF
@@ -257,15 +257,15 @@ theorem exists_originalComposition_sameCarrier_framedSections
   obtain ⟨hV, hAt₀, hAt₁, hEndsP, hres⟩ := ho
   obtain ⟨χ, hχ, hχBase, hχK⟩ := exists_compactified_augmentedFeature forward T base hKF.isClosed
     (fun z hz ↦ (hPair z hz).1)
-  have hχS : ContDiffOn ℝ ∞ (stripMap χ) closedStrip :=
+  have hχS : ContDiffOn ℝ ∞ (stripMap χ) JainFirst.Floer.closedStrip :=
     hAug.congr fun z hz ↦ hχ z hz
-  have hχB (z : Pt) (hz : z ∈ closedStrip) : ‖fderivWithin ℝ (stripMap χ) closedStrip z‖ ≤ B := by
+  have hχB (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) : ‖fderivWithin ℝ (stripMap χ) JainFirst.Floer.closedStrip z‖ ≤ B := by
     rw [fderivWithin_congr' hχ hz]
     exact mem_closedBall_zero_iff.mp (hPair z hz).2
   have hBaseK (q : Sq) : base q ∈ Kbase := ⟨χ q, hχK q, hχBase q⟩
   let M : C(Sq, Fibre →L[ℝ] Ambient) := ⟨fun q ↦ movingAssemble pstar (m T q),
     (contDiff_movingAssemble pstar).continuous.comp (m T).continuous⟩
-  have hM : ContDiffOn ℝ ∞ (stripMap M) closedStrip :=
+  have hM : ContDiffOn ℝ ∞ (stripMap M) JainFirst.Floer.closedStrip :=
     contDiff_snd.snd.comp_contDiffOn hBaseS
   have hFrame (q : Sq) : ∃ e : Fibre ≃L[ℝ] TangentSpace Model (v q), ∀ w,
       M q w = mfderiv Model 𝓘(ℝ, Ambient) incl (v q) (e w) := by
@@ -318,9 +318,9 @@ theorem exists_originalComposition_sameCarrier_framedSections
     rw [hAJ]
     obtain ⟨⟨q, hq⟩, hb⟩ := hBg z
     exact ⟨hq ▸ hχK q, hb⟩
-  have hBgS : ContDiffOn ℝ ∞ (fun z ↦ bg z) closedStrip :=
+  have hBgS : ContDiffOn ℝ ∞ (fun z ↦ bg z) JainFirst.Floer.closedStrip :=
     (hχS.prodMk (hχS.fderivWithin (m := ∞) uniqueDiffOn_closedStrip_sections (by simp))).congr hBgEq
-  have hRead (z : Pt) (hz : z ∈ closedStrip) (x : Fibre) (hx : x ∈ ball 0 A.radius) :
+  have hRead (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) (x : Fibre) (hx : x ∈ ball 0 A.radius) :
       A.readout (stripMap χ z, x) = incl (S'.tube (z,x)) := by
     rw [hAR, hχ z hz, ← hBaseEq]
     exact (fixedAnchorPrincipal_matches_original W A₀ forward T Kplus Kminus bplus bminus c
@@ -328,7 +328,7 @@ theorem exists_originalComposition_sameCarrier_framedSections
   have hCoeffs (z : Pt) (hz : z ∈ openStrip) (x : Fibre) (hx : x ∈ ball 0 A.radius) :
       A.principal (bg z, x) = S'.continuationPrincipalInFrame Dt z x ∧
       A.zeroth (bg z, x) = S'.continuationZerothResidualInFrame Dt z x := by
-    have hzC : z ∈ closedStrip := Ioo_subset_Icc_self hz
+    have hzC : z ∈ JainFirst.Floer.closedStrip := Ioo_subset_Icc_self hz
     rw [hAG, hAZ, hBgEq z hzC, hχ z hzC, fderivWithin_congr' hχ hzC, ← hBaseEq]
     have hk := augmentedCoefficients_match_original W Kplus Kminus bplus bminus c
       forward hT Fr hV TC ro hTCro S hRetain hSr hz (hr.symm ▸ hx)
