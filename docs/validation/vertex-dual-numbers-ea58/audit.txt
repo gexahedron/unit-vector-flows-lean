@@ -1,0 +1,74 @@
+@JainFirst.Pairwise.VertexDualNumbers.vertex_diagonal_zero : ∀ {E : Type} [inst : Fintype E] {V I : Type}
+  [inst_1 : Fintype I] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (v : V) (φ : Fin 3 ≃ G.Incident v)
+  (w r : I → (JainFirst.Pairwise.GenericCirculation.Coeff E)ˣ),
+  have x := fun i => JainFirst.Pairwise.GenericCirculation.circulation G hb (↑(φ i)).1;
+  have q := (∑ i, ↑(w i)) * ∑ i, ↑(r i);
+  (∀ (i : I), ∃ c, w i * r i = JainFirst.Pairwise.VertexDualNumbers.term x c) →
+    (∀ (i j : I),
+        ∃ d,
+          w i / w j = JainFirst.Pairwise.VertexDualNumbers.term x d ∧
+            r i / r j = JainFirst.Pairwise.VertexDualNumbers.term (x ∘ ⇑JainFirst.Pairwise.VertexDualNumbers.swap) d) →
+      ↑(x 0) * ↑(x 1) * ↑(x 2) * q ∈ {0, ↑(x 0) ^ 2 + ↑(x 0) * ↑(x 1) + ↑(x 1) ^ 2} → q = 0
+@JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero : ∀ {E : Type} [inst : Fintype E]
+  {D : JainFirst.Floer.StripData JainFirst.trineProductForm}
+  {a b :
+    JainFirst.Floer.HamiltonianChord D (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+      (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)}
+  {V : Type} (G : JainFirst.Graph V E) (hb : G.Bridgeless) (v : V) (φ : Fin 3 ≃ G.Incident v)
+  [inst_1 : Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip a b)]
+  [inst_2 : Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip b a)]
+  (e : JainFirst.Floer.SplitProduct.IsolatedStrip a b ≃ JainFirst.Floer.SplitProduct.IsolatedStrip b a),
+  (∀ (i : JainFirst.Floer.SplitProduct.IsolatedStrip a b),
+      (↑(e i)).polygonClass =
+        (CategoryTheory.ConcreteCategory.hom JainFirst.Pairwise.NativeTorusWeights.nativeSwapLabelledClassMap)
+          (↑i).polygonClass) →
+    have x := fun i => JainFirst.Pairwise.GenericCirculation.circulation G hb (↑(φ i)).1;
+    have lam := fun i => (x i)⁻¹;
+    have q :=
+      (∑ i, ↑(JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lam ↑i)) *
+        ∑ j, ↑(JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight lam ↑j);
+    ↑(x 0) * ↑(x 1) * ↑(x 2) * q ∈ {0, ↑(x 0) ^ 2 + ↑(x 0) * ↑(x 1) + ↑(x 1) ^ 2} → q = 0
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.moduli_boundary","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.ratio","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.conjugate","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.add","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___macroRules__private_JainFirst_Pairwise_VertexDualNumbers_0_JainFirst_Pairwise_VertexDualNumbers_termCh__1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.exclude","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.zero","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.specialize_triple","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.evaluate_form","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.inv","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.specializes_term","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.mul","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.termP","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.swap","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.norm_ne_eps","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.unique","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.vertex_diagonal_zero","private":false,"required":true}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___unexpand_JainFirst_PolygonClass_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___macroRules__private_JainFirst_Pairwise_VertexDualNumbers_0_JainFirst_Pairwise_VertexDualNumbers_termP_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.term.eq_1","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.pow","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes._proof_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.zpow","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.poly","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.sum","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___unexpand_Algebra_algebraMap_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.term","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.root","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.swap._proof_1","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.normalize","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.as_term","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.test_units","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero","private":false,"required":true}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers._aux_JainFirst_Pairwise_VertexDualNumbers___macroRules__private_JainFirst_Pairwise_VertexDualNumbers_0_JainFirst_Pairwise_VertexDualNumbers_termι_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.total.eq_1","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes.one","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.norm_ne_eps._simp_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.termCh_","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.Specializes","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.evaluate_form._simp_1","private":true,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"JainFirst.Pairwise.VertexDualNumbers.total","private":false,"required":false}
+VERTEX_DUAL_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.VertexDualNumbers","name":"_private.JainFirst.Pairwise.VertexDualNumbers.0.JainFirst.Pairwise.VertexDualNumbers.termι","private":true,"required":false}
+VERTEX_DUAL_CHECKED 43 declarations, 35 private

@@ -1,0 +1,141 @@
+@JainFirst.Pairwise.SplitSquare.factor : {V A X K : Type} → [Field K] → X ≃ (V → A) → V → Matrix A A K → Matrix X X K
+@JainFirst.Pairwise.SplitSquare.square_of_factors : ∀ {V A X K : Type} [inst : Field K] (e : X ≃ (V → A))
+  [inst_1 : Fintype A] [inst_2 : Fintype X] [CharP K 2] [inst_4 : Fintype V] (D : Matrix X X K) (M : V → Matrix A A K)
+  (q : V → K) (g : X → Kˣ),
+  (∀ (v : V) (y x : A), (M v * M v) y x = if y = x then q v else 0) →
+    (∀ (y x : X), D y x = ↑(g x / g y) * ∑ v, JainFirst.Pairwise.SplitSquare.factor e v (M v) y x) →
+      ∀ (y x : X), (D * D) y x = if y = x then ∑ v, q v else 0
+@JainFirst.Pairwise.NativeTorusWeights.selectedHeight_stationary_open : ∀ {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters),
+  0 < ε →
+    ε < Real.pi →
+      ∀
+        (x :
+          JainFirst.Floer.HamiltonianChord (JainFirst.Pairwise.TrineReindex.piData (F.data a))
+            (JainFirst.Pairwise.TrineReindex.piLabels false) (JainFirst.Pairwise.TrineReindex.piLabels true)),
+        IsOpen {JainFirst.Floer.chordStationaryStrip (JainFirst.Pairwise.TrineReindex.piData (F.data a)) x}
+@JainFirst.Pairwise.NativeTorusWeights.selectedHeight_scalar_square : ∀ {K : Type} [inst : Field K] {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  (hε : 0 < ε) (hπ : ε < Real.pi) [CharP K 2]
+  [rigid :
+    (input output :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip input output)],
+  (∀
+      (input output :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true))
+      (a_1 : JainFirst.Floer.SplitProduct.IsolatedStrip input output),
+      JainFirst.Pairwise.TrineAmbient.trineHeightChordDegree ε hε hπ (F.height a)
+          (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv.symm input) =
+        JainFirst.Pairwise.TrineAmbient.trineHeightChordDegree ε hε hπ (F.height a)
+            (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv.symm output) +
+          1) →
+    ∀ (f : Fin 3 → Kˣ) (y x : Bool × Bool),
+      have M := JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε (F.data a) (F.height a) f;
+      (M * M) y x = if y = x then (M * M) (false, false) (false, false) else 0
+@JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_split_square : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  (hH :
+    ∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere),
+      P.hamiltonian (t, x) =
+        0 +
+          ∑ v,
+            (JainFirst.Pairwise.TrineReindex.piData (F.data a)).hamiltonian
+              (t, JainFirst.Unconditional.PSS.blockRestrict (JainFirst.Unconditional.PSS.vertexDartEquiv G φ) v x))
+  (hJ :
+    ∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere)
+      (w : TangentSpace (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)) x) (v : V) (i : Fin 3),
+      (P.complexStructure.tangentEndomorphism (t, x)) w ((JainFirst.Unconditional.PSS.vertexDartEquiv G φ) ⟨v, i⟩) =
+        ((JainFirst.Pairwise.TrineReindex.piData (F.data a)).complexStructure.tangentEndomorphism
+            (t, JainFirst.Unconditional.PSS.blockRestrict (JainFirst.Unconditional.PSS.vertexDartEquiv G φ) v x))
+          (fun j => w ((JainFirst.Unconditional.PSS.vertexDartEquiv G φ) ⟨v, j⟩)) i)
+  {k : Type} [inst_2 : Field k] (hε : 0 < ε) (hπ : ε < Real.pi)
+  [rigid :
+    (input output :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip input output)]
+  [CharP k 2]
+  (chords :
+    Fintype
+      (JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+        (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true))),
+  (∀
+      (input output :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true))
+      (a_1 : JainFirst.Floer.SplitProduct.IsolatedStrip input output),
+      JainFirst.Pairwise.TrineAmbient.trineHeightChordDegree ε hε hπ (F.height a)
+          (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv.symm input) =
+        JainFirst.Pairwise.TrineAmbient.trineHeightChordDegree ε hε hπ (F.height a)
+            (JainFirst.Pairwise.TrineAmbient.nativeLabelChordEquiv.symm output) +
+          1) →
+    ∀ (f : E → kˣ),
+      let C :=
+        JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts G φ (fun x => F.data a) P hH hJ (fun x => chords) fun x =>
+          rigid;
+      have M := fun v =>
+        JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε (F.data a) (F.height a) fun i =>
+          (f (↑((φ v) i)).1)⁻¹;
+      C.matrixOver f * C.matrixOver f = (∑ v, (M v * M v) (false, false) (false, false)) • 1
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_SplitSquareVertex___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.instBoundarylessRealModelSpaceProdEuclideanSpaceFinOfNatNatModelProdTrineProductTrineArcBraneFalseChartSpaceModel","private":false,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termEndOf_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termD_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_SplitSquareVertex___macroRules__private_JainFirst_Pairwise_SplitSquareVertex_0_JainFirst_Pairwise_NativeTorusWeights_termChord_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.changeAt.eq_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Unconditional_PSS_mem_vertexConstraint_iff_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_SplitSquareVertex___macroRules__private_JainFirst_Pairwise_SplitSquareVertex_0_JainFirst_Pairwise_NativeTorusWeights_termD_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termA_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights.termB","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.insertion_gauge","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights.termChord","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights.four_square","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termA","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Unconditional_PSS_chordRestrict_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termGlobalChord","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"JainFirst.Pairwise.SplitSquare.square_of_factors","private":false,"required":true}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termGlobalChord_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termL","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.changeAt","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.selectedHeight_stationary_open","private":false,"required":true}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"JainFirst.Pairwise.SplitSquare.factor.eq_1","private":false,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.instIsManifoldRealModelSpaceProdEuclideanSpaceFinOfNatNatModelProdTrineProductTrineArcBraneTrueChartSpaceModelSomeENatTopCarrier","private":false,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termι","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Pairwise_NativeSelectedStageChain_chordEndChain_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.factor_commute","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_SplitSquareVertex___macroRules__private_JainFirst_Pairwise_SplitSquareVertex_0_JainFirst_Pairwise_NativeTorusWeights_termB_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Unconditional_PSS_vertexDartEquiv_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights._aux_JainFirst_Pairwise_SplitSquareVertex___unexpand_JainFirst_Pairwise_TrineAmbient_trineArcBrane_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.mul_factor","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termL_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_split_square","private":false,"required":true}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termLocalChord_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.selectedHeight_scalar_square","private":false,"required":true}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termD","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termBlock","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"JainFirst.Pairwise.SplitSquare.factor","private":false,"required":true}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termι_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Pairwise_mem_base_torus_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.factor_apply","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.instIsManifoldRealModelSpaceProdEuclideanSpaceFinOfNatNatModelProdTrineProductTrineArcBraneFalseChartSpaceModelSomeENatTopCarrier","private":false,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"JainFirst.Pairwise.NativeTorusWeights.instBoundarylessRealModelSpaceProdEuclideanSpaceFinOfNatNatModelProdTrineProductTrineArcBraneTrueChartSpaceModel","private":false,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termCr_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.factor_square","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termLocalChord","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.sum_square","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.factor_mul","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termEndOf","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.SplitSquareAlgebra","name":"_private.JainFirst.Pairwise.SplitSquareAlgebra.0.JainFirst.Pairwise.SplitSquare.factor_sum","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termBlock_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___macroRules__private_JainFirst_Pairwise_OrdinarySplitSquare_0_JainFirst_Pairwise_GraphCoefficients_termT_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termT","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.SplitSquareVertex","name":"_private.JainFirst.Pairwise.SplitSquareVertex.0.JainFirst.Pairwise.NativeTorusWeights.termD","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients.termCr","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.OrdinarySplitSquare","name":"_private.JainFirst.Pairwise.OrdinarySplitSquare.0.JainFirst.Pairwise.GraphCoefficients._aux_JainFirst_Pairwise_OrdinarySplitSquare___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+ORDINARY_SPLIT_SQUARE_CHECKED 56 declarations, 46 private
