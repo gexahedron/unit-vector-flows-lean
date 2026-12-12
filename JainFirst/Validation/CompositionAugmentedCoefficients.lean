@@ -95,6 +95,7 @@ theorem vertical_augmentedReadout {readout : Base × Fibre → Ambient}
       x (hasFDerivAt_prodMk_right f.2 x))
   exact h₁.unique h₂
 
+set_option synthInstance.maxSize 1024 in
 /-- Smoothness on the genuine admissible jet-displacement domain, before
 choosing any particular background for any neck. -/
 theorem contDiffOn_augmentedCoefficients {readout : Base × Fibre → Ambient}

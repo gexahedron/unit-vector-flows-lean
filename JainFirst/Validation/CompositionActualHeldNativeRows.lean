@@ -954,7 +954,9 @@ theorem eventually_heldComposition_both_original_rails
     · rw [h, (hEnds chordStart).2, lowerTrack_chordFinish, ← hEndsLow]
       exact uIn.property.1
     · rw [h, ← stripMap_lower]
-      simpa only [ite_eq_left rfl] using hRail r 0 (Or.inl rfl)
+      have hr0 := hRail r 0 (Or.inl rfl)
+      rw [ite_eq_left (rfl : (0 : ℝ) = 0)] at hr0
+      exact hr0
   · intro q
     rcases chordInterval_cases q with h | h | ⟨r,h⟩
     · rw [h, (hEnds chordFinish).1]
