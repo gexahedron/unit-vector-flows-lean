@@ -29141,7 +29141,7 @@
       "id": "compact-comparisons--parameter-local-zeros",
       "title": "Identify the compact homotopy native zero charts",
       "statement": "Near every native solution of each retained compact relative family H^j_(tau,c), including tau=0, the native parameterized solution carrier is homeomorphic to the zero set of its same retained joint compact section on a jointly open neighborhood, preserving tau, c and the literal physical map.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "continuation-analysis--parameter-data",
         "continuation-analysis--parameter-fredholm",
@@ -29150,10 +29150,21 @@
       "files": [
         "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactConstruction.lean",
         "JainFirst/Unconditional/RelativeContinuationFredholm/CompactSelected.lean",
-        "JainFirst/Unconditional/RelativeHomotopyChartCover/Selected.lean"
+        "JainFirst/Unconditional/RelativeHomotopyChartCover/Selected.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactEnergy.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactNativeCoverage.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactNativeRecovery.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionCompactRegularity.lean",
+        "JainFirst/Pairwise/NativeRelativeContinuationSectionMovingHomeomorph.lean",
+        "JainFirst/Unconditional/RelativeHomotopyChartCover/NativeTransitions.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactLocalZeros.lean",
+        "JainFirst/Unconditional/RelativeContinuationFredholm/CompactLocalZerosAudit.lean",
+        "docs/validation/compact-local-zeros-ea58/README.md",
+        "docs/validation/compact-local-zeros-ea58/checked.json",
+        "docs/validation/compact-local-zeros-ea58/audit.txt"
       ],
       "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the actual completed source, original-region zeros and overlap maps. Smooth-core pointwise zero recognition and weak residual identities alone do not prove this native homeomorphism. The local smooth section supplied by the already retained compact Fredholm packet is reused; no separate global-section or continuous packet-selector obligation is introduced.",
-      "evidence": "Open original selected-compact application. Existing compact data, local smooth-section and Fredholm constructors do not establish this conclusion. This is exposed work from the strict endpoint-identification scope; it is not a new task introduced by the retracted endpoint. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+      "evidence": "Formalized. JainFirst.Unconditional.RelativeContinuationFredholm.compactJointZeroChart_of_retained identifies original-region completed zeros with a jointly open native chart preserving neck, parameter and map. exists_selectedCompactRelative_localZeros and exists_ordinaryRelative_localZeros apply it to the two auxiliary sphere bases and the ordinary torus. CompactJointZeroChart.original and OriginalZeroChart.restrictTime and overlap retain the same point at the relative boundary and on intersections. PR #346 at 8e17dbb4d. Fresh Lean checks cover 168 declarations, including 125 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-local-zeros-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
