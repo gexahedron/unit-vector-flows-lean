@@ -369,9 +369,13 @@ theorem exists_actualSplice_compactAugmentedJet
       (hMs.differentiableOn (by simp) z hz)
       ((hBP _ (hPJ z hz)).trans ((le_max_left _ _).trans (le_max_right _ _)))
       ((hMB z hz).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  rw [fderivWithin_congr' hEq hz, (((hΦ.differentiable (by simp) (f z)).hasFDerivAt)
-    .comp_hasFDerivWithinAt z ((hf.differentiableOn (by simp) z hz).hasFDerivWithinAt)).fderivWithin
-      (uniqueDiffOn_closedStrip' z hz)]
+  have hComp :
+      fderivWithin ℝ (Φ ∘ f) JainFirst.Floer.closedStrip z =
+        (fderiv ℝ Φ (f z)).comp (fderivWithin ℝ f JainFirst.Floer.closedStrip z) :=
+    fderiv_comp_fderivWithin (f := f) (g := Φ) (s := JainFirst.Floer.closedStrip) z
+      (hΦ.differentiable (by simp) (f z)) (hf.differentiableOn (by simp) z hz)
+      (uniqueDiffOn_closedStrip' z hz)
+  rw [fderivWithin_congr' hEq hz, hComp]
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul (hCΦ _ (hMem z hz)) hb (norm_nonneg _) hCΦ0)
 
