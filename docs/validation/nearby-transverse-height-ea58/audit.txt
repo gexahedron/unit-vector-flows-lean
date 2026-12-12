@@ -1,0 +1,74 @@
+@JainFirst.Floer.V4.exists_nearby_simultaneous_height : ∀ {D ι A EA HA : Type} [inst : Fintype D] [Countable ι]
+  [inst_2 : NormedAddCommGroup EA] [inst_3 : NormedSpace ℝ EA] [FiniteDimensional ℝ EA] [inst_5 : TopologicalSpace HA]
+  {IA : ModelWithCorners ℝ EA HA} [inst_6 : TopologicalSpace A] [inst_7 : ChartedSpace HA A] [IsManifold IA (↑⊤) A]
+  [CompactSpace A] [IA.Boundaryless] {B EB HB : ι → Type} [inst_11 : (i : ι) → NormedAddCommGroup (EB i)]
+  [inst_12 : (i : ι) → NormedSpace ℝ (EB i)] [∀ (i : ι), FiniteDimensional ℝ (EB i)]
+  [inst_14 : (i : ι) → TopologicalSpace (HB i)] (IB : (i : ι) → ModelWithCorners ℝ (EB i) (HB i))
+  [inst_15 : (i : ι) → TopologicalSpace (B i)] [inst_16 : (i : ι) → ChartedSpace (HB i) (B i)]
+  [∀ (i : ι), IsManifold (IB i) (↑⊤) (B i)] [∀ (i : ι), CompactSpace (B i)] [∀ (i : ι), (IB i).Boundaryless]
+  (reference : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm D)) (i₀ : ι → A → D → ↑JainFirst.UnitSphere)
+  (i₁ : (i : ι) → B i → D → ↑JainFirst.UnitSphere),
+  (∀ (i : ι), ContMDiff IA (JainFirst.Floer.sphereProductModel D) (↑⊤) (i₀ i)) →
+    (∀ (i : ι), ContMDiff (IB i) (JainFirst.Floer.sphereProductModel D) (↑⊤) (i₁ i)) →
+      (∀ (i : ι), Module.finrank ℝ EA + Module.finrank ℝ (EB i) = Module.finrank ℝ (D → EuclideanSpace ℝ (Fin 2))) →
+        ∃ U,
+          IsOpen U ∧
+            0 ∈ U ∧
+              ∀ (O : Set (D → JainFirst.Vec3)),
+                IsOpen O →
+                  (U ∩ O).Nonempty →
+                    ∃ a ∈ U ∩ O,
+                      ∀ (i : ι) (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm D)),
+                        JainFirst.Floer.V4.NondegenerateChordEndpoints (JainFirst.Floer.V4.sphereHeightStripData P a)
+                          (i₀ i) (i₁ i)
+@JainFirst.Pairwise.exists_common_nearby_end_height : ∀ {V E κ : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [Countable κ] (G : JainFirst.Graph V E) (φ : κ → (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  (hR : 0 < R) (hsmall : R < 1 / 8) (e : E)
+  (reference : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  ∃ U,
+    IsOpen U ∧
+      0 ∈ U ∧
+        ∀ a₀ ∈ U,
+          ∀ O ∈ nhds a₀,
+            ∃ a ∈ U ∩ O,
+              ∀ (j : κ) (i : Finset E × Bool)
+                (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+                JainFirst.Floer.V4.NondegenerateChordEndpoints (JainFirst.Floer.V4.sphereHeightStripData P a)
+                  (JainFirst.Floer.V4.vertexBraneParam G (φ j))
+                  (JainFirst.Pairwise.nativeTraceEndStageParam hR hsmall e i)
+@JainFirst.Pairwise.exists_bounded_common_end_height : ∀ {V E κ : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [Countable κ] (G : JainFirst.Graph V E) (φ : κ → (v : V) → Fin 3 ≃ G.Incident v)
+  (φ₀ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ} (hR : 0 < R) (hsmall : R < 1 / 8) (e : E)
+  (reference : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  ∀ᶠ (ε : ℝ) in nhds 0,
+    0 < ε →
+      ε < Real.pi →
+        ∀ (D : JainFirst.Floer.StripData JainFirst.trineProductForm),
+          (∀ (t : ℝ) (x : JainFirst.TrineProduct),
+              D.hamiltonian (t, x) = JainFirst.Pairwise.TrineAmbient.firstSphereHeightHamiltonian ε x) →
+            ∀ O ∈ nhds (JainFirst.Pairwise.splitTorusAxes G φ₀ ε),
+              ∃ a ∈ O,
+                (∀ (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+                    Finite
+                        (JainFirst.Floer.HamiltonianChord (JainFirst.Floer.V4.sphereHeightStripData P a)
+                          G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) ∧
+                      Nat.card
+                          (JainFirst.Floer.HamiltonianChord (JainFirst.Floer.V4.sphereHeightStripData P a)
+                            G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) ≤
+                        4 ^ Fintype.card V) ∧
+                  ∀ (j : κ) (i : Finset E × Bool)
+                    (P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+                    JainFirst.Floer.V4.NondegenerateChordEndpoints (JainFirst.Floer.V4.sphereHeightStripData P a)
+                      (JainFirst.Floer.V4.vertexBraneParam G (φ j))
+                      (JainFirst.Pairwise.nativeTraceEndStageParam hR hsmall e i)
+NEARBY_HEIGHT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"JainFirst.Pairwise.exists_common_nearby_end_height","private":false,"required":true}
+NEARBY_HEIGHT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"JainFirst.Pairwise.exists_bounded_common_end_height","private":false,"required":true}
+NEARBY_HEIGHT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"JainFirst.Floer.V4.exists_nearby_simultaneous_height","private":false,"required":true}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NearbyTransverseHeight___macroRules__private_JainFirst_Pairwise_NearbyTransverseHeight_0_JainFirst_Pairwise_termΩ_1","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise.tendsto_split_axes","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NearbyTransverseHeight___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NearbyTransverseHeight___macroRules__private_JainFirst_Pairwise_NearbyTransverseHeight_0_JainFirst_Pairwise_termIᵥ_1","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise.termIᵥ","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise.termΩ","private":true,"required":false}
+NEARBY_HEIGHT_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NearbyTransverseHeight","name":"_private.JainFirst.Pairwise.NearbyTransverseHeight.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NearbyTransverseHeight___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+NEARBY_HEIGHT_CHECKED 10 declarations, 7 private
