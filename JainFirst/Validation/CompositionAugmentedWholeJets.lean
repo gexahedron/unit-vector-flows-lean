@@ -63,13 +63,21 @@ private theorem exists_bound_fderiv_clippedLength :
   by_cases hl : s < -3
   · have he : continuationBoundedLength 2 =ᶠ[𝓝 s] (fun _ ↦ (-3 : ℝ)) := by
       filter_upwards [Iio_mem_nhds hl] with w hw
-      exact continuationBoundedLength_left_const (by norm_num) (by linarith [mem_Iio.mp hw])
+      calc
+        continuationBoundedLength 2 w = -(2 + 1 : ℝ) :=
+          continuationBoundedLength_left_const (R := 2) (s := w) (by norm_num)
+            (by linarith only [mem_Iio.mp hw])
+        _ = -3 := by norm_num
     rw [he.fderiv_eq, fderiv_const_apply, norm_zero]
     exact hC0
   · have hr : 3 < s := lt_of_not_ge fun hrs ↦ hs ⟨le_of_not_gt hl, hrs⟩
     have he : continuationBoundedLength 2 =ᶠ[𝓝 s] (fun _ ↦ (3 : ℝ)) := by
       filter_upwards [Ioi_mem_nhds hr] with w hw
-      exact continuationBoundedLength_right_const (by norm_num) (by linarith [mem_Ioi.mp hw])
+      calc
+        continuationBoundedLength 2 w = (2 + 1 : ℝ) :=
+          continuationBoundedLength_right_const (R := 2) (s := w) (by norm_num)
+            (by linarith only [mem_Ioi.mp hw])
+        _ = 3 := by norm_num
     rw [he.fderiv_eq, fderiv_const_apply, norm_zero]
     exact hC0
 
@@ -91,6 +99,7 @@ private theorem exists_uniform_hChannel_derivatives :
       hasFDerivAt_fst.add_const a
     have hd := (((contDiff_continuationBoundedLength 2).differentiable
       (by simp) (z.1+a)).hasFDerivAt.comp z ht).hasFDerivWithinAt
+        (s := JainFirst.Floer.closedStrip)
     rw [hd.fderivWithin (uniqueDiffOn_closedStrip' z hz)]
     exact ((ContinuousLinearMap.opNorm_comp_le _ _).trans
       (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_fst_le ..))).trans
@@ -101,7 +110,9 @@ private theorem exists_uniform_hChannel_derivatives :
       ((contDiff_continuationBoundedLength 2).comp (contDiff_fst.sub contDiff_const))
   have hA' : ‖fderivWithin ℝ (fun w : Pt ↦
       (continuationBoundedLength 2 (w.1+T), continuationBoundedLength 2 (w.1-T))) JainFirst.Floer.closedStrip z‖ ≤ M :=
-    norm_fderivWithin_pair_le hz
+    norm_fderivWithin_pair_le
+      (f := fun w : Pt ↦ continuationBoundedLength 2 (w.1+T))
+      (g := fun w : Pt ↦ continuationBoundedLength 2 (w.1-T)) hz
       (((contDiff_continuationBoundedLength 2).comp
         (contDiff_fst.add contDiff_const)).differentiable (by simp) z).differentiableWithinAt
       (((contDiff_continuationBoundedLength 2).comp
@@ -152,12 +163,12 @@ private theorem pushedClock_eq (forward : Bool) (T : ℝ) {z : Pt} (hz : z ∈ J
   have ht : (chordParameter z.2 : ℝ) = z.2 :=
     congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
   simp only [pushedClockFromChannels, compositionHChannels, transition_clippedLength,
-    sectionGaugeClock, compactClock_stripParameter, ht, clock_zero, clock_apply,
+    sectionGaugeClock, compactClock_stripParameter, ht, clock_apply,
     add_zero, sub_zero, sub_self]
   cases forward
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     ring
-  · simp only [if_true, sub_zero]
+  · simp only [ite_true, sub_zero]
 
 variable {D : Type} [Fintype D]
 local notation "Target" => CobordismFixedBoundaryAmbient (D → UnitSphere)
@@ -218,10 +229,11 @@ private theorem movingPos_eq_actual_inverseSheared (T : ℝ) (P : C(Sq, Target))
     rw [ContinuousLinearEquiv.apply_symm_apply]
     exact he (.inl true)
   · funext d
-    change rotPos (fun i ↦ pstar (.inr i)) (fun i ↦ m q (.inr i)) d =
+    change e.symm (m q (.inr d) *ᵥ rawPt (pstar (.inr d))) =
       cobordismFixedBoundary_sphereProductInclusion D (v q).2 d
     apply e.injective
-    simpa only [rotPos, ContinuousLinearEquiv.apply_symm_apply, sphereIncl_apply] using he (.inr d)
+    rw [ContinuousLinearEquiv.apply_symm_apply, sphereIncl_apply]
+    exact he (.inr d)
 
 private def augmentedFromCompactInput (pstar : Bool ⊕ D → UnitSphere)
     (u : Clock × Ambient × Matrices) : F :=
@@ -332,7 +344,7 @@ theorem exists_actualSplice_compactAugmentedJet
     have hread : readBase (augmentedFeatureAt forward T base z) = base q := rfl
     have hc : (v q).1.1 ∈ Kc := by
       refine ⟨f z, hMem z hz, ?_⟩
-      change readPlanar (readBase (Φ (f z))) = (v q).1.1
+      change readPlanar (readBase ((Φ ∘ f) z)) = (v q).1.1
       rw [← hEq hz, hread]
       exact congrArg (fun y : Ambient ↦ y.1.1) (fullIncl_apply (v q))
     refine ⟨((q.2 : ℝ), (v q).1.1, m T q), ⟨q.2.property, hc, hMS q⟩, ?_⟩
@@ -340,7 +352,9 @@ theorem exists_actualSplice_compactAugmentedJet
     change ((q.2 : ℝ), movingPos pstar (v q).1.1 (m T q), movingAssemble pstar (m T q)) =
       ((q.2 : ℝ), incl (v q), movingAssemble pstar (m T q))
     rw [movingPos_eq_actual_inverseSheared W forward T (P T) pstar (m T) q (hTransport q)]
-  apply mem_closedBall_zero_iff.mpr
+  change fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z ∈
+    closedBall (0 : Pt →L[ℝ] F) (CΦ * B₀)
+  rw [mem_closedBall_zero_iff]
   have hb : ‖fderivWithin ℝ f JainFirst.Floer.closedStrip z‖ ≤ B₀ := by
     apply norm_fderivWithin_pair_le hz ((contDiff_hChannels T).differentiable (by simp) z).differentiableWithinAt
       ((hys.prodMk hMs).differentiableOn (by simp) z hz)

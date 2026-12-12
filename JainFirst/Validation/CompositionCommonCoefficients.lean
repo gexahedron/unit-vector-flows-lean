@@ -52,9 +52,10 @@ local instance commonBaseFinite : FiniteDimensional ℝ Base := by
   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
   infer_instance
 
+set_option synthInstance.maxSize 1024 in
 local instance commonFeatureDerivProper : ProperSpace (Point →L[ℝ] F) := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
-  exact FiniteDimensional.proper ℝ _
+  exact FiniteDimensional.proper ℝ (Point →L[ℝ] F)
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
 
@@ -64,7 +65,8 @@ private theorem vertical_augmentedReadout_base_formula
       (fderiv ℝ (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1) (readout (f.2.2.2, 0))).comp
         (fiberDerivative readout (f.2.2.2, 0)) := by
   let Q := augmentedReadout W readout
-  let M := JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1
+  let M : Ambient → Ambient :=
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1
   have hQ : ContDiff ℝ ∞ Q := contDiff_augmentedReadout W hro
   have hv := hasFDerivAt_fiberDerivative readout (hro.differentiable (by simp) (f.2.2.2, 0))
   have hm : ContDiff ℝ ∞ M :=
@@ -80,6 +82,7 @@ variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod �
   (Kplus Kminus : AdmissibleContinuationFamily (ContinuationData.ofStripData A₀) A₀ A₀ O K)
   (bplus bminus : Λ) (c : Λ × Λ)
 
+set_option synthInstance.maxSize 1024 in
 /-- Choose one admissible fixed coefficient jet domain and one positive
 radius, no larger than the radius of the very same compact-tube readout. -/
 theorem exists_fixedCompositionCoefficients_sameCarrier
