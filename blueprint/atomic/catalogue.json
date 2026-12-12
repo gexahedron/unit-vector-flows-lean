@@ -30598,7 +30598,7 @@
       "id": "vertex-zero--incidence-order",
       "title": "Prove invariance under a transposition",
       "statement": "The value q at the changed vertex is unchanged by the indicated transposition.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--split-square",
         "vertex-zero--nilpotent",
@@ -30611,15 +30611,35 @@
         "JainFirst/Pairwise/SimultaneousHamiltonianImage.lean",
         "JainFirst/Unconditional/CylindricalEndData/Selection/Main.lean",
         "JainFirst/Unconditional/CylindricalEndData/Interfaces.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexOrderComparison.lean",
+        "JainFirst/Pairwise/VertexOrderComparisonAudit.lean",
+        "docs/validation/vertex-order-invariance-ea58/README.md",
+        "docs/validation/vertex-order-invariance-ea58/checked.json",
+        "docs/validation/vertex-order-invariance-ea58/audit.txt",
+        "JainFirst/Pairwise/GraphNativeCount.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Use the same auxiliary operator Q for both orders. The acyclic support makes dh+hd nilpotent. Hence RI is invertible, and I is an isomorphism by the chord bound. Compare the two scalar squares through Q² and cancel the identical contributions from all other vertices.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.VertexOrder.incidence_order proves the cancellation of all unaffected summands after transferring both scalar squares to the same auxiliary operator. The applied comparison identities, the common end and the split square remain premises. Source 86d618919 in PR #350 passed fresh checks of all four declarations, including one private declaration. See docs/validation/vertex-order-invariance-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Prove invariance under a transposition"
+      "label": "Prove invariance under a transposition",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--split-square",
+          "hypothesis": "For both orders the ordinary square is the sum of the same four-chord diagonal function on the ordered inverse weights, times the identity."
+        },
+        {
+          "node": "vertex-zero--nilpotent",
+          "hypothesis": "In both based comparisons the actual homotopy errors have acyclic support. Use the same maps and homotopies as in the underlying based identities and chain equations."
+        },
+        {
+          "node": "vertex-zero--common-torus-end",
+          "hypothesis": "Both forward maps intertwine their ordinary operator with the identical auxiliary operator on at most 4^|V| chords."
+        }
+      ]
     },
     {
       "status": "open",
