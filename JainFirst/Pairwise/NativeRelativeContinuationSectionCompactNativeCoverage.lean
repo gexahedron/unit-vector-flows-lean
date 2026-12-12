@@ -125,6 +125,7 @@ local notation "Fibre" => Dart Edge → R²
 local notation "Ambient" => Dart Edge → Vec3
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion (Dart Edge)
 
+omit [Fintype Edge] in
 /-- One open parameter/map neighborhood controls the original ambient
 difference, before choosing a candidate solution or an end rate. -/
 theorem exists_compactReference_joint_neighborhood
@@ -179,6 +180,7 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
   (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
   (H : FixedSphereProductReadoutGeometry P.reference)
 
+include H in
 /-- Every sufficiently close smooth native candidate with the original
 full end jets is represented by a core zero in the original P.  The returned
 state, bounded-value estimate and complete physical map all refer to P.
@@ -209,7 +211,7 @@ theorem RetainedCompactSectionConstruction.exists_joint_native_coverage
       u.smooth hχ H.planes_eq_original P.reference.tube H.tube_compact_eq
       (min (r / 2) (P.reference.tube.radius / 2))
       (lt_min (half_pos hr) (half_pos P.reference.tube.radius_pos)) (min_le_right _ _)
-  let iC : C(Target, Ambient) := ⟨incl, incl.contMDiff.continuous⟩
+  let iC : C(Target, Ambient) := ⟨incl, (incl).contMDiff.continuous⟩
   obtain ⟨O, hOpen, hCenter, hNeck, hSmall⟩ :=
     exists_compactReference_joint_neighborhood iC p₀ u.map hη
   obtain ⟨_, _, _, _, _, _, _, _, hCoreZero, _⟩ := P.nativeSection
@@ -227,7 +229,7 @@ theorem RetainedCompactSectionConstruction.exists_joint_native_coverage
     exact ⟨v.atLower (stripParameter s), v.atUpper (stripParameter s)⟩
   obtain ⟨rate, hRate, Cdec, Rdec, _, _, hDecay⟩ :=
     exists_sameChordContinuation_ambient_firstJetDecay u v
-      (hEnd p₀ u) (hEnd q v) hIn hOut incl incl.contMDiff
+      (hEnd p₀ u) (hEnd q v) hIn hOut incl (incl).contMDiff
   obtain ⟨x, hx, ξ, hMap, hξ, hJet, hRead⟩ :=
     hRecovery v.map v.smooth hSide (fun z _ ↦ hSmall q v.map hNear z)
       ⟨rate, hRate, Cdec, Rdec, hDecay⟩

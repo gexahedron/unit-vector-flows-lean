@@ -71,10 +71,15 @@ variable {B₀ B₁ H₀ H₁ N₀ N₁ : Type}
     (fun _ ↦ range j₀) (fun _ ↦ range j₁) input output}
   {δ : ℝ}
 
+private theorem uniform_background_bound {X : Type} [NormedAddCommGroup X]
+    (f : Point →ᵇ X) : ∃ c : ℝ, 0 ≤ c ∧ ∀ z, ‖f z‖ ≤ c :=
+  ⟨‖f‖, norm_nonneg _, f.norm_coe_le_norm⟩
+
 namespace RetainedCompactSectionConstruction
 
 variable (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The finite-side readback and full original ends provide both fixed
 side conditions on the whole compactified interval. -/
 theorem compact_sides (b : StripW1p δ P.reference.planes 4)
@@ -99,7 +104,9 @@ theorem compact_sides (b : StripW1p δ P.reference.planes 4)
       And.intro (u.atLower chordFinish) (u.atUpper chordFinish)
 
 variable (H : FixedSphereProductReadoutGeometry P.reference)
+include H
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The same readout transfers the original centre's actual longitudinal
 L² estimate to every smooth regional coordinate at the original radius. -/
 theorem memLp_longitudinal_two
@@ -120,9 +127,11 @@ theorem memLp_longitudinal_two
     intro z hz x hx
     rw [← H.feature_eq_stripMap]
     exact P.reference.readout_eq z hz x hx
+  obtain ⟨M, hM, hJet⟩ := uniform_background_bound
+    (X := CompactReadoutJet (Dart Edge)) P.reference.background
   have hBound : ∀ z ∈ Floer.closedStrip,
       ‖fderivWithin ℝ (stripMap H.compactFeature) Floer.closedStrip z‖ ≤
-        ‖P.reference.background‖ := by
+        M := by
     intro z hz
     rw [← H.feature_eq_stripMap]
     calc
@@ -130,13 +139,13 @@ theorem memLp_longitudinal_two
           ‖P.reference.background z‖ := by
         rw [P.reference.background_jet z hz, Prod.norm_def]
         exact le_max_right _ _
-      _ ≤ ‖P.reference.background‖ := P.reference.background.norm_coe_le_norm z
+      _ ≤ M := hJet z
   have hCentre := SpatialStripTube.continuation_centre_memLp_longitudinal_two
-    u hδ.le hEnd incl incl.contMDiff hInput hOutput
+    u hδ.le hEnd incl (incl).contMDiff hInput hOutput
   rw [← P.reference.map_zero] at hCentre
   exact P.reference.tube.continuation_memLp_physicalLongitudinal_anchored_two
     hδ b hb hξ H.compactFeature hFeature P.reference.readout P.reference.readout_smooth
-    incl hPhysical ‖P.reference.background‖ (norm_nonneg _) hBound hCentre
+    incl hPhysical M hM hBound hCentre
 
 /-- Every completed zero of this exact packet is a core state and a genuine
 finite-energy native strip at its own full compact parameter. Boundary

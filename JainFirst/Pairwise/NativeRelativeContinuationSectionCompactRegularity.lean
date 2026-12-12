@@ -71,6 +71,7 @@ namespace RetainedCompactSectionConstruction
 
 variable (P : RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- The whole retained first-jet background is smooth by its defining
 identity; no new coefficient regularity premise is introduced. -/
 theorem background_smooth :
@@ -79,6 +80,7 @@ theorem background_smooth :
     (P.reference.feature_smooth.fderivWithin (m := ∞)
       uniqueDiffOn_closedStrip (by simp))).congr P.reference.background_jet
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- A zero in the original completed region satisfies the exact weak CR
 predicate for the same G/F and physical coordinate. -/
 theorem completed_zero_isWeakCauchyRiemannOn
@@ -106,6 +108,7 @@ theorem completed_zero_isWeakCauchyRiemannOn
   rw [P.principal_native q hq z hz _ hx, P.zeroth_native q hq z hz _ hx]
   exact eq_neg_of_add_eq_zero_left hw
 
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
 /-- Existing interior elliptic regularity applies to the actual compact
 datum at q. Its complex structure is not frozen at the reference datum. -/
 theorem completed_zero_smooth_interior

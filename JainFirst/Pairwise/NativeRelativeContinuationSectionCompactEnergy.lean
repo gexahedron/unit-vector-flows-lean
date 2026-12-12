@@ -147,7 +147,7 @@ end JainFirst.Floer.ConfinedContinuationEnergy
 namespace JainFirst.Pairwise.NativeRelativeContinuationSection
 
 open JainFirst.Analysis JainFirst.Floer JainFirst.Floer.V4
-  JainFirst.Unconditional.ContinuationData
+  JainFirst.Unconditional.ContinuationData JainFirst.Pairwise.NativeRelativeContinuation
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -294,8 +294,11 @@ theorem exists_originalCompactLocalZeros_of_endpointSupplier
     input.property.2.2.1 output.property.2.2.1
     (fun q v ↦ compactRelative_fullEndJets_of_endpointSupplier Qf Qr bf br q hJets
       (input := input') (output := output') v)
-  rw [hL,hU,hu] at chart
-  exact chart
+  -- Keep the dependent chord types and the section packet fixed.
+  have heq : (range ⇑j₀, range ⇑j₁, u'.map) = (L₀, L₁, u.map) :=
+    Prod.ext hL (Prod.ext hU hu)
+  exact (congrArg (fun z : Set Target × Set Target × C(Square, Target) ↦
+    CompactJointZeroChart P z.1 z.2.1 z.2.2) heq).mp chart
 
 end Compact
 
