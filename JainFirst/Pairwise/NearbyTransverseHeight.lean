@@ -25,6 +25,7 @@ namespace JainFirst.Floer.V4
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 200000
 
 variable {D ι A EA HA : Type} [Fintype D] [Countable ι]
   [NormedAddCommGroup EA] [NormedSpace ℝ EA] [FiniteDimensional ℝ EA]
