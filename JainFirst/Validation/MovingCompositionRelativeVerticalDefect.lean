@@ -9,6 +9,7 @@ public import JainFirst.Pairwise.NativeSelectedContinuationSectionCoefficients
 public import JainFirst.Floer.V4.PairExistence.SpatialAmbientStructure
 import all JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain
 import all JainFirst.Floer.V4.PairExistence.SpatialStripTube
+import all JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm
 import all JainFirst.Floer.StripDomain
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Topology.UniformSpace.HeineCantor

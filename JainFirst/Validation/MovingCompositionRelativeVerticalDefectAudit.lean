@@ -64,6 +64,7 @@ run_cmd do
       (`JainFirst.Floer.V4.PairExistence.SpatialAmbientStructure, true, false),
       (`JainFirst.Pairwise.HamiltonianImageContinuationWeightedChain, false, true),
       (`JainFirst.Floer.V4.PairExistence.SpatialStripTube, false, true),
+      (`JainFirst.Floer.V4.PairExistence.StationarySphereFrameNorm, false, true),
       (`JainFirst.Floer.StripDomain, false, true),
       (`Mathlib.Analysis.Calculus.ContDiff.Defs, false, false),
       (`Mathlib.Topology.UniformSpace.HeineCantor, false, false),
@@ -103,7 +104,7 @@ run_cmd do
       ("imports", toJson (expected.map (fun i ↦ Json.mkObj [
         ("module", toJson i.1.toString), ("public", toJson i.2.1), ("all", toJson i.2.2)])))]
     logInfo m!"MOVING_RELATIVE_VERTICAL_IMPORTS {row.compress}"
-  unless explicitEdgeCount == 13 do
+  unless explicitEdgeCount == 14 do
     throwError "Different moving relative vertical implementation import count"
   let kindOf : ConstantInfo → String := fun info ↦ match info with
     | .axiomInfo _ => "axiom"
