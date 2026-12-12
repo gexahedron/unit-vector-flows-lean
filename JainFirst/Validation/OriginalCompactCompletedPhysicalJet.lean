@@ -65,7 +65,7 @@ theorem completed_physical_state
     exists_mixedStageCompatibleCoreSpatialCoefficientDomain G φ axes (core u) C.frame
   have hχz (z : Point) : χ z ∈ U :=
     hχ (mem_range_self (stripParameter z.1, chordParameter z.2))
-  have hg (z : Point) (hz : z ∈ closedStrip) :
+  have hg (z : Point) (hz : z ∈ Floer.closedStrip) :
       g (C.background z,0) = C.tube.continuationPrincipalInFrame K z 0 := by
     rw [C.background_eq z hz]
     refine (mixedStageCompatibleCoreSpatialPrincipal_eq_pair G φ axes (core u) C.frame
@@ -75,7 +75,7 @@ theorem completed_physical_state
       dite_eq_left (show (0 : Fibre) ∈ ball 0 C.tube.radius from mem_ball_self C.tube.radius_pos),K,ContinuationData.ofStripData,ContMDiffAlmostComplexStructureFamily.tangentEndomorphism,
       ContMDiffAlmostComplexStructureFamily.comp,ContMDiffAlmostComplexStructureFamily.ofContMDiff,
       ContMDiffSection.coeFn_mk,ContMDiffMap.coeFn_mk]
-  have hf (z : Point) (hz : z ∈ openStrip) :
+  have hf (z : Point) (hz : z ∈ Floer.openStrip) :
       (fun x : Fibre ↦ f (C.background z,x)) =ᶠ[𝓝 0]
         C.tube.continuationZerothResidualInFrame K z := by
     have h₀ : ball (0 : Fibre) r ∈ 𝓝 (0 : Fibre) := isOpen_ball.mem_nhds (mem_ball_self hr)
@@ -94,7 +94,7 @@ theorem completed_physical_state
   have hj := C.tube.spatialLinearization_ae C.background C.domain C.domain_open
     g f C.principal_smooth C.residual_smooth C.background_mem b
   filter_upwards [hj,ae_restrict_mem
-    (show MeasurableSet openStrip from (isOpen_Ioo.preimage continuous_snd).measurableSet)]
+    (show MeasurableSet Floer.openStrip from (isOpen_Ioo.preimage continuous_snd).measurableSet)]
     with z h hz
   change _ = physicalStateJet C.tube K z (b.val z)
   exact h.trans (by
