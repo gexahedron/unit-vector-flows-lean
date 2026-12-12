@@ -284,6 +284,7 @@ theorem nearby_torus_chord_bound (D : StripData trineProductForm) (ε : ℝ)
   let F := (e.toEmbedding.trans j).trans (split_equiv G φ D ε hH hε hπ P).toEmbedding
   refine ⟨Finite.of_injective F F.injective, ?_⟩
   have hc := Nat.card_le_card_of_injective F F.injective
+  classical
   simpa only [Nat.card_eq_fintype_card (α := V → Bool × Bool), Fintype.card_fun,
     Fintype.card_prod, Fintype.card_bool, show 2 * 2 = (4 : ℕ) from rfl] using hc
 
