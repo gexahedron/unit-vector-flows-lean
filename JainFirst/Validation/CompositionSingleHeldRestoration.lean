@@ -104,6 +104,7 @@ local instance compositionSingleBaseFinite : FiniteDimensional ℝ Base := by
   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
   infer_instance
 
+set_option synthInstance.maxSize 1024 in
 local instance compositionSingleJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Point →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
