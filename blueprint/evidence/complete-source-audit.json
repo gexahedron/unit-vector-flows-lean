@@ -25966,13 +25966,14 @@
       ]
     },
     "continuation-maps--actual-index-attachment": {
-      "nodeSha256": "4840bf3407b60c00379b947644addb3c9e728ac009db55a630566eb7cd4e982c",
+      "nodeSha256": "a52daaf4c4edc7a77e5b46684dbcc344af0bc4ffdcf7b327be68a2ea8d1453a2",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
         "collared-maslov-7ecd/source-review.md",
         "collared-area-degree-63e3/source-review.md",
         "collared-area-degree-63e3/final-review.md",
-        "fixedMapSplit20261211"
+        "fixedMapSplit20261211",
+        "docs/validation/continuation-k-index-ea58/README.md"
       ],
       "sourceChecks": [
         {
@@ -25980,58 +25981,348 @@
           "declaration": "JainFirst.Native.StripAnalysis.exists_index_stripEuclidean_of_movingBoundary",
           "line": 35,
           "materialHypotheses": "Smooth actual Euclidean Lagrangian projectors, C1 endpoint decay, transverse limit planes, an endpoint inverse interval and reference Fredholmness.",
-          "reading": "This existing abstract operator theorem does not identify the original selected continuation state operator or its collared/capped geometric Maslov class.",
-          "scope": "outstanding analytic attachment; supporting index theorem only"
+          "reading": "This operator theorem is used after the normalization at the retained weight.",
+          "scope": "Supplies the Euclidean moving-boundary index calculation for the normalized model."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/NativeSections.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.exists_originalCollaredNativeSections",
           "line": 160,
           "materialHypotheses": "Original graph/incidence data, original compatible height-flow datum, fixed radius 0<R<1/8, retained outgoing profile and original stage. Constructs full-product determinant sections for the original lower moved-graph carrier and upper trace product with both embedded-tangent readbacks. The proved upperBrane_support equality matches the canonical support presentation; it changes no brane or state operator.",
-          "reading": "Concrete geometric producer for the sections and tangent data required by the index-loop interface; no analytic index equality is concluded."
+          "reading": "These are the two geometric determinant sections used for the moving index loop.",
+          "scope": "Supplies the same full-product determinant sections and the lower and upper embedded tangent images."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/NativeSections.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.originalCollaredNativeSections_lower",
           "line": 189,
           "materialHypotheses": "The named original section choice and any point of the original lower embedding. Its lower plane is exactly that embedding's full tangent image.",
-          "reading": "Supplies the geometric lower hC₀ input; the analytic state-boundary identification remains a separate obligation."
+          "reading": "The moving chart certificate supplies the matching analytic lower boundary.",
+          "scope": "Supplies the same full-product determinant sections and the lower and upper embedded tangent images."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/NativeSections.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.originalCollaredNativeSections_upper",
           "line": 198,
           "materialHypotheses": "The same named section choice and any point of the complete original upper trace/stage embedding. Its upper plane is exactly that embedding's full tangent image, retaining all remaining factors.",
-          "reading": "Supplies the geometric upper hC₁ input; no trace-only projection or replacement section is used."
+          "reading": "The same chart reads the full upper trace product.",
+          "scope": "Supplies the same full-product determinant sections and the lower and upper embedded tangent images."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/Consumer.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.Consumer.originalMaslov_eq_of_native_tangent_readbacks",
           "line": 66,
           "materialHypotheses": "Any candidate full-product section C with both original lower/upper embedded-tangent readbacks. Surjectivity of the actual embedding presentations identifies its geometric character with the native character.",
-          "reading": "Extension independence makes the geometric target intrinsic. It does not construct an analytic candidate's tangent readbacks or an equality of Fredholm indices."
+          "reading": "The tangent images identify the geometric evaluation independently of the chosen extensions.",
+          "scope": "Reads the geometric Maslov class using the determinant sections of the actual branes."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/ClosedDifference.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.actualCollaredClosedDifference_val",
           "line": 90,
           "materialHypotheses": "Same complete ordered end paths, endpoint clock equalities and actual lower/upper tracks. Reads the closed class as the literal first original collared class minus the second; the interior data/clocks may differ.",
-          "reading": "No absolute Maslov integer is attached to one open polygon class."
+          "reading": "The evaluation uses the closed difference of the open classes.",
+          "scope": "Identifies the closed difference of the two original collared classes with their signed subtraction."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/CappedMaslov.lean",
           "declaration": "JainFirst.Unconditional.ContinuationCollaredMaslov.relativeCappedWindows_geometricMaslov_eq_original",
           "line": 165,
           "materialHypotheses": "Exact retained relative cap records, common complete ends, centered charts, sewn readbacks and the same exact endpoint-clock/tail assumptions. Independent late cuts evaluate the same geometric Maslov on the literal original collared difference.",
-          "reading": "Geometric cap/class readback only. Identifying an analytic inverse-gauged centre with this original collared class remains in actual-index attachment."
+          "reading": "RetainedKCapped transfers the original analytic index difference to these same caps.",
+          "scope": "Evaluates the original geometric Maslov index on the actual caps at independent late cuts."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationActualIndex/RelativeActualCollaredTraceLoop.lean",
           "declaration": "JainFirst.Pairwise.exists_originalCollaredFixedLabelRelativeLoop",
           "line": 88,
           "materialHypotheses": "Original full-product embeddings j₀,j₁ with their exact support ranges; C and its native tangent readbacks hC₀,hC₁; two full signed squares with identical complete end faces; physical frames with native round readouts and complex frames constant along each end face. Constructs a based loop whose degree equals C.maslov on that exact closed signed difference.",
-          "reading": "This is the concrete consumer justifying collared-maslov -> actual-index-attachment. It does not identify L=fderiv_state at the retained weight with the analytic model, prove the remaining gauge/frame hypotheses, or identify an inverse-gauged square with the original collar. These obligations remain Open.",
-          "scope": "geometric interface in the chosen analytic index route"
+          "reading": "RetainedKAnalyticLoop constructs the physical loop from the normalized states. RetainedKNativeRegularIndex uses the class of the original collared strip at the represented state.",
+          "scope": "Computes the geometric loop degree on the closed collared difference from the physical end frames."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean",
+          "scope": "Specifies all nine original paper families and the common parameter contract."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedContinuationFredholmCompactChart.lean",
+          "scope": "Produces the native compact chart and its full frame data at the retained weight."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/ActualPositiveWeightContraction.lean",
+          "scope": "Connects the completed positive-weight state to the normalized zero-weight operator."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/MeasuredZeroModel.lean",
+          "scope": "Represents the normalized model in measured complex coordinates."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/SelectedOrderedEndsAnalyticFrame.lean",
+          "scope": "Computes the degree for measured models with the same ordered ends."
+        },
+        {
+          "path": "JainFirst/LabelledSquareDenseMaslovEvaluation.lean",
+          "scope": "Evaluates the closed Thom winding from complex frames over the two actual squares."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationNativeClassLocalConstancy/Class.lean",
+          "scope": "Preserves the signed square class of represented states along the radial family."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredMaslov/SelectedApplication.lean",
+          "scope": "Provides the same geometric cap choices and a common threshold at the two ends of the moving problem."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/PaperSelectionWithGeometry.lean",
+          "scope": "Strengthens the common paper choice by retaining the moving chart geometry through the residual intersection."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedCollaredClass.lean",
+          "scope": "Preserves each full path and both labelled sides through the regional homotopy to the original collared class."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean",
+          "scope": "Constructs the moving comparison loop from the two normalized states."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeAllChords.lean",
+          "scope": "Keeps the moving chart certificate for every required ordered pair of chords."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeRegularIndex.lean",
+          "scope": "Transfers the central relative index to the actual derivative at each represented regular state."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeRelativeIndex.lean",
+          "scope": "Computes the difference of the original weighted moving centre indices using their actual determinant sections."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeSelection.lean",
+          "scope": "Retains the moving geometric certificate at simultaneous regular parameters."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNormalizedState.lean",
+          "scope": "Reduces the actual moving state to a normalized model using the selected end spectra."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPacket.lean",
+          "scope": "Derives the normalization from the packet weight and both end jet estimates."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPhysicalRelativeIndex.lean",
+          "scope": "Constructs the physical relative index comparison at the selected weight."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKRelativeIndex.lean",
+          "scope": "Equates the analytic loop degree with the determinant winding of the collared difference."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeGeometry.lean",
+          "scope": "Keeps the full geometric readout in the moving chart construction."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeRegularSelection.lean",
+          "scope": "Carries a certificate on the identical chart through local regularity and the residual selection."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeSelectedGeometry.lean",
+          "scope": "Obtains that moving chart from the retained data at the original weight."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeInterpolation.lean",
+          "scope": "Interpolates the two based chord gauges smoothly in the strip direction."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeTailExtension.lean",
+          "scope": "Extends the gauged tails with their original decay."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeBounds.lean",
+          "scope": "Bounds the interpolation and its derivatives uniformly."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeTraces.lean",
+          "scope": "Identifies the transformed Lagrangian traces with the inverse images of the native planes."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeProjectors.lean",
+          "scope": "Controls the transformed orthogonal projectors at both ends."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeSquare.lean",
+          "scope": "Realizes the interpolation on the full compact square, including the end faces."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugePrincipal.lean",
+          "scope": "Computes the transformed principal symbol at the ends."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeBased.lean",
+          "scope": "Records the based end values of the interpolated change of coordinates."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeSigned.lean",
+          "scope": "Transfers all signed spectral tests in the original weight interval."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeIndex.lean",
+          "scope": "Uses the interpolated gauge for the index of the completed operator."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactFlowFrameAttachment.lean",
+          "scope": "Retains both physical flow identities with the spectral attachment."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactTransferSameGauge.lean",
+          "scope": "Preserves the same gauges in the transfer of the end equations."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactFinalizeSameGauge.lean",
+          "scope": "Completes the signed tests with those very gauges."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactOneEndFlowFrame.lean",
+          "scope": "Relates the single normalized end gauge to full chord flow in the chosen frame."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactFlowFrameArea.lean",
+          "scope": "Shows that the end transformations preserve the symplectic form."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactCompletedIndex.lean",
+          "scope": "Identifies the completed state index with the reduced zero-weight index."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactChartPrincipal.lean",
+          "scope": "Obtains the actual compact principal coefficient from the native chart."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactTraceLagrangian.lean",
+          "scope": "Reads the Lagrangian property from the two original trace embeddings."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactBasedFlow.lean",
+          "scope": "Anchors each flow comparison at its physical chord start."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactChartIndex.lean",
+          "scope": "Applies the normalized index formula to the actual compact retained chart."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactCommonEnds.lean",
+          "scope": "Identifies the two normalized readings of each common end by a single unitary comparison."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactMeasured.lean",
+          "scope": "Obtains the measured zero-weight model with its finite and limiting planes."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactMeasuredLoop.lean",
+          "scope": "Expresses the two measured indices as a difference given by the degree of the comparison loop."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactAxial.lean",
+          "scope": "Extends the unitary comparisons along the length of the square."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactCoherent.lean",
+          "scope": "Aligns the two physical readings on each entire end face."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactPulled.lean",
+          "scope": "Compares the pulled-back complex structures on those faces."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactRestore.lean",
+          "scope": "Deforms both frame systems to complex linear ones with a common end deformation."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactAligned.lean",
+          "scope": "Keeps the comparison degree under this simultaneous alignment."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactPhysicalFrame.lean",
+          "scope": "Builds continuous physical tangent frames and checks both end determinants."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactPhysicalPlane.lean",
+          "scope": "Recovers the exact embedded tangent images along each side."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactWinding.lean",
+          "scope": "Evaluates the signed square difference by the relative frame degree for the given determinant rays."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactAttached.lean",
+          "scope": "Attaches the geometric readout to any pair of normalized chart indices."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactMaslov.lean",
+          "scope": "Uses the actual pair of branes and both full chord flows to compute the compact relative Maslov index."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactChartReadout.lean",
+          "scope": "Combines the completed chart calculation with the physical determinant readout."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactRegular.lean",
+          "scope": "Retains this index in the regular compact chart."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactState.lean",
+          "scope": "Proves class invariance through the retained radial family on the full sides."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactBranes.lean",
+          "scope": "Carries both valid branes and the index through compact regularity."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactActualStates.lean",
+          "scope": "Computes the index difference at the two represented states using the original derivatives."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexCases.lean",
+          "scope": "Treats both the physical and final compact trace ends at the original stage."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexOrdinary.lean",
+          "scope": "Retains the index for the ordinary fixed-stage comparisons."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexEnds.lean",
+          "scope": "Applies the trace-end results to the two retained compact families."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexIncoming.lean",
+          "scope": "Handles both directions between the ordinary datum and the incoming compact datum."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexSelected.lean",
+          "scope": "Checks the selected compact comparison and both selected incoming directions."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/PaperIndexed.lean",
+          "scope": "Selects one common parameter in the prescribed ball with all nine indexed regularity conditions."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/RetainedKCapped.lean",
+          "scope": "Computes the moving index difference on the original caps for all sufficiently late independent cuts."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKIndexAudit.lean",
+          "scope": "Checks the public signatures and recursively audits all 2732 owned declarations, including 2076 private declarations."
+        },
+        {
+          "path": "docs/validation/continuation-k-index-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/continuation-k-index-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for da76f01b5."
+        },
+        {
+          "path": "docs/validation/continuation-k-index-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ]
     },
@@ -61973,7 +62264,74 @@
     "JainFirst/Unconditional/MovingTransitionIntegral/Audit.lean": "a00b221f5c2df910bb19a7a4274b7bb96e5ad25d937a8688fd593b322657cd9e",
     "docs/validation/moving-transition-integral-ea58/README.md": "48e308ab41fa22dfc7656d681f13d19a35782d125904aa2c8e75c30cb4124a55",
     "docs/validation/moving-transition-integral-ea58/checked.json": "7b4381792240918b9c3f580b8b0736978220aa155316afd7bd3326ef506c77e5",
-    "docs/validation/moving-transition-integral-ea58/audit.txt": "75270853f630df3e58fbaa49c26de0fb9d0283e765792cd6c14beb8c29ced45f"
+    "docs/validation/moving-transition-integral-ea58/audit.txt": "75270853f630df3e58fbaa49c26de0fb9d0283e765792cd6c14beb8c29ced45f",
+    "JainFirst/Unconditional/ContinuationActualIndex/ActualPositiveWeightContraction.lean": "5e8a8db38a7e03fd4309b58779a23e7a69463725918169f6d553edf6fb75885d",
+    "JainFirst/Unconditional/ContinuationActualIndex/MeasuredZeroModel.lean": "b4972a063d05932366bd1e66a58e1cffb84b72ae38ce034cd4ca6d1995753846",
+    "JainFirst/Unconditional/ContinuationActualIndex/SelectedOrderedEndsAnalyticFrame.lean": "32431cb9e282916ec733d912ae36a15926a3ce60e2497877c256a3fd3e35a360",
+    "JainFirst/LabelledSquareDenseMaslovEvaluation.lean": "c261472e45e43ad3da447647e6666eec5a30cf166a63653cbcce54ae185c67c6",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/PaperSelectionWithGeometry.lean": "cf35a881a8a68a6b35a70fbf7dc09ea0db021ad1c7d8061303a108d235f12f7a",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedCollaredClass.lean": "934175bc62563b841c93850014b0a65beb247e5c8ff942d616da717c58306325",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKAnalyticLoop.lean": "b48be0cc3fb6b47cefc09db52a02845dba5fa12c8a457df9b960966ae41f8bb3",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeAllChords.lean": "f04b400df74ddace9f4ae969385a133817c67fe4e50f70ca47004d411912b281",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeRegularIndex.lean": "2d169ba236ab2c9e99aa569719afa48d82bc353ff9b4ab4c91ecf5a46042f41a",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeRelativeIndex.lean": "057b4037a34d8d9ed8f2089e59725676f62dda13bcaac748ce2e0529f4e34555",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeSelection.lean": "1126c90d71938ca6e35c8bf1a69a68134a1207e0c96b508a99e7326ff349ec57",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNormalizedState.lean": "23bed2c36951bd33b3a94a42cd667ab754191e2012b2b7b059b057c9a3b92902",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPacket.lean": "5b799f6e909a2eced983adbf7e586e9561cf68e4dcc0d5f737e1c97e6766e4f7",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKPhysicalRelativeIndex.lean": "5bd73ad547c0c4d6bf4d6877d5b12302e2858d6ed907b54eefbab02d61e155ba",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKRelativeIndex.lean": "cf897d7c10dd3b0b95f11d12b5ca40bc01ca93a2d252f1afb3db5078530fd0cc",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeGeometry.lean": "a946169ae94a24e9b7849db03c4e0e2b22c524b40d4a58b4322ee8de4403f5cb",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeRegularSelection.lean": "9597c8475f5f91bff7af4ce8832400d6b4cd54b2a2f13ca9d67af0e93eca825e",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedNativeSelectedGeometry.lean": "a9c68906c00daa8610fd144317176976a8382a65f8437367541e49f979a4ac99",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeInterpolation.lean": "c2eb2fb6346c59f8df37909b9f33845b085b11c7d32680d3fcc6ab43a4a4e372",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeTailExtension.lean": "48348a91eb7eebe0c72f90a7c8ada811a9933f274956431f5f24dfbc8f36d5bd",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeBounds.lean": "6bb9a9bb2b58b5bf99efabf6c39e4f21696ef156ec6ab8e7cacd863b36fcf8c4",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeTraces.lean": "f91c1defd5c2cd0b4016438cd48eb122a7a566d0ee47202f1ae5c2eb8214338d",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeProjectors.lean": "9d2ed07c1007b2f31be4e79dcf39e730f82ef3a3645ad3883ad60264e7376a11",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeSquare.lean": "56a59f14ea5d5609e97416d8662b00f4a8f80a99f130ec55c81b5266ad39c8ab",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugePrincipal.lean": "5e5bb422d27167385387e0bea28dbd622b721d8c1967a529ac05447c8e8cc308",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeBased.lean": "59e4faed2af0df357845a4ba62cf7bb5d88508655e9fb1ea16056dc84a9fccc1",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeSigned.lean": "be6cc9d53dab0b4f4d4ca879326c8837bf359de5af6e51a8fa36a957a3bb7fbe",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactEndGaugeIndex.lean": "3522b2bc6207ed403f706507885f142f6d8886a290294b15d658881b19d63bdd",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactFlowFrameAttachment.lean": "42b967ca4be939f45eee2a1b4fd7d41413b1bc4c8f9d80f9ae66a6b757887a92",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactTransferSameGauge.lean": "c4fd581c0c5335a417c155f48f06d0dca896b71e3864098ab6039bc4ea71ca95",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactFinalizeSameGauge.lean": "6c95be7df577554bd7f838ce5c03426ec6b6fc14c2f2d62a6419c78e83aa864b",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactOneEndFlowFrame.lean": "9b69dbd6b2da6d3ac4e816d99aced456151f406e473eb74d963fe9b5f09145af",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactFlowFrameArea.lean": "9898ecad30eddf25edb35e6fbe4007cd66ba2c93c06dfacff65b22be527c4653",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactCompletedIndex.lean": "461494dac5b04690baa30dab01abad0282e7d5997496a32de14c40f8ca073741",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactChartPrincipal.lean": "5a82a8be7b90522d13207cdd25ac343c2524d5e379bd2a2e3552b5192746c6a2",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactTraceLagrangian.lean": "0023a13291b0c3e3cb5aa01afef3ad5a480d202a8bb485f76445809dfbcd88bd",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactBasedFlow.lean": "5d4d34c985c184eb060142132efe9d5eccba422568df48e0a08782e4c6c02ef9",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactChartIndex.lean": "801c755f14e15958350a5df83ff146fe285c328502015fe4f3743ddfd88e1c2a",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactCommonEnds.lean": "e10bc186a1b1af950c839497e301ccb6f8366168e398bba904f1bb86dd3d4dd9",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactMeasured.lean": "07e52b9f92a0d0e42ee1543231b88082788a9825d53542fd24499909a8e90d3a",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactMeasuredLoop.lean": "7efff02d9017e44ccedee37f63267c744b7f5e09c7220d1f49840b70c0d62e5a",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactAxial.lean": "f43074f445bc015ce66ef3ff1845c1e70da191ecddc1803ab8a177f46b6638c5",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactCoherent.lean": "d5f189818b6bd8af68c41aa84ffbf5a2614a8cd829fd0570279f348dfcd42243",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactPulled.lean": "a27db42a5f2065d560cbe5c713e0a16905006b9bc2680da6f2bd2bacabce8544",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactRestore.lean": "accbbb147cac1b7e1599483d2d831dc9303cc1019b58be5f62a512c5c37d1c14",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactAligned.lean": "5afe2b2e780193cb14b895ce8fc9acde33f6b49b5c54b55c1ccb623892236a68",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactPhysicalFrame.lean": "dacbdc2ce0760919512a7112e5ce8686c167926d28c8934440c4ee7ad5a80892",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactPhysicalPlane.lean": "80974cf5bddeeba3bc87cbe78e30c49ed076b1581f8e56edc27eea2c99925bbe",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactWinding.lean": "d23e9b416325d047fcc726719a93413e3aee93db5a95ced27901f826952615bf",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactAttached.lean": "56cc3e52452578f708981f4f5d0dadc2b9f01d2a3d8e06e7b70b095fcbf8588a",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactMaslov.lean": "85a5f6720d250246b52e70f8d24a0bcf4aead8150ef9b9f6006647794760f777",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactChartReadout.lean": "c893041ec2a558cc07c4a7ee29aec87c6aaff1bc9f8fba9446a5e9b09cb3ba7d",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactRegular.lean": "603aaa7e2e891fd16a48c4a6a02bd06337d3e4d6911b1a9bca9a97102e999df7",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactState.lean": "a28b3b2a6f6c3695b1ac96eda14fce8ae34952a5849c02f9c50d96f2df71c1f7",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactBranes.lean": "e98a75a90e4cdb13990cbae69ea058a854c0553c281482a22534216f506d99db",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactActualStates.lean": "d2c8458985fe706d085b2a88ec26396ad2e132aebff0bbc88a38903392feb5f3",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexCases.lean": "f2790252bb312aff53d5537c20a2bae1d4da40e14bd666704f2aac5f0fc491f2",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexOrdinary.lean": "2d474497507858ab86c2c545c0a0cfd098343c604c64d5e3f157240ba3b2f702",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexEnds.lean": "df1293a996a381514c7d7b740da486b8ea63fc78d94c9218d30b0090c09eedfb",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexIncoming.lean": "118ad2bcf7905c8392b148fe99b8bdc63a31b56cd709dc1c1e37ad9f4263569f",
+    "JainFirst/Unconditional/ContinuationActualIndex/CompactIndexSelected.lean": "ac6dee33bc70331965556b79d8ec737c71788199e22112c9e2c62c5b6e3aa6cc",
+    "JainFirst/Unconditional/ContinuationActualIndex/PaperIndexed.lean": "2d74048fdc4dfe1228979b9def4bf302ebd4f0289110b967a9dcfd8ef491c549",
+    "JainFirst/Unconditional/ContinuationActualIndex/RetainedKCapped.lean": "d1a7d2883e21def5131891b6bb245086d7fcfc05f75660f6b9d503d7e157e5d3",
+    "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKIndexAudit.lean": "7c4fff9279c87d6c6a91868b060e43ff8d03c665e91b569d6f35e2e08ea51567",
+    "docs/validation/continuation-k-index-ea58/README.md": "8c7f20045a10f5dbd705b3e59d5b56eb354256ff3d9db175ce09e66569950afe",
+    "docs/validation/continuation-k-index-ea58/checked.json": "a48c68f39f7ad8cef046a411949a5cb3ab3798e3ab2050385800172d6ce0f18b",
+    "docs/validation/continuation-k-index-ea58/audit.txt": "9e8c1d57e47b528afef24f650bbd2322a5c337287fdd520ebe4360bd5df71371"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -62190,8 +62548,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 562,
-    "open": 32,
+    "proved": 563,
+    "open": 31,
     "conditional": 5
   },
   "trineCoherentCorrections": {
