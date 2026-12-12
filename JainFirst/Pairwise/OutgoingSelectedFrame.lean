@@ -108,10 +108,15 @@ local notation "s₀" => insert e s
 
 /-- Use the two installed graph evaluations, on their original families of
 labels. The exponent in the graph matrix is the negative of the degree. -/
-theorem outgoing_graph_exponents :
+theorem outgoing_graph_exponents_with_representatives :
     ∃ (r : OldChord ≃ NewChord) (g : OldChord → E → ℤ),
       (∀ x t, (r x).val t = nativeTraceEdgeEndHomotopy hR hsmall e (t,x.val t)) ∧
       ∀ x y, ∃ m : StripModuli x y ≃ₜ StripModuli (r x) (r y),
+        (∀ u : {u : Strip P x y // u.Nonstationary},
+          ∃ v : {v : Strip B (r x) (r y) // v.Nonstationary},
+            m (Quotient.mk (stripTranslation x y) u) =
+              Quotient.mk (stripTranslation (r x) (r y)) v ∧
+            ∀ z, v.val.map z = nativeTraceEdgeEndHomotopy hR hsmall e (z.2,u.val.map z)) ∧
         ∀ q, -nativeTraceEndModuliEvaluation G φ hR hsmall e B i₀ (m q) -
           stageModuliExponent G φ q = g x - g y := by
   let : SimplyConnectedSpace (D → UnitSphere) :=
@@ -183,7 +188,10 @@ theorem outgoing_graph_exponents :
   refine ⟨r, fun x ↦ -g x, fun x t ↦ (hr x t).trans
     (outgoingIsotopy_flow hR hsmall e P t (x.val t)), fun x y ↦ ?_⟩
   obtain ⟨m,hmk,_⟩ := hm x y
-  refine ⟨m, fun q ↦ ?_⟩
+  refine ⟨m, ?_, fun q ↦ ?_⟩
+  · intro u
+    obtain ⟨v,hv,hh⟩ := hmk u
+    exact ⟨v,hv,fun z ↦ (hh z).trans (outgoingIsotopy_flow hR hsmall e P z.2 (u.val.map z))⟩
   induction q using Quotient.inductionOn with
   | h u =>
     obtain ⟨v,hv,hh⟩ := hmk u
@@ -200,5 +208,17 @@ theorem outgoing_graph_exponents :
     rw [signedSquareClass_map, signedSquareClass_map]
     refine Eq.trans ?_ h
     congr 3
+
+/-- The same gauge on translation classes, forgetting the choice of representative. -/
+theorem outgoing_graph_exponents :
+    ∃ (r : OldChord ≃ NewChord) (g : OldChord → E → ℤ),
+      (∀ x t, (r x).val t = nativeTraceEdgeEndHomotopy hR hsmall e (t,x.val t)) ∧
+      ∀ x y, ∃ m : StripModuli x y ≃ₜ StripModuli (r x) (r y),
+        ∀ q, -nativeTraceEndModuliEvaluation G φ hR hsmall e B i₀ (m q) -
+          stageModuliExponent G φ q = g x - g y := by
+  obtain ⟨r,g,hr,hm⟩ := outgoing_graph_exponents_with_representatives G φ hR hsmall e s P
+  refine ⟨r,g,hr,fun x y ↦ ?_⟩
+  obtain ⟨m,_,he⟩ := hm x y
+  exact ⟨m,he⟩
 
 end JainFirst.Pairwise.GraphCoefficients

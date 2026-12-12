@@ -86,6 +86,7 @@ set_option maxHeartbeats 5000000
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_physical_pair
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame
+#check @JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents_with_representatives
 #check @JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents
 
 
@@ -247,6 +248,8 @@ run_cmd do
     (`JainFirst.Pairwise.GraphCoefficients.outgoing_common_frame_path,
       `JainFirst.Pairwise.OutgoingSelectedFrame, true),
     (`JainFirst.Pairwise.GraphCoefficients.outgoing_selected_frame,
+      `JainFirst.Pairwise.OutgoingSelectedFrame, true),
+    (`JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents_with_representatives,
       `JainFirst.Pairwise.OutgoingSelectedFrame, true),
     (`JainFirst.Pairwise.GraphCoefficients.outgoing_graph_exponents,
       `JainFirst.Pairwise.OutgoingSelectedFrame, true)]
