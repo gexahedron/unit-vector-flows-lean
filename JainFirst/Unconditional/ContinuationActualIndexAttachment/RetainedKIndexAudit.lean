@@ -1,0 +1,798 @@
+module
+
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection
+public import JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry
+import all JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTailExtension
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTailExtension
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBounds
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBounds
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeProjectors
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeProjectors
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSquare
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSquare
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSigned
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSigned
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeIndex
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeIndex
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameAttachment
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameAttachment
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactTransferSameGauge
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactTransferSameGauge
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactFinalizeSameGauge
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactFinalizeSameGauge
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactOneEndFlowFrame
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactOneEndFlowFrame
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameArea
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameArea
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactCompletedIndex
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactCompletedIndex
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactChartPrincipal
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactChartPrincipal
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactTraceLagrangian
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactTraceLagrangian
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactChartIndex
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactChartIndex
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactMeasuredLoop
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactMeasuredLoop
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactAxial
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactAxial
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactPulled
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactPulled
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactRestore
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactRestore
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactAligned
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactAligned
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactWinding
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactWinding
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactAttached
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactAttached
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactChartReadout
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactChartReadout
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactRegular
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactRegular
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactState
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactState
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactBranes
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactBranes
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactIndexCases
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactIndexCases
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming
+public import JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected
+import all JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected
+public import JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed
+import all JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed
+public import JainFirst.Unconditional.ContinuationActualIndex.RetainedKCapped
+import all JainFirst.Unconditional.ContinuationActualIndex.RetainedKCapped
+import Lean
+
+/-! Audit every implementation root of the selected compact and moving K index comparison, including the paper selection. -/
+
+set_option pp.proofs true
+set_option pp.maxSteps 500000
+set_option pp.deepTerms true
+set_option maxHeartbeats 6000000
+
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry.regular
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_regularWithGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuations_regularWithGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_open
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_ball
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.retainedNativeChart_fullSides
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_fixed_clock_homotopy
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_retained_region
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalAnalyticLoop_of_normalizedStates
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry.regular
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_SelectedMovingFamilyRegularWithGeometry
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_retainedK_allChords_withRelativeIndex
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeRelativeIndex_of_regularStates
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeRelativeIndex_of_regularAt
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_dense_retainedK_nativeRegularAt_withGeometry
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_nativeRegularSets_withRelativeIndex
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_normalizedState_of_originalSelectedSpectra
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_normalizedState_of_originalPacketWeight
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalPhysicalRelativeIndex_of_originalPacketWeight
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalCollaredRelativeIndex_of_originalPacketWeight
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeMovingGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_actualMovingContinuation_retainedRegularChart_withGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt.nativeRegularAt
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_localRegularParameters_retainingChart
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_dense_nativeRegularAt_retainingCertificate
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_nativeRegularAt_retainingCertificate
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_actualSpectra_withGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_originalPacketWeight_withGeometry
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.clock
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime_mem
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime_mem
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime_contDiff
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime_contDiff
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_apply
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_map
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_invMap
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_of_nonpos
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_of_one_le
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_at_lower_edge
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_contDiffOn
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_contDiffOn
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_preserves
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_preserves
+#check @JainFirst.Unconditional.ContinuationActualIndex.exists_contDiffOne_eqOn_closedInterval
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_map_firstDerivative_bound
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_invMap_firstDerivative_bound
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.traces
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.ends
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.on_tails
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_stripMaps
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.edge_mem
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_projectors
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_square
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.transport_eq
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.lagrangian_comap
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_principal
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_zero
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_smooth
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_inv_smooth
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_cancels
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_apply
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_disjoint
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_cancelling_extension
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_signed
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.index_of_attachments
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.exists_compactEndAttachment_withFlowFrame
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.exactPhysicalEndAttachment_sameGauge
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.CompactRetainedEnd.finalize_sameGauge
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.exactCompactOneEnd_withFlowFrame
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.form_transport
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flow_preserves
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.completed_index_of_full_attachments
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.exists_matchingCompactChartPrincipal
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.trace_lagrangian
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round_compatible
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round_matrix
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_actual_flow
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.actualCompactRetainedChart_normalizedIndex
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Flows
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Tangents
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compareAt
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flow_comparison
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.normalized_end_mem
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.normalized_unitary_comparison
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Normalized
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Hermitian
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.measure_chart
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.measured_loop
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_plane
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.unitary_area
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_isotropic
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates_continuous
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates_area
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.SquareExtension
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.read_planes
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.agree_ends
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_apply
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_continuous
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_compatible
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_eq
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Reads
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restored
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restore
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restore_pair
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.RegularGauge
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.RegularGauge.extend
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_one
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.aligned_loop
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.inverse_complex
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical_apply
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.continuous_physical
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.determinant_same
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Geometric
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical_plane
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.reference_plane
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.plane
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.plane_real
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Boundaries
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.signed_winding
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Attached
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.attached_difference
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides_support
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides_valid
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flowFields
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection_continuous
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection_ray
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compactMaslov
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.HasIndex
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compact_difference
+#check @JainFirst.Pairwise.NativeSelectedContinuationFredholm.actualCompactRetainedChart_attached
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_actualCompactContinuation_indexChart
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.IndexedAt
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.IndexedAt.regular
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.class_readout
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_braneCompactContinuation_indexChart
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_braneCompactContinuation_indexed
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.AtIndex
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.state_index
+#check @JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.state_index_difference
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndPhysical_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndFinal_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryFixedPair_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryFamily_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.CompactPhysicalFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.CompactFinalFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactCylindricalPhysical_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactCylindricalFinal_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactPhysicalFamily_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactFinalFamily_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryToIncomingFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.IncomingToOrdinaryFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingPhysical_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryPhysical_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingFamily_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryFamily_indexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedCompactFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedCompactFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryToSelectedIncomingFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedIncomingToOrdinaryFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_OrdinaryToSelectedIncomingFamilyIndexed
+#check @JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedIncomingToOrdinaryFamilyIndexed
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyIndexed
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyIndexed.regular
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_indexed
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuations_indexed
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_indexed_mem_open
+#check @JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_indexed_mem_ball
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_stateIndex_cappedMaslov
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let full := env.setExporting false
+  let exported := env.setExporting true
+  let owners : Array Name := #[
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection,
+    `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTailExtension,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBounds,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeProjectors,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSquare,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSigned,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeIndex,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameAttachment,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactTransferSameGauge,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactFinalizeSameGauge,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactOneEndFlowFrame,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameArea,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactCompletedIndex,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactChartPrincipal,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactTraceLagrangian,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactChartIndex,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasuredLoop,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactRestore,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactAligned,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactWinding,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactAttached,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactChartReadout,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactRegular,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactState,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactBranes,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexCases,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming,
+    `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected,
+    `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed,
+    `JainFirst.Unconditional.ContinuationActualIndex.RetainedKCapped]
+  let contracts : Array (Name × Name × String) := #[
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyRegularWithGeometry.regular,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_regularWithGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuations_regularWithGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_open,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_withGeometry_mem_ball,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperSelectionWithGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.retainedNativeChart_fullSides,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_fixed_clock_homotopy,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.actualCollaredClass_eq_of_retained_region,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedCollaredClass, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalAnalyticLoop_of_normalizedStates,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKAnalyticLoop, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.SelectedMovingFamilyRegularWithGeometry.regular,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_SelectedMovingFamilyRegularWithGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.residual_retainedK_allChords_withRelativeIndex,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeAllChords, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeRelativeIndex_of_regularStates,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeRelativeIndex_of_regularAt,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRegularIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalNativeCentreRelativeIndex_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeRelativeIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_dense_retainedK_nativeRegularAt_withGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_nativeRegularSets_withRelativeIndex,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNativeSelection, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_normalizedState_of_originalSelectedSpectra,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKNormalizedState, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_normalizedState_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPacket, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.exists_retainedK_originalPhysicalRelativeIndex_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKPhysicalRelativeIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.retainedK_originalCollaredRelativeIndex_of_originalPacketWeight,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedKRelativeIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeMovingGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_actualMovingContinuation_retainedRegularChart_withGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularAt.nativeRegularAt,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_localRegularParameters_retainingChart,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_dense_nativeRegularAt_retainingCertificate,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_nativeRegularAt_retainingCertificate,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeRegularSelection, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_actualSpectra_withGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.selectedMoving_retainedRegularChart_of_originalPacketWeight_withGeometry,
+      `JainFirst.Unconditional.ContinuationActualIndexAttachment.RetainedNativeSelectedGeometry, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.clock,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime_mem,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime_mem,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.leftTime_contDiff,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.rightTime_contDiff,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_apply,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_map,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_invMap,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_of_nonpos,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_of_one_le,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.gauge_at_lower_edge,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_contDiffOn,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_contDiffOn,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.map_preserves,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.invMap_preserves,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeInterpolation, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.exists_contDiffOne_eqOn_closedInterval,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTailExtension, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_map_firstDerivative_bound,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBounds, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_invMap_firstDerivative_bound,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBounds, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.traces,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.ends,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.on_tails,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_stripMaps,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeTraces, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.edge_mem,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeProjectors, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_projectors,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeProjectors, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_square,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSquare, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.transport_eq,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.lagrangian_comap,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_principal,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugePrincipal, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_zero,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_smooth,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_inv_smooth,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_cancels,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_apply,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_disjoint,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.exists_cancelling_extension,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeBased, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_signed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeSigned, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.index_of_attachments,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactEndGaugeIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.exists_compactEndAttachment_withFlowFrame,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameAttachment, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.exactPhysicalEndAttachment_sameGauge,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactTransferSameGauge, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.CompactRetainedEnd.finalize_sameGauge,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactFinalizeSameGauge, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.exactCompactOneEnd_withFlowFrame,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactOneEndFlowFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.form_transport,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameArea, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flow_preserves,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactFlowFrameArea, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.ContinuationSectionCoefficients.completed_index_of_full_attachments,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCompletedIndex, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.exists_matchingCompactChartPrincipal,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactChartPrincipal, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.trace_lagrangian,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactTraceLagrangian, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round_compatible,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.round_matrix,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.based_actual_flow,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBasedFlow, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.actualCompactRetainedChart_normalizedIndex,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactChartIndex, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Flows,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Tangents,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compareAt,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flow_comparison,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.normalized_end_mem,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.normalized_unitary_comparison,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCommonEnds, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Normalized,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Hermitian,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.measure_chart,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasured, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.measured_loop,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMeasuredLoop, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_plane,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.unitary_area,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_isotropic,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates_continuous,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fromCoordinates_area,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAxial, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.SquareExtension,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.read_planes,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.agree_ends,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactCoherent, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_apply,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_continuous,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_compatible,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.pulled_eq,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPulled, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Reads,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactRestore, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restored,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactRestore, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restore,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactRestore, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.restore_pair,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactRestore, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.RegularGauge,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAligned, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.RegularGauge.extend,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAligned, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.axial_one,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAligned, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.aligned_loop,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAligned, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.inverse_complex,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical_apply,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.continuous_physical,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.determinant_same,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalFrame, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Geometric,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.physical_plane,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.reference_plane,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactPhysicalPlane, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.plane,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactWinding, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.plane_real,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactWinding, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Boundaries,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactWinding, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.signed_winding,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactWinding, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.Attached,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAttached, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.attached_difference,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactAttached, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides_support,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.sides_valid,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.flowFields,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection_continuous,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.fixedSection_ray,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compactMaslov,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.HasIndex,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compact_difference,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactMaslov, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationFredholm.actualCompactRetainedChart_attached,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactChartReadout, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_actualCompactContinuation_indexChart,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactRegular, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.IndexedAt,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactState, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.IndexedAt.regular,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactState, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.class_readout,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactState, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.exists_braneCompactContinuation_indexChart,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBranes, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_braneCompactContinuation_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactBranes, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.AtIndex,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.state_index,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.state_index_difference,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactActualStates, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndPhysical_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexCases, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_compactTraceEndFinal_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexCases, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryFixedPair_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryFamily_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexOrdinary, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.CompactPhysicalFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.CompactFinalFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactCylindricalPhysical_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactCylindricalFinal_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactPhysicalFamily_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedCompactFinalFamily_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexEnds, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryToIncomingFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.IncomingToOrdinaryFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingPhysical_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryPhysical_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedOrdinaryToIncomingFamily_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_retainedIncomingToOrdinaryFamily_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexIncoming, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedCompactFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedCompactFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.OrdinaryToSelectedIncomingFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.SelectedIncomingToOrdinaryFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_OrdinaryToSelectedIncomingFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationRegularity.residual_SelectedIncomingToOrdinaryFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.CompactIndexSelected, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyIndexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "definition"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.PaperFamilyIndexed.regular,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuation_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.residual_paperContinuations_indexed,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_indexed_mem_open,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "theorem"),
+    (`JainFirst.Unconditional.ContinuationActualIndexAttachment.exists_oneParameter_for_paperContinuations_indexed_mem_ball,
+      `JainFirst.Unconditional.ContinuationActualIndex.PaperIndexed, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.selectedContinuation_stateIndex_cappedMaslov,
+      `JainFirst.Unconditional.ContinuationActualIndex.RetainedKCapped, "theorem")]
+  for owner in owners do
+    unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
+        env.imports.any (fun i ↦ i.module == owner && i.isExported) do
+      throwError m!"missing a direct public import or full import of {owner}"
+  let names := (full.constants.fold (init := #[]) fun acc name _ ↦
+    match full.getModuleIdxFor? name with
+    | some idx => if owners.contains full.header.moduleNames[idx.toNat]! then acc.push name else acc
+    | none => acc).qsort Name.quickLt
+  let required := contracts.map Prod.fst
+  for (head, origin, declKind) in contracts do
+    unless names.contains head && exported.contains head && !isPrivateName head do
+      throwError m!"missing public contract: {head}"
+    let some idx := full.getModuleIdxFor? head
+      | throwError m!"missing implementation origin: {head}"
+    unless full.header.moduleNames[idx.toNat]! == origin do
+      throwError m!"wrong owner of {head}"
+    let some info := full.find? head
+      | throwError m!"missing contract: {head}"
+    match info, declKind with
+    | .thmInfo _, "theorem" => pure ()
+    | .defnInfo _, "definition" => pure ()
+    | .inductInfo _, "inductive" => pure ()
+    | _, _ => throwError m!"incorrect declaration kind for {head}"
+    if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars then
+      throwError m!"open theorem type: {head}"
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for name in names do
+    let some info := full.find? name
+      | throwError m!"missing declaration: {name}"
+    if let .axiomInfo _ := info then throwError m!"new axiom: {name}"
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless allowed.contains ax do
+        throwError m!"unexpected axiom in {name}: {ax}"
+    let some idx := full.getModuleIdxFor? name
+      | throwError m!"missing declaration origin: {name}"
+    let owner := full.header.moduleNames[idx.toNat]!
+    let row := Json.mkObj [
+      ("name", toJson name.toString), ("module", toJson owner.toString),
+      ("required", toJson (required.contains name)), ("private", toJson (isPrivateName name)),
+      ("axioms", toJson (axioms.map Name.toString))]
+    logInfo m!"MOVING_K_INDEX_AXIOMS {row.compress}"
+  logInfo m!"MOVING_K_INDEX_CHECKED {names.size} declarations, {(names.filter isPrivateName).size} private"

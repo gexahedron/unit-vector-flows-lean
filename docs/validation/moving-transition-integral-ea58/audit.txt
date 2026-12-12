@@ -1,0 +1,804 @@
+@JainFirst.Unconditional.MovingTransitionIntegral.termAt : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤ →
+                    (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → JainFirst.Floer.ContinuationData form → (ℝ × ℝ → M) → ℝ
+@JainFirst.Unconditional.MovingTransitionIntegral.termAt_native : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)}
+  (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤) (σ₀ σ₁ ρ : ℝ → ℝ)
+  (u : JainFirst.Floer.ContinuationStrip D lower upper input output),
+  JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ ρ D (JainFirst.Floer.stripMap u.map) =
+    JainFirst.Floer.FixedTransition.transition π σ₀ σ₁ ρ u
+@JainFirst.Unconditional.MovingTransitionIntegral.scalar_limit : ∀ {M : Type} [inst : TopologicalSpace M] {X : Type}
+  [inst_1 : MeasurableSpace X] [inst_2 : TopologicalSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X}
+  {S A Z : Set X},
+  MeasurableSet S →
+    μ S ≠ ⊤ →
+      S ⊆ A →
+        IsCompact A →
+          μ Z = 0 →
+            ∀ {C : Set M},
+              IsCompact C →
+                ∀ {a : ℕ → ℝ} {a₀ : ℝ},
+                  Filter.Tendsto a Filter.atTop (nhds a₀) →
+                    ∀ (f : ℝ → X → M → ℝ),
+                      (Continuous fun p => f p.1.1 p.1.2 p.2) →
+                        ∀ (v : ℕ → X → M) (u : X → M),
+                          (∀ (n : ℕ), Continuous (v n)) →
+                            (∀ (n : ℕ), Set.MapsTo (v n) S C) →
+                              (∀ x ∈ S, x ∉ Z → Filter.Tendsto (fun n => v n x) Filter.atTop (nhds (u x))) →
+                                Filter.Tendsto (fun n => ∫ (x : X) in S, f (a n) x (v n x) ∂μ) Filter.atTop
+                                  (nhds (∫ (x : X) in S, f a₀ x (u x) ∂μ))
+@JainFirst.Unconditional.MovingTransitionIntegral.term_limit : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {σ₀ σ₁ : ℝ → ℝ}
+  (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+  ContDiff ℝ 1 σ₀ →
+    ContDiff ℝ 1 σ₁ →
+      ∀ (D : ℝ → JainFirst.Floer.ContinuationData form) (ρ : ℝ → ℝ → ℝ),
+        (Continuous fun p => (D p.1.1).curvature p.1.2 p.2) →
+          (Continuous fun p => deriv (ρ p.1) p.2) →
+            ∀ {a : ℕ → ℝ} {a₀ : ℝ},
+              Filter.Tendsto a Filter.atTop (nhds a₀) →
+                ∀ {R l r : ℝ} {Hm Hp : ℝ → M → ℝ},
+                  (∀ t ∈ insert a₀ (Set.range a), (D t).CylindricalEnds R Hm Hp) →
+                    (∀ t ∈ insert a₀ (Set.range a), JainFirst.Floer.FixedTransition.ClockEnds (ρ t) R l r) →
+                      ∀ (v : ℕ → ℝ × ℝ → M) (u : ℝ × ℝ → M),
+                        (∀ (n : ℕ), Continuous (v n)) →
+                          ∀ {C : Set M},
+                            IsCompact C →
+                              (∀ (n : ℕ), Set.MapsTo (v n) JainFirst.Floer.closedStrip C) →
+                                ∀ {Z : Set (ℝ × ℝ)},
+                                  Z.Finite →
+                                    (∀ z ∈ JainFirst.Floer.closedStrip,
+                                        z ∉ Z → Filter.Tendsto (fun n => v n z) Filter.atTop (nhds (u z))) →
+                                      Filter.Tendsto
+                                        (fun n =>
+                                          JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ (ρ (a n))
+                                            (D (a n)) (v n))
+                                        Filter.atTop
+                                        (nhds
+                                          (JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ (ρ a₀) (D a₀)
+                                            u))
+@JainFirst.Unconditional.MovingTransitionIntegral.endFn : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} → JainFirst.Floer.StripData form → ℝ → M → ℝ
+@JainFirst.Unconditional.MovingTransitionIntegral.Leg : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  JainFirst.Floer.StripData form → JainFirst.Floer.ContinuationData form → (ℝ → ℝ) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.MovingTransitionIntegral.Flat : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  JainFirst.Floer.StripData form → JainFirst.Floer.ContinuationData form → (ℝ → ℝ) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.MovingTransitionIntegral.Flat.leg : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : JainFirst.Floer.ContinuationData form} {A : JainFirst.Floer.StripData form} {ρ : ℝ → ℝ} {l r : ℝ},
+  JainFirst.Unconditional.MovingTransitionIntegral.Flat A D ρ l r →
+    JainFirst.Unconditional.MovingTransitionIntegral.Leg A D ρ l r
+@JainFirst.Unconditional.MovingTransitionIntegral.Flat.zero : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : JainFirst.Floer.ContinuationData form} {A : JainFirst.Floer.StripData form} {ρ : ℝ → ℝ} {l r : ℝ},
+  JainFirst.Unconditional.MovingTransitionIntegral.Flat A D ρ l r →
+    ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤) (σ₀ σ₁ : ℝ → ℝ) (w : ℝ × ℝ → M),
+      JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ ρ D w = 0
+@JainFirst.Unconditional.MovingTransitionIntegral.Leg.correction : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)} {σ₀ σ₁ : ℝ → ℝ} [FiniteDimensional ℝ E]
+  {A : JainFirst.Floer.StripData form} {ρ : ℝ → ℝ} {l r : ℝ},
+  JainFirst.Unconditional.MovingTransitionIntegral.Leg A D ρ l r →
+    form.IsNondegenerate →
+      ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+        ContDiff ℝ 1 σ₀ →
+          ContDiff ℝ 1 σ₁ →
+            ∀ (u : JainFirst.Floer.ContinuationStrip D lower upper input output),
+              u.energy - JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ ρ u =
+                JainFirst.Floer.FixedTransition.endpoint π σ₀ σ₁ r
+                      (JainFirst.Unconditional.MovingTransitionIntegral.endFn A) input -
+                    JainFirst.Floer.FixedTransition.endpoint π σ₀ σ₁ l
+                      (JainFirst.Unconditional.MovingTransitionIntegral.endFn A) output +
+                  JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ ρ D (JainFirst.Floer.stripMap u.map)
+@JainFirst.Unconditional.MovingTransitionIntegral.matched : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {σ₀ σ₁ : ℝ → ℝ} {n : ℕ}
+  [FiniteDimensional ℝ E],
+  form.IsNondegenerate →
+    ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ∀ {A : JainFirst.Floer.StripData form} {data : Fin n → JainFirst.Floer.ContinuationData form}
+            {ρ : Fin n → ℝ → ℝ} {lo hi : Fin n → JainFirst.Floer.ChordInterval → Set M}
+            {path : Fin (n + 1) → C(JainFirst.Floer.ChordInterval, M)} {t : Fin (n + 1) → ℝ}
+            (u :
+              (i : Fin n) → JainFirst.Floer.ContinuationStrip (data i) (lo i) (hi i) (path i.succ) (path i.castSucc)),
+            (∀ (i : Fin n),
+                JainFirst.Unconditional.MovingTransitionIntegral.Leg A (data i) (ρ i) (t i.castSucc) (t i.succ)) →
+              ∀ {F : ℕ → JainFirst.Floer.ContinuationData form} {θ : ℕ → ℝ → ℝ}
+                {L U : ℕ → JainFirst.Floer.ChordInterval → Set M} {b : ℝ}
+                (v : (m : ℕ) → JainFirst.Floer.ContinuationStrip (F m) (L m) (U m) (path (Fin.last n)) (path 0)),
+                (∀ (m : ℕ), JainFirst.Unconditional.MovingTransitionIntegral.Leg A (F m) (θ m) b b) →
+                  t 0 = b →
+                    t (Fin.last n) = b →
+                      Filter.Tendsto
+                          (fun m =>
+                            JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ (θ m) (F m)
+                              (JainFirst.Floer.stripMap (v m).map))
+                          Filter.atTop
+                          (nhds
+                            (∑ i,
+                              JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁ (ρ i) (data i)
+                                (JainFirst.Floer.stripMap (u i).map))) →
+                        Filter.Tendsto
+                          (fun m => (v m).energy - JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (θ m) (v m))
+                          Filter.atTop
+                          (nhds
+                            (∑ i, ((u i).energy - JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (ρ i) (u i))))
+JainFirst.Unconditional.MovingTransitionIntegral.side : Bool → ℝ
+JainFirst.Unconditional.MovingTransitionIntegral.single : Bool → ℝ → ℝ
+JainFirst.Unconditional.MovingTransitionIntegral.roundClock : Bool → ℝ → ℝ → ℝ
+JainFirst.Unconditional.MovingTransitionIntegral.smooth_single : ∀ (d : Bool),
+  ContDiff ℝ 1 (JainFirst.Unconditional.MovingTransitionIntegral.single d)
+JainFirst.Unconditional.MovingTransitionIntegral.single_ends : ∀ (d : Bool),
+  JainFirst.Floer.FixedTransition.ClockEnds (JainFirst.Unconditional.MovingTransitionIntegral.single d) 1
+    (JainFirst.Unconditional.MovingTransitionIntegral.side d) (JainFirst.Unconditional.MovingTransitionIntegral.side !d)
+JainFirst.Unconditional.MovingTransitionIntegral.smooth_round : ∀ (d : Bool) (T : ℝ),
+  ContDiff ℝ 1 (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T)
+JainFirst.Unconditional.MovingTransitionIntegral.round_ends : ∀ (d : Bool) {T R : ℝ},
+  0 ≤ T →
+    T + 1 ≤ R →
+      JainFirst.Floer.FixedTransition.ClockEnds (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T) R
+        (JainFirst.Unconditional.MovingTransitionIntegral.side d)
+        (JainFirst.Unconditional.MovingTransitionIntegral.side d)
+JainFirst.Unconditional.MovingTransitionIntegral.round_derivative : ∀ (d : Bool) (T s : ℝ),
+  deriv (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T) s =
+    deriv (JainFirst.Unconditional.MovingTransitionIntegral.single d) (s + T) +
+      deriv (JainFirst.Unconditional.MovingTransitionIntegral.single !d) (s + -T)
+JainFirst.Unconditional.MovingTransitionIntegral.continuous_round_derivative : ∀ (d : Bool),
+  Continuous fun p => deriv (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d p.1) p.2
+@JainFirst.Unconditional.MovingTransitionIntegral.single_leg : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst : ↥JainFirst.Analysis.HilbertParameters) (d : Bool),
+  JainFirst.Unconditional.MovingTransitionIntegral.Leg A (Kfirst.data bfirst)
+    (JainFirst.Unconditional.MovingTransitionIntegral.single d)
+    (JainFirst.Unconditional.MovingTransitionIntegral.side d) (JainFirst.Unconditional.MovingTransitionIntegral.side !d)
+@JainFirst.Unconditional.MovingTransitionIntegral.round_leg : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) (d : Bool) {T : ℝ},
+  0 ≤ T →
+    JainFirst.Unconditional.MovingTransitionIntegral.Leg A
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst bsecond T c)
+      (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T)
+      (JainFirst.Unconditional.MovingTransitionIntegral.side d)
+      (JainFirst.Unconditional.MovingTransitionIntegral.side d)
+@JainFirst.Unconditional.MovingTransitionIntegral.finite_limit : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) {σ₀ σ₁ : ℝ → ℝ} {T : ℕ → ℝ}
+  {t : ℝ} (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+  ContDiff ℝ 1 σ₀ →
+    ContDiff ℝ 1 σ₁ →
+      ∀ (d : Bool),
+        (∀ (m : ℕ), 0 ≤ T m) →
+          Filter.Tendsto T Filter.atTop (nhds t) →
+            ∀ (v : ℕ → ℝ × ℝ → M) (u : ℝ × ℝ → M),
+              (∀ (n : ℕ), Continuous (v n)) →
+                ∀ {C : Set M},
+                  IsCompact C →
+                    (∀ (n : ℕ), Set.MapsTo (v n) JainFirst.Floer.closedStrip C) →
+                      ∀ {Z : Set (ℝ × ℝ)},
+                        Z.Finite →
+                          (∀ z ∈ JainFirst.Floer.closedStrip,
+                              z ∉ Z → Filter.Tendsto (fun n => v n z) Filter.atTop (nhds (u z))) →
+                            Filter.Tendsto
+                              (fun m =>
+                                JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                  (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d (T m))
+                                  (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond
+                                    bfirst bsecond (T m) c)
+                                  (v m))
+                              Filter.atTop
+                              (nhds
+                                (JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                  (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d t)
+                                  (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond
+                                    bfirst bsecond t c)
+                                  u))
+@JainFirst.Unconditional.MovingTransitionIntegral.one_way_limit : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst : ↥JainFirst.Analysis.HilbertParameters) {σ₀ σ₁ : ℝ → ℝ} {T : ℕ → ℝ}
+  (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+  ContDiff ℝ 1 σ₀ →
+    ContDiff ℝ 1 σ₁ →
+      ∀ (d : Bool) (direction : ↥JainFirst.Analysis.HilbertParameters),
+        Filter.Tendsto T Filter.atTop Filter.atTop →
+          ∀ (v : ℕ → ℝ × ℝ → M) (u : ℝ × ℝ → M),
+            (∀ (n : ℕ), Continuous (v n)) →
+              ∀ {C : Set M},
+                IsCompact C →
+                  (∀ (n : ℕ), Set.MapsTo (v n) JainFirst.Floer.closedStrip C) →
+                    ∀ {Z : Set (ℝ × ℝ)},
+                      Z.Finite →
+                        (∀ z ∈ JainFirst.Floer.closedStrip,
+                            z ∉ Z → Filter.Tendsto (fun n => v n z) Filter.atTop (nhds (u z))) →
+                          Filter.Tendsto
+                            (fun m =>
+                              JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                (JainFirst.Unconditional.MovingTransitionIntegral.single d)
+                                (Kfirst.data
+                                  (JainFirst.Pairwise.NativeRelativeContinuationMoving.shiftedParameter bfirst (T m)
+                                    direction))
+                                (v m))
+                            Filter.atTop
+                            (nhds
+                              (JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                (JainFirst.Unconditional.MovingTransitionIntegral.single d) (Kfirst.data bfirst) u))
+@JainFirst.Unconditional.MovingTransitionIntegral.recenter : {M : Type} → (ℝ × ℝ → M) → ℝ → ℝ × ℝ → M
+@JainFirst.Unconditional.MovingTransitionIntegral.recenter_continuous : ∀ {M : Type} [inst : TopologicalSpace M]
+  {v : ℝ × ℝ → M}, Continuous v → ∀ (r : ℝ), Continuous (JainFirst.Unconditional.MovingTransitionIntegral.recenter v r)
+@JainFirst.Unconditional.MovingTransitionIntegral.recenter_confined : ∀ {M : Type} {v : ℝ × ℝ → M} {C : Set M},
+  Set.MapsTo v JainFirst.Floer.closedStrip C →
+    ∀ (r : ℝ), Set.MapsTo (JainFirst.Unconditional.MovingTransitionIntegral.recenter v r) JainFirst.Floer.closedStrip C
+@JainFirst.Unconditional.MovingTransitionIntegral.signed_translate : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  (D : JainFirst.Floer.ContinuationData form) (r : ℝ) (v : ℝ × ℝ → M),
+  ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip, D.curvature (z + (r, 0)) (v z) =
+    ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip,
+      D.curvature z (JainFirst.Unconditional.MovingTransitionIntegral.recenter v (-r) z)
+JainFirst.Unconditional.MovingTransitionIntegral.single_integrable : ∀ (d : Bool) (f : ℝ → ℝ),
+  Continuous f →
+    MeasureTheory.Integrable (fun s => deriv (JainFirst.Unconditional.MovingTransitionIntegral.single d) s * f s)
+      MeasureTheory.volume
+JainFirst.Unconditional.MovingTransitionIntegral.line_translate : ∀ (d : Bool) (r : ℝ) (f : ℝ → ℝ),
+  ∫ (s : ℝ), deriv (JainFirst.Unconditional.MovingTransitionIntegral.single d) (s + r) * f s =
+    ∫ (s : ℝ), deriv (JainFirst.Unconditional.MovingTransitionIntegral.single d) s * f (s + -r)
+JainFirst.Unconditional.MovingTransitionIntegral.line_split : ∀ (d : Bool) (T : ℝ) (f : ℝ → ℝ),
+  Continuous f →
+    ∫ (s : ℝ), deriv (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T) s * f s =
+      (∫ (s : ℝ), deriv (JainFirst.Unconditional.MovingTransitionIntegral.single d) s * f (s + -T)) +
+        ∫ (s : ℝ), deriv (JainFirst.Unconditional.MovingTransitionIntegral.single !d) s * f (s + T)
+@JainFirst.Unconditional.MovingTransitionIntegral.split_terms : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} {σ₀ σ₁ : ℝ → ℝ}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+  ContDiff ℝ 1 σ₀ →
+    ContDiff ℝ 1 σ₁ →
+      ∀ (d : Bool) {T : ℝ},
+        1 ≤ T →
+          ∀ (v : ℝ × ℝ → M),
+            Continuous v →
+              JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                  (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d T)
+                  (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst bsecond T c)
+                  v =
+                JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                    (JainFirst.Unconditional.MovingTransitionIntegral.single d)
+                    (Kfirst.data (JainFirst.Pairwise.NativeRelativeContinuationMoving.shiftedParameter bfirst T c.1))
+                    (JainFirst.Unconditional.MovingTransitionIntegral.recenter v (-T)) +
+                  JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                    (JainFirst.Unconditional.MovingTransitionIntegral.single !d)
+                    (Ksecond.data (JainFirst.Pairwise.NativeRelativeContinuationMoving.shiftedParameter bsecond T c.2))
+                    (JainFirst.Unconditional.MovingTransitionIntegral.recenter v T)
+@JainFirst.Unconditional.MovingTransitionIntegral.finite_chain : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) [FiniteDimensional ℝ E]
+  {σ₀ σ₁ : ℝ → ℝ} {T : ℕ → ℝ} {t : ℝ} {n : ℕ} {data : Fin n → JainFirst.Floer.ContinuationData form} {ρ : Fin n → ℝ → ℝ}
+  {lo hi : Fin n → JainFirst.Floer.ChordInterval → Set M} {path : Fin (n + 1) → C(JainFirst.Floer.ChordInterval, M)}
+  {L U : ℕ → JainFirst.Floer.ChordInterval → Set M},
+  form.IsNondegenerate →
+    ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ∀ (d : Bool),
+            (∀ (m : ℕ), 0 ≤ T m) →
+              ∀
+                (v :
+                  (m : ℕ) →
+                    JainFirst.Floer.ContinuationStrip
+                      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst bsecond
+                        (T m) c)
+                      (L m) (U m) (path (Fin.last n)) (path 0))
+                {C : Set M},
+                IsCompact C →
+                  (∀ (m : ℕ), Set.MapsTo (JainFirst.Floer.stripMap (v m).map) JainFirst.Floer.closedStrip C) →
+                    ∀
+                      (u :
+                        (i : Fin n) →
+                          JainFirst.Floer.ContinuationStrip (data i) (lo i) (hi i) (path i.succ) (path i.castSucc)),
+                      Filter.Tendsto T Filter.atTop (nhds t) →
+                        ∀ (j : Fin n),
+                          data j =
+                              JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst
+                                bsecond t c →
+                            ρ j = JainFirst.Unconditional.MovingTransitionIntegral.roundClock d t →
+                              (∀ (i : Fin n),
+                                  i ≠ j →
+                                    JainFirst.Unconditional.MovingTransitionIntegral.Flat A (data i) (ρ i)
+                                      (JainFirst.Unconditional.MovingTransitionIntegral.side d)
+                                      (JainFirst.Unconditional.MovingTransitionIntegral.side d)) →
+                                ∀ {Z : Set (ℝ × ℝ)},
+                                  Z.Finite →
+                                    (∀ z ∈ JainFirst.Floer.closedStrip,
+                                        z ∉ Z →
+                                          Filter.Tendsto (fun m => JainFirst.Floer.stripMap (v m).map z) Filter.atTop
+                                            (nhds (JainFirst.Floer.stripMap (u j).map z))) →
+                                      Filter.Tendsto
+                                        (fun m =>
+                                          (v m).energy -
+                                            JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁
+                                              (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d (T m))
+                                              (v m))
+                                        Filter.atTop
+                                        (nhds
+                                          (∑ i,
+                                            ((u i).energy -
+                                              JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (ρ i) (u i))))
+@JainFirst.Unconditional.MovingTransitionIntegral.long_limit : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) {σ₀ σ₁ : ℝ → ℝ} {T : ℕ → ℝ}
+  (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+  ContDiff ℝ 1 σ₀ →
+    ContDiff ℝ 1 σ₁ →
+      ∀ (d : Bool),
+        Filter.Tendsto T Filter.atTop Filter.atTop →
+          ∀ (v : ℕ → ℝ × ℝ → M) (u w : ℝ × ℝ → M),
+            (∀ (n : ℕ), Continuous (v n)) →
+              ∀ {C : Set M},
+                IsCompact C →
+                  (∀ (n : ℕ), Set.MapsTo (v n) JainFirst.Floer.closedStrip C) →
+                    ∀ {Z Y : Set (ℝ × ℝ)},
+                      Z.Finite →
+                        Y.Finite →
+                          (∀ z ∈ JainFirst.Floer.closedStrip,
+                              z ∉ Z → Filter.Tendsto (fun m => v m (z + (-T m, 0))) Filter.atTop (nhds (u z))) →
+                            (∀ z ∈ JainFirst.Floer.closedStrip,
+                                z ∉ Y → Filter.Tendsto (fun m => v m (z + (T m, 0))) Filter.atTop (nhds (w z))) →
+                              Filter.Tendsto
+                                (fun m =>
+                                  JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                    (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d (T m))
+                                    (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond
+                                      bfirst bsecond (T m) c)
+                                    (v m))
+                                Filter.atTop
+                                (nhds
+                                  (JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                      (JainFirst.Unconditional.MovingTransitionIntegral.single d) (Kfirst.data bfirst)
+                                      u +
+                                    JainFirst.Unconditional.MovingTransitionIntegral.termAt π σ₀ σ₁
+                                      (JainFirst.Unconditional.MovingTransitionIntegral.single !d)
+                                      (Ksecond.data bsecond) w))
+@JainFirst.Unconditional.MovingTransitionIntegral.two_terms : ∀ {n : ℕ} (f : Fin n → ℝ) {j k : Fin n},
+  j < k → (∀ (i : Fin n), i ≠ j → i ≠ k → f i = 0) → ∑ i, f i = f j + f k
+JainFirst.Unconditional.MovingTransitionIntegral.label : Bool → {n : ℕ} → Fin n → Fin n → Fin (n + 1) → ℝ
+JainFirst.Unconditional.MovingTransitionIntegral.label_rest : ∀ (d : Bool) {n : ℕ} {i j k : Fin n},
+  i ≠ j →
+    i ≠ k →
+      JainFirst.Unconditional.MovingTransitionIntegral.label d j k i.succ =
+        JainFirst.Unconditional.MovingTransitionIntegral.label d j k i.castSucc
+@JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) [FiniteDimensional ℝ E]
+  {σ₀ σ₁ : ℝ → ℝ} {T : ℕ → ℝ} {n : ℕ} {data : Fin n → JainFirst.Floer.ContinuationData form} {ρ : Fin n → ℝ → ℝ}
+  {lo hi : Fin n → JainFirst.Floer.ChordInterval → Set M} {path : Fin (n + 1) → C(JainFirst.Floer.ChordInterval, M)}
+  {L U : ℕ → JainFirst.Floer.ChordInterval → Set M},
+  form.IsNondegenerate →
+    ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ∀ (d : Bool),
+            (∀ (m : ℕ), 0 ≤ T m) →
+              ∀
+                (v :
+                  (m : ℕ) →
+                    JainFirst.Floer.ContinuationStrip
+                      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst bsecond
+                        (T m) c)
+                      (L m) (U m) (path (Fin.last n)) (path 0))
+                {C : Set M},
+                IsCompact C →
+                  (∀ (m : ℕ), Set.MapsTo (JainFirst.Floer.stripMap (v m).map) JainFirst.Floer.closedStrip C) →
+                    ∀
+                      (u :
+                        (i : Fin n) →
+                          JainFirst.Floer.ContinuationStrip (data i) (lo i) (hi i) (path i.succ) (path i.castSucc)),
+                      Filter.Tendsto T Filter.atTop Filter.atTop →
+                        ∀ (j k : Fin n),
+                          j < k →
+                            data j = Kfirst.data bfirst →
+                              ρ j = JainFirst.Unconditional.MovingTransitionIntegral.single d →
+                                data k = Ksecond.data bsecond →
+                                  ρ k = JainFirst.Unconditional.MovingTransitionIntegral.single !d →
+                                    (∀ (i : Fin n),
+                                        i ≠ j →
+                                          i ≠ k →
+                                            JainFirst.Unconditional.MovingTransitionIntegral.Flat A (data i) (ρ i)
+                                              (JainFirst.Unconditional.MovingTransitionIntegral.label d j k i.castSucc)
+                                              (JainFirst.Unconditional.MovingTransitionIntegral.label d j k i.succ)) →
+                                      ∀ {Z Y : Set (ℝ × ℝ)},
+                                        Z.Finite →
+                                          Y.Finite →
+                                            (∀ z ∈ JainFirst.Floer.closedStrip,
+                                                z ∉ Z →
+                                                  Filter.Tendsto
+                                                    (fun m => JainFirst.Floer.stripMap (v m).map (z + (-T m, 0)))
+                                                    Filter.atTop (nhds (JainFirst.Floer.stripMap (u j).map z))) →
+                                              (∀ z ∈ JainFirst.Floer.closedStrip,
+                                                  z ∉ Y →
+                                                    Filter.Tendsto
+                                                      (fun m => JainFirst.Floer.stripMap (v m).map (z + (T m, 0)))
+                                                      Filter.atTop (nhds (JainFirst.Floer.stripMap (u k).map z))) →
+                                                Filter.Tendsto
+                                                  (fun m =>
+                                                    (v m).energy -
+                                                      JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁
+                                                        (JainFirst.Unconditional.MovingTransitionIntegral.roundClock d
+                                                          (T m))
+                                                        (v m))
+                                                  Filter.atTop
+                                                  (nhds
+                                                    (∑ i,
+                                                      ((u i).energy -
+                                                        JainFirst.Floer.FixedTransition.collaredArea π σ₀ σ₁ (ρ i)
+                                                          (u i))))
+@JainFirst.Unconditional.MovingTransitionIntegral.OnExtraction : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  {input output : C(JainFirst.Floer.ChordInterval, M)} →
+                    {A : JainFirst.Floer.StripData form} →
+                      {O K : Set M} →
+                        (Kfirst Ksecond :
+                            JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+                              (JainFirst.Floer.ContinuationData.ofStripData A) A A O K) →
+                          (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters) →
+                            (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) →
+                              {T : ℕ → ℝ} →
+                                {L U : ℕ → JainFirst.Floer.ChordInterval → Set M} →
+                                  ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤ →
+                                    (ℝ → ℝ) →
+                                      (ℝ → ℝ) →
+                                        Bool →
+                                          ((m : ℕ) →
+                                              JainFirst.Floer.ContinuationStrip
+                                                (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                  Kfirst Ksecond bfirst bsecond (T m) c)
+                                                (L m) (U m) input output) →
+                                            Prop
+@JainFirst.Unconditional.MovingTransitionIntegral.moving_transition_integral : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {input output : C(JainFirst.Floer.ChordInterval, M)}
+  {A : JainFirst.Floer.StripData form} {O K : Set M}
+  (Kfirst Ksecond :
+    JainFirst.Unconditional.ContinuationData.AdmissibleContinuationFamily
+      (JainFirst.Floer.ContinuationData.ofStripData A) A A O K)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) {T : ℕ → ℝ}
+  {L U : ℕ → JainFirst.Floer.ChordInterval → Set M} [FiniteDimensional ℝ E] {σ₀ σ₁ : ℝ → ℝ},
+  form.IsNondegenerate →
+    ∀ (π : ContMDiffMap I (modelWithCornersSelf ℝ (ℝ × ℝ)) M (ℝ × ℝ) ↑⊤),
+      ContDiff ℝ 1 σ₀ →
+        ContDiff ℝ 1 σ₁ →
+          ∀ (d : Bool),
+            (∀ (m : ℕ), 0 ≤ T m) →
+              ∀
+                (v :
+                  (m : ℕ) →
+                    JainFirst.Floer.ContinuationStrip
+                      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst Ksecond bfirst bsecond
+                        (T m) c)
+                      (L m) (U m) input output)
+                {C : Set M},
+                IsCompact C →
+                  (∀ (m : ℕ), Set.MapsTo (JainFirst.Floer.stripMap (v m).map) JainFirst.Floer.closedStrip C) →
+                    JainFirst.Unconditional.MovingTransitionIntegral.OnExtraction Kfirst Ksecond bfirst bsecond c π σ₀
+                      σ₁ d v
+JainFirst.Unconditional.MovingTransitionIntegral.tracePlane : (D : Type) →
+  [inst : Fintype D] →
+    ContMDiffMap
+      (((modelWithCornersSelf ℝ ℂ).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+        (JainFirst.Floer.sphereProductModel D))
+      (modelWithCornersSelf ℝ (ℝ × ℝ)) (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))
+      (ℝ × ℝ) ↑⊤
+@JainFirst.Unconditional.MovingTransitionIntegral.selected_moving_transition_integral : ∀ {V E : Type}
+  [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E}
+  {φ : (v : V) → Fin 3 ≃ G.Incident v} {edge : E}
+  {Jref :
+    TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hRef : (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible Jref}
+  {upper :
+    Finset E × Bool →
+      TauCeti.SmoothAlmostComplexStructure (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+        (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {hUpper : ∀ (i : Finset E × Bool), (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)).Compatible (upper i)}
+  {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {Uref : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q : JainFirst.Unconditional.CylindricalEndData.EndFamily hRef upper hUpper a Uref}
+  (hQ : JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge hRef upper hUpper hR a Uref Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kfirst :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Ksecond :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge hRef upper hUpper hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bfirst bsecond : ↥JainFirst.Analysis.HilbertParameters)
+  (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) {T : ℕ → ℝ},
+  (∀ (m : ℕ), 0 ≤ T m) →
+    ∀
+      {input output :
+        JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+          (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef upper hUpper
+            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+          (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+      (v :
+        (m : ℕ) →
+          JainFirst.Floer.ContinuationStrip
+            ((fun t =>
+                JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kfirst.family Ksecond.family bfirst
+                  bsecond t c)
+              (T m))
+            (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge hRef upper hUpper
+              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward (T m))
+            (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input
+            ↑output),
+      JainFirst.Unconditional.MovingTransitionIntegral.OnExtraction Kfirst.family Ksecond.family bfirst bsecond c
+        (JainFirst.Unconditional.MovingTransitionIntegral.tracePlane
+          (JainFirst.Pairwise.NativeCylindricalReindex.RemainingDart edge))
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).outgoingProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).incomingProfile forward v
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"JainFirst.Unconditional.MovingTransitionIntegral.termAt","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Split___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Split_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.endFn","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Split___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.Flat","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Infinite___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.side.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Pairwise_NativeRelativeContinuationMoving_lowerTrack_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termR2_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Chain___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Chain_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.Leg.correction","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Split___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Split_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.split_terms","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Infinite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Infinite_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Application___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Application_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.Flat.zero","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"JainFirst.Unconditional.MovingTransitionIntegral.scalar_limit","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termLret_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.matched","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.label_rest._proof_1_3","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termAret","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termRD_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain._proof_1_4","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Limits___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Finite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Finite_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Pairwise_NativeCylindricalReindex_RemainingDart_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Chain___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Chain_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Pairwise_NativeCylindricalSelectedComparison_movingLowerTrack_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Infinite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Infinite_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.single_ends","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.Flat.leg","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termUret","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termWB","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.round_derivative","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Long___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Long_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Application___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Application_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.recenter_continuous","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain._proof_1_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"JainFirst.Unconditional.MovingTransitionIntegral.finite_limit","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.round_leg","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Scalar___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Scalar_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.roundClock.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"JainFirst.Unconditional.MovingTransitionIntegral.two_terms","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Infinite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Infinite_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.recenter.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.single_integrable","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termAret_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Clocks___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.recenter_confined","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.recenter","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termTrack_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Application___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Application_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termBret_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain._proof_1_5","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"JainFirst.Unconditional.MovingTransitionIntegral.label.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.single_leg","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termDatum","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"JainFirst.Unconditional.MovingTransitionIntegral.label","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"JainFirst.Unconditional.MovingTransitionIntegral.OnExtraction","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"JainFirst.Unconditional.MovingTransitionIntegral.finite_chain","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Finite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Finite_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Finite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Finite_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"JainFirst.Unconditional.MovingTransitionIntegral.term_limit","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termR2","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"JainFirst.Unconditional.MovingTransitionIntegral.Leg","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Clocks___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Clocks_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termRD","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termIR_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Long___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.signed_translate","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Infinite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Infinite_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.single","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Chain___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Chain_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.label_rest._proof_1_2","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Application___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.smooth_round","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain._proof_1_2","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"JainFirst.Unconditional.MovingTransitionIntegral.one_way_limit","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"JainFirst.Unconditional.MovingTransitionIntegral.long_limit","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Window___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Window_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Long___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Long_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termUret_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termBret","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"JainFirst.Unconditional.MovingTransitionIntegral.moving_transition_integral","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Clocks___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Clocks_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Scalar___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Scalar_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Limits___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Limits_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"JainFirst.Unconditional.MovingTransitionIntegral.termAt_native","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Finite___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Finite_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"JainFirst.Unconditional.MovingTransitionIntegral.tracePlane._proof_2","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Long___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Long_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.smooth_single","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"JainFirst.Unconditional.MovingTransitionIntegral.label_rest","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.side","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termDatum_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termTrack","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"JainFirst.Unconditional.ContinuationHomotopySmallEnergy.affineMember.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Split___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Split_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral.termPlane","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Scalar___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Scalar_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Limits___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Limits_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Unconditional_CylindricalAlignedMembers_retainedData_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Clocks___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Clocks_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___unexpand_JainFirst_Pairwise_NativeCylindricalSelectedComparison_cylindricalCompactPerturbationRegion_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.round_ends","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.roundClock","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"JainFirst.Unconditional.MovingTransitionIntegral.OnExtraction._proof_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"JainFirst.Unconditional.ContinuationHomotopySmallEnergy.affineParameter.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Limits___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Limits_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.line_translate","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Window___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Window_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"JainFirst.Unconditional.MovingTransitionIntegral.tracePlane._proof_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Long___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Long_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termIR","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Graph___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Graph_0_JainFirst_Unconditional_MovingTransitionIntegral_termWB_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Window","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Window.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Window___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Window_0_JainFirst_Unconditional_MovingTransitionIntegral_termPathM_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"JainFirst.Unconditional.MovingTransitionIntegral.selected_moving_transition_integral","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"JainFirst.Unconditional.MovingTransitionIntegral.line_split","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral.termPathM","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Limits","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Limits.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Limits___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Limits_0_JainFirst_Unconditional_MovingTransitionIntegral_termPlane_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.continuous_round_derivative","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Finite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Finite.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Finite___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Long","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Long.0.JainFirst.Unconditional.MovingTransitionIntegral.termΛ","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"JainFirst.Unconditional.MovingTransitionIntegral.single.eq_1","private":false,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Infinite","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Infinite.0.JainFirst.Unconditional.MovingTransitionIntegral.infinite_chain._proof_1_3","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Clocks","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Clocks.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Clocks___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Clocks_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Chain","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Chain.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Split","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Split.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Split___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Split_0_JainFirst_Unconditional_MovingTransitionIntegral_termΛ_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Application","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Application.0.JainFirst.Unconditional.MovingTransitionIntegral._aux_JainFirst_Unconditional_MovingTransitionIntegral_Application___macroRules__private_JainFirst_Unconditional_MovingTransitionIntegral_Application_0_JainFirst_Unconditional_MovingTransitionIntegral_termProjection_1","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Graph.0.JainFirst.Unconditional.MovingTransitionIntegral.termLret","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Scalar","name":"_private.JainFirst.Unconditional.MovingTransitionIntegral.Scalar.0.JainFirst.Unconditional.MovingTransitionIntegral.termProjection","private":true,"required":false}
+MOVING_TRANSITION_INTEGRAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.MovingTransitionIntegral.Graph","name":"JainFirst.Unconditional.MovingTransitionIntegral.tracePlane","private":false,"required":true}
+MOVING_TRANSITION_INTEGRAL_CHECKED 166 declarations, 114 private

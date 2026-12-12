@@ -64,6 +64,27 @@ class ObstacleRoutingTests(unittest.TestCase):
         self.assertTrue(any(y != 50 for x,y in reverse))
         router.reserve(reverse)  # Rejects any hidden opposite shared grid link.
 
+    def test_input_and_output_cannot_bundle_in_either_routing_order(self):
+        for first, second in [(('a', 'b'), ('b', 'c')), (('b', 'c'), ('a', 'b'))]:
+            router = Router(200, 200, [])
+            start, end = 5*router.cols+18, 5*router.cols+2
+            direct = router.search(start, end, *first)
+            router.reserve(direct, *first)
+            detour = router.search(start, end, *second)
+            self.assertIsNotNone(detour)
+            self.assertNotEqual(detour, direct)
+            self.assertFalse(set(router.links(direct)) & set(router.links(detour)))
+            router.reserve(detour, *second)
+            self.assertEqual(router.search(start, end, 'x', 'y'), direct)
+
+    def test_fan_can_share_but_adjacent_input_cannot_reuse_a_partial_stub(self):
+        router = Router(200, 200, [])
+        router.reserve([(97, 60), (100, 60)], 'a', 'b')
+        router.reserve([(97, 60), (100, 60)], 'a', 'c')
+        port = router.port('d', (82, 80, 112, 120), False, ['c'])
+        router.reserve(port[1][::-1], 'c', 'd')
+        self.assertNotIn((0, 6*router.cols+9, 1), router.links(port[1][::-1]))
+
     def test_opposing_port_stubs_do_not_share_a_lane(self):
         router = Router(200, 200, [])
         # Facing south/north stubs can land on the same row. Their grid

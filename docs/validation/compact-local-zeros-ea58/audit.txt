@@ -1,0 +1,969 @@
+@JainFirst.Floer.ConfinedContinuationEnergy.exists_continuationDensity_bound_on_compact_of_structure_cap_at : ∀
+  {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M]
+  [inst_6 : IsManifold I (↑⊤) M] [inst_7 : NormedAddCommGroup W] [inst_8 : NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  {form : TauCeti.SmoothTwoForm I M} (A : JainFirst.Floer.ContinuationData form)
+  (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ W) (↑⊤) M W) (normalize : W → M) {O : Set W},
+  IsOpen O →
+    ContMDiffOn (modelWithCornersSelf ℝ W) I (↑⊤) normalize O →
+      Set.range ⇑i ⊆ O →
+        Function.LeftInverse normalize ⇑i →
+          ∀ (R : ℝ),
+            0 ≤ R →
+              (∀ (z : ℝ × ℝ) (x : M),
+                  A.complexStructure.tangentEndomorphism ((JainFirst.Floer.continuationBoundedLength R z.1, z.2), x) =
+                    A.complexStructure.tangentEndomorphism (z, x)) →
+                ∀ {K : Set M},
+                  IsCompact K →
+                    ∃ B > 0,
+                      ∀ (q : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+                        Set.range ⇑q ⊆ K →
+                          ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap q)
+                              JainFirst.Floer.closedStrip →
+                            (∀ z ∈ JainFirst.Floer.openStrip,
+                                (mfderiv% (JainFirst.Floer.stripMap q) z) (1, 0) +
+                                    (A.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap q z))
+                                      (JainFirst.Floer.continuationTimeDerivative A q z) =
+                                  0) →
+                              ∀ z ∈ JainFirst.Floer.openStrip,
+                                |JainFirst.Floer.continuationDensity A q z| ≤
+                                  B * ‖(fderiv ℝ (⇑i ∘ JainFirst.Floer.stripMap q) z) (1, 0)‖ ^ 2
+@JainFirst.Floer.ConfinedContinuationEnergy.continuationFiniteEnergy_of_longitudinal_memLp_of_structure_cap_at : ∀
+  {E H M W : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M]
+  [inst_6 : IsManifold I (↑⊤) M] [inst_7 : NormedAddCommGroup W] [inst_8 : NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  {form : TauCeti.SmoothTwoForm I M} (A : JainFirst.Floer.ContinuationData form)
+  (i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ W) (↑⊤) M W) (normalize : W → M) {O : Set W},
+  IsOpen O →
+    ContMDiffOn (modelWithCornersSelf ℝ W) I (↑⊤) normalize O →
+      Set.range ⇑i ⊆ O →
+        Function.LeftInverse normalize ⇑i →
+          ∀ (R : ℝ),
+            0 ≤ R →
+              (∀ (z : ℝ × ℝ) (x : M),
+                  A.complexStructure.tangentEndomorphism ((JainFirst.Floer.continuationBoundedLength R z.1, z.2), x) =
+                    A.complexStructure.tangentEndomorphism (z, x)) →
+                ∀ (q : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+                  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap q)
+                      JainFirst.Floer.closedStrip →
+                    (∀ z ∈ JainFirst.Floer.openStrip,
+                        (mfderiv% (JainFirst.Floer.stripMap q) z) (1, 0) +
+                            (A.complexStructure.tangentEndomorphism (z, JainFirst.Floer.stripMap q z))
+                              (JainFirst.Floer.continuationTimeDerivative A q z) =
+                          0) →
+                      MeasureTheory.MemLp (fun z => (fderiv ℝ (⇑i ∘ JainFirst.Floer.stripMap q) z) (1, 0)) 2
+                          (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) →
+                        MeasureTheory.IntegrableOn (JainFirst.Floer.continuationDensity A q) JainFirst.Floer.openStrip
+                          MeasureTheory.volume
+@JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_structure_at_boundedLength : ∀ {Edge : Type}
+  [inst : Fintype Edge] {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br : ↥JainFirst.Analysis.HilbertParameters) (T : ℝ) (c : ↥JainFirst.Analysis.HilbertParameters) (z : ℝ × ℝ)
+  (x : JainFirst.Dart Edge → ↑JainFirst.UnitSphere),
+  (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T
+            c).complexStructure.tangentEndomorphism
+      ((JainFirst.Floer.continuationBoundedLength (|T| + 2) z.1, z.2), x) =
+    (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T
+            c).complexStructure.tangentEndomorphism
+      (z, x)
+@JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_finiteEnergy_of_longitudinal_memLp : ∀
+  {Edge : Type} [inst : Fintype Edge]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br : ↥JainFirst.Analysis.HilbertParameters) {W : Type} [inst_1 : NormedAddCommGroup W] [inst_2 : NormedSpace ℝ W]
+  [FiniteDimensional ℝ W]
+  (i :
+    TauCeti.SmoothEmbedding (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (modelWithCornersSelf ℝ W) (↑⊤)
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) W)
+  (normalize : W → JainFirst.Dart Edge → ↑JainFirst.UnitSphere) {O : Set W},
+  IsOpen O →
+    ContMDiffOn (modelWithCornersSelf ℝ W) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) normalize O →
+      Set.range ⇑i ⊆ O →
+        Function.LeftInverse normalize ⇑i →
+          ∀ (T : ℝ) (c : ↥JainFirst.Analysis.HilbertParameters)
+            (v :
+              C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,
+                JainFirst.Dart Edge → ↑JainFirst.UnitSphere)),
+            ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+                (JainFirst.Floer.stripMap v) JainFirst.Floer.closedStrip →
+              (∀ z ∈ JainFirst.Floer.openStrip,
+                  (mfderiv% (JainFirst.Floer.stripMap v) z) (1, 0) +
+                      ((JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T
+                                c).complexStructure.tangentEndomorphism
+                          (z, JainFirst.Floer.stripMap v z))
+                        (JainFirst.Floer.continuationTimeDerivative
+                          (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) v
+                          z) =
+                    0) →
+                MeasureTheory.MemLp (fun z => (fderiv ℝ (⇑i ∘ JainFirst.Floer.stripMap v) z) (1, 0)) 2
+                    (MeasureTheory.volume.restrict JainFirst.Floer.openStrip) →
+                  MeasureTheory.IntegrableOn
+                    (JainFirst.Floer.continuationDensity
+                      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) v)
+                    JainFirst.Floer.openStrip MeasureTheory.volume
+@JainFirst.Pairwise.CobordismFixedBoundaryCompactTube.exists_nativeWeightedRecovery_fixed_tracePlanes : ∀
+  {E W H M : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [inst_7 : MetricSpace M] [inst_8 : ChartedSpace H M] [IsManifold I (↑⊤) M]
+  {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_10 : NormedAddCommGroup B₀] [inst_11 : NormedSpace ℝ B₀]
+  [inst_12 : NormedAddCommGroup B₁] [inst_13 : NormedSpace ℝ B₁] [inst_14 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [inst_15 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [inst_16 : TopologicalSpace N₀] [inst_17 : ChartedSpace H₀ N₀] [inst_18 : TopologicalSpace N₁]
+  [inst_19 : ChartedSpace H₁ N₁] {i : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ W) (↑⊤) M W}
+  {j₀ : TauCeti.SmoothEmbedding I₀ I (↑⊤) N₀ M} {j₁ : TauCeti.SmoothEmbedding I₁ I (↑⊤) N₁ M}
+  {center : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} [I.Boundaryless]
+  [FiniteDimensional ℝ B₀] [FiniteDimensional ℝ B₁] [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ (↑⊤) N₀]
+  [IsManifold I₁ (↑⊤) N₁] (F : JainFirst.Pairwise.CobordismFixedBoundaryAmbientFrame i center)
+  (T : JainFirst.Pairwise.CobordismFixedBoundaryCompactTube i j₀ j₁ center F.matrix)
+  (h₀ : ∀ (s : JainFirst.Floer.ChordInterval), center (s, JainFirst.Floer.chordStart) ∈ Set.range ⇑j₀)
+  (h₁ : ∀ (s : JainFirst.Floer.ChordInterval), center (s, JainFirst.Floer.chordFinish) ∈ Set.range ⇑j₁) {δ A₀ : ℝ},
+  0 ≤ A₀ →
+    ContDiffOn ℝ (↑⊤)
+        (fun w => F.matrix ((fun z => (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2)) w))
+        JainFirst.Floer.closedStrip →
+      ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap center)
+          JainFirst.Floer.closedStrip →
+        (∀ z ∈ JainFirst.Floer.closedStrip,
+            ‖fderivWithin ℝ
+                  (fun w =>
+                    (JainFirst.Pairwise.cobordismFixedBoundaryFeature i center F.matrix)
+                      ((fun z => (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2)) w))
+                  JainFirst.Floer.closedStrip z‖ ≤
+              A₀) →
+          ∀ {planes : Bool → ℝ → Submodule ℝ E},
+            planes = JainFirst.Pairwise.cobordismFixedBoundaryTracePlanes j₀ j₁ center F.frame h₀ h₁ →
+              ∀ (S : JainFirst.NativeInterface.V2.SpatialStripTube I δ planes),
+                S.compactTube = T.tube →
+                  ∀ (r₀ : ℝ),
+                    0 < r₀ →
+                      r₀ ≤ S.radius / 2 →
+                        ∃ η > 0,
+                          ∃ K > 0,
+                            ∀ (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)),
+                              ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (JainFirst.Floer.stripMap u)
+                                  JainFirst.Floer.closedStrip →
+                                (∀ (s : ℝ),
+                                    u
+                                          ((fun z =>
+                                              (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2))
+                                            (s, 0)) ∈
+                                        Set.range ⇑j₀ ∧
+                                      u
+                                          ((fun z =>
+                                              (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2))
+                                            (s, 1)) ∈
+                                        Set.range ⇑j₁) →
+                                  have b := fun z =>
+                                    i
+                                        (u
+                                          ((fun z =>
+                                              (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2))
+                                            z)) -
+                                      i
+                                        (center
+                                          ((fun z =>
+                                              (JainFirst.Floer.stripParameter z.1, JainFirst.Floer.chordParameter z.2))
+                                            z));
+                                  (∀ z ∈ JainFirst.Floer.closedStrip, ‖b z‖ ≤ η) →
+                                    (∃ rate > δ,
+                                        ∃ C R,
+                                          ∀ z ∈ JainFirst.Floer.closedStrip,
+                                            R ≤ |z.1| →
+                                              ‖b z‖ + ‖fderivWithin ℝ b JainFirst.Floer.closedStrip z‖ ≤
+                                                C * Real.exp (-(rate * |z.1|))) →
+                                      ∃ s ∈ S.region,
+                                        ∃ ξ,
+                                          S.map s = u ∧
+                                            ContDiffOn ℝ (↑⊤) ξ JainFirst.Floer.closedStrip ∧
+                                              ↑↑↑s =ᵐ[MeasureTheory.volume.restrict JainFirst.Floer.openStrip]
+                                                  JainFirst.NativeInterface.V2.stripJet δ ξ ∧
+                                                ∀ z ∈ JainFirst.Floer.closedStrip,
+                                                  ξ z ∈ Metric.ball 0 r₀ ∧
+                                                    ‖ξ z‖ + ‖fderivWithin ℝ ξ JainFirst.Floer.closedStrip z‖ ≤
+                                                      K * (‖b z‖ + ‖fderivWithin ℝ b JainFirst.Floer.closedStrip z‖)
+@JainFirst.Pairwise.NativeRelativeContinuationSection.exists_compactReference_joint_neighborhood : ∀ {Edge Z : Type}
+  [inst : NormedAddCommGroup Z] (i : C(JainFirst.Dart Edge → ↑JainFirst.UnitSphere, Z))
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+  (u : C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  {η : ℝ},
+  0 < η →
+    ∃ O,
+      IsOpen O ∧
+        (p₀, u) ∈ O ∧
+          (∀ q ∈ O, q.1 ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1) ∧
+            ∀ (q : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+              (v :
+                C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,
+                  JainFirst.Dart Edge → ↑JainFirst.UnitSphere)),
+              (q, v) ∈ O → ∀ (z : ℝ × ℝ), ‖i (JainFirst.Floer.stripMap v z) - i (JainFirst.Floer.stripMap u z)‖ ≤ η
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.exists_joint_native_coverage : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless] [inst_9 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [I₁.Boundaryless] [inst_11 : TopologicalSpace N₀] [inst_12 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀]
+  [inst_14 : TopologicalSpace N₁] [inst_15 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P : JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
+  (H : JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadoutGeometry P.reference),
+  ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+      (⇑input ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+    ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+        (⇑output ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+      (∀ (q : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+          (v :
+            JainFirst.Floer.ContinuationStrip
+              (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br q.1 q.2)
+              (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output),
+          JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets v δ) →
+        ∀ r > 0,
+          ∃ O,
+            IsOpen O ∧
+              (p₀, u.map) ∈ O ∧
+                (∀ q ∈ O, q.1 ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1) ∧
+                  ∀ (q : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+                    (v :
+                      JainFirst.Floer.ContinuationStrip
+                        (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br q.1 q.2)
+                        (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output),
+                    (q, v.map) ∈ O →
+                      ∃ x ∈ P.reference.tube.region,
+                        x ∈ P.reference.tube.core ∧
+                          ‖P.reference.tube.fullBoundedValue x‖ < r ∧
+                            P.reference.tube.map x = v.map ∧ P.sectionMap (x, q) = 0
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.compact_sides : ∀ {Edge : Type}
+  [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀] [inst_2 : NormedSpace ℝ B₀]
+  [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁] [inst_5 : NormedSpace ℝ B₁]
+  [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀}
+  [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [inst_9 : TopologicalSpace N₀]
+  [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁] [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P :
+    JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ),
+  ∀ b ∈ P.reference.tube.region,
+    ∀ (c : JainFirst.Floer.ChordInterval),
+      (P.reference.tube.map b) (c, JainFirst.Floer.chordStart) ∈ Set.range ⇑j₀ ∧
+        (P.reference.tube.map b) (c, JainFirst.Floer.chordFinish) ∈ Set.range ⇑j₁
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.memLp_longitudinal_two : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [inst_9 : TopologicalSpace N₀] [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁]
+  [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P : JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
+  (H : JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadoutGeometry P.reference),
+  0 < δ →
+    JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets u δ →
+      ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+          (⇑input ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+        ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+            (⇑output ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+          ∀ {b : ↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4)},
+            b ∈ P.reference.tube.region →
+              ContDiffOn ℝ (↑⊤) (⇑(P.reference.tube.fullBoundedValue b)) JainFirst.Floer.closedStrip →
+                MeasureTheory.MemLp
+                  (fun z =>
+                    (fderiv ℝ
+                        (⇑(JainFirst.Pairwise.cobordismFixedBoundary_sphereProductInclusion (JainFirst.Dart Edge)) ∘
+                          JainFirst.Floer.stripMap (P.reference.tube.map b))
+                        z)
+                      (1, 0))
+                  2 (MeasureTheory.volume.restrict JainFirst.Floer.openStrip)
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.native_of_completed_zero : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless] [inst_9 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [I₁.Boundaryless] [inst_11 : TopologicalSpace N₀] [inst_12 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀]
+  [inst_14 : TopologicalSpace N₁] [inst_15 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P : JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
+  (H : JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadoutGeometry P.reference),
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₁ →
+      0 < δ →
+        JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets u δ →
+          ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+              (⇑input ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+            ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+                (⇑output ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+              ∀ {b : ↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4)},
+                b ∈ P.reference.tube.region →
+                  ∀ q ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1,
+                    P.sectionMap (b, q) = 0 → b ∈ P.reference.tube.core ∧ ∃ v, v.map = P.reference.tube.map b
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.background_smooth : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [inst_9 : TopologicalSpace N₀] [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁]
+  [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P :
+    JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ),
+  ContDiffOn ℝ (↑⊤) (⇑P.reference.background) JainFirst.Floer.closedStrip
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_isWeakCauchyRiemannOn : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [inst_9 : TopologicalSpace N₀] [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁]
+  [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P :
+    JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ),
+  0 ≤ δ →
+    ∀ {b : ↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4)},
+      b ∈ P.reference.tube.region →
+        ∀ q ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1,
+          P.sectionMap (b, q) = 0 →
+            TauCeti.IsWeakCauchyRiemannOn 4 JainFirst.Native.StripAnalysis.complexClosedStrip
+              (fun z v => P.principal (q, P.reference.background (z.re, z.im), v))
+              (fun z v => -P.zeroth (q, P.reference.background (z.re, z.im), v)) fun z =>
+              (P.reference.tube.fullBoundedValue b) (z.re, z.im)
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_smooth_interior : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [inst_9 : TopologicalSpace N₀] [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁]
+  [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P :
+    JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ),
+  0 ≤ δ →
+    ∀ {b : ↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4)},
+      b ∈ P.reference.tube.region →
+        ∀ q ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1,
+          P.sectionMap (b, q) = 0 →
+            ContDiffOn ℝ (↑⊤) (⇑(P.reference.tube.fullBoundedValue b)) JainFirst.Floer.openStrip ∧
+              ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+                (↑⊤) (JainFirst.Floer.stripMap (P.reference.tube.map b)) JainFirst.Floer.openStrip
+@JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_smooth_closedStrip : ∀
+  {Edge : Type} [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀]
+  [inst_2 : NormedSpace ℝ B₀] [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁]
+  [inst_5 : NormedSpace ℝ B₁] [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀]
+  {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless] [inst_9 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁}
+  [I₁.Boundaryless] [inst_11 : TopologicalSpace N₀] [inst_12 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀]
+  [inst_14 : TopologicalSpace N₁] [inst_15 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P :
+    JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ),
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₁ →
+      0 ≤ δ →
+        ∀ {b : ↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4)},
+          b ∈ P.reference.tube.region →
+            ∀ q ∈ JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1,
+              P.sectionMap (b, q) = 0 →
+                ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+                  (↑⊤) (JainFirst.Floer.stripMap (P.reference.tube.map b)) JainFirst.Floer.closedStrip
+@JainFirst.Pairwise.NativeRelativeContinuationMoving.exists_joint_nativeZero_homeomorph_of_value_factorization : ∀
+  {X Y Z P M : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [CompleteSpace X]
+  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℝ Y] [CompleteSpace Y] [inst_6 : NormedAddCommGroup Z]
+  [inst_7 : NormedSpace ℝ Z] [inst_8 : NormedAddCommGroup P] [inst_9 : TopologicalSpace M] (L : X →L[ℝ] Y)
+  (V : X →L[ℝ] Z),
+  IsClosed ↑(↑L).range →
+    FiniteDimensional ℝ ↥(↑L).ker →
+      Set.InjOn ⇑V ↑(↑L).ker →
+        ∀ (Ψ : X × P → Y) (B : Z × P → X →L[ℝ] Y) (F : Z × P → Y),
+          (∀ (x : X × P), Ψ x = (B (V x.1, x.2)) x.1 + F (V x.1, x.2)) →
+            ∀ (p₀ : P) (U : Set (Z × P)),
+              IsOpen U →
+                (0, p₀) ∈ U →
+                  ContinuousOn B U →
+                    ContinuousOn F U →
+                      B (0, p₀) = L →
+                        ∀ (region : Set X),
+                          IsOpen region →
+                            0 ∈ region →
+                              ∀ (Q : Set P),
+                                IsOpen Q →
+                                  p₀ ∈ Q →
+                                    ∀ (physicalMap : P → X → M) (m₀ : M),
+                                      physicalMap p₀ 0 = m₀ →
+                                        ContinuousOn (fun x => (x.2, physicalMap x.2 x.1)) (region ×ˢ Q) →
+                                          ∀ (native : P × M → Prop),
+                                            (∀ x ∈ region, ∀ p ∈ Q, Ψ (x, p) = 0 → native (p, physicalMap p x)) →
+                                              (∀ r > 0,
+                                                  ∃ O,
+                                                    IsOpen O ∧
+                                                      (p₀, m₀) ∈ O ∧
+                                                        ∀ y ∈ O,
+                                                          native y →
+                                                            ∃ x ∈ region,
+                                                              ‖V x‖ < r ∧
+                                                                (y.1, physicalMap y.1 x) = y ∧ Ψ (x, y.1) = 0) →
+                                                (∃ r O,
+                                                    0 < r ∧
+                                                      IsOpen O ∧
+                                                        (p₀, m₀) ∈ O ∧
+                                                          ∃ read,
+                                                            Continuous read ∧
+                                                              ∀ (p : P),
+                                                                ∀ x ∈ region,
+                                                                  ‖V x‖ < r →
+                                                                    ∀ (hx : (p, physicalMap p x) ∈ O),
+                                                                      read ⟨(p, physicalMap p x), hx⟩ = V x) →
+                                                  ∃ N O,
+                                                    IsOpen N ∧
+                                                      (0, p₀) ∈ N ∧
+                                                        N ⊆ region ×ˢ Q ∧
+                                                          IsOpen O ∧
+                                                            (p₀, m₀) ∈ O ∧
+                                                              ∃ e,
+                                                                ∀ (x : { x // x ∈ N ∧ Ψ x = 0 }),
+                                                                  ↑(e x) = ((↑x).2, physicalMap (↑x).2 (↑x).1)
+@JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart : {Edge : Type} →
+  [inst : Fintype Edge] →
+    {B₀ B₁ H₀ H₁ N₀ N₁ : Type} →
+      [inst_1 : NormedAddCommGroup B₀] →
+        [inst_2 : NormedSpace ℝ B₀] →
+          [inst_3 : FiniteDimensional ℝ B₀] →
+            [inst_4 : NormedAddCommGroup B₁] →
+              [inst_5 : NormedSpace ℝ B₁] →
+                [inst_6 : FiniteDimensional ℝ B₁] →
+                  [inst_7 : TopologicalSpace H₀] →
+                    {I₀ : ModelWithCorners ℝ B₀ H₀} →
+                      [inst_8 : TopologicalSpace H₁] →
+                        {I₁ : ModelWithCorners ℝ B₁ H₁} →
+                          [inst_9 : TopologicalSpace N₀] →
+                            [inst_10 : ChartedSpace H₀ N₀] →
+                              [inst_11 : TopologicalSpace N₁] →
+                                [inst_12 : ChartedSpace H₁ N₁] →
+                                  {A B :
+                                      JainFirst.Floer.StripData
+                                        (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))} →
+                                    {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B} →
+                                      {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A} →
+                                        {bf br : ↥JainFirst.Analysis.HilbertParameters} →
+                                          {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters} →
+                                            {j₀ :
+                                                TauCeti.SmoothEmbedding I₀
+                                                  (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+                                                  (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)} →
+                                              {j₁ :
+                                                  TauCeti.SmoothEmbedding I₁
+                                                    (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+                                                    (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)} →
+                                                {input output :
+                                                    C(JainFirst.Floer.ChordInterval,
+                                                      JainFirst.Dart Edge → ↑JainFirst.UnitSphere)} →
+                                                  {u :
+                                                      JainFirst.Floer.ContinuationStrip
+                                                        (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData
+                                                          Qf Qr bf br p₀.1 p₀.2)
+                                                        (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input
+                                                        output} →
+                                                    {δ : ℝ} →
+                                                      JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction
+                                                          Qf Qr bf br p₀ j₀ j₁ u δ →
+                                                        Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                                                          Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                                                            C(JainFirst.Floer.ChordInterval ×
+                                                                  JainFirst.Floer.ChordInterval,
+                                                                JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                                                              Prop
+@JainFirst.Unconditional.RelativeContinuationFredholm.compactJointZeroChart_of_retained : ∀ {Edge : Type}
+  [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀] [inst_2 : NormedSpace ℝ B₀]
+  [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁] [inst_5 : NormedSpace ℝ B₁]
+  [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless]
+  [inst_9 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless] [inst_11 : TopologicalSpace N₀]
+  [inst_12 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_14 : TopologicalSpace N₁] [inst_15 : ChartedSpace H₁ N₁]
+  [IsManifold I₁ (↑⊤) N₁] {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P : JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
+  (H : JainFirst.Pairwise.NativeRelativeContinuationSection.FixedSphereProductReadoutGeometry P.reference),
+  P.linearization.IsFredholm →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₀ →
+      TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁
+          (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate ⇑j₁ →
+        0 < δ →
+          ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+              (⇑input ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+            ContMDiffOn (modelWithCornersSelf ℝ ℝ) (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤)
+                (⇑output ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+              (∀ (q : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+                  (v :
+                    JainFirst.Floer.ContinuationStrip
+                      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br q.1 q.2)
+                      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output),
+                  JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets v δ) →
+                JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart P (Set.range ⇑j₀)
+                  (Set.range ⇑j₁) u.map
+@JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt : {Edge : Type} →
+  [inst : Fintype Edge] →
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+        (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+      JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+          (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+        {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))} →
+          JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+              ↥JainFirst.Analysis.HilbertParameters →
+                ↥JainFirst.Analysis.HilbertParameters →
+                  ℝ × ↥JainFirst.Analysis.HilbertParameters →
+                    ℝ →
+                      Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                        Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                          C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,
+                              JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                            C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                              C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere) → Prop
+@JainFirst.Unconditional.RelativeContinuationFredholm.exists_originalCompactLocalZeros_of_endpointSupplier : ∀
+  {Edge : Type} [inst : Fintype Edge]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  [low.model.Boundaryless] [high.model.Boundaryless] [IsManifold low.model (↑⊤) low.carrier]
+  [IsManifold high.model (↑⊤) high.carrier],
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding low.model
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate low.embedding →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding high.model
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate high.embedding →
+      ∀ {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+        (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+        (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+        (bf br : ↥JainFirst.Analysis.HilbertParameters) (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+        {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)},
+        low.support = L₀ →
+          high.support = L₁ →
+            ∀ {input output : JainFirst.Floer.HamiltonianChord A L₀ L₁}
+              (u :
+                JainFirst.Floer.ContinuationStrip
+                  (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+                  (fun x => L₀) (fun x => L₁) ↑input ↑output)
+              {δ gapPlus gapMinus : ℝ},
+              JainFirst.NativeInterface.AdmissibleWeight δ gapPlus →
+                JainFirst.NativeInterface.AdmissibleWeight δ gapMinus →
+                  JainFirst.NativeInterface.V2.EndSpectralRealization A low high (JainFirst.Floer.V4.chordFlow A 0)
+                      input gapPlus →
+                    JainFirst.NativeInterface.V2.EndSpectralRealization A low high (JainFirst.Floer.V4.chordFlow A 0)
+                        output gapMinus →
+                      JainFirst.Unconditional.ContinuationNearbyCoordinates.EndpointEndJets A L₀ L₁ δ →
+                        JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt low high Qf Qr
+                          bf br p₀ δ L₀ L₁ u.map ↑input ↑output
+@JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros : ∀ {V E : Type}
+  [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E)
+  (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)]
+  {a : JainFirst.Dart E → JainFirst.Vec3} {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  {δ : ℝ},
+  JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.CompactMemberSpectralWeight Q δ →
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.CompactMemberRateWeight Q δ →
+      ∀ (p : ↥JainFirst.Analysis.HilbertParameters) (i : Finset E × Bool)
+        {B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+        (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (Q.data p i) B)
+        (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B (Q.data p i))
+        (bf br : ↥JainFirst.Analysis.HilbertParameters) (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+        {input output : JainFirst.Pairwise.nativeTraceEndFamilyChord G hR Fact.out edge (Q.data p i) i}
+        (u :
+          JainFirst.Floer.ContinuationStrip
+            (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+            (fun x => G.vertexConstraint)
+            (fun x => (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge i).support) ↑input ↑output),
+        JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt
+          (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+          (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge i) Qf Qr bf br p₀ δ G.vertexConstraint
+          (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge i).support u.map ↑input ↑output
+@JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros : ∀ {V E : Type}
+  [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E)
+  (φ : (v : V) → Fin 3 ≃ G.Incident v) {a : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {δ : ℝ} (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ a F aL),
+  JainFirst.Unconditional.ContinuationWeight.OrdinaryStageAllStagesAdmissible G φ P₀ δ →
+    ∀ (s : Finset E) {B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+      (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data s) B)
+      (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B (P₀.data s))
+      (bf br : ↥JainFirst.Analysis.HilbertParameters) (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters)
+      {input output : JainFirst.Pairwise.mixedStageChord G (P₀.data s) s}
+      (u :
+        JainFirst.Floer.ContinuationStrip
+          (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+          (fun x => G.vertexConstraint) (fun x => JainFirst.Pairwise.edgeStage s) ↑input ↑output),
+      JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt
+        (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+        (JainFirst.Pairwise.nativeStageBrane s) Qf Qr bf br p₀ δ G.vertexConstraint (JainFirst.Pairwise.edgeStage s)
+        u.map ↑input ↑output
+@JainFirst.Unconditional.RelativeHomotopyChartCover.exists_originalZeroChart_of_open_map_space : ∀ {State : Type u_1}
+  {Target : Type u_2} {Param : Type u_3} {Maps : Type u_4} [inst : TopologicalSpace State]
+  [inst_1 : TopologicalSpace Param] [inst_2 : Zero Target] {Ψ : State × ℝ × Param → Target}
+  {W : Set (State × ℝ × Param)} {read : State × ℝ × Param → Maps} [inst_3 : TopologicalSpace Maps]
+  {native : (ℝ × Param) × Maps → Prop} {O : Set ((ℝ × Param) × Maps)},
+  IsOpen W →
+    IsOpen O →
+      ∀ (e : { x // x ∈ W ∧ Ψ x = 0 } ≃ₜ { y // y ∈ O ∧ native y }),
+        (∀ (x : { x // x ∈ W ∧ Ψ x = 0 }), ↑(e x) = ((↑x).2, read ↑x)) → ∃ C, C.nativeDomain = Subtype.val ⁻¹' O
+@JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.restrictTime : ∀ {State : Type u_1}
+  {Target : Type u_2} {Param : Type u_3} {Maps : Type u_4} [inst : TopologicalSpace State]
+  [inst_1 : TopologicalSpace Param] [inst_2 : Zero Target] {Ψ : State × ℝ × Param → Target}
+  {W : Set (State × ℝ × Param)} {read : State × ℝ × Param → Maps} {Native : Type u_5} [inst_3 : TopologicalSpace Native]
+  {time : Native → ℝ} {param : Native → Param} {physical : Native → Maps}
+  (C : JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart time param physical Ψ read W) (T : Set ℝ),
+  ∃ e, ∀ (x : { x // (↑x).2.1 ∈ T }), ↑(e x) = C.zeroHomeomorph ↑x
+@JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.overlap : ∀ {State : Type u_1} {Target : Type u_2}
+  {Param : Type u_3} {Maps : Type u_4} [inst : TopologicalSpace State] [inst_1 : TopologicalSpace Param]
+  [inst_2 : Zero Target] {Ψ : State × ℝ × Param → Target} {W : Set (State × ℝ × Param)}
+  {read : State × ℝ × Param → Maps} {Native : Type u_5} [inst_3 : TopologicalSpace Native] {time : Native → ℝ}
+  {param : Native → Param} {physical : Native → Maps}
+  (C : JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart time param physical Ψ read W)
+  {State' : Type u_6} {Target' : Type u_7} [inst_4 : TopologicalSpace State'] [inst_5 : Zero Target']
+  {Ψ' : State' × ℝ × Param → Target'} {read' : State' × ℝ × Param → Maps} {W' : Set (State' × ℝ × Param)}
+  (D : JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart time param physical Ψ' read' W')
+  (F : Set Native),
+  ∃ t, ∀ (x : { x // ↑(C.zeroHomeomorph x) ∈ D.nativeDomain ∩ F }), ↑(D.zeroHomeomorph ↑(t x)) = ↑(C.zeroHomeomorph ↑x)
+@JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart.original : ∀ {Edge : Type}
+  [inst : Fintype Edge] {B₀ B₁ H₀ H₁ N₀ N₁ : Type} [inst_1 : NormedAddCommGroup B₀] [inst_2 : NormedSpace ℝ B₀]
+  [inst_3 : FiniteDimensional ℝ B₀] [inst_4 : NormedAddCommGroup B₁] [inst_5 : NormedSpace ℝ B₁]
+  [inst_6 : FiniteDimensional ℝ B₁] [inst_7 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀}
+  [inst_8 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [inst_9 : TopologicalSpace N₀]
+  [inst_10 : ChartedSpace H₀ N₀] [inst_11 : TopologicalSpace N₁] [inst_12 : ChartedSpace H₁ N₁]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  {Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B}
+  {Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A}
+  {bf br : ↥JainFirst.Analysis.HilbertParameters} {p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters}
+  {j₀ :
+    TauCeti.SmoothEmbedding I₀ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₀
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {j₁ :
+    TauCeti.SmoothEmbedding I₁ (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge)) (↑⊤) N₁
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {input output : C(JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br p₀.1 p₀.2)
+      (fun x => Set.range ⇑j₀) (fun x => Set.range ⇑j₁) input output}
+  {δ : ℝ}
+  (P : JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction Qf Qr bf br p₀ j₀ j₁ u δ)
+  {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  {centre :
+    C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, JainFirst.Dart Edge → ↑JainFirst.UnitSphere)},
+  JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart P L₀ L₁ centre →
+    have family := fun q =>
+      JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br q.1 q.2;
+    have lo := fun x x_1 => L₀;
+    have hi := fun x x_1 => L₁;
+    ∃ N,
+      (0, p₀) ∈ N ∧
+        N ⊆
+            P.reference.tube.region ×ˢ
+              JainFirst.Pairwise.NativeRelativeContinuationSection.compactNeckNeighborhood p₀.1 ∧
+          ∃ C,
+            ∀ (z : JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier family lo hi input output),
+              ↑z = (p₀, centre) → z ∈ C.nativeDomain
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_11","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_smooth_closedStrip","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.«termR²»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_7","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termParameter_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.compact_sides","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termTarget_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termTarget_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart.original","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termHω","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_finiteEnergy_of_longitudinal_memLp","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___unexpand_EuclideanSpace_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.compactRelative_structure_at_boundedLength","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termAmbient_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termVertexModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros._proof_1_2","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros._proof_1_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«termR²»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termParameter","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termIncl","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termVertexModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termParameter","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph","name":"JainFirst.Pairwise.NativeRelativeContinuationMoving.exists_joint_nativeZero_homeomorph_of_value_factorization","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_12","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termTarget","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.native_of_completed_zero","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_JainFirst_Floer_sphereProductForm_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.instFactLeENNRealOfNat_jainFirst_2","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termTarget_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_3","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termForm","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"JainFirst.Floer.ConfinedContinuationEnergy.continuationFiniteEnergy_of_longitudinal_memLp_of_structure_cap_at","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termJet_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termΛ","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_7","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_3","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.exists_originalCompactLocalZeros_of_endpointSupplier","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.compactJointZeroChart_of_retained","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termVertex","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termParameter_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros._proof_1_2","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termΛ_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termIncl_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termTarget_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«_aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termR²_1»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_termQ_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Floer.ConfinedContinuationEnergy.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termIncl_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_5","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termTarget","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termParameter","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_6","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termForm_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.sectionMap.eq_1","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termD_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.memLp_longitudinal_two","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termν","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_smooth_interior","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termParameter","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"JainFirst.Pairwise.instFactLeENNRealOfNat_jainFirst_13","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«_aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termR²_1»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termHω_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termParameter_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_8","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termVertex_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_2","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.«_aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___macroRules__private_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros_0_JainFirst_Unconditional_RelativeContinuationFredholm_termR²_1»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.exists_originalZeroChart_of_open_map_space","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termTarget_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_5","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«termR²»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termTarget","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«_aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termR²_1»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.«termR²»","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termFibre","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Floer.ConfinedContinuationEnergy._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Floer_ConfinedContinuationEnergy_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_4","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termAmbient","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termIncl","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.completed_zero_isWeakCauchyRiemannOn","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termFibre_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termν","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___unexpand_EuclideanSpace_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___unexpand_EuclideanSpace_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termν_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.instFactLeENNRealOfNat_jainFirst_4","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termTarget","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.background_smooth","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_1","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.overlap","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.RetainedCompactSectionConstruction.exists_joint_native_coverage","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Floer.ConfinedContinuationEnergy.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termν_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"JainFirst.Floer.ConfinedContinuationEnergy.exists_continuationDensity_bound_on_compact_of_structure_cap_at","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt._proof_2","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termParameter_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.restrictTime","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_6","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Floer.ConfinedContinuationEnergy._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy_0_JainFirst_Floer_ConfinedContinuationEnergy_termPoint_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.uniform_background_bound","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termAmbient","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_termSquare_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactRegularity___unexpand_JainFirst_Pairwise_NativeRelativeContinuationSection_CompactReadoutJet_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"JainFirst.Pairwise.CobordismFixedBoundaryCompactTube.exists_nativeWeightedRecovery_fixed_tracePlanes","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeCoverage_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termFibre_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termAmbient_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termJet","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.OriginalCompactLocalZerosAt._proof_1","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros._proof_1_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termSquare","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termPoint","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_4","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactEnergy.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactEnergy___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection._aux_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery___macroRules__private_JainFirst_Pairwise_NativeRelativeContinuationSectionCompactNativeRecovery_0_JainFirst_Pairwise_NativeRelativeContinuationSection_termFibre_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_EuclideanSpace_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_2","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termTarget","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termD","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.termModel","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_9","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"JainFirst.Pairwise.NativeRelativeContinuationSection.exists_compactReference_joint_neighborhood","private":false,"required":true}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm.compactLocalStateNormedSpace._proof_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"_private.JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros.0.JainFirst.Unconditional.RelativeContinuationFredholm._aux_JainFirst_Unconditional_RelativeContinuationFredholm_CompactLocalZeros___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros","name":"JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart._proof_10","private":false,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.termQ","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termFibre","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_AXIOMS {"axioms":[],"module":"JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage","name":"_private.JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage.0.JainFirst.Pairwise.NativeRelativeContinuationSection.termFibre","private":true,"required":false}
+COMPACT_LOCAL_ZEROS_CHECKED 168 declarations, 125 private

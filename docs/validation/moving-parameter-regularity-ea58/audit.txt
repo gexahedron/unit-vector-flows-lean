@@ -1,0 +1,1051 @@
+@JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.RegularAt : {X P Y M Z : Type} →
+  [inst : NormedAddCommGroup X] →
+    [NormedSpace ℝ X] →
+      [inst_2 : NormedAddCommGroup P] →
+        [inst_3 : NormedAddCommGroup Y] →
+          [NormedSpace ℝ Y] →
+            [inst_5 : TopologicalSpace Z] →
+              {time : Z → ℝ} →
+                {param : Z → P} →
+                  {readout : Z → M} →
+                    {F : X × ℝ × P → Y} →
+                      {R : X × ℝ × P → M} →
+                        {N : Set (X × ℝ × P)} →
+                          JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart time param readout F R
+                              N →
+                            ℤ → Z → Prop
+@JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.local_regular_parameters : ∀ {X P Y M Z : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P]
+  [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] [inst_6 : TopologicalSpace Z] {time : Z → ℝ}
+  {param : Z → P} {readout : Z → M} {F : X × ℝ × P → Y} {R : X × ℝ × P → M} {N : Set (X × ℝ × P)}
+  (C : JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart time param readout F R N) [CompleteSpace X]
+  [CompleteSpace P] [CompleteSpace Y] (q₀ : { q // q ∈ N ∧ F q = 0 }),
+  ContDiffOn ℝ (↑⊤) F N →
+    (fderiv ℝ (fun x => F (x.1, x.2, (↑q₀).2.2)) ((↑q₀).1, (↑q₀).2.1)).IsFredholm →
+      Function.Surjective ⇑(fderiv ℝ F ↑q₀) →
+        ∃ U ∈ nhds ↑(C.zeroHomeomorph q₀),
+          ∃ B,
+            IsClosed B ∧
+              IsNowhereDense B ∧
+                ∀ z ∈ U,
+                  param z ∉ B → C.RegularAt (fderiv ℝ (fun x => F (x.1, x.2, (↑q₀).2.2)) ((↑q₀).1, (↑q₀).2.1)).index z
+@JainFirst.Unconditional.RelativeHomotopyChartCover.geometric_onto_of_state : ∀ {X P Y : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P]
+  [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] {F : X × ℝ × P → Y} {x : X} {t : ℝ} {a : P},
+  DifferentiableAt ℝ F (x, t, a) →
+    Function.Surjective ⇑(fderiv ℝ (fun y => F (y, t, a)) x) →
+      Function.Surjective ⇑(fderiv ℝ (fun z => F (z.1, z.2, a)) (x, t))
+@JainFirst.Unconditional.RelativeHomotopyChartCover.residual_native_relative : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {P : Type} [inst_6 : TopologicalSpace P] [BaireSpace P]
+  (family : ℝ × P → JainFirst.Floer.ContinuationData form) (lower upper : ℝ × P → JainFirst.Floer.ChordInterval → Set M)
+  (input output : C(JainFirst.Floer.ChordInterval, M)) [SecondCountableTopology P] [SecondCountableTopology M]
+  (Regular : JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier family lower upper input output → Prop),
+  (∀ (p : ℝ × P) (u : JainFirst.Floer.ContinuationStrip (family p) (lower p) (upper p) input output),
+      0 < p.1 →
+        ∃ U ∈ nhds (JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint family lower upper input output p u),
+          ∃ B, IsClosed B ∧ IsNowhereDense B ∧ ∀ z ∈ U, (↑z).1.2 ∉ B → Regular z) →
+    (∀ (p : ℝ × P) (u : JainFirst.Floer.ContinuationStrip (family p) (lower p) (upper p) input output),
+        p.1 = 0 →
+          Regular
+            (JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint family lower upper input output p u)) →
+      ∀ᶠ (c : P) in residual P,
+        ∀ (t : ℝ),
+          0 ≤ t →
+            ∀ (u : JainFirst.Floer.ContinuationStrip (family (t, c)) (lower (t, c)) (upper (t, c)) input output),
+              Regular
+                (JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint family lower upper input output (t, c)
+                  u)
+@JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        {G : JainFirst.Graph V E} →
+          {φ : (v : V) → Fin 3 ≃ G.Incident v} →
+            {edge : E} →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          (hQ :
+                              JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+                                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                                hR a U Q) →
+                            (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) →
+                              (s : Finset E) →
+                                (p b : ↥JainFirst.Analysis.HilbertParameters) →
+                                  {forward : Bool} →
+                                    (Kplus :
+                                        JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+                                          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                            hR edge)
+                                          hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+                                          (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                                          forward) →
+                                      (Kminus :
+                                          JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+                                            (JainFirst.Native.Slice.Block.productStructure_compatible
+                                              (JainFirst.Dart E))
+                                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR
+                                              edge)
+                                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                              hR edge)
+                                            hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+                                            (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                                            !forward) →
+                                        (bplus bminus : ↥JainFirst.Analysis.HilbertParameters) →
+                                          {input output :
+                                              JainFirst.Floer.HamiltonianChord
+                                                (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s
+                                                  b)
+                                                (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+                                                  G edge
+                                                  (JainFirst.Native.Slice.Block.productStructure_compatible
+                                                    (JainFirst.Dart E))
+                                                  (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper
+                                                    hR edge)
+                                                  (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                                    hR edge)
+                                                  (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a
+                                                  forward JainFirst.Floer.chordStart)
+                                                (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR
+                                                    s).support} →
+                                            {δ : ℝ} →
+                                              (S :
+                                                  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows
+                                                    hQ W p δ) →
+                                                JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular
+                                                    hQ W S s b →
+                                                  (forward = false → edge ∉ s) →
+                                                    0 < δ →
+                                                      JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                          hQ W s
+                                                          (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                W).H
+                                                            ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                  W).C +
+                                                              1))
+                                                          δ →
+                                                        JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                            hQ W s
+                                                            (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                  W).H
+                                                              (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                      W).C -
+                                                                2))
+                                                            δ →
+                                                          JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier
+                                                              (fun q =>
+                                                                JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData
+                                                                  Kplus.family Kminus.family bplus bminus q.1 q.2)
+                                                              (fun q =>
+                                                                JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack
+                                                                  G edge
+                                                                  (JainFirst.Native.Slice.Block.productStructure_compatible
+                                                                    (JainFirst.Dart E))
+                                                                  (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper
+                                                                    hR edge)
+                                                                  (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                                                    hR edge)
+                                                                  (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                    W)
+                                                                  a forward q.1)
+                                                              (fun x x_1 =>
+                                                                (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane
+                                                                    edge hR s).support)
+                                                              ↑input ↑output →
+                                                            Prop
+@JainFirst.Unconditional.RelativeParameterRegularity.moving_centre_readout : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ}
+  (P :
+    JainFirst.Unconditional.RelativeIdentityRegularity.Adoption.NativeSectionChosen hQ W s p b Kplus Kminus bplus bminus
+      p₀ u δ)
+  {N :
+    Set
+      (↥(JainFirst.NativeInterface.V2.StripW1p δ P.reference.planes 4) ×
+        ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)}
+  (h0 : (0, p₀) ∈ N)
+  (C :
+    JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart
+      (JainFirst.Unconditional.RelativeHomotopyChartCover.nativeTime
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus q.1
+            q.2)
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+        (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+      (JainFirst.Unconditional.RelativeHomotopyChartCover.nativeParameter
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus q.1
+            q.2)
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+        (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+      (JainFirst.Unconditional.RelativeHomotopyChartCover.nativeMap
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus q.1
+            q.2)
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+        (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+      P.sectionMap
+      (fun x =>
+        (JainFirst.Pairwise.NativeRelativeContinuationMoving.relativeMovingTube
+              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) forward P.reference.tube p₀.1 x.2.1).map
+          x.1)
+      N),
+  ↑(C.zeroHomeomorph ⟨(0, p₀), ⟨h0, P.properties.right.left⟩⟩) =
+    JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint
+      (fun q =>
+        JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus q.1
+          q.2)
+      (fun q =>
+        JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+          (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+      (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) (↑input)
+      (↑output) p₀ u
+@JainFirst.Unconditional.RelativeParameterRegularity.moving_local_regular_parameters : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ} (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W p δ)
+  (hStage : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S s b)
+  (hIncoming : forward = false → edge ∉ s) (hδ : 0 < δ)
+  (outgoing :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C + 1))
+      δ)
+  (incoming :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C - 2))
+      δ),
+  0 < p₀.1 →
+    ∃
+      U_1 ∈
+        nhds
+          (JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint
+            (fun q =>
+              JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus
+                q.1 q.2)
+            (fun q =>
+              JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+            (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) (↑input)
+            (↑output) p₀ u),
+      ∃ B,
+        IsClosed B ∧
+          IsNowhereDense B ∧
+            ∀ z ∈ U_1,
+              (↑z).1.2 ∉ B →
+                JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt hQ W s p b Kplus Kminus bplus bminus
+                  S hStage hIncoming hδ outgoing incoming z
+@JainFirst.Unconditional.RelativeParameterRegularity.moving_face_regular : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  (p₀ : ℝ × ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  (u :
+    JainFirst.Floer.ContinuationStrip
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus p₀.1
+        p₀.2)
+      (JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward p₀.1)
+      (fun x => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) ↑input ↑output)
+  {δ : ℝ} (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W p δ)
+  (hStage : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S s b)
+  (hIncoming : forward = false → edge ∉ s) (hδ : 0 < δ)
+  (outgoing :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C + 1))
+      δ)
+  (incoming :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C - 2))
+      δ),
+  p₀.1 = 0 →
+    JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt hQ W s p b Kplus Kminus bplus bminus S hStage
+      hIncoming hδ outgoing incoming
+      (JainFirst.Unconditional.RelativeHomotopyChartCover.nativePoint
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.translatedData Kplus.family Kminus.family bplus bminus q.1
+            q.2)
+        (fun q =>
+          JainFirst.Pairwise.NativeRelativeContinuationMoving.lowerTrack G edge
+            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+            (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward q.1)
+        (fun x x_1 => (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support) (↑input)
+        (↑output) p₀ u)
+@JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        {G : JainFirst.Graph V E} →
+          {φ : (v : V) → Fin 3 ≃ G.Incident v} →
+            {edge : E} →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          (hQ :
+                              JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+                                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                                hR a U Q) →
+                            (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) →
+                              (s : Finset E) →
+                                (p b : ↥JainFirst.Analysis.HilbertParameters) →
+                                  {forward : Bool} →
+                                    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+                                        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                          hR edge)
+                                        hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+                                        (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                                        forward →
+                                      JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+                                          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                            hR edge)
+                                          hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+                                          (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+                                          !forward →
+                                        ↥JainFirst.Analysis.HilbertParameters →
+                                          ↥JainFirst.Analysis.HilbertParameters →
+                                            {input output :
+                                                JainFirst.Floer.HamiltonianChord
+                                                  (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p
+                                                    s b)
+                                                  (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+                                                    G edge
+                                                    (JainFirst.Native.Slice.Block.productStructure_compatible
+                                                      (JainFirst.Dart E))
+                                                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper
+                                                      hR edge)
+                                                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                                      hR edge)
+                                                    (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a
+                                                    forward JainFirst.Floer.chordStart)
+                                                  (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR
+                                                      s).support} →
+                                              {δ : ℝ} →
+                                                (S :
+                                                    JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows
+                                                      hQ W p δ) →
+                                                  JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular
+                                                      hQ W S s b →
+                                                    (forward = false → edge ∉ s) →
+                                                      0 < δ →
+                                                        JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                            hQ W s
+                                                            (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                  W).H
+                                                              ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                    W).C +
+                                                                1))
+                                                            δ →
+                                                          JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                              hQ W s
+                                                              (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                                (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                    W).H
+                                                                (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                        W).C -
+                                                                  2))
+                                                              δ →
+                                                            ↥JainFirst.Analysis.HilbertParameters ×
+                                                                ↥JainFirst.Analysis.HilbertParameters →
+                                                              Prop
+@JainFirst.Unconditional.RelativeParameterRegularity.residual_moving_fibre : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (s : Finset E) (p b : ↥JainFirst.Analysis.HilbertParameters)
+  {forward : Bool}
+  (Kplus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) forward)
+  (Kminus :
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) s a
+      (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b) !forward)
+  (bplus bminus : ↥JainFirst.Analysis.HilbertParameters)
+  {input output :
+    JainFirst.Floer.HamiltonianChord (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W p s b)
+      (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a forward JainFirst.Floer.chordStart)
+      (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR s).support}
+  {δ : ℝ} (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W p δ)
+  (hStage : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S s b)
+  (hIncoming : forward = false → edge ∉ s) (hδ : 0 < δ)
+  (outgoing :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C + 1))
+      δ)
+  (incoming :
+    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W s
+      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+        (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C - 2))
+      δ),
+  ∀ᶠ (c : ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters) in
+    residual (↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+    JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular hQ W s p b Kplus Kminus bplus bminus S hStage
+      hIncoming hδ outgoing incoming c
+@JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular : {V D : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype D] →
+      [inst_2 : DecidableEq D] →
+        {G : JainFirst.Graph V D} →
+          {φ : (v : V) → Fin 3 ≃ G.Incident v} →
+            {edge : D} →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart D → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart D → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          (hQ :
+                              JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+                                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                                hR a U Q) →
+                            (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) →
+                              (pstar : ↥JainFirst.Analysis.HilbertParameters) →
+                                (bstar : Finset D → ↥JainFirst.Analysis.HilbertParameters) →
+                                  ((s : { s // edge ∉ s }) →
+                                      (d : Bool) →
+                                        JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+                                          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                            hR edge)
+                                          hR (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) (↑s) a
+                                          (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W pstar
+                                            (↑s) (bstar ↑s))
+                                          d) →
+                                    ({ s // edge ∉ s } → Bool → ↥JainFirst.Analysis.HilbertParameters) →
+                                      {δ : ℝ} →
+                                        (S :
+                                            JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows
+                                              hQ W pstar δ) →
+                                          (∀ (s : { s // edge ∉ s }),
+                                              JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular
+                                                hQ W S (↑s) (bstar ↑s)) →
+                                            0 < δ →
+                                              (∀ (s : { s // edge ∉ s }),
+                                                  JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                    hQ W (↑s)
+                                                    (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                      (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                          W).H
+                                                      ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                            W).C +
+                                                        1))
+                                                    δ) →
+                                                (∀ (s : { s // edge ∉ s }),
+                                                    JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight
+                                                      hQ W (↑s)
+                                                      (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+                                                        (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                            W).H
+                                                        (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                W).C -
+                                                          2))
+                                                      δ) →
+                                                  (s : { s // edge ∉ s }) ×
+                                                      (d : Bool) ×
+                                                        JainFirst.Floer.HamiltonianChord
+                                                            (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData
+                                                              hQ W pstar (↑s) (bstar ↑s))
+                                                            (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+                                                              G edge
+                                                              (JainFirst.Native.Slice.Block.productStructure_compatible
+                                                                (JainFirst.Dart D))
+                                                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper
+                                                                hR edge)
+                                                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                                                hR edge)
+                                                              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                W)
+                                                              a d JainFirst.Floer.chordStart)
+                                                            (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane
+                                                                edge hR ↑s).support ×
+                                                          JainFirst.Floer.HamiltonianChord
+                                                            (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData
+                                                              hQ W pstar (↑s) (bstar ↑s))
+                                                            (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack
+                                                              G edge
+                                                              (JainFirst.Native.Slice.Block.productStructure_compatible
+                                                                (JainFirst.Dart D))
+                                                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper
+                                                                hR edge)
+                                                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible
+                                                                hR edge)
+                                                              (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow
+                                                                W)
+                                                              a d JainFirst.Floer.chordStart)
+                                                            (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane
+                                                                edge hR ↑s).support →
+                                                    ↥JainFirst.Analysis.HilbertParameters ×
+                                                        ↥JainFirst.Analysis.HilbertParameters →
+                                                      Prop
+@JainFirst.Unconditional.RelativeParameterRegularity.exists_regular_moving_parameter : ∀ {V D : Type} [inst : Fintype V]
+  [inst_1 : Fintype D] [inst_2 : DecidableEq D] {G : JainFirst.Graph V D} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : D} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart D → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart D → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (pstar : ↥JainFirst.Analysis.HilbertParameters)
+  (bstar : Finset D → ↥JainFirst.Analysis.HilbertParameters)
+  (K :
+    (s : { s // edge ∉ s }) →
+      (d : Bool) →
+        JainFirst.Pairwise.NativeCylindricalSelectedComparison.Family G φ edge
+          (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+          (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+          (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) (↑s) a
+          (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W pstar (↑s) (bstar ↑s)) d)
+  (β : { s // edge ∉ s } → Bool → ↥JainFirst.Analysis.HilbertParameters) {δ : ℝ}
+  (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W pstar δ)
+  (hStage :
+    ∀ (s : { s // edge ∉ s }),
+      JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S (↑s)
+        (bstar ↑s))
+  (hδ : 0 < δ)
+  (outgoing :
+    ∀ (s : { s // edge ∉ s }),
+      JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W (↑s)
+        (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+          (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+          ((JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C + 1))
+        δ)
+  (incoming :
+    ∀ (s : { s // edge ∉ s }),
+      JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.EdgeMemberSpectralRateWeight hQ W (↑s)
+        (JainFirst.Pairwise.contDiff_cylindricalTestProfile
+          (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).H
+          (-(JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W).C - 2))
+        δ)
+  {ρ : ℝ},
+  0 < ρ →
+    ∃ c ∈ Metric.ball 0 ρ,
+      ∀
+        (k :
+          (s : { s // edge ∉ s }) ×
+            (d : Bool) ×
+              JainFirst.Floer.HamiltonianChord
+                  (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W pstar (↑s) (bstar ↑s))
+                  (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+                    (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                    (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a d JainFirst.Floer.chordStart)
+                  (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR ↑s).support ×
+                JainFirst.Floer.HamiltonianChord
+                  (JainFirst.Unconditional.CylindricalAlignedMembers.retainedData hQ W pstar (↑s) (bstar ↑s))
+                  (JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge
+                    (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart D))
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                    (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                    (JainFirst.Pairwise.NativeCylindricalAdmissible.bufferedWindow W) a d JainFirst.Floer.chordStart)
+                  (JainFirst.Pairwise.CylindricalGraphBraneAttachment.upperBrane edge hR ↑s).support),
+        JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular hQ W pstar bstar K β S hStage hδ
+          outgoing incoming k c
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termPoint","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_8","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_NativeInterface_V2_StripLp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingResidualTraceAtlas","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termPoint","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termHRef","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.«_aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termR²_1»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termν_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_3","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termModel_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_NativeInterface_V2_StripLp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_19","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termHUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateParameterNormedSpace._proof_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termFam","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover._aux_JainFirst_Unconditional_RelativeParameterRegularity_Global___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Global_0_JainFirst_Unconditional_RelativeHomotopyChartCover_termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termParameter_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_5","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termHRef","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_13","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termDatum_","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termTargetLp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termLo","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateParameterNormedSpace._proof_2","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.«_aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termR²_1»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover._aux_JainFirst_Unconditional_RelativeParameterRegularity_Global___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_NativeCarrier_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_NativeCarrier_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termHUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termZ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termTag_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.instFactLeENNRealOfNat_jainFirst","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termReg","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termPoint","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_13","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termΛ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_25","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_CylindricalAlignedMembers_retainedData_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Pairwise_NativeCylindricalGraph_compactSupport_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_RelativeParameterRegularity_MovingRegularAt_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Local","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.RegularAt","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termZ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_NativeCarrier_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termEnds__","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termZ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.«termR²»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termTargetLp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_29","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termK₀_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termTarget_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termReg_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termEnds___1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termHi","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termP₀_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termν","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termHRef_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termChoiceAt___1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termChooseP__","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termP₀","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_4","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_3","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.residual_moving_fibre","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termHUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termPt_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.moving_face_regular","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termRD","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termIT_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Pairwise_NativeCylindricalReindex_RemainingDart_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termDatum_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover.termZ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_12","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termν_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_10","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_4","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termParameter","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termModel","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_26","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_11","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termΛ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termZ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Pairwise_NativeCylindricalGraph_compactSupport_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termLo_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termTarget_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_18","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termChooseP___1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termFibre₀","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termCentre","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_originalHeightData_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Pairwise_NativeCylindricalReindex_RemainingDart_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_14","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_22","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termParameter_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termModel_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termHi_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_Exists_choose_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termFibre","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_7","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termFibre_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termRD","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_17","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termIT_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_8","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_10","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingResidualTraceAtlas._proof_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termHi_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_32","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingRegularTraceAtlas._proof_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingRegularTraceManifold","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termHUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.«termR²»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_15","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_4","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termP₀","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termIT","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termTarget","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_EuclideanSpace_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_9","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_30","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_5","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termFibre","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termFam","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingRegularTraceAtlas","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termHUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termParameter","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termHRef_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termFam_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termIT","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Pairwise_NativeCylindricalReindex_RemainingDart_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termWB_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termν","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.«_aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termR²_1»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.«termR²»","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_21","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termParameter_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termLo_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termΛ","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termHUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_6","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_5","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingResidualTraceAtlas._proof_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termModel","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termModel","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_11","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_6","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateParameterNormedSpace._proof_3","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termWB_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_12","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNeckNormedSpace","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_CylindricalAlignedMembers_retainedData_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_24","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termWB_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingRegularTraceAtlas._proof_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termRD_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termTargetLp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_16","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termΛ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_nativePoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termDatum","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termν","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termFibre₀_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termIT","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover._aux_JainFirst_Unconditional_RelativeParameterRegularity_Global___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_nativePoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termFibre_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termDatum__1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_23","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover.termPoint","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termK₀_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termPoint_1_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_7","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termP₀_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_RelativeParameterRegularity_MovingRegularAt_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termModel_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_27","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_2","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_3","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termTag","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termTarget","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_20","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.residual_native_relative","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termHRef_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.geometric_onto_of_state","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_7","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_4","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termDatum","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termIT_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termHi","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termΛ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termRD_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateParameterNormedSpace","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termHRef","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termΛ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termK₀","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termWB","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termDatum_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termReg","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_3","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_8","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_31","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termUp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_6","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.moving_local_regular_parameters","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termWB","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termLo","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termTargetLp_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_9","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termRD","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity.termK₀","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Unconditional_RelativeHomotopyChartCover_nativePoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termCentre_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termWB","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termReg_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Moving_0_JainFirst_Unconditional_RelativeParameterRegularity_termFam_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termStage_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termPoint_1_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingRegularAt._proof_28","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.instFactLeENNRealOfNat_jainFirst_1","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termParameter","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingProblemRegular._proof_7","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termν_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover._aux_JainFirst_Unconditional_RelativeParameterRegularity_Global___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Global_0_JainFirst_Unconditional_RelativeHomotopyChartCover_termZ_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"JainFirst.Unconditional.RelativeParameterRegularity.moving_centre_readout","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_9","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Residual_0_JainFirst_Unconditional_RelativeParameterRegularity_termPoint_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Global","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Global.0.JainFirst.Unconditional.RelativeHomotopyChartCover.geometric_onto_of_state.match_1_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termUp","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Selected___macroRules__private_JainFirst_Unconditional_RelativeParameterRegularity_Selected_0_JainFirst_Unconditional_RelativeParameterRegularity_termRD_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.termChoiceAt__","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.instFactLeENNRealOfNat_jainFirst_2","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termStage","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Moving___unexpand_JainFirst_Pairwise_NativeCylindricalOriginalEnds_originalHeightData_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Selected.0.JainFirst.Unconditional.RelativeParameterRegularity.termPt","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Selected","name":"JainFirst.Unconditional.RelativeParameterRegularity.exists_regular_moving_parameter","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Moving","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Moving.0.JainFirst.Unconditional.RelativeParameterRegularity.movingRegularStateNormedSpace._proof_5","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Local","name":"JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.local_regular_parameters","private":false,"required":true}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.MovingFibreRegular._proof_6","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"_private.JainFirst.Unconditional.RelativeParameterRegularity.Residual.0.JainFirst.Unconditional.RelativeParameterRegularity._aux_JainFirst_Unconditional_RelativeParameterRegularity_Residual___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+MOVING_PARAMETER_REGULARITY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.RelativeParameterRegularity.Residual","name":"JainFirst.Unconditional.RelativeParameterRegularity.movingResidualTraceManifold","private":false,"required":false}
+MOVING_PARAMETER_REGULARITY_CHECKED 274 declarations, 197 private

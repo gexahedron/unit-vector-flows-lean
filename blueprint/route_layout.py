@@ -7,6 +7,7 @@ the actual node boundaries, exiting south and entering north. There is
 deliberately no unsafe straight fallback.
 """
 
+from collections import defaultdict
 import heapq
 import math
 import xml.etree.ElementTree as ET
@@ -60,6 +61,10 @@ class Router:
         # A lane may carry several arrows in one direction, but never both.
         # Entries index the smaller cell of a horizontal/vertical grid link.
         self.flow = [bytearray(self.cols*self.rows), bytearray(self.cols*self.rows)]
+        # A link used on the way into a node is unavailable on the way
+        # out, even when both paths run in the same compass direction.
+        self.inputs = defaultdict(lambda: (set(), set()))
+        self.outputs = defaultdict(lambda: (set(), set()))
         for _, (x0, y0, x1, y1) in obstacles:
             for row in range(max(0, math.ceil(y0/STEP)), min(self.rows-1, math.floor(y1/STEP))+1):
                 first = max(0, math.ceil(x0/STEP))
@@ -71,10 +76,15 @@ class Router:
     def point(self, cell):
         return (cell % self.cols*STEP, cell//self.cols*STEP)
 
-    def permits(self, start, end):
+    def forbidden(self, source, target):
+        return tuple(self.inputs[source][axis] | self.outputs[target][axis]
+                     for axis in (0, 1))
+
+    def permits(self, start, end, forbidden):
         axis = 0 if abs(end-start) == 1 else 1
         reverse = 2 if end > start else 1
-        return self.flow[axis][min(start,end)] != reverse
+        cell = min(start, end)
+        return self.flow[axis][cell] != reverse and cell not in forbidden[axis]
 
     def links(self, points):
         """Grid links covered by a route, including partial port-stub links."""
@@ -93,10 +103,15 @@ class Router:
         return all(self.flow[axis][cell] in (0,direction)
                    for axis,cell,direction in self.links(points))
 
-    def reserve(self, points):
-        """Reserve cardinal grid links, including grid-collinear port stubs."""
+    def reserve(self, points, source=None, target=None):
+        """Reserve directed links, including stubs at both ends of a dependency."""
         assert self.can_reserve(points), 'Opposing reserved routing lanes'
         for axis,cell,direction in self.links(points):
+            if source is not None and target is not None:
+                assert cell not in self.inputs[source][axis] and cell not in self.outputs[target][axis], (
+                    f'Input and output share a routing lane on {source} -> {target}')
+                self.outputs[source][axis].add(cell)
+                self.inputs[target][axis].add(cell)
             self.flow[axis][cell] = direction
 
     def clear_stub(self, points, own):
@@ -105,7 +120,7 @@ class Router:
                 return False
         return True
 
-    def port(self, key, bounds, south):
+    def port(self, key, bounds, south, peers=()):
         x0, y0, x1, y1 = bounds
         tip = ((x0+x1)/2, y1 if south else y0)
         dy = 1 if south else -1
@@ -117,6 +132,10 @@ class Router:
         # without tiny loops caused by forcing their ports onto opposite sides.
         # If facing stubs oppose, try the other column or a clear adjacent row.
         columns = list(dict.fromkeys((round(tip[0]/STEP),math.floor(tip[0]/STEP),math.ceil(tip[0]/STEP))))
+        # A port belongs to every edge in its fan. Allow the next
+        # row if a second fan would mix input and output at a peer.
+        conflicts = [self.forbidden(key, p) if south else self.forbidden(p, key)
+                     for p in peers]
         for candidate_row in (row,row-dy,row+dy,row+2*dy,row+3*dy):
             for col in columns:
                 if not (0 <= col < self.cols and 0 <= candidate_row < self.rows):
@@ -128,11 +147,14 @@ class Router:
                 stub = compact([tip,(tip[0],anchor[1]),anchor])
                 directed = stub if south else stub[::-1]
                 if (not self.blocked[cell] and self.clear_stub(stub,key) and
-                        self.can_reserve(directed)):
+                        self.can_reserve(directed) and
+                        all(cell_id not in busy[axis] for axis, cell_id, _ in self.links(directed)
+                            for busy in conflicts)):
                     return cell,stub,(0,dy)
         raise AssertionError(f'No unobstructed {"bottom exit" if south else "top entrance"} on {key}')
 
-    def search(self, start, end):
+    def search(self, start, end, source=None, target=None):
+        forbidden = self.forbidden(source, target)
         if start == end:
             return [self.point(start)]
         # Try both simple elbows before searching the grid.
@@ -148,7 +170,7 @@ class Router:
                     y += (ey > y)-(ey < y)
             cells.append(end)
             if (not any(self.blocked[cell] for cell in cells) and
-                    all(self.permits(a,b) for a,b in zip(cells,cells[1:]))):
+                    all(self.permits(a,b,forbidden) for a,b in zip(cells,cells[1:]))):
                 return compact([self.point(start), (mx*STEP,my*STEP), self.point(end)])
         # Axis is part of the state: avoid unnecessary bends without sacrificing
         # clearance. Weighted Manhattan chooses a short deterministic route in
@@ -183,7 +205,7 @@ class Router:
                 neighbor = cell+dy*self.cols+dx
                 if self.blocked[neighbor]:
                     continue
-                if not self.permits(cell,neighbor):
+                if not self.permits(cell,neighbor,forbidden):
                     continue
                 next_state = neighbor*2+next_axis
                 next_cost = cost+1+(0.6 if axis != next_axis else 0)
@@ -232,23 +254,29 @@ def route_edges(graph, areas, width, height):
     router = Router(width,height,obstacles)
     exits, entrances = {}, {}
     edges = [group for group in graph if group.get('class') == 'edge']
-    # Protect every immutable bottom/top port before routing any middle. This
-    # prevents a later route from retracing another arrow's short port stub.
+    parents, children = defaultdict(list), defaultdict(list)
     for group in edges:
-        source,target = group.find(NS+'title').text.split('->')
+        source, target = group.find(NS+'title').text.split('->')
+        parents[target].append(source)
+        children[source].append(target)
+    # Reserve both ports for every dependency before routing any middle.
+    for group in edges:
+        source, target = group.find(NS+'title').text.split('->')
         if source not in exits:
-            exits[source] = router.port(source,nodes[source],south=True)
-            router.reserve(exits[source][1])
+            exits[source] = router.port(source, nodes[source], True, children[source])
+            for child in children[source]:
+                router.reserve(exits[source][1], source, child)
         if target not in entrances:
-            entrances[target] = router.port(target,nodes[target],south=False)
-            router.reserve(entrances[target][1][::-1])
+            entrances[target] = router.port(target, nodes[target], False, parents[target])
+            for parent in parents[target]:
+                router.reserve(entrances[target][1][::-1], parent, target)
     routed, bends, cross_panel = 0, 0, 0
     for group in edges:
         source, target = group.find(NS+'title').text.split('->')
         start, end = exits[source], entrances[target]
-        middle = router.search(start[0],end[0])
+        middle = router.search(start[0], end[0], source, target)
         assert middle is not None, f'No obstacle-free route: {source} -> {target}'
-        router.reserve(middle)
+        router.reserve(middle, source, target)
         path = compact(start[1]+middle+end[1][::-1])
         tip = path[-1]
         # Cardinal outward direction at target; arrow points inward.
