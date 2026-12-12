@@ -1,4 +1,4 @@
-The 11 December 2026 [energy and end-counting revision](evidence/energy-and-ends-20261211/README.md) has **69 Open, 3 Conditional and 608 Formalized** actions. Check the [contract changes](evidence/energy-and-ends-20261211/migration.json) for the scope of any current work on disc estimates, continuation bubbles, class identities or parameter spaces. The full theorem remains Open. The [preceding reconciliation](evidence/finish-reconciliation-20261211/README.md) had 76 Open actions. Existing Lean sources and prior claims are preserved.
+The 12 December 2026 [proof revision](evidence/support-20261212/README.md) has **65 Open, 3 Conditional and 531 Formalized** actions. The full theorem remains Open. See the [contract changes](evidence/support-20261212/migration.json) before working on vertex counts, the compact index formula, homotopy estimates or two-level limits. The active diagonal argument needs degree preservation during extraction. The disc normalization and gluing actions belong to the [earlier proof](evidence/energy-and-ends-20261211/README.md). Their original records and Lean sources are preserved.
 
 ## Current coordination after the complete source audit
 
