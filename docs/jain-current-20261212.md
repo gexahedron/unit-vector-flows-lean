@@ -1,6 +1,6 @@
 # Jain proof on the revised degree argument
 
-The [active blueprint](../blueprint/index.html) records the current dependencies. The [manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction. The theorem remains open. See the [strategy audit at c14754288](strategy-audit-20261212.md) for the exact comparison identities and the remaining uniform estimates.
+The [active blueprint](../blueprint/index.html) records the current dependencies. The [manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) now gives a proposed unconditional argument. The full Lean theorem remains open. The [version 2 reading guide](v2-comparisons-20261212.md) describes the changes since the [strategy audit at c14754288](strategy-audit-20261212.md).
 
 [PR #332](https://github.com/gexahedron/unit-vector-flows-lean/pull/332) changed the argument at [dd9ce1b2f](https://github.com/gexahedron/unit-vector-flows-lean/commit/dd9ce1b2fbde08af9d610b5a0cb3b3110fef1c7e). The degree restriction removes the need to normalize a convergent disc or glue it back to a strip. The [revision check](https://github.com/gexahedron/unit-vector-flows-lean/blob/dd9ce1b2fbde08af9d610b5a0cb3b3110fef1c7e/blueprint/evidence/support-20261212/verify.py) compares that exact revision with its parent and expects no new theorem promotions. Run that historical comparison at the indicated commit. For each later change, rebuild the live views with `python3 blueprint/build.py` and check the original action and its dependencies against the linked evidence.
 

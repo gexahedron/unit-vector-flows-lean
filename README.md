@@ -8,9 +8,9 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The [blueprint](blueprint/index.html) has **30 Open, 5 Conditional and 564 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction.
+The [blueprint](blueprint/index.html) has **30 Open, 5 Conditional and 564 Formalized** actions. The full Lean theorem remains Open. The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed unconditional proof. Its [comparison arguments](docs/v2-comparisons-20261212.md) still need independent mathematical review.
 
-At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish, provided the comparison and compactness hypotheses hold. The proof no longer requires gluing a disc to a strip.
+At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish. The manuscript derives the required comparison identities by counting the ends of the strip moduli spaces. The proof no longer requires gluing a disc to a strip.
 
 The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. The [contribution reports](docs/jain-current-20261212.md) track subsequent proofs and the remaining hypotheses of the invariant quadratic.
 
@@ -22,7 +22,7 @@ The earlier 24-Open and pasted 73-Open figures describe other proposed or histor
 
 The [layout correction](blueprint/evidence/layout-integration-20261211/README.md) places the new actions alongside their related analysis and gluing tasks.
 
-See the [actual blueprint](blueprint/index.html), [dependency tree](blueprint/dependency-tree.html) and [qualified manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+See the [actual blueprint](blueprint/index.html), [dependency tree](blueprint/dependency-tree.html) and [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
 ## Earlier contribution notes
 

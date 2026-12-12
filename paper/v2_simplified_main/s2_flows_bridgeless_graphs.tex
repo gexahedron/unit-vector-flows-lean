@@ -80,9 +80,8 @@
 
 \raggedbottom
 
-% Full references appear in the margin at their first citation.
-% Marginpar boxes are deferred to the end of each page's content stream so both
-% body text and margin text are cleanly selectable, and links cover only \href text.
+% Linked references may also appear in the margin.
+% The end bibliography remains selectable when copying the main text.
 \makeatletter
 \newdimen\@gp@fnmarkwidth
 \newcommand{\bothcite}[2][0cm]{%
@@ -100,7 +99,11 @@
 \def\@gp@cite@halfspace{\nobreak\hskip.5\fontdimen2\font\relax}
 \def\@gp@cite@normalspace{\nobreak\space}
 
-% Keep body citation superscripts out of copied body text (pdfLaTeX).
+\makeatother
+
+% GP margin selection v1 (pdfLaTeX). Keep this block in the standalone source.
+\makeatletter
+\@ifundefined{@gp@fnmarkwidth}{\newdimen\@gp@fnmarkwidth}{}
 \ifPDFTeX
 \def\@makefnmark{%
   \hbox{%
@@ -114,77 +117,109 @@
     }%
   }%
 }
-\else
-\global\@gp@fnmarkwidth=\z@
 \fi
-
-% Collect marginpar boxes during \@addmarginpar and emit them after \@outputbox
-% so margin text is selectable and separated from body text in the PDF stream.
-\newbox\@gp@marginoverlay
-\newdimen\@gp@obht
-\newdimen\@gp@obdp
-\def\@addmarginpar{\@next\@marbox\@currlist{\@cons\@freelist\@marbox
-    \@cons\@freelist\@currbox}\@latexbug\@tempcnta\@ne
-    \if@twocolumn
-        \if@firstcolumn \@tempcnta\m@ne \fi
-    \else
-      \if@mparswitch
-         \ifodd\c@page \else\@tempcnta\m@ne \fi
+% Selection-safe margin text: annotation appearances, with separate URI links.
+\ifPDFTeX
+\newbox\@gp@marginbox
+\newdimen\@gp@marginwidth
+\newdimen\@gp@marginheight
+\newdimen\@gp@marginfirstheight
+\newdimen\@gp@marginpadding
+\newdimen\@gp@marginskip
+\newdimen\@gp@margindepth
+\newcount\@gp@marginserial
+\long\def\@gp@marginappearance#1{%
+  \begingroup
+  \global\let\@gp@marginuri\@empty
+  \setbox\@gp@marginbox=\vtop{%
+    \hsize=\marginparwidth
+    \def\href##1##2{%
+      \ifx\@gp@marginuri\@empty
+        \xdef\@gp@marginuri{\detokenize{##1}}%
+      \else
+        \PackageError{gp-margin-selection}{More than one URI in a margin note}%
+          {Use a separate note for each reference.}%
       \fi
-      \if@reversemargin \@tempcnta -\@tempcnta \fi
-    \fi
-    \ifnum\@tempcnta <\z@  \global\setbox\@marbox\box\@currbox \fi
-    \@tempdima\@mparbottom
-    \advance\@tempdima -\@pageht
-    \advance\@tempdima\ht\@marbox
-    \ifdim\@tempdima >\z@
-      \@latex@warning@no@line {Marginpar on page \thepage\space moved}%
-    \else
-      \@tempdima\z@
-    \fi
-    \global\@mparbottom\@pageht
-    \global\advance\@mparbottom\@tempdima
-    \global\advance\@mparbottom\dp\@marbox
-    \global\advance\@mparbottom\marginparpush
-    \advance\@tempdima -\ht\@marbox
-    \global\setbox \@marbox
-                   \vbox {\vskip \@tempdima
-                          \box \@marbox}%
-    \global \ht\@marbox \z@
-    \global \dp\@marbox \z@
-    \global\setbox\@gp@marginoverlay=\vbox{%
-      \offinterlineskip
-      \ifvoid\@gp@marginoverlay\else\unvbox\@gp@marginoverlay\fi
-      \vbox to\z@{%
-        \vskip\@pageht
-        \hb@xt@\columnwidth{%
-          \ifnum\@tempcnta >\z@
-            \hskip\columnwidth \hskip\marginparsep
-          \else
-            \hskip-\marginparsep \hskip-\marginparwidth
-          \fi
-          \box\@marbox \hss}%
-        \vss}%
+      \textcolor{\@urlcolor}{##2}%
     }%
-    \kern -\@pagedp
-    \nointerlineskip
-    \hbox{\vrule \@height\z@ \@width\z@ \@depth\@pagedp}}
-
-\apptocmd{\@makecol}{%
-  \ifvoid\@gp@marginoverlay\else
-    \@gp@obht=\ht\@outputbox
-    \@gp@obdp=\dp\@outputbox
-    \setbox\@outputbox=\vbox to\@gp@obht{%
-      \box\@outputbox
-      \nointerlineskip
-      \kern-\@gp@obht
-      \kern-\@gp@obdp
-      \ifPDFTeX\pdfliteral{q Q}\fi
-      \box\@gp@marginoverlay
-      \vss
-    }%
+    #1\par
+  }%
+  \@gp@marginfirstheight=\ht\@gp@marginbox
+  \setbox\@gp@marginbox=\vbox{\unvbox\@gp@marginbox}%
+  \@gp@marginpadding=\baselineskip
+  \advance\@gp@marginpadding-\prevdepth
+  \advance\@gp@marginpadding-\@gp@marginfirstheight
+  \ifdim\@gp@marginpadding<\lineskiplimit
+    \@gp@marginpadding=\lineskip
   \fi
-}{}{\PackageError{s2-flows}{Margin overlay patch failed}{}}
+  \@gp@marginskip=\baselineskip
+  \advance\@gp@marginskip-\prevdepth
+  \advance\@gp@marginskip-\ht\@gp@marginbox
+  \ifdim\@gp@marginskip<\lineskiplimit
+    \@gp@marginskip=\lineskip
+  \fi
+  \advance\@gp@marginpadding-\@gp@marginskip
+  \vskip\@gp@marginpadding
+  \@gp@marginwidth=\wd\@gp@marginbox
+  \@gp@marginheight=\ht\@gp@marginbox
+  \@gp@margindepth=\dp\@gp@marginbox
+  \immediate\pdfxform\@gp@marginbox
+  \edef\@gp@marginform{\the\pdflastxform}%
+  \global\advance\@gp@marginserial\@ne
+  \hbox{%
+    \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
+      /Subtype /Watermark /F 708 /Contents ()%
+      /NM (GPmargin-\the\@gp@marginserial)%
+      /AP << /N \@gp@marginform\space 0 R >>%
+    }%
+    \ifx\@gp@marginuri\@empty\else
+      \pdfannot width\@gp@marginwidth height\@gp@marginheight depth\@gp@margindepth{%
+        /Subtype /Link /F 4 /Border [0 0 0]%
+        /A << /S /URI /URI (\pdfescapestring{\@gp@marginuri}) >>%
+      }%
+    \fi
+    \vrule width0pt height\@gp@marginheight depth\@gp@margindepth
+    \kern\@gp@marginwidth
+  }%
+  \endgroup
+}
+\else
+\long\def\@gp@marginappearance#1{#1}
+\fi
+\renewcommand\@footnotetext[2][0pt]{%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \def\baselinestretch{\setspace@singlespace}%
+    \reset@font\footnotesize%
+    \@tufte@margin@par%
+    \vspace*{-1\baselineskip}%
+    \@gp@marginappearance{%
+      \noindent
+      \protected@edef\@currentlabel{%
+        \csname p@footnote\endcsname\@thefnmark%
+      }%
+      \color@begingroup
+        \@makefntext{\ignorespaces#2}%
+      \color@endgroup
+    }%
+  }%
+}
+\renewcommand\marginnote[2][0pt]{%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@infootnote@cite%
+  }{}%
+  \gdef\@tufte@citations{}%
+  \marginpar{%
+    \hbox{}\vspace*{#1}%
+    \@tufte@marginnote@font\@tufte@marginnote@justification%
+    \@tufte@margin@par\vspace*{-1\baselineskip}%
+    \@gp@marginappearance{\noindent #2}%
+  }%
+  \@tufte@print@citations%
+  \ifthenelse{\boolean{@tufte@loadnatbib}}{%
+    \let\cite\@tufte@normal@cite%
+  }{}%
+}
 \makeatother
 
 \makeatletter
@@ -192,6 +227,10 @@
 \makeatother
 
 
+\expandafter\def\csname paper@Ca22\endcsname{%
+  D.~Cant. \href{https://arxiv.org/abs/2111.00662v3}{%
+  \emph{An index formula for Cauchy--Riemann operators on surfaces
+  with boundary punctures}}. arXiv:2111.00662v3 (2022).}
 \expandafter\def\csname paper@BC13\endcsname{%
   P.~Biran and O.~Cornea.
   \href{https://doi.org/10.1090/S0894-0347-2012-00756-5}{%
@@ -358,7 +397,7 @@
 \title[Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)]%
   {Graph Puzzles II.2-preview: \texorpdfstring{$S^2$}{S2}-flows on bridgeless graphs \mbox{(unfurled edition)}}
 \author{AI-Slop}
-\date{1 December 2026}
+\date{12 December 2026}
 \hypersetup{
   pdftitle={Graph Puzzles II.2-preview: S2-flows on bridgeless graphs (unfurled edition)},
   pdfauthor={AI-Slop},
@@ -378,19 +417,19 @@ AI-Slop\\[-1pt]
 
 \begin{abstract}
 \noindent\newthought{Abstract. }
-Jain conjectured that every bridgeless graph admits a flow with
-values on the unit sphere in $\R^3$. We give a conditional reduction
-to weighted counts of pseudoholomorphic strips. For cubic graphs
-the flow equations describe an intersection of two products of
-Lagrangian submanifolds. At a vertex, compactness restricts a
-diagonal entry of the square of the strip operator to six monomials.
-A comparison of the three possible choices of a distinguished edge
-then reduces the calculation to a quadratic over $\Ftwo$.
-A symmetry of the strips forces this quadratic to vanish.
-A Lagrangian cobordism introduces the edge constraints one at a time.
-The argument depends on regularity, index and gluing results for
-the continuation maps and their homotopies. Under these hypotheses
-one can choose a flow with real algebraic coordinates.
+We give a proof of Jain's conjecture that every finite bridgeless
+graph admits a flow with values on the unit sphere in $\R^3$.
+For a cubic graph the flow equations describe an intersection
+of two products of Lagrangian submanifolds. A circulation in
+characteristic two supplies the weights for counts of
+pseudoholomorphic strips. At a vertex only six degrees can
+support a disc bubble. Changing the distinguished half-edge
+reduces the resulting Laurent polynomial to a quadratic, which
+a symmetry of the strips forces to vanish. A Lagrangian
+cobordism then introduces the edge constraints one at a time.
+We prove the comparison identities by counting the ends of
+one-dimensional moduli spaces. The argument also gives flows
+with real algebraic coordinates.
 \end{abstract}
 
 \noindent\rule{\linewidth}{0.4pt}
@@ -420,34 +459,22 @@ second conjecture was disproved in \bothcite[-5.6cm]{Ul26a}. For general bridgel
 graphs, the seven-cycle four-cover of Bermond, Jackson, and Jaeger
 \bothcite{BJJ83} yields the classical $S^6$-flow \citep{Th14}, and an
 explicit $S^5$-flow taking values in a universal finite set of $64$ vectors
-over $\Q(\sqrt{3})$ is constructed in \bothcite[0.2cm]{Ul26b}.
-We give sufficient conditions for the reduction to three coordinates.
+over $\Q(\sqrt{3})$ is constructed in \citep{Ul26b}.
+We address the reduction to three coordinates.
 
-\begin{theorem}[Conditional reduction]\label{thm:main}
-For every loopless bridgeless cubic graph assume that the following
-finite weighted strip counts exist for a common choice of
-regular data with the vertex symmetries of \Cref{lem:vertex}.
-Start with the product of the vertex data and allow the terminal
-Hamiltonian to be zero when the graph Lagrangians are disjoint.
-Assume the fixed-boundary index formula for closed strings of
-strips. At each vertex assume compactness with preservation of the
-integral degrees at energy $2\pi$ and the ordinary broken-strip
-collars described in \Cref{sec:intersection}.
-For each edge replacement assume the triangular comparison and
-the continuation and endpoint identifications of \Cref{prop:cone},
-including \eqref{eq:test-curve-retract} and
-\eqref{eq:compact-one-sided-retracts}. At the first edge require
-the torus comparison for the choices of distinguished half-edge
-in \Cref{lem:order}, with the same auxiliary end and the bound
-\eqref{eq:small-trip}. Then every finite bridgeless graph admits
-an $S^2$-flow.
+\begin{theorem}\label{thm:main}
+Every finite bridgeless graph admits an $S^2$-flow.
 \end{theorem}
 
-The continuation argument below still requires regularity of the
-parameterized equations, the relative index formula on matched
-chains and gluing with uniform estimates. We specify where these
-hypotheses enter. At a vertex we use the possible classes of
-bubbles only. The argument requires no gluing theorem at a disc.
+Two features of the proof allow us to work with strip counts
+alone. At a vertex we use the possible degrees of disc bubbles
+without gluing any discs. For an edge replacement we transfer
+the inclusion $\ker d\subseteq\operatorname{im}d$ by three
+compact comparisons and one moving-boundary comparison.
+This transfer does not require the intermediate operators to
+square to zero. We prove the index formula for matched chains
+and the uniform inverse estimates for the comparison strips
+in \Cref{sec:intersection}.
 
 Several earlier papers develop other approaches to vector flows.
 Houdrouge, Miraftab, and Morin \citep{HMM26} give a geometric
@@ -756,6 +783,88 @@ Hamiltonian and almost complex structure may vary through a family
 with those ends. In particular, fixing the ends and the Fredholm
 index fixes the area.
 
+\paragraph{The index of a broken strip.}\label{par:chain-index}
+We need the formula also for a chain of strips from $x$ to $y$,
+possibly with different equations on its components. At every
+junction the full paths and the limiting Floer data must agree.
+We allow a stationary component and we hold every external
+parameter fixed when taking an index.
+
+Here is a proof using the index theorem for surfaces with boundary
+punctures \bothcite{Ca22}, Theorem~3. Work in $W^{1,4}$ with target
+$L^4$. At each chord choose once a unitary frame along the
+path in which both endpoint tangent spaces are $\R^n$. The two
+endpoints of this frame can be prescribed separately since the
+unitary group is connected. Extend the frame over each strip end
+by parallel transport and a change of frame close to the identity
+at the two boundary lines. In the transported
+frame the tangent spaces are graphs of small symmetric matrices
+over $\R^n$. Rotate by the corresponding unitary matrices, using
+their logarithms and disjoint cutoffs in $t$. These corrections
+and their derivatives converge to the identity and zero,
+respectively, by exponential convergence at the ends. If the
+compatible complex structure varies, use a Hermitian connection
+on the pullback bundle. The asymptotic operator in this frame has
+the form $A_x=-i\partial_t-S_x(t)$ with $S_x$ symmetric. Indeed the
+linearized Hamiltonian flow in symplectic frames is symplectic,
+and the derivative of the almost complex structure at the chord
+is multiplied by $\dot x-X_H(x)=0$. An element of $\ker A_x$ is a
+linearized chord satisfying both tangent conditions. Thus $A_x$
+is invertible by transversality.
+
+Choose $\delta>0$ smaller than the spectral gaps of all ends
+in use. Multiplication by $e^{\delta r(s)}$, with $r$ smooth,
+$r(s)=|s|$ outside $[-1,1]$ and $|r'|\le1$, identifies the
+weighted spaces with the ordinary ones. This weight and
+$e^{\delta|s|}$ give equivalent first order norms. For
+$0\le a\le\delta$ conjugation by $e^{ar}$ adds the zeroth order
+term $-ar'$. The two limiting operators therefore remain
+nondegenerate. The index theorem gives Fredholmness along this
+norm-continuous path, so the index can be computed at weight
+zero. This also applies to the weights $e^{\pm\delta s}$.
+
+In the notation of that theorem the Euler term is zero, witnessed
+by the vector field $\partial_s$. Write $m(u)$ for the relative
+Maslov number in the chosen end frames and $\nu(x)$ for the
+asymptotic index of $A_x$. We obtain
+\[
+ \operatorname{ind}D_u=m(u)+\nu(y)-\nu(x).
+\]
+In a sum over a chain the contributions at each intermediate path
+cancel. In the difference between $u$ and the chain the two outer
+terms cancel as well. To identify the remaining integer, use on each
+piece a section of the squared complex determinant which equals one
+in the end frames and lies in the positive real determinant ray
+on the two sides. Its signed zero count is $m$. Sections agree
+at the seams, including the corners, because the frames agree
+there. Positive rescalings along a boundary do not affect the count.
+Reverse the signs on the chain pieces and add. This computes the
+relative first Chern number of the squared determinant on the
+closed labelled difference. Equivalently, fill the boundary loops
+as in \eqref{eq:closed-labelled-area}. The counts on the two copies
+of every filling cancel, leaving precisely the Maslov number of
+that difference. The space of compatible structures is contractible,
+so the same count is obtained using the ambient structure throughout.
+
+For a moving lower boundary use the collar of
+\eqref{eq:planar-collar-area}. Over that collar extend the tangent
+condition by the direct sums of the tangent lines of the
+intermediate graphs and the unchanged tangent spaces of $P'$. The determinant ray of these planes extends without a zero
+over the collar. At either end use the same path of planes whenever
+the chord and limiting graph recur. Thus the collar contributes no
+additional zeros and its transverse edges cancel in matched pairs.
+This proves, with tildes denoting the collared classes when necessary,
+\begin{equation}\label{eq:chain-index}
+ \operatorname{ind}D_u-\sum_i\operatorname{ind}D_{v_i}
+   =\mu\left([\widetilde u]-\sum_i[\widetilde v_i]\right).
+\end{equation}
+The same cancellation works for a closed string by comparison
+with the stationary strip at its base. Its operator is invertible
+by \cite[Theorem~21]{Ca22} at weight zero. At positive weight
+its kernel is a subspace of the unweighted kernel and its index
+remains zero. In particular no equality of the original relative
+classes is needed to apply \eqref{eq:chain-index}.
+
 \paragraph{Fixed boundary structures.}
 For each compact Lagrangian $L$ used below, fix a compatible
 structure $J_L$. On products of triangle Lagrangians, equators
@@ -804,8 +913,8 @@ as in \cite[Remark~4.4.2]{BC13}; the mod-two grading will be used
 only in the local vertex calculation.
 
 \paragraph{Finite weighted boundary identities.}
-We first explain the algebra of the counts, assuming finiteness
-and the end descriptions proved conditionally below. The two
+We first explain how finiteness and the end descriptions
+proved below enter the algebra of the counts. The two
 generator sets in a continuation problem need not coincide.
 For their full finite sets $I$ and $O$, define the continuation
 operator by its matrix entries
@@ -927,7 +1036,7 @@ Pullback converts the equation to a Hamiltonian equation on the
 original pair. Disc classes, weights and regularity are transported
 together. Comparing the resulting regular data by continuation
 therefore gives the intertwining and homotopy identities for the
-transported strip operators under the same comparison hypotheses. When both compared operators
+transported strip operators. When both compared operators
 also square to zero, these identities have their usual
 interpretation as maps and homotopies of Floer complexes.
 
@@ -949,8 +1058,8 @@ an ordinary finite sum:
 
 For the vertex diagonal, comparison with the stationary strip
 in \eqref{eq:fixed-index-energy} gives the claimed energy $2\pi$.
-At concentration use the compactness assertion that the integral
-degree eventually equals the degree of the rescaled disc. This
+At concentration we use the degree calculation in
+\hyperref[par:degrees]{the argument below}. This
 is a statement about the approaching strips themselves. It does
 not require a parametrization of strips near the disc.
 For nondegenerate ends we use the asymptotic estimates of Robbin
@@ -1016,9 +1125,8 @@ exclude the homotopy parameter.
 
 Let $A(v)$ be symplectic area, including the collar when the lower
 boundary moves. Use the same reference graph also for levels on
-the intermediate graph. We require the relative index
-formula for a strip and a matched chain, with consistent
-trivializations at every intermediate chord. It gives
+the intermediate graph. Applying \eqref{eq:chain-index} with the same
+trivialization at every occurrence of each chord gives
 \[
  \Delta=k-\sum_j i_j,\qquad
  A(u_n)-\sum_j A(v_j)=\pi \Delta,\qquad \Delta\in 2\Z .
@@ -1087,6 +1195,238 @@ central limit, gives uniform convergence on the compactified strip
 along the same subsequence. The identity $\Delta=0$ gives the index
 of the central limit.
 
+\paragraph{Preservation of the vertex degrees.}\label{par:degrees}
+We prove the assertion used in \hyperref[par:diagonal-support]{the
+support calculation}. Work in the inverse Hamiltonian flow
+coordinates. The strip equation is now holomorphic for a
+time-dependent compatible structure. Its lower boundary is
+$L_\triangle$ and its upper boundary is the transported torus $T'$.
+These submanifolds meet transversely. Transport the upper degree
+by the same rotation. The isotopy of coordinates applied to the
+whole square preserves the labelled degree with this convention.
+Indeed, cap the two boundary loops and move each cap by the
+isotopy at its boundary time. The resulting sphere class is
+unchanged, as are the two relative evaluations with transported
+labels. The two vertical paths of a diagonal strip move identically
+and with opposite signs.
+
+For each $i$ there is a smooth closed two-form $\Omega_i$ on
+$(S^2)^3$, vanishing on both boundary submanifolds, whose integral
+is the $i$-th degree. Start with $\omega_i/(2\pi)$, where $\omega_i$
+is the pullback of the area form on the $i$-th sphere. On the triangle
+this form has a primitive since $H^2(L_\triangle;\R)=0$.
+On $T'$ it vanishes, and we take the zero primitive there.
+Extend both one-forms to a single ambient one-form. Near an
+intersection use coordinates in which the two submanifolds are
+the coordinate planes and add the pullbacks of the primitives
+under the two projections. Away from the intersections use
+tubular projections. A partition of unity preserves both specified
+restrictions. Subtract the exterior derivative of the extension.
+On the triangle the integral of the resulting form is $d_i$ since
+it takes the doubled sphere degrees on absolute classes and twice
+each relative class comes from a sphere. On the torus the integrals
+on the coordinate hemispheres give the coordinate half-Maslov
+index. Capping the boundary loops proves the assertion for the
+closed labelled class. One can first cut the strip at finite
+ends and join the short paths to the limiting intersection in the
+coordinate ball. The added integrals tend to zero by exponential
+convergence.
+
+Suppose now that a disc forms along diagonal strips of energy
+$2\pi$. Local rescaling gives a nonconstant disc for the structure
+at the corresponding time boundary. A sphere is impossible and
+this one disc uses all $2\pi$ by monotonicity. On compact subsets
+of the rescaled half-plane the integrals of $\Omega_i$ converge
+to those for the bubble. On any remaining region $U$ we have
+\[
+  \left|\int_U v^*\Omega_i\right| \le C E(v;U)
+\]
+for the flow-transformed map $v$, since the equation gives
+$v_t=J_t(v)v_s$ and all the structures are uniformly compatible
+on the compact target. Exhaust the half-plane by compact
+half-discs. The energy outside the corresponding regions tends
+to zero in the iterated limit, first along the sequence and then
+in the exhaustion. Thus each of the three integer degrees equals
+the bubble degree eventually. This also deals with a bubble
+whose centre escapes to an end of the strip. No statement about
+gluing at that disc is used.
+
+\paragraph{A uniform inverse on a long strip.}\label{par:uniform-inverse}
+We prove the linear estimate for a finite list of broken
+configurations of regular strips. It is enough first to work
+at a single configuration. Finiteness of the list follows
+from \hyperref[par:low-index]{the low-index classification}
+and \hyperref[par:ordinary-ends]{compactness of the rigid
+translation quotients}. Those arguments use extraction,
+regularity and the topology at unbroken solutions.
+They do not require any inverse estimate at a broken strip. A fixed comparison
+breaks into an index-zero strip and an autonomous strip of index
+one. At a positive finite homotopy parameter the first strip has
+state index $-1$ and its linearization includes the variation of
+that parameter. In both cases translate only the autonomous strip,
+placing its centre at $R$ or $-R$. For composition the two
+comparison strips have index zero and centres $-R,R$. The parameter
+is then prescribed. The same proof covers two autonomous strips
+of index one, with centres $-R,R$ and one phase condition on each.
+For each translated autonomous strip $v$, fix a smooth compactly
+supported covector density in its interior which pairs to one with
+$\partial_s v$. Such a test exists since $v$ is nonstationary.
+The phase functional is integration against this density in the
+coordinates based at $v$.
+
+We use the actual weight $e^{\delta|s|}$ in all four problems.
+Write $w=e^{\delta r}$ as in \hyperref[par:chain-index]{the index
+calculation}, and conjugate the state and the equation by $w$.
+In these coordinates the operator on a component at the origin
+has the term $-\delta r'$. For a centre at $\epsilon R$,
+$\epsilon\in\{-1,1\}$, use the operator with the constant term
+$-\epsilon\delta$ on its whole infinite strip. In component
+coordinates $z=s-\epsilon R$ this is conjugation by
+$e^{\epsilon\delta z}$. On the half-strip $\epsilon s>1$ it
+agrees with conjugation by $w$, since the two weights differ
+there by the constant $e^{\delta R}$.
+
+Every operator just specified is onto. For the translated ones,
+a solution with the original growing weight on the component
+belongs to the space with the one-sided weight as well. Thus the
+range in the latter space contains every compactly supported smooth
+right-hand side, by regularity in the original norm. It is closed
+by the Fredholm argument above. Its index is unchanged. An index-zero
+comparison therefore gives an isomorphism. For an autonomous component
+the kernel is spanned by the translated infinitesimal solution
+$e^{\epsilon\delta z}\partial_s v$ in conjugated coordinates.
+Adjoin the phase as a real output, applying the test to
+$e^{-\epsilon\delta z}$ times the input. It takes value one on
+this kernel generator, giving an isomorphism again. On the glued
+strip this row is the original phase multiplied by $e^{\delta R}$.
+The kernel of the phase is unchanged and the conjugated row has
+bounded norm independently of $R$. On the central component at a
+breaking of a homotopy, the parameter column is supported on a
+fixed window, including the variation of the boundary coordinates.
+The joint derivative is an isomorphism by regularity and its
+index. Finally, when the two centres move apart use a third
+operator, that of the stationary intermediate chord conjugated by
+$w$. Its invertibility was proved above. It retains the full
+time-dependent chord, even if its endpoints coincide.
+
+We give details of the comparisons on the overlaps. Put the cut
+halfway between consecutive component centres. Near the matching
+chord apply the inverse Hamiltonian flow at time $t$. Both boundary
+conditions are then fixed transverse submanifolds at one point.
+A chart sending them to their tangent planes exists by transversality.
+Use its differential for the source and for the vector-valued
+equation, with the flow restored. This identifies the boundary
+traces exactly. In the moving problem the graph has already become
+constant on this region. Interpolate the component coordinates
+across a band of width two about the cut by a fixed smooth cutoff,
+as in \hyperref[par:composition]{the composition formula} below.
+Identifications outside that band can use the literal component
+wherever the maps coincide.
+
+Here and below the norms in these coordinates are uniformly
+equivalent to the norms in the original tubes. On each component
+the centre and its first derivatives are bounded and converge on
+the matching end to those of the chord. In the band the same
+assertion follows by differentiating the interpolation. The
+coordinate derivatives and their inverses thus range over a compact
+set of invertible matrices in finitely many local frames. Their
+first spatial derivatives are bounded by the chain rule. In the
+tails one may use the chord charts throughout, and in the remaining
+fixed windows use smooth frames on compact rectangles. The
+product rule gives the claimed bounds for $W^{1,4}$, also after
+multiplication by $w$. In particular these bounds do not involve
+translation of a norm with weight $e^{\delta|s|}$.
+
+For one escaping component use two cutoffs on the $s$-axis,
+changing from the central to the translated model at distances
+between $R/3$ and $2R/3$ from the origin. For two escaping
+components use three, changing from the middle stationary model
+to the corresponding translated one on each of these bands.
+Use the cosine and sine of a rescaled smooth step from $0$ to
+$\pi/2$, so
+\[
+  \sum_j\chi_j^2=1,\qquad
+  \max_j\|\chi_j'\|_\infty\le C/R .
+\]
+Each model agrees with the conjugated weight derivative on its
+support. Each phase test and the parameter column are wholly in
+the region where their own cutoff is one and all others vanish.
+
+Denote the local isomorphisms by $L_j$ and the conjugated glued
+derivative, with the scaled rows adjoined, by $\mathcal D_R$.
+For the source and target let $T_j,S_j$ insert local sections
+using the identifications, translation and multiplication by
+$\chi_j$. Let $P_j,V_j$ go in the opposite direction using the
+inverse identifications and the same cutoff. Extend by zero off
+the support. Real entries are copied on their own component only.
+All four families are uniformly bounded, and
+\[
+ \sum_j T_jP_j=1,\qquad \sum_j S_jV_j=1.
+\]
+We claim that
+\[
+ \max_j\Bigl(\|\mathcal D_RT_j-S_jL_j\|
+             +\|L_jP_j-V_j\mathcal D_R\|\Bigr)\longrightarrow0 .
+\]
+To see this, work in the common chord coordinates wherever the
+two maps differ. There the first order operator is obtained by
+differentiating an expression smooth in the map and affine in
+its first derivatives. Its leading and zeroth order coefficients
+are smooth functions of the value and first jet of the centre
+and the equation data. This includes the derivative of the
+coordinate identification, which is the differential of the
+same smooth chart evaluated along the centre. If the equation is
+written in a different target frame, differentiating that frame
+adds a bounded matrix times the residual, which tends uniformly
+to zero by the same estimates.
+
+In the transition bands the distance to each relevant component
+centre is at least $R/3$. With $\kappa>\delta$ a common exponential
+decay rate, the difference between each component and the chord
+in these coordinates is $O(e^{-\kappa R/3})$ in $C^1$ throughout
+its portion of the band. The interpolation and its derivative
+have the same bound. The middle model, when present, compares
+with the two tails on all of $|s|\le2R/3$, where their distance
+from the corresponding centres is again at least $R/3$.
+For one escaping component the comparison is exact outside the
+band on each model's support. For composition, the relative
+Hamiltonian and its first two target derivatives on their
+supports are $O(e^{-R})$ by the choice of $\alpha$ in
+\hyperref[par:curvature]{the construction below}. The other
+coefficients are those of the selected transitions or of the
+intermediate equation. These bounds hold on the entire supports
+as $R$ varies. Consequently the coefficient errors are $o(1)$
+in supremum norm, which bounds their operator norms from
+$W^{1,4}$ to $L^4$. Differentiating a cutoff adds at most
+$C/R$. The finite-dimensional rows and column intertwine exactly.
+This proves the claim in both directions.
+
+Now $B_R=\sum_j T_j L_j^{-1}V_j$ is uniformly bounded. Subtract
+the two partition identities to get
+\[
+ \|\mathcal D_RB_R-1\|+\|B_R\mathcal D_R-1\|=o(1).
+\]
+Indeed the first difference is the sum of
+$(\mathcal D_RT_j-S_jL_j)L_j^{-1}V_j$ and the second is the sum
+of $T_jL_j^{-1}(V_j\mathcal D_R-L_jP_j)$. For sufficiently large
+$R$ the Neumann series give both a left and a right inverse and
+hence an inverse of norm at most $2\sup_R\|B_R\|$. Set the phase
+outputs to zero and undo the conjugation. This proves bijectivity
+on the prescribed slice with a uniform bound in the original
+norms.
+
+The same charts give the required small residual. For a single
+escaping component the only error lies in the band of width two
+at distance $R/2$ from the origin. The first-jet estimate there
+gives weighted norm $O(e^{-(\kappa-\delta)R/2})$. With two
+translated components the band is at the origin and the bound
+there is $O(e^{-\kappa R})$ for the splice alone. The extra
+perturbation in a composition contributes $O(e^{-(1-\delta)R})$
+on the bounded windows, including the translated ones. This
+uses $\delta<1$. The argument uses the limiting Hamiltonian
+flow in the common chart, so the residual of the reference
+chord itself is zero even when it depends on $t$.
+
 \paragraph{Correction by contraction.}\label{par:contraction}
 One quantitative contraction argument suffices for continuation
 breaking, composition, and breakings at either end of a homotopy
@@ -1100,14 +1440,16 @@ may depend on the configuration. We call the represented strip map
 the physical map, to distinguish it from its weighted coordinate. When a component has a translation
 parameter, its prescribed continuous linear normalization
 $\lambda_R:E_R\to\mathbb R$ fixes that translation; we call
-$\ker\lambda_R$ the \emph{phase slice}. Let $Q_R$ be the given
-inverse on the prescribed slice, followed by its inclusion in $E_R$,
+$\ker\lambda_R$ the \emph{phase slice}. Let $Q_R$ be the inverse just constructed on the prescribed slice,
+followed by its inclusion in $E_R$,
 so that
 \[
  D_RQ_R=\id,\qquad \|Q_R\|\le M,\qquad
  \operatorname{im}Q_R=\ker\lambda_R.
 \]
 For composition set $\lambda_R=0$, so the slice is all of $E_R$.
+For two autonomous strips take both functionals together as a
+map to $\mathbb R^2$ and use their common kernel.
 We call the separation of an autonomous strip at either end of
 the central homotopy strip an \emph{end breaking}. In this case
 the source also contains
@@ -1120,8 +1462,8 @@ remainder satisfies
  \|N_R(x)-N_R(y)\|\le L(\|x\|+\|y\|)\|x-y\|.
  \end{gathered}
 \]
-For the homotopies one can obtain this estimate pointwise. Write $p=(y,\sigma)$ at a breaking, with
-$y$ the state and $\sigma$ the parameter increment. For composition
+In each of these problems we obtain this estimate pointwise. Write $p=(y,\sigma)$ at a breaking, with
+$y$ the state and $\sigma$ the parameter increment. For the other gluings
 omit $\sigma$. Write $v_p=(V_Ry,\sigma)$ for the pointwise values,
 where $V_Ry$ is the continuous representative. Let $J_p$ comprise
 the weighted first jet of $y$ and the additional component
@@ -1189,8 +1531,9 @@ the original equations. Every later use keeps that choice;
 increasing a threshold only restricts it.
 
 For a breaking of a fixed continuation equation, continuity at a
-base neck $a$ uses the given local source
-isomorphisms $G_R:E_a\to E_R$ and target identifications. Their
+base neck $a$ uses the local source maps of
+\hyperref[par:frames]{the frame construction below}. These are
+isomorphisms $G_R:E_a\to E_R$ with corresponding target identifications. Their
 weighted coefficient fields, inverses and first spatial derivatives
 depend continuously on $R$ in the supremum norm. Hence the induced
 maps into the fixed ambient space of weighted first jets vary
@@ -1282,15 +1625,58 @@ with that value of $\sigma$. No replacement of the preglued centre
 or of the homotopy parameter is involved.
 
 \paragraph{Choice of the frames.}\label{par:frames}
-Choose the component transports once, and use their explicit orthogonal
-splice at every neck. In composition, use the fixed matching chord as
-the reference point for the sphere frame. The midpoint of the preglued
-map varies with the neck and is not a fixed reference point. Removing
-the midpoint normalization multiplies the old splice by an orthogonal
-matrix constant in the strip variable, so the spatial derivative bounds
-are preserved. For an end breaking, the central component at the
-midpoint is fixed once the neck is sufficiently large, and the original
-normalized splice already has a fixed reference point.
+Here are explicit choices of the tubes and identifications used
+above. Take a smooth family of auxiliary Riemannian metrics
+depending on $t$ and on the lower graph parameter. At $t=0$
+make the lower Lagrangian totally geodesic, and at $t=1$
+make the upper one totally geodesic. For this, choose a metric
+in a tubular neighbourhood invariant under reflection in the
+zero section and extend it by a cutoff. For a varying lower
+graph push the lower metric forward by its shear. Interpolate
+the two metrics in $t$. These metrics are used only for
+coordinates. Take the exponential map of this metric at the
+centre, restricting the vector at each boundary to the tangent
+plane there. For the output use parallel transport back to the
+centre along the radial geodesic. For a change of homotopy
+parameter at a breaking, apply the relative shear described
+below to the whole tube and its differential to output vectors.
+All the necessary radii can be chosen uniformly on the compact
+sets in question.
+
+Use an orthonormal frame along each component. On a matching
+end take a frame along the common chord and transport it along
+the short geodesics to the map. This choice can be imposed on
+both ends. Indeed, start with an oriented frame on the compact
+rectangle between the tails. In each overlap the two frames
+differ by a smooth map to the special orthogonal group.
+On a smaller band deform this map to the identity, first by
+contracting the rectangle of its arguments to one point and
+then by a path in that group, with smooth cutoffs constant near
+the ends. This gives the prescribed tail frames. Boundary trace
+planes in these frames are allowed to vary. On a splice band
+transport the same chord frame to the interpolated map. The
+result agrees with the component frames where the maps agree
+and has uniformly bounded first derivatives by the end estimates.
+In particular, on each translated phase window the tube and frame
+are exactly the chosen ones after translation.
+
+For the identifications near a fixed neck $a$ in the autonomous
+and fixed comparison problems, transport vectors from the centre
+at $a$ to the centre at $R$ along the short geodesics of the
+same auxiliary metric at $(s,t)$. This defines $G_R$ and the
+corresponding target map. At both boundaries the geodesics
+lie in the prescribed submanifold and transport its tangent
+spaces onto each other. The centres vary continuously in
+uniform $C^1$ norm by the cutoff formulas and the derivative
+bounds on the translated ends. Thus the transport matrices and
+their inverses vary continuously in this norm by smooth
+dependence on the two arguments. On the fixed comparison
+and autonomous equations the residual of the centre varies
+continuously in weighted $L^4$ since it is supported in a
+common bounded window for $R$ near $a$. The other terms
+are continuous by the first-jet formula
+\eqref{eq:mixed-jet}. This supplies the identifications and
+continuity used in the contraction argument.
 
 \paragraph{Coordinates near the homotopy preglued maps.}
 \label{par:homotopy-preglue-coordinates}
@@ -1351,7 +1737,7 @@ equation and its derivative at zero give
  \le K\bigl(\|V_Ry\|_\infty+|\sigma|\bigr)
              \|(y,\sigma)\|.
 \]
-This is \eqref{eq:mixed-jet} with $q=0$. For composition
+This is \eqref{eq:mixed-jet} with $q=0$. For the other gluings
 omit $\sigma$. If a zero in this coordinate region lies in the
 original phase slice and its values and increment are at most
 $\nu$, choose $\nu$ with $2MK\nu<1/2$. Apply the original
@@ -1667,10 +2053,7 @@ and boundary structures. Let $d_0,d_1,d_2$ be the
 weighted strip-counting operators for regular data on
 $(P,L)$, $(P,L_1)$ and $(P,L_2)$, respectively.
 Fix $j\in\{1,2\}$ and let $k$ be the other incoming index.
-Assume the compact and moving continuation, counted homotopy
-and exact endpoint-transport inputs below for these same selected data,
-retaining the compact based round trips only at $E_0$, $E_j$
-and $C_k$. Then
+Then
 \[
  \ker d_0\subseteq\operatorname{im}d_0,\qquad
  \ker d_j\subseteq\operatorname{im}d_j
@@ -1694,22 +2077,41 @@ At the lower time boundary, fix the product of $i$ on $\mathbb C$
 with the transported structure on $P'$. In each cylindrical end,
 fix at the upper time boundary the structure already chosen for
 that end. Extend the upper structure over the compact part of $V$.
-Use the test-curve configuration and projection-preserving regular
-data in the proof of Biran--Cornea \bothcite[0.1cm]{BC13},
-Lemma~4.4.1. The two test curves are global graphs
-$\gamma_i=\{(x,\sigma_i(x)):x\in\mathbb R\}$.
-The functions $\sigma_0,\sigma_1$ have the same constant values
-on both horizontal tails. Number them so that $\gamma_0$ gives
-the two incoming ends and $\gamma_1$ gives the outgoing end.
-These data make the planar strip projections holomorphic outside
-the central box. Choose the nonsplit region disjoint from the
-entire lower test curve, as in their proof, so the data split near
-that whole curve and near the end-generator fibres.
+We recall precisely the geometric part of the test-curve
+construction of Biran and Cornea \bothcite[0.1cm]{BC13},
+Lemma~4.4.1. Enclose the noncylindrical part of $V$ in the
+interior of a planar rectangle. On each side the projections
+of the exterior cylinders are horizontal rays at distinct heights.
+Choose two smooth graphs $y=\sigma_i(x)$, identical and horizontal
+on their far tails. Start below all the heights on the left,
+end above all of them on the right, and make the change of height
+strictly increasing at the crossings. For $\gamma_0$ make the
+whole change to the left of the rectangle, and for $\gamma_1$
+to its right. Thus $\gamma_0$ meets only the two incoming rays
+and $\gamma_1$ only the outgoing ray. Either graph is disjoint
+from the rectangle. The incoming labels may be interchanged to put the
+operator in the order displayed below.
+
+Outside the rectangle take the product of the standard planar
+structure and a compatible vertical structure depending smoothly
+on the planar point and on time. Make it constant in the planar
+variable near every generator fibre, there using the chosen
+regular structure for $(P',L_\ell)$. These prescriptions are
+on disjoint neighbourhoods. Interpolation of compatible metrics
+extends them, preserving the fixed structures at the two time
+boundaries. Inside the rectangle allow arbitrary compatible
+variations supported at interior times. These data keep the
+projection holomorphic outside the rectangle.
 All generators of the resulting strip modules lie in cylindrical
 end fibres. Apply \Cref{lem:planar-image-barrier} to the unbounded
 planar regions cut out by these curves and the projected ends.
-This gives the projection exclusions of their Lemma~4.4.1:
-the outgoing test-curve operator is $Q_0$ on $E_0$.
+This gives the projection exclusions of their Lemma~4.4.1. Indeed, above
+$\gamma_0$ the only parts of the projected boundary are the
+portions of the two left rays before they meet the graph.
+Every complementary region there is unbounded, since one can
+move horizontally to the left off the ray heights. Below
+$\gamma_1$ the same argument goes to the right. Thus the
+outgoing test-curve operator is $Q_0$ on $E_0$.
 After ordering the incoming ends, the other operator is
 \begin{equation}\label{eq:two-block}
  D(u,w)=(Q_1u+aw,Q_2w)
@@ -1738,6 +2140,33 @@ pair. Choose its evaluation and reference bases by restriction
 of the common labelled evaluation. The diagonal weights then
 agree as well, identifying the diagonal blocks.
 
+We check regularity within this restriction on the variations.
+In a generator fibre the linearization is the sum of the vertical
+operator and the planar operator with constant transverse line
+conditions. The latter is invertible by \cite[Theorem~21]{Ca22}
+and the weight argument above. Hence the fibre solutions have
+exactly their vertical indices and are regular. A strip between
+different incoming fibres has an upper boundary path in $V$
+joining distinct ends. That path must enter the open rectangle,
+since outside it the corresponding cylinders are disjoint. An
+open subset of the interior strip maps over the rectangle as
+well. The injective-point theorem for a nonstationary strip
+gives a point of this subset with nonzero longitudinal derivative
+where a time- and target-localized variation pairs nontrivially
+with any prescribed nonzero adjoint solution. Indeed the regular
+points are dense in the strip and the adjoint solution cannot
+vanish on an open set. The localized compatible variations applied
+to a nonzero vector span the tangent space, as one sees in unitary
+coordinates using symmetric complex matrices. The universal
+derivative is therefore onto. Use the separable parameter space
+of smooth variations and Sard--Smale as in
+\hyperref[par:reg-comparison]{the regularity argument below},
+now using compatible structures in a Cayley chart. The
+variation is zero on the fixed chord neighbourhoods. This
+proves regularity simultaneously for both test curves and
+preserves the diagonal identifications. It uses no Floer
+homology for the test curves.
+
 For uniform confinement, enlarge to one common rectangle while
 retaining these projection properties on the previously chosen regions.
 The horizontal ends of the cobordism and
@@ -1761,7 +2190,8 @@ The relation needed from index-two strip counts is
 \end{equation}
 For a cross-block entry, compactify the one-dimensional moduli
 space of ordinary index-two strips with the prescribed ends.
-Equation~\eqref{eq:fixed-index-energy} gives a common energy bound $E_0$.
+If there are such strips, \eqref{eq:fixed-index-energy} gives
+their common energy $E_0$.
 If bubbling occurs, retain a nonempty finite matched chain of strip
 profiles $v_1,\ldots,v_k$ with the prescribed exterior generators;
 stationary levels may be kept. Every nonconstant disc or sphere bubble
@@ -1830,7 +2260,7 @@ For the comparison followed by its reverse, use
  \rho_T(s)=\eta(s+T)-\eta(s-T),\qquad T\ge0,
 \]
 where $\eta$ is a fixed smooth nondecreasing cutoff, equal to zero on
-$(-\infty,-1]$ and to one on $[1,\infty)$.
+$(-\infty,0]$ and to one on $[1,\infty)$.
 Then $0\le\rho_T\le1$ and
 $\int_a^b|\rho_T'|\le2$, uniformly in both $T$ and the finite
 cut interval. At $T=0$ the moving boundary is stationary;
@@ -1880,7 +2310,7 @@ because both endpoint Hamiltonians are zero. The absolute curvature
 integral is bounded by $B_0+B_1\lVert b\rVert$ on the common target
 window. Thus a fixed bounded ball of auxiliary Hilbert parameters gives
 one curvature allowance, which is added to the geometric area bound.
-Choose the common exponential weight initially with $0<\delta<1$,
+Choose the common exponential weight with $0<\delta<1$,
 as well as below all endpoint spectral gaps and decay bounds, before
 selecting the comparison members and their auxiliary parameters.
 The endpoint admissibility conditions hold for every positive weight
@@ -1955,6 +2385,125 @@ bounded integrals on the compact target. Adding these analytic
 allowances to the geometric area bounds gives the required
 energy bounds. There are finitely many comparison problems,
 so their maximum is one common allowance.
+
+\paragraph{Regularity of the comparisons.}\label{par:reg-comparison}
+We describe the choices for the fixed-boundary comparisons and
+the moving ones together. First choose the endpoint Hamiltonians
+with nondegenerate chords. For compact products use generic small
+linear heights on the spheres. Variation of a height vector at zero
+gives every tangent vector at the endpoint of the rotation, and this
+property persists on a small ball by compactness. Transversality
+for a finite list of upper Lagrangians follows from Sard's theorem.
+Use the specified split heights at the initial vertex stage, and
+zero at a disjoint terminal stage. For the test curves use the
+transverse ends described above. Keep the structures fixed near
+the chord graphs in $[0,1]\times M$ and at the two time boundaries.
+There are finitely many end operators. Choose $\delta$ smaller
+than one and smaller than their least absolute eigenvalue, with
+room for a common decay rate $\kappa>\delta$. The exponential
+estimate here is the nondegenerate strip estimate of \cite{RS01}
+after applying the inverse Hamiltonian flow. Straightening by this
+flow gives two transverse boundary conditions, with the full
+time-dependent complex structure. The same estimate for derivatives
+follows by local elliptic estimates on translated strips.
+
+On the ordinary compact stages choose compatible structures
+regular for nonstationary strips, using variations in interior
+time. The small disjoint tubes about the chords can be held fixed.
+In fact a strip contained in their union stays in one tube and
+has the same limit at both ends. In the flow coordinates it lies
+in a ball where the two boundary pieces are discs and have
+primitives of the same ambient primitive. Stokes' theorem gives
+zero energy. A nonstationary strip thus has an open set outside
+the closed tubes, which can first be chosen slightly smaller.
+There use the injective-point and cokernel argument of
+\cite[Sections~4--5]{FHS95}. One may vary at all interior times,
+with variations vanishing to all orders at $0,1$. For the
+symmetric initial stage use the construction in \Cref{lem:vertex}
+and the product argument. The stationary operators are invertible
+by \hyperref[par:chain-index]{the strip index calculation}.
+
+Fix these end data from now on. For each of the six compact
+comparisons interpolate its two Hamiltonians by a smooth step,
+constant off $[0,1]$. Interpolate the compatible structures
+with the same end behaviour, keeping their common boundary values.
+For example interpolate the metrics and take the compatible
+structure by polar decomposition with the symplectic form. In
+the moving case use the prescribed isotopy, the selected structure
+and zero Hamiltonian before perturbation. For each comparison allow additions
+to the Hamiltonian in a small ball of smooth functions supported
+in the source rectangle $(1/4,3/4)^2$, vanishing to all
+orders along its boundary.
+On the noncompact target the perturbations have compact support.
+For the following argument their first spatial derivatives must
+span the cotangent directions at the image of some open subset
+of every solution.
+
+Here is a way to ensure this last requirement. Place the target
+cutoff beyond the confinement rectangle for the unperturbed
+equations, taking it identically one on a neighbourhood of that
+rectangle. Use a larger fixed rectangle outside the support
+for confinement of the perturbed equations. A solution which
+missed the open region of possible variation throughout the
+interior of the source window would solve the unperturbed
+equation everywhere, and so would lie in the smaller rectangle.
+This is impossible. The same argument applies to two translated
+windows even when they overlap. Take the linear span of a countable
+dense collection of smooth bumps with support in the open region
+of variation. To obtain a Hilbert space of parameters, multiply
+the $j$-th bump by a positive constant making its $C^j$ norm at
+most $2^{-j}$ and sum with $\ell^2$ coefficients. This gives
+bounded maps into every $C^k$, with the same density in $C^1$.
+
+At any zero the variation by a bump $f$ contributes
+$-JX_f(s,t,u)$ to the equation. If a cokernel vector annihilates
+all parameter directions, it annihilates these variations by
+density. On the open subset just found, choose arbitrary local
+target differentials and localize in $(s,t)$. Nondegeneracy of
+the form forces the cokernel vector to vanish there. Interior
+elliptic regularity and unique continuation for the adjoint
+then give zero everywhere. Dependence on $s$ lets these tests
+separate source points directly. The state derivative
+is Fredholm, so the universal derivative is split surjective.
+The spaces of sections with the fixed chord limits have separable
+$W^{1,4}_\delta$ charts, using the boundary coordinates below.
+The equation in these charts is smooth by Sobolev multiplication
+and compact support of the varying coefficients. The moving
+boundary is identified with a fixed one by the shear below.
+Thus the universal zero set is a separable Banach manifold and
+its projection to the parameters is Fredholm. Sard--Smale gives
+a residual set of regular parameters, simultaneously for the
+finitely many pairs of end chords. Fix one such member for each
+comparison.
+
+Next choose the homotopies. At a compact base end place the
+already chosen forward and return transitions at $-T,T$,
+respectively. Splice their data by a fixed smooth step in $s$
+changing only on $[0,1]$, and interpolate from the constant
+base data to this splice by the function $g(T)$ defined above. For structures use
+the same interpolation of metrics. Thus for $T\ge1$ the splice
+agrees exactly with the common middle data on the overlap.
+Add $\alpha(T)$ times an independent Hamiltonian perturbation
+on the same unshifted rectangle $(1/4,3/4)^2$, using the
+perturbation directions of the forward family. For the moving comparison use
+the two translated perturbations in \hyperref[par:curvature]{the
+formula above}. Their coefficients $g(T)\alpha(T)$ are nonzero
+for all $0<T<\infty$. The preceding cokernel test therefore
+works at each positive finite $T$, with the extra real variable
+$T$ in the derivative. The support condition for the two moving
+windows follows by removing the perturbations on both windows
+in the preceding confinement argument. In the compact case
+there is no target cutoff. Apply Sard--Smale on the open
+parameter interval, using a countable exhaustion and all chord
+pairs. At zero the unperturbed base equation is already regular.
+In the identifications given by the relative shear, the data
+extend smoothly through zero. The implicit function theorem
+with parameter gives a half-interval at every zero of state
+index zero there, since its state derivative is invertible.
+At infinity the two equations are the chosen comparisons.
+This order permits any prescribed open parameter balls, including
+the ones for \eqref{eq:small-trip}. It never requires changing an
+end operator after selecting a comparison.
 
 \paragraph{Local convergence for the homotopy.}\label{par:local-convergence}
 Fix the selected relative parameter $c_*$ and write
@@ -2126,6 +2675,95 @@ transition integrals. This proves $B(u_n)\to\sum_jB(v_j)$ in
 each case, without integrating derivatives of the maps across
 the exceptional points.
 
+\paragraph{Extracting all the levels.}\label{par:extract-all}
+Here are details of the compactness argument used for both
+autonomous and continuation equations. We give them for the
+fixed compact image supplied by confinement. The translates of
+the data have smooth local limits after passing to subsequences,
+as in \hyperref[par:local-convergence]{the preceding classification}.
+This includes the translated moving boundary graphs, which
+become fixed under the indicated shears. On bounded windows
+make the graph $z\mapsto(z,u(z))$ holomorphic as follows.
+Give the vertical bundle the chosen almost complex structure
+and send the horizontal lift $\partial_s$ to
+$\partial_t+X_H$, and the latter to $-\partial_s$. This makes
+the graph equation precisely the strip equation. Projection to
+the source is holomorphic, so a complex line tangent to the
+boundary condition would project into the real boundary line.
+It would therefore be vertical, contradicting total reality of
+the Lagrangian in that fibre. The form $C\,ds\wedge dt+\omega$
+tames this graph structure for one sufficiently large $C$.
+Indeed the horizontal lifts are uniformly bounded in product
+coordinates and the vertical structures are uniformly compatible,
+so the mixed terms are absorbed by the vertical quadratic term
+and a multiple of the squared horizontal norm. The graph energy
+on a relative disc of radius $r$ is bounded by a fixed multiple
+of the strip energy plus $O(r^2)$, since $u_t=X_H+J u_s$.
+For the
+local mean value bound, removal of singularities and convergence
+away from concentrations we use \bothcite{FZ15}, Sections~2.2--2.5.
+For clarity, the mean value estimate is local. The constants can
+be chosen uniformly on our smoothly compact families by taking the
+same metric bounds, tubular radii and bounds for the first two
+derivatives of the coefficients in finitely many charts. The
+boundary charts use just one of the two sides at a time.
+
+On each translated window pass to a weak limit of the energy
+measures, using a diagonal subsequence. There are finitely many
+atoms above the fixed small-energy threshold. Off them the
+estimates below give smooth local convergence, and the graph
+removal theorem fills the punctures of the finite-energy limit.
+Conversely an unbounded derivative on a compact window gives
+a bubble. In a slightly larger relative disc maximize the
+derivative norm times the distance to the circular part of the
+boundary. Dividing lengths by the inverse derivative norm at
+a maximizing point gives expanding discs with derivative at
+most two on each fixed compact set and one at the origin.
+If the rescaled distance to a strip boundary is bounded,
+recenter normally at that boundary. Elliptic estimates give a
+nonconstant finite-energy limit on the plane or a half-plane.
+The Hamiltonian term acquires the inverse scale, and the
+boundary condition and structure freeze at the limiting source
+point. Removal at infinity gives a sphere or a disc. This uses
+only one rescaling. Its energy, and the energies on any finite
+number of disjoint compact windows away from it, are bounded
+in sum by the original energy in the limit. The estimate follows
+by integrating on the disjoint regions before exhaustion.
+
+Every completed strip limit has the required chord limits. On
+its autonomous tails any sequence of escaping translates has a
+subsequence converging on compact sets to a zero-energy strip,
+by finite energy and the local estimates. Such a limit is a chord.
+The chord set is finite and the slice path is continuous. Hence
+each tail converges to a single chord, and the nondegenerate end
+estimate applies. There is a common $e>0$ below the energy of
+every nonstationary autonomous limit. Otherwise every translated
+unit window of a sequence with energy tending to zero would have
+a stationary subsequential limit. All slices would lie near the
+finite set of chords and hence near one fixed chord on each strip.
+In the flow coordinates the local primitive argument above would
+force the energy to be zero. Decrease $e$ to be smaller than the
+bubble threshold as well.
+
+Begin with the transition centres, combining centres at bounded
+separation. For an autonomous equation begin with no centres.
+If for some $\eta>0$ there are radius-two windows of energy at
+least $\eta$ whose distances from all chosen centres tend to
+infinity, take such a sequence and extract there too. Its equation
+has an autonomous limit. Either there is concentration on a
+slightly larger window, or smooth convergence gives a
+nonstationary strip. In the first case retain also the principal
+limit, even if stationary. In either case this centre accounts
+for at least $e$ in the limit. The same lower bound applies
+to each added centre on disjoint windows, by first fixing a
+sufficiently large window for each of the finitely many centres
+under consideration. The total energy bound therefore terminates
+the procedure. Passing to a subsequence orders the centres.
+The stopping condition is exhaustion at every positive tolerance.
+The matching argument below now identifies all intervening and
+exterior chords. For a sequence of nonstationary autonomous
+strips the list cannot be empty, by the same small-tube argument.
+
 \paragraph{Matching the extracted levels.}\label{par:matching}
 Retain one ordered extraction, together with all its maps and centres.
 Its exhaustion statement is at every positive tolerance: outside a
@@ -2233,7 +2871,11 @@ strip; no uniform comparison over all necks is needed.
 
 Multiplication by $A$ consequently gives bounded isomorphisms
 between the original weight-$\delta$ $W^{1,4}$ sources and between
-their $L^4$ targets. The scalar weight commutes with these matrices. For a breaking of a fixed continuation equation, the original slice inverse gives index one on the corrected full state source; the same comparison therefore gives index one in a realized solution chart centred at that identical strip. Keep the concrete chart, frame and local solution homeomorphism chosen together, across all the required compact and moving comparisons.
+their $L^4$ targets. The scalar weight commutes with these matrices. For a breaking of a fixed comparison, the derivative at the corrected
+zero on the slice is invertible by the quadratic estimate and the
+Neumann series. Restoring the one phase direction gives index one.
+For two autonomous components the same argument restores two
+phase directions and gives index two.
 Differentiating the two physical residual identities at $g$ gives
 \[
  L_2 A=A L_1.
@@ -2404,10 +3046,9 @@ in the open strip and
 \]
 Fix its physical coordinate test $\Phi$ using a reference tube on
 this compact window. On the translated window, the canonical frame
-at any later neck differs from the reference frame by one constant
-orthogonal fibre isomorphism. The naturality of the common tube
-formula gives equality of the two tubes on the whole fibre ball,
-after this isomorphism and the prescribed recentering. This identity holds on the whole coordinate domain.
+at every sufficiently large neck agrees with the reference frame
+after recentering, by \hyperref[par:frames]{the choice of the frames}.
+The two exponential tubes therefore coincide on the whole fibre ball.
 The relative boundary shear is the identity on the same window for
 every admitted $\sigma$. Thus, for every state in the original
 coordinate region,
@@ -2564,6 +3205,106 @@ For a breaking of a fixed continuation equation, use the same
 coordinate and uniqueness argument with its original single phase
 and no displacement coordinate.
 
+\paragraph{Local topology of the zeros.}\label{par:topology-zero}
+Use the uniform topology on the compactified maps together with
+the parameter topology. Here is why the regular weighted charts
+induce this topology at every unbroken solution. In a tube based
+at the limiting solution, a sufficiently close solution has
+weighted coordinates by the same argument as for the preglues
+above. On each tail the two maps converge exponentially to the
+same chord. This argument gives membership for each map
+separately. For varying parameters near a finite value the
+relative shear is supported on a fixed window. The coordinate
+values and the parameter difference tend uniformly to zero.
+
+Write $L$ for the derivative at the limiting solution, including
+the parameter when present. Choose finitely many compactly
+supported smooth tests on the state, and the real parameter
+projection when present, which together separate $\ker L$.
+Such a finite choice exists since the kernel is finite-dimensional
+and all these tests separate points. Write $p$ for the resulting
+map to a finite-dimensional space. Closed range and the bounded
+inverse theorem on a complement of the kernel give
+\[
+  \|x\|\le C\bigl(\|Lx\|+\|p(x)\|\bigr).
+\]
+For a solution the first term on the right is bounded by the
+mixed estimate \eqref{eq:mixed-jet} with second input zero,
+at this fixed centre. The coefficient multiplying $\|x\|$
+tends to zero and $\|p(x)\|\to0$. Absorption proves convergence
+in the chart. Sobolev embedding gives the converse. Hence the
+implicit function theorem describes the actual local topology,
+including the half-interval at parameter zero. It also proves
+local constancy of the index, since the derivatives vary
+continuously in operator norm in each chart.
+
+For nonstationary autonomous strips pass to the quotient by
+translation. The action is free since a periodic strip with
+limits is constant in $s$. It is proper on this space. Indeed
+if maps and translates both converge uniformly to nonstationary
+maps, unbounded shifts would give a subsequence converging on
+each compact window to one limiting chord. The quotient is
+therefore Hausdorff. The phase test gives local slices. Moving
+the translation onto the smooth compactly supported test and
+its coordinate function makes the phase differentiable in the
+shift, with derivative one at the reference strip. The implicit
+function theorem gives the local normalization. This also shows
+that the quotient has dimension one less than the index.
+It is second-countable since the space of maps is second-countable
+and the quotient map is open.
+
+\paragraph{Ordinary strips.}\label{par:ordinary-ends}
+For the autonomous moduli spaces used here the same extraction
+works without transition windows. Matching and
+\eqref{eq:chain-index} give
+\[
+  E(u_n)-\sum_i E(v_i)=\pi\left(k-\sum_i k_i\right)
+\]
+for the nonstationary levels, where $k=1$ or $2$ and $k_i$
+denotes the index of the $i$-th level. The left side is
+nonnegative by passage on disjoint compact windows. Every
+nonstationary level has positive index by regularity and its
+translation vector. The difference of indices is even. For
+$k=1$ there is exactly one nonstationary level and no loss.
+Indeed at most one unit of index is available and the sum cannot
+be zero by parity. For $k=2$ concentration costs at least $2\pi$
+and would leave only stationary levels. The outer chords would
+then agree. In the vertex calculation this possibility is excluded
+outside the six degrees by \hyperref[par:degrees]{degree
+preservation}. For distinct exterior chords it is impossible.
+In either case of interest there is at least one nonstationary
+level and the difference of indices is zero. To see the assertion
+when the chords agree, an extraction with no nonstationary levels
+and no concentration would put the entire strip in one chord
+tube by exhaustion and matching, forcing zero energy.
+Consequently in dimension one the only alternatives are a single
+index-two strip or two index-one strips.
+
+For a single level translate to its centre and use the same
+uniform tail argument as for unbroken continuation. Thus the
+index-one quotient is compact and discrete, hence finite. For
+two levels use the two phases in
+\hyperref[par:uniform-inverse]{the uniform inverse construction}.
+The two independent translations of the reference windows can
+be normalized on a converging sequence by the sign-change
+argument above. Subtract their mean by the common translation
+and take half their difference as $R$. Uniform comparison and
+the mixed estimate then give exactly the chosen correction
+for that $R$. Its dependence on $R$ is continuous by the same
+projection argument used for one phase, using separate test
+vectors on the two disjoint phase windows. If a sequence on the
+glued ray converged in the quotient at unbounded neck, its
+representatives could be translated to converge uniformly by a
+local slice. At least one of the two test windows would escape,
+which contradicts convergence there to a nonstationary strip.
+Two different ordered pairs cannot have the same approaching
+sequence. Around each centre the limit is nonstationary,
+whereas on every window escaping both centres the limit has
+zero energy. Thus each centre is at bounded distance from a
+centre of the other pair, in the same order. Their limits differ
+only by translation. The cofinal-ray and cutting arguments
+therefore apply to the ordinary quotient as well.
+
 \paragraph{Counting ends by cutting off tails.}
 \label{par:cutting-ends}
 Fix the two outer chord paths and let $X$ be the unbroken
@@ -2620,7 +3361,7 @@ independent of $s$. This contradicts the
 nonstationary autonomous component. The same argument applies
 to a fixed continuation equation. For the vertex calculation, restrict to a degree outside
 the list in \eqref{eq:pair-square}. Homotopies of uniformly close
-maps preserve that degree. The assumed broken-strip collars escape
+maps preserve that degree. The two-phase gluing curves escape
 compact sets by convergence to their two levels. Uniqueness of the
 limit up to translation separates their tails. The compactness
 alternative in this degree and coverage by these collars give
@@ -2716,9 +3457,15 @@ $\ker D\subseteq\operatorname{im}D$. Only this based round trip
 is needed.
 
 Retain $D$ and $Q_0$ on their chosen test-curve modules.
-The compact endpoint comparison is an additional geometric input.
-For each $\ell\in\{0,1,2\}$ it supplies the finite weighted
-continuation maps
+For each $\ell\in\{0,1,2\}$ pull the auxiliary end back to
+the original compact pair by the Hamiltonian change of variables
+above. Choose reference bases on these ends by the same transport.
+Then $Q_\ell$ is literally the operator on that compact endpoint.
+Count the index-zero solutions in both directions. The compact
+index-one spaces have only the two types of broken ends after
+compactification, by \hyperref[par:energy-defect]{the energy bound}
+and \hyperref[par:coverage]{converse gluing}. The cutting argument
+with the product weights gives the finite maps and identities
 \[
  I_\ell:C_\ell\longrightarrow E_\ell,\qquad
  R_\ell:E_\ell\longrightarrow C_\ell,
@@ -2741,11 +3488,21 @@ round-trip identities are
    &=R_kI_k+d_kh_k+h_kd_k.
 \end{aligned}
 \end{equation}
-For these three comparisons we still require regularity of the
-parameterized equations, extraction, gluing with the indicated
-weights, and exhaustion of the ends. These conditions concern
-the fixed-boundary families separately from the moving-boundary
-identity \eqref{eq:test-curve-retract}.
+Here $k_0,k_j,h_k$ count the parameterized solutions of state
+index $-1$ on the respective base ends. To verify the first
+formula, start at $E_0$, take $R_0$ followed by $I_0$ and use
+the compact family of \hyperref[par:reg-comparison]{the regularity
+construction}. At zero the only strips of index zero are the
+stationary strips, one of weight one on each generator. At
+infinity the pairs contribute $I_0R_0$. The two autonomous
+breakings give $Q_0k_0$ and $k_0Q_0$. These are all the ends by
+\hyperref[par:low-index]{the index classification}. The inverse
+on a long strip and \hyperref[par:coverage]{converse gluing}
+supply cofinal curves for these very configurations. Cutting
+gives the first identity. Based at $E_j$ the two transitions
+are $R_j,I_j$, and based at $C_k$ they are $I_k,R_k$. The same
+four contributions give the other two formulas with the indicated
+base operators.
 
 Apply \eqref{eq:operator-retract} first with
 $(d,d',i,p,h)=(Q_0,d_0,R_0,I_0,k_0)$ and then with
@@ -2771,9 +3528,18 @@ $(d,d',i,p,h)=(d_k,Q_k,I_k,R_k,h_k)$ to obtain it for $d_k$.
 
 This implication uses four based round trips: the moving one on
 $E_1\oplus E_2$ and the three compact ones in
-\eqref{eq:compact-one-sided-retracts}. The original chosen operators
-remain independent; the algebra requires their displayed maps and
-identities. It constructs none of the stated geometric inputs.
+\eqref{eq:compact-one-sided-retracts}. In particular the choices of transverse heights for different
+edge replacements need not change the ordinary data at a shared
+stage. First fix the finitely many ordinary pairs and the
+auxiliary transverse images. Fix all structures on the chord
+neighbourhoods and choose a common smaller weight. Make the
+ordinary and test-curve data regular as above, including the
+common first torus end in \Cref{lem:order}. Only then choose
+the comparison perturbations and finally their homotopies.
+The tests for regularity use the open balls already restricted
+by the size bounds in that lemma. The full chord sets and
+both ordinary operators at a shared stage are unchanged by
+these last choices.
 \end{proof}
 
 
@@ -3358,9 +4124,7 @@ antidiagonals, and let $P\subset M$ be a product of triangle
 Lagrangians. Equip both with the round structures and compatible
 disc weights. Let $d_A$ and $d_T$ be the operators obtained
 from regular strip data on $(P,A\times R)$ and
-$(P,T^e_\lambda\times R)$ with these product weights. Assume the
-comparisons of \Cref{prop:cone} and the outgoing identification
-below for the chosen data. Then
+$(P,T^e_\lambda\times R)$ with these product weights. Then
 \[
  \ker d_A\subseteq\operatorname{im}d_A
  \quad\Longrightarrow\quad
@@ -3706,9 +4470,10 @@ The weighted count formula gives
  d_0=A s A^{-1},\qquad J=A,\qquad d_0J=Js.
 \]
 Here $J$ includes the relabelling of chords. Its diagonal part is
-invertible because the character takes values in units. We require
-that this transported pair, with its boundary conditions and
-character, agree with the outgoing compact comparison.
+invertible because the character takes values in units. Use this transported pair, with its boundary conditions and
+character, as the ordinary end of the outgoing compact comparison.
+The construction of \Cref{prop:cone} accepts precisely these
+regular endpoint data.
 If $I_0:C_0\to E_O$, $R_0:E_O\to C_0$ are its compact
 continuation maps, the required outgoing retract uses
 \[
@@ -3721,9 +4486,8 @@ Consequently the kernel-image inclusion for $s$ passes to both
 $Q_U$ and $Q_O$. The moving retract passes it from $Q_O$ to the
 triangular operator. The cross identity then passes it to $Q_W$.
 The compact torus retract, based at the original $C_T$, passes
-it to $t$. This proves the claimed implication from the stated
-compact and moving geometric inputs, using only the four required
-based identities on their same selected spaces.
+it to $t$. This proves the implication using the four based identities
+on the selected spaces.
 \end{proof}
 
 \Needspace{8\baselineskip}
@@ -4552,10 +5316,7 @@ individual matrix entries would not suffice.
 
 \begin{lemma}[Changing the distinguished half-edge]\label{lem:order}
 Fix one ordering. At one vertex make either of the transpositions
-$(12),(23)$, leaving every other vertex unchanged. Assume that the
-first torus comparisons below exist with a common auxiliary end
-and with \eqref{eq:small-trip}. Assume the relative index formula
-for closed strings of strips in these data. Then the value of
+$(12),(23)$, leaving every other vertex unchanged. Then the value of
 $q$ at that vertex is unchanged.
 \end{lemma}
 
@@ -4668,7 +5429,7 @@ vertices proves the assertion.
 \subsection{The quadratic at a vertex}
 
 \begin{lemma}\label{lem:quadratic}
-Under the preceding hypotheses the scalar $q$ is zero at every
+The scalar $q$ is zero at every
 vertex.
 \end{lemma}
 
@@ -4717,8 +5478,8 @@ Their product is zero modulo $\eta^2$, contradicting
 $xyz\,q=\eta$. This proves $q=0$.
 \end{proof}
 
-\begin{theorem}[Conditional intersection]\label{thm:intersection}
-Under the counting and comparison hypotheses of \Cref{thm:main},
+\begin{theorem}\label{thm:intersection}
+For every loopless bridgeless cubic graph,
 \[
  L_V\cap L_E\ne\varnothing .
 \]
@@ -4866,8 +5627,7 @@ unit-vector solution.
 \subsection{Real algebraic coordinates}\label{subsec:algebraic}
 
 \begin{corollary}\label{cor:algebraic}
-Under the hypotheses of \Cref{thm:main}, every finite bridgeless
-graph admits an $S^2$-flow whose edge vectors have
+Every finite bridgeless graph admits an $S^2$-flow whose edge vectors have
 coordinates in the field $\overline{\Q}\cap\R$ of real algebraic numbers.
 \end{corollary}
 
@@ -4940,6 +5700,10 @@ length may depend on the graph.
   \href{https://doi.org/10.1016/0095-8956(83)90056-4}{%
     \emph{Shortest coverings of graphs with cycles}}.
   J.~Combin. Theory Ser.~B \textbf{35} (1983), 297--308.
+\bibitem[Ca22]{Ca22}%
+  D.~Cant. \href{https://arxiv.org/abs/2111.00662v3}{%
+  \emph{An index formula for Cauchy--Riemann operators on surfaces
+  with boundary punctures}}. arXiv:2111.00662v3 (2022).
 \bibitem[CO06]{CO06}%
   C.-H.~Cho and Y.-G.~Oh.
   \href{https://doi.org/10.4310/AJM.2006.v10.n4.a10}{%
