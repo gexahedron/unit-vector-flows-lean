@@ -85,7 +85,8 @@ theorem CompactOriginalAllSiteExtraction.exists_root_exterior_junctions_after
       (W.ordered.centre (A.payload.root inner).1
         (A.τ (A.retains.select (sel (τ (κ n))))):ℂ))
       atTop (𝓝 (LInv (A.payload.root inner).2.val)) := by
-    simpa only [hLabel,Function.comp_apply] using hAt.comp hκ.tendsto_atTop
+    rw [hLabel]
+    simpa only [sel,Function.comp_def] using hAt.comp hκ.tendsto_atTop
   have hLimit := hCommon inner hInner (τ ∘ κ) (hτ.comp hκ)
     (probe ∘ κ) (rad inner ∘ κ)
     ((hRad inner hInner hLabel).comp hκ.tendsto_atTop)
@@ -96,7 +97,7 @@ theorem CompactOriginalAllSiteExtraction.exists_root_exterior_junctions_after
   have hLimit' : Tendsto (fun n ↦ stripMap
       (u (A.packing.subsequence (sel (τ (κ n))))).map (L (probe (κ n))))
       atTop (𝓝 (W.filled root.1 root.2.val)) := by
-    simpa only [hLabel,Function.comp_apply] using hLimit
+    simpa only [hLabel,sel,Function.comp_def] using hLimit
   obtain ⟨n,hn⟩ := (hLimit'.eventually_mem hU).exists
   exact hAvoid (ν n) hn
 

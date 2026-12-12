@@ -17,6 +17,12 @@ h1 { font-size: 16px; margin: 0; }
 .controls { margin-left: auto; display: flex; align-items: center; gap: 5px; font: 12px Arial, sans-serif; }
 button { color: #111; background: #fff; border: 1px solid #bbb; border-radius: 2px; padding: 2px 7px; font: inherit; cursor: pointer; }
 button:hover { background: #eee; }
+.view-switch { display: inline-flex; gap: 1px; margin-right: 7px; padding: 2px; border: 1px solid #c9d2dc; border-radius: 6px; background: #f3f5f7; }
+.view-switch:empty { display: none; }
+.view-option { padding: 3px 8px; border-radius: 4px; color: #263341; text-decoration: none; white-space: nowrap; }
+.view-option:hover { background: #e6ebf0; }
+.view-option[aria-current="page"] { background: white; color: #173c66; box-shadow: 0 1px 3px #0002; }
+.view-option:focus-visible { outline: 2px solid #254f95; outline-offset: 2px; }
 a { color: #254f95; }
 #graph { --incoming-arrow: #0072b2; --outgoing-arrow: #d55e00; position: relative; flex: 1; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; }
 #graph, #graph svg { user-select: none; -webkit-user-select: none; }
@@ -87,13 +93,14 @@ dialog .reference-note { color: #444; font-size: 12px; }
 <!--BLUEPRINT_LEGEND-->
   </div>
   <div class="controls">
+    <div class="view-switch" role="group" aria-label="Diagram view"><!--BLUEPRINT_VIEWS--></div>
     <button id="zoom-out" aria-label="Zoom out">−</button>
     <button id="zoom-in" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
   </div>
   <nav id="area-nav" aria-label="Zoom to a proof area"></nav>
 </header>
-<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Highlight a node to show incoming arrows in blue and outgoing arrows in orange. Drag to pan; scroll to zoom; click a node for its statement, mathematical references and Lean sources.">
+<main id="graph" aria-label="Proof dependency DAG. Arrows point from prerequisites to results. Hover over a node to show incoming arrows in blue and outgoing arrows in orange. Drag to pan. Pinch or scroll to zoom. Select a node for its statement, mathematical references and Lean sources.">
 <div id="camera">
 <!--BLUEPRINT_DAG-->
 </div>
@@ -116,7 +123,7 @@ const initial = svg.getAttribute('viewBox').split(/\s+/).map(Number);
 let box = [...initial], drag = null, moved = false;
 let viewport = null, redrawFrame = null, pointer = null;
 let movingCamera = false, settleTimer = null;
-let hoveredId = null, focusedId = null, detailNodeId = null, pointerActivation = false;
+let hoveredId = null, focusedId = null, pointerActivation = false;
 let tabFocusPending = false, tabFocusTimer = null;
 
 function clearTabFocus() {
@@ -267,7 +274,7 @@ function setAnchor(value, push) {
 }
 function freeView() {
   selectArea(null); clearTimeout(viewTimer);
-  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(','), false), 250);
+  viewTimer = setTimeout(() => setAnchor('view='+box.map(v => Math.round(v)).join(',')+'&layout='+data.meta.viewLayout, false), 250);
 }
 function fit() { box = [...initial]; selectArea(null); redraw(); }
 function zoom(factor, point, interactive = false) {
@@ -293,53 +300,84 @@ graph.addEventListener('wheel', e => {
   const delta = e.deltaY*(e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? graph.clientHeight : 1);
   zoom(Math.exp(Math.max(-150,Math.min(150,delta))*0.003),localPoint(e),true);
 }, {passive:false});
+// Rebase on every change in the number of fingers, including the return to one.
+const contacts = new Map();
+function gesturePoint() {
+  const [a,b] = contacts.values();
+  if(!b) return {clientX:a.clientX,clientY:a.clientY,distance:0};
+  return {clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2,
+    distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+}
+function beginDrag() {
+  const p = gesturePoint();
+  drag = {...p, origin:localPoint(p), box:[...box], scale:viewScale()};
+}
+function startPanning() {
+  moved = true; highlightArrows(null); graph.classList.add('dragging');
+}
 graph.addEventListener('pointerdown', e => {
   if(e.button !== 0 || e.target.closest('#area-nav')) return;
-  e.preventDefault(); // Panning must not select labels or start a native link drag.
-  moved = false;
-  drag = {pointerId:e.pointerId,x:e.clientX,y:e.clientY,box:[...box],scale:viewScale()};
+  if(contacts.size && (e.pointerType !== 'touch' || contacts.values().next().value.pointerType !== 'touch')) return;
+  e.preventDefault();
+  if(!contacts.size) moved = false;
+  contacts.set(e.pointerId, e);
+  if(e.pointerType === 'touch') graph.setPointerCapture(e.pointerId);
+  if(contacts.size > 1) startPanning();
+  beginDrag();
 });
 graph.addEventListener('dragstart', e => e.preventDefault());
 graph.addEventListener('pointerleave', () => { pointer = null; updateHover(null); });
 graph.addEventListener('pointermove', e => {
-  pointer = {clientX:e.clientX,clientY:e.clientY};
-  if(!drag) { if(!movingCamera) updateHover(nodeAt(e)); return; }
-  if(e.pointerId !== drag.pointerId) return;
-  if(!(e.buttons & 1) || moved && !graph.hasPointerCapture(e.pointerId)) { cancelInteraction(); return; }
-  if(!moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y) > 4) {
-    moved = true; highlightArrows(null); graph.classList.add('dragging');
+  pointer = e.pointerType === 'touch' ? null : {clientX:e.clientX,clientY:e.clientY};
+  if(!drag) { if(!movingCamera && pointer) updateHover(nodeAt(e)); return; }
+  if(!contacts.has(e.pointerId)) return;
+  if(e.pointerType !== 'touch' && !(e.buttons & 1)) { cancelInteraction(); return; }
+  contacts.set(e.pointerId,e);
+  const p = gesturePoint(), dx = p.clientX-drag.clientX, dy = p.clientY-drag.clientY;
+  if(!moved) {
+    if(Math.hypot(dx,dy) <= 4) return;
+    startPanning();
     graph.setPointerCapture(e.pointerId);
   }
-  if(!moved) return;
-  box = [drag.box[0]-(e.clientX-drag.x)/drag.scale,
-    drag.box[1]-(e.clientY-drag.y)/drag.scale,drag.box[2],drag.box[3]];
+  // The graph point under the initial midpoint follows the current midpoint.
+  const [x,y,w,h] = drag.box, a = drag.origin;
+  const width = p.distance ? Math.max(150,Math.min(initial[2]*2,w*drag.distance/p.distance)) : w;
+  const factor = width/w;
+  box = [a.x+(x-a.x-dx/drag.scale)*factor, a.y+(y-a.y-dy/drag.scale)*factor,
+    width,h*factor];
   redraw(true);
 });
-function stopDrag() {
-  const active = drag, panned = Boolean(active && moved);
-  drag = null; graph.classList.remove('dragging');
-  if(active && graph.hasPointerCapture(active.pointerId)) graph.releasePointerCapture(active.pointerId);
-  return panned;
+function endContact(id) {
+  contacts.delete(id);
+  if(graph.hasPointerCapture(id)) graph.releasePointerCapture(id);
 }
 function cancelInteraction() {
   clearTabFocus();
   // An interrupted pointer gesture must not resume when the app regains focus.
   const panned = Boolean(drag && moved);
   if(drag) moved = true;
-  stopDrag();
+  drag = null; graph.classList.remove('dragging');
+  for(const id of contacts.keys()) endContact(id);
   pointer = null;
   clearTimeout(settleTimer); movingCamera = false;
   if(panned) freeView();
   updateHover(null); requestDraw();
 }
 window.addEventListener('pointerup', e => {
-  if(!drag || e.pointerId !== drag.pointerId) return;
-  const panned = stopDrag();
-  if(panned) freeView();
+  if(!contacts.has(e.pointerId)) return;
+  endContact(e.pointerId);
+  if(contacts.size) { beginDrag(); return; }
+  drag = null; graph.classList.remove('dragging');
+  if(moved) freeView();
   redraw();
 });
-window.addEventListener('pointercancel', cancelInteraction);
-graph.addEventListener('lostpointercapture', e => { if(drag?.pointerId === e.pointerId) cancelInteraction(); });
+window.addEventListener('pointercancel', e => {
+  if(contacts.has(e.pointerId)) cancelInteraction();
+});
+graph.addEventListener('lostpointercapture', e => {
+  // A touch may transfer implicit capture from the canvas to the graph.
+  if(e.target === graph && contacts.has(e.pointerId)) cancelInteraction();
+});
 window.addEventListener('blur', cancelInteraction);
 document.addEventListener('visibilitychange', () => { if(document.hidden) cancelInteraction(); });
 const dialog = document.getElementById('detail');
@@ -368,7 +406,6 @@ function showMathReferences(n) {
 }
 function show(id) {
   const n = nodes.get(id); if(!n){showAlias(id);return;}
-  detailNodeId = id;
   body.replaceChildren();
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
   body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
@@ -394,7 +431,7 @@ function show(id) {
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
-  highlightArrows(id);
+  pointer = null; updateHover(null);
 }
 function showAlias(id) {
   const archived=data.meta.archivedView;
@@ -418,10 +455,11 @@ function showAlias(id) {
   const list=element('ul');
   for(const key of targets){const li=element('li'), a=element('a',nodes.get(key).title); a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};li.append(a);list.append(li);}
   body.append(list); if(!dialog.open)dialog.showModal();
+  pointer = null; updateHover(null);
 }
 graph.addEventListener('click', e => {
   // A captured drag can end on the graph; never consume keyboard activation.
-  if(moved && e.detail !== 0) { e.preventDefault(); moved = false; return; }
+  if(moved && e.detail !== 0) { e.preventDefault(); return; }
   const link = e.target.closest('a');
   const id = link ? (link.getAttribute('href') || link.getAttribute('xlink:href')).slice(1) : e.detail ? nodeAt(e) : null;
   if(!id) return;
@@ -433,8 +471,7 @@ graph.addEventListener('click', e => {
 });
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
-  detailNodeId = null;
-  highlightArrows(hoveredId || focusedId);
+  restoreHover();
   history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search);
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -551,7 +588,7 @@ function updateHover(id) {
       '\nBlue: incoming prerequisites · Orange: outgoing results' : '';
     requestDraw();
   }
-  highlightArrows(movingCamera || drag ? null : id || focusedId || detailNodeId);
+  highlightArrows(movingCamera || drag || dialog.open ? null : id);
 }
 function restoreHover() {
   if(movingCamera || drag || dialog.open) return;
@@ -571,9 +608,15 @@ for(const node of svg.querySelectorAll('.node')) {
     const reveal = tabFocusPending && !pointerActivation;
     clearTabFocus(); focusedId = id;
     if(reveal) revealNode(id);
-    highlightArrows(id); requestDraw();
+    requestDraw();
   });
-  node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; highlightArrows(hoveredId || detailNodeId); requestDraw(); });
+  node.addEventListener('focusout',()=>{ if(focusedId === id) focusedId = null; requestDraw(); });
+}
+function restoredView(value, layout) {
+  const params = new URLSearchParams(value);
+  if(params.get('layout') !== layout) return null;
+  const view = (params.get('view') || '').split(',').map(Number);
+  return view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0 ? view : null;
 }
 function applyHash() {
   let value = location.hash.slice(1);
@@ -584,8 +627,8 @@ function applyHash() {
   if(dialog.open) dialog.close();
   if(match?.[1] === 'area' && focusArea(match[2], false)) return;
   if(match?.[1] === 'panel' && focusPanel(match[2], false)) return;
-  const view = match?.[1] === 'view' ? match[2].split(',').map(Number) : [];
-  if(view.length === 4 && view.every(Number.isFinite) && view[2] > 0 && view[3] > 0) {
+  const view = match?.[1] === 'view' ? restoredView(value, data.meta.viewLayout) : null;
+  if(view) {
     box = view; selectArea(null); redraw(); return;
   }
   fit(); anchor = '';

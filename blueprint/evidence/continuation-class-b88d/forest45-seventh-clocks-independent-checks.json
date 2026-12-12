@@ -1,0 +1,150 @@
+{
+  "schema": "b88d-independent-forest839-matched-clocks-review-v1",
+  "verdict": "PASS bounded source/math review; compilation pending",
+  "owner": "33f13c744271bcbe62d8210c5e1d4c41d66c9927",
+  "source": "839058b2df8f750af2e4aea37d41b98f0eaab5ca",
+  "packet": "2f3eb932b298ad050c054e08fe263cf5f1e283bd",
+  "old_blob": "34627df9d4b414fb4e72fb527803af9b2b21a22b",
+  "new_blob": "ee4c8e6d5f78fb4b1b187a08a9ed5157c454aab6",
+  "new_sha256": "f90be9f95f68210901bd12e2f78cf846359201da37309d4b1cb89a37aac625cb",
+  "run": "48757037601",
+  "job": "149887032492",
+  "raw_sha256": "a417110089987e6e952420f7b890954d01916b5c95b3b30c96e57d293dd2ee52",
+  "complete_new_and_old_source_read": true,
+  "complete_primary_diagnostic_block_read": true,
+  "complete_reported_delta_exact": true,
+  "deleted_lines": 13,
+  "added_lines": 45,
+  "unchanged_other_lines_exact": true,
+  "declarations": [
+    {
+      "name": "matchedLevelCoordinate",
+      "kind": "def",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelProfileClock",
+      "kind": "def",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelCoordinate_order_readback",
+      "kind": "theorem",
+      "private": true,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelCoordinate_data",
+      "kind": "theorem",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelProfileClock_data",
+      "kind": "theorem",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "sameFullPaths",
+      "kind": "def",
+      "private": true,
+      "raw_header_equal": true
+    },
+    {
+      "name": "sameFullPaths_map",
+      "kind": "theorem",
+      "private": true,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelContinuationPiece",
+      "kind": "def",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelContinuationPiece_map",
+      "kind": "theorem",
+      "private": false,
+      "raw_header_equal": true
+    },
+    {
+      "name": "matchedLevelContinuationPiece_lower",
+      "kind": "theorem",
+      "private": false,
+      "raw_header_equal": false
+    }
+  ],
+  "material": [
+    {
+      "name": "matchedLevelCoordinate",
+      "raw_definition_equal": true,
+      "old_sha256": "168d69abed9bc36e639761020c1c7b3230a632dc2599720754b1ec7182cf20fb",
+      "new_sha256": "168d69abed9bc36e639761020c1c7b3230a632dc2599720754b1ec7182cf20fb"
+    },
+    {
+      "name": "matchedLevelProfileClock",
+      "raw_definition_equal": true,
+      "old_sha256": "2ea9920792d4dad699dfafb00d655801292926c1e36ec7afe23b8720ddc90a72",
+      "new_sha256": "2ea9920792d4dad699dfafb00d655801292926c1e36ec7afe23b8720ddc90a72"
+    },
+    {
+      "name": "sameFullPaths",
+      "raw_definition_equal": true,
+      "old_sha256": "146eea827bc8c110d54b4be0abbb5f6bab687be2f61891ce714ad3b9c3021d0e",
+      "new_sha256": "146eea827bc8c110d54b4be0abbb5f6bab687be2f61891ce714ad3b9c3021d0e"
+    },
+    {
+      "name": "matchedLevelContinuationPiece",
+      "raw_definition_equal": false,
+      "old_sha256": "b38f042fdfc454c6f50faf5e55814969c9044427eaea80125645f6e05f11353b",
+      "new_sha256": "ed2a13d37218b26b66fa5e56333d3d36ef28cae5718a6065f51a9939f927f261"
+    }
+  ],
+  "actual_field_checks": {
+    "central_and_escaping_copy_fields": [
+      "map",
+      "atLower",
+      "atUpper",
+      "smooth",
+      "equation",
+      "finiteEnergy"
+    ],
+    "full_atInput_and_atOutput_rewritten_by_same_inPath_outPath": true,
+    "new_analytic_data_or_selector": false
+  },
+  "findings": [
+    "The explicit one-argument coordinate function exposes exactly the existing central identity/escaping constant for the continuity proof.",
+    "Adjacent endpoint proof now uses actual natural Fin values, with castSucc j = j.val and succ j = j.val+1. Cases with differing endpoints force contradictory integer inequalities. The final endpoint uses the existing zeroIndex.isLt bound, not a new hypothesis.",
+    "Both public piece branches copy map, lower/upper proofs, smoothness, equation and finiteEnergy from the same original central strip or the same escaping strip.toContinuation. Only the two proof fields for complete end paths are rewritten; every t is retained.",
+    "The lower-label theorem's explicit bufferedWindow W is precisely the old local WB notation. Actual real-valued movingBoundaryClock and all adjacent/exterior clock equalities are unchanged.",
+    "The private sameFullPaths definition remains byte-identical and stays in the mandatory material inventory. There is one public material-body expression change, one literal-window header expression change, and no declaration-count/kind/visibility change."
+  ],
+  "primaries": [
+    {
+      "path": "JainFirst/Floer/ContinuationCore.lean",
+      "blob": "e65f6344b036750dd06539531eedc7ee6d75d755",
+      "read": "ContinuationStrip eight fields and Strip.toContinuation"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Chain.lean",
+      "blob": "219709916ec6560de80fd71bf4612f0d4ff88a4e",
+      "read": "Actual matched central and escaping completed strips"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationMovingCoefficientLabels/NativeView.lean",
+      "blob": "e84f3ec294998e1c4ac69a5da8da4b9b4391a7a4",
+      "read": "Existing literal record pattern preserving maps, equations, finite energy and endpoint paths"
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationChordMatching/Matching.lean",
+      "blob": "bdcad685c1836a8ebb28a85bf6e9af11f458304d",
+      "read": "Existing Fin.val_succ/Fin.val_castSucc arithmetic normalization"
+    }
+  ],
+  "unchanged_imports_options_and_prints": true,
+  "no_execution_or_ref_mutation": true
+}

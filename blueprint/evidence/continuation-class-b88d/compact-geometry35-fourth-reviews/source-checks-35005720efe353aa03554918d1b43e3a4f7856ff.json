@@ -1,0 +1,78 @@
+{
+  "schema": "b88d-independent-geometry-a3fb-boundary-root-repair-v1",
+  "result": "PASS source-level proof repair; no correction requested; actual rerun pending",
+  "executed_source": "a3fb77fa74f8debf7c4d2b6d035d280539d351a2",
+  "executed_tree": "e26d66116a5116ecc778adf2065947fcbac0c9c9",
+  "run_id": 48782896665,
+  "job_id": 149975689697,
+  "diagnostic_packet": "bef461104d08b46b2823b25d91f816f6114dbb58",
+  "raw_sha256": "5db7cecbdb22754cf30211acf5624693a6e375415ee140b0f71bc5de0c618fee",
+  "complete_owned_raw_block": [
+    2601,
+    2881
+  ],
+  "observed_primary_lines": [
+    186,
+    232
+  ],
+  "owner_receipt": "8dc00fb7d7f11c879d9ebe700f77502d115b21c8",
+  "source": {
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalBoundaryRootJunction",
+    "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalBoundaryRootJunction.lean",
+    "old_blob": "e3e8bd3048ccc781b12a8c282979927799eee209",
+    "new_blob": "ff7bd8c86388db9c642625a72cb66c7381bc9020",
+    "old_sha256": "b612103fa167046c4851b73b324848de1ca0e3120abd89b33fb80e0662886d7f",
+    "new_sha256": "9aa1f3949764520ab132258763c5d0aa6d9ee1bf9043e64fbf3ae39af3cba372",
+    "old_utf8_bytes": 16120,
+    "new_utf8_bytes": 16255,
+    "old_split_lines": 277,
+    "new_split_lines": 279,
+    "all_source_blobs_fetched": true
+  },
+  "exact_checks": {
+    "unique_proof_regions": 2,
+    "edits": [
+      {
+        "old_start_line": 186,
+        "before": "    simpa only [C.last,base,Function.comp_def] using hCenter.comp C.strict.tendsto_atTop",
+        "after": "    simpa only [C.last,base,shift,q,root,Function.comp_def] using\n      hCenter.comp C.strict.tendsto_atTop",
+        "unique": true
+      },
+      {
+        "old_start_line": 231,
+        "before": "    change |P.scale inner (sel (ψ n))|/distance n = C.width 0 (τ (ψ n))/distance n\n    rw [hn]",
+        "after": "    change |P.scale inner (sel (ψ n))|/distance n = C.width 0 (τ (ψ n))/distance n\n    change C.width 0 (τ (ψ n)) = |P.scale inner (sel (ψ n))| at hn\n    exact congrArg (fun r : ℝ ↦ r/distance n) hn.symm",
+        "unique": true
+      }
+    ],
+    "whole_file_forward_reverse_equality": true,
+    "complete_public_header_sha256": "ea2575a0989b9ef422fb40855557dff2f4eea53506aa4192c734ff40fef81cee",
+    "complete_public_header_unchanged": true,
+    "imports_section_prefix_options_guard_and_axiom_prints_unchanged": true,
+    "other_source_bytes_exact": true,
+    "new_declarations": 0,
+    "material_definitions": 0
+  },
+  "semantic_review": [
+    "The first failure's actual expected expression retains shift and q while hCenter uses their definitions. Unfolding shift := a(level root) compose R.select, q := p root and root := Q.root inner under the existing base/C.last composition makes the same original center ratio explicit; no clock, denominator or limit changes.",
+    "The second failure's hn has width0((tau compose psi)n)=abs(scale inner(base((tau compose psi)n))). The typed change uses only sel := base compose tau. Its symmetric equality, mapped under r -> r / distance n, proves the existing target exactly. No denominator assumption or new endpoint bound is needed."
+  ],
+  "primary": {
+    "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleOriginalRootOccupiedSignedData.lean",
+    "blob": "1e16f07b5236b20de684255be3405e4c76a7c61e",
+    "fetched_at": "a3fb77fa74f8debf7c4d2b6d035d280539d351a2",
+    "fields": "first : width 0 = epsilon compose select; last : width(last m) = rho compose select"
+  },
+  "retained_scope": [
+    "Same original sequence and supplied filled-level map",
+    "Same selected root packet, readout and full outer annulus",
+    "All original roots remain in the nearest comparison",
+    "All later strict probes remain quantified before the original limit conclusion"
+  ],
+  "limits": {
+    "actual_compile_not_run": true,
+    "strict_phase_not_reached_in_failed_run": true,
+    "no_control_source_ref_workflow_or_status_mutation": true,
+    "no_acceptance_or_action_closure_claim": true
+  }
+}

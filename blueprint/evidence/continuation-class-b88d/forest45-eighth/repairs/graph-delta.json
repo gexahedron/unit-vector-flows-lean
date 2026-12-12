@@ -1,0 +1,308 @@
+{
+  "schema": "b88d-frozen-graph-a349-explicit-constructor-owner-delta-v1",
+  "status": "Source candidate only; independent review and actual compiler validation pending",
+  "owner": "paper_audit",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.FrozenGraphClassTransport",
+  "source_path": "JainFirst/Unconditional/ContinuationLevelClass/FrozenGraphClassTransport.lean",
+  "old": {
+    "blob": "c961b9a16e12fe5bca612080c09714ab63b0db13",
+    "sha256": "de30ab9bb0599770a49c058e0b35af6f8b42329b1f5d6c6fdbe66add5a1cb782",
+    "utf8_bytes": 18180
+  },
+  "new": {
+    "blob": "c8ebce91003338a34881121c4f9cf76b8cde7f1e",
+    "sha256": "44f44db377e9f2501891702af26a79de78f6f544c46610c2608c33865cda4ab5",
+    "utf8_bytes": 18304,
+    "split_lines": 361,
+    "readback_exact": true
+  },
+  "execution": {
+    "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b",
+    "source_tree": "8feeb29ee5a26dd733e5379e7865b8d1ceb5d929",
+    "run_id": 48766651866,
+    "job_id": 149919965743,
+    "attempt": 1,
+    "primary_packet": "8027ceaf02e696bdd6075361fa228a7465764601",
+    "raw_manifest": "57e0239447b2e86adc43b06b763200495d6f2ce0",
+    "raw_sha256": "1f3f741dc1c4cc5fe5092ee39df29897a33f31a6844612233695ca5f3efff3ac",
+    "owner_raw_lines": [
+      3022,
+      3139
+    ],
+    "owner_context_sha256": "f09b69432691066e176c8206d073007af34becae3a9f06a6e168498c79f93c92",
+    "strict_phase_reached": false
+  },
+  "observed": {
+    "first_failure": "Line186 isDefEq timeout constructing the sphere branch of frozenOutgoingGraphClass at2200000 heartbeats.",
+    "same_constructor_goal_failure": "Line223 whnf timeout in the proof-only repeated absolute sphere goal; line213 reports exhausted whnf during that readback proof.",
+    "downstream": "The failed outgoing definition produces the subsequent unknown-definition and dropped-parameter readbacks; these are not independent mathematical discrepancies.",
+    "compiled_prior_proof": "The actual log prints Std3 for frozenLowerGraphPairMap_coefficient_homology."
+  },
+  "edits": [
+    {
+      "from": "      PolygonClass.absolute (GraphLabels ref)\n",
+      "to": "      PolygonClass.absolute (X := TopCat.of Target) (GraphLabels ref)\n",
+      "count": 1,
+      "why": "Fix ambient TopCat in the actual timed-out sphere constructor.",
+      "old_first_line": 186,
+      "new_first_line": 186
+    },
+    {
+      "from": "      PolygonClass.disc (GraphLabels ref) false\n",
+      "to": "      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) false\n",
+      "count": 1,
+      "why": "Fix the same implicit ambient in the adjacent lower-disc constructor.",
+      "old_first_line": 191,
+      "new_first_line": 191
+    },
+    {
+      "from": "      PolygonClass.disc (GraphLabels ref) true d.val.relClass\n",
+      "to": "      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) true d.val.relClass\n",
+      "count": 1,
+      "why": "Fix the same implicit ambient in the adjacent upper-disc constructor.",
+      "old_first_line": 196,
+      "new_first_line": 196
+    },
+    {
+      "from": "        (PolygonClass.absolute (GraphLabels ref)\n",
+      "to": "        (PolygonClass.absolute (X := TopCat.of Target) (GraphLabels ref)\n",
+      "count": 1,
+      "why": "Fix the same ambient in the actual timed-out sphere readback goal.",
+      "old_first_line": 223,
+      "new_first_line": 223
+    },
+    {
+      "from": "        (NativeFrozenBubblePayload.sphere (lower := Low) (upper := High) sphere hn ha).frozenLabelledClass\n",
+      "to": "        (NativeFrozenBubblePayload.sphere (D := D) (p := p)\n          (lower := Low) (upper := High) sphere hn ha).frozenLabelledClass\n",
+      "count": 1,
+      "why": "Bind the existing original datum/site explicitly in that proof-only constructor, matching nativeFrozenSphereLabelledClass_eq_literal_absolute.",
+      "old_first_line": 227,
+      "new_first_line": 227
+    }
+  ],
+  "whole_file_inverse_exact": true,
+  "header_convention": "From each def/theorem keyword (private modifier included where applicable) to immediately before its first := or where body marker; whitespace retained. All source headers are compared in full, not only hashes.",
+  "all_header_checks": [
+    {
+      "name": "verticalGraphShift",
+      "kind": "def",
+      "private": true,
+      "header_sha256": "c8f1d375376003b552ea65ef2f72e7169cc8c518cd57679d423bbfff11d9f8a9",
+      "exact": true
+    },
+    {
+      "name": "continuous_verticalGraphShift",
+      "kind": "theorem",
+      "private": true,
+      "header_sha256": "02ed80b1663ab0b2409b3b4c8007d82d14049b31bd62971c652318763a2d7724",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShear",
+      "kind": "def",
+      "private": false,
+      "header_sha256": "9c20d480e88d752dac7579db337cfca5d4c7fff6f8dd6282f3e9e1423754eb5e",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShear_graph",
+      "kind": "theorem",
+      "private": true,
+      "header_sha256": "3c424fc2d1c373b77958a290980f3033c1570c734606a07d61c3016983bfe0b9",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShearHomotopy",
+      "kind": "def",
+      "private": true,
+      "header_sha256": "5b4ec2d97183d0a730de4610b15834da10aa0185a3022811c8ef102a9239b248",
+      "exact": true
+    },
+    {
+      "name": "frozenLowerGraphPairMap",
+      "kind": "def",
+      "private": false,
+      "header_sha256": "b0ba9d88256173e8a765374be3fb1198fe9062e333f0c48b620d8433d75b1009",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShearHomotopy_coefficient",
+      "kind": "theorem",
+      "private": true,
+      "header_sha256": "c3a01610937f99df1dbe70e48ee72fd6f63d7c388642b83abc659a38db889ec4",
+      "exact": true
+    },
+    {
+      "name": "frozenLowerGraphPairMap_coefficient_homology",
+      "kind": "theorem",
+      "private": false,
+      "header_sha256": "977e7e581df6e68299817906b70bc7abb9ba3a4072eb1a0f54c3792e6d40d7f2",
+      "exact": true
+    },
+    {
+      "name": "frozenOutgoingGraphClass",
+      "kind": "def",
+      "private": false,
+      "header_sha256": "0ea1a41a2d8376c5cb94c54370b39c31dae2a9b90b7e1b65bedb225f40f32c1d",
+      "exact": true
+    },
+    {
+      "name": "frozenOutgoingGraphClass_coefficient_readback",
+      "kind": "theorem",
+      "private": false,
+      "header_sha256": "79476b04905b3e8b4bebf014aaac547818ce04dea34a76258c2109649b0a338c",
+      "exact": true
+    },
+    {
+      "name": "frozenOutgoingGraphClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "private": false,
+      "header_sha256": "48b7c68bde611c26ec5149867661fb1a348975ac12428d6840fa8f85ef77b4d3",
+      "exact": true
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass",
+      "kind": "def",
+      "private": false,
+      "header_sha256": "571cebdaf8770f68f4e113a0b6a8d4c66b81758ac7afaeaabbd82c63f025c241",
+      "exact": true
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass_coefficient_readback",
+      "kind": "theorem",
+      "private": false,
+      "header_sha256": "04e817c300eae8b54b66384fea031e66f106fddc672b89ddecd2c69e8c3cf983",
+      "exact": true
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass_eq_iff_coefficient",
+      "kind": "theorem",
+      "private": false,
+      "header_sha256": "5efec6a4cfdeddb140a8db3e6b2598c346eb9f1f48bdeb0d2e2919fba6e7bca1",
+      "exact": true
+    }
+  ],
+  "all_public_headers_exact": true,
+  "public_declarations": {
+    "theorems": 5,
+    "definitions": 4
+  },
+  "private_declarations": {
+    "theorems": 3,
+    "definitions": 2
+  },
+  "controls": {
+    "exact": true,
+    "lines": [
+      "public import JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientClassInclusion",
+      "public import JainFirst.Unconditional.ContinuationLevelClass.OriginalFrozenCoefficientLabels",
+      "public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance",
+      "set_option autoImplicit false",
+      "set_option backward.isDefEq.respectTransparency false",
+      "set_option Elab.async false",
+      "set_option maxHeartbeats 2200000",
+      "local notation \"Zₘ\" => ModuleCat.of ℤ ℤ",
+      "variable {N : Type} [TopologicalSpace N]",
+      "variable {V E : Type} [Fintype E] [DecidableEq E]",
+      "local notation \"Target\" => CylindricalTarget edge",
+      "local notation \"Form\" => NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge)",
+      "local notation \"Support\" => compactSupport edge (originalMovedLower G hRef upper hUpper a)",
+      "local notation \"Low\" => movingCoefficientLower G edge hRef upper hUpper a",
+      "local notation \"High\" => JainFirst.NativeInterface.V2.BraneData.support (upperBrane edge hR s)",
+      "local notation \"Track\" prof:max => cobordismFixedBoundaryLower prof Support",
+      "local notation \"Labels\" => stripLabels Low High",
+      "local notation \"GraphLabels\" prof:max => stripLabels (Track prof) High",
+      "variable (prof ref : ℝ → ℝ) (hprof : Continuous prof) (href : Continuous ref)",
+      "variable {D : ContinuationData (NativeCylindricalEdgeFirst.edgeForm (RemainingDart edge))}",
+      "variable {ι : Type}",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.frozenLowerGraphPairMap_coefficient_homology",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass_coefficient_readback",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.frozenOutgoingGraphClass_eq_iff_coefficient",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass_coefficient_readback",
+      "#print axioms JainFirst.Unconditional.ContinuationLevelClass.originalOutgoingGraphNodeClass_eq_iff_coefficient"
+    ],
+    "guardCount": 0,
+    "axiomPrintCount": 5
+  },
+  "material_declarations": [
+    {
+      "name": "verticalGraphShift",
+      "old_sha256": "1bdd9e52dfacc415aa888d9d628c13aafbe647d7b2e78bbea1fc31c703f53a16",
+      "new_sha256": "1bdd9e52dfacc415aa888d9d628c13aafbe647d7b2e78bbea1fc31c703f53a16",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShear",
+      "old_sha256": "113fb8f7fb97b81a46b679655028da960931a1b88da620e4f06145b4593df426",
+      "new_sha256": "113fb8f7fb97b81a46b679655028da960931a1b88da620e4f06145b4593df426",
+      "exact": true
+    },
+    {
+      "name": "frozenGraphShearHomotopy",
+      "old_sha256": "9237958922c85c32aa4c241799e11ea6f238c1ef4656be0e743f37558632f12e",
+      "new_sha256": "9237958922c85c32aa4c241799e11ea6f238c1ef4656be0e743f37558632f12e",
+      "exact": true
+    },
+    {
+      "name": "frozenLowerGraphPairMap",
+      "old_sha256": "81dd967287e5b5a009f076e7d2d9c8b741b27d9ccfd3f45793feb9b5529ef769",
+      "new_sha256": "81dd967287e5b5a009f076e7d2d9c8b741b27d9ccfd3f45793feb9b5529ef769",
+      "exact": true
+    },
+    {
+      "name": "frozenOutgoingGraphClass",
+      "old_sha256": "c7b98886e0ab80d2636db4fc40aa49b027532951db2d08d594aa48dc0caec28e",
+      "new_sha256": "08dd7e51e939f8e6e587ed9c2fc77cdc3e8488c9ecc672eb6b51dc412ea00e1f",
+      "exact": false
+    },
+    {
+      "name": "originalOutgoingGraphNodeClass",
+      "old_sha256": "596541a4210b8b8d4b89e519c190dc3302177b7c5e5c60a01e285c3387ea509e",
+      "new_sha256": "596541a4210b8b8d4b89e519c190dc3302177b7c5e5c60a01e285c3387ea509e",
+      "exact": true
+    }
+  ],
+  "material_hash_convention": "Definition text from def keyword to before the next declaration doc-comment/private declaration/end/variable boundary, trailing whitespace removed; reported for exact comparison, not silently substituted for canonical audit line bindings.",
+  "changed_material": {
+    "name": "frozenOutgoingGraphClass",
+    "old": "def frozenOutgoingGraphClass\n    (b : NativeFrozenBubblePayload D p (Track prof) High) :\n    PolygonClass (TopCat.of Target) (GraphLabels ref) :=\n  match b with\n  | .sphere sphere _ _ =>\n      PolygonClass.absolute (GraphLabels ref)\n        (ContinuousMap.singularHomologyMap ℤ 2\n          (⟨sphere.val, sphere.property.1.continuous⟩ : C(OnePoint ℂ, Target))\n          equatorRiemannSphereClass)\n  | .disc false _ d _ _ =>\n      PolygonClass.disc (GraphLabels ref) false\n        (TopPair.singularHomologyMap\n          (frozenLowerGraphPairMap G edge hRef upper hUpper a prof ref hprof href)\n          Zₘ 2 d.val.relClass)\n  | .disc true _ d _ _ =>\n      PolygonClass.disc (GraphLabels ref) true d.val.relClass",
+    "new": "def frozenOutgoingGraphClass\n    (b : NativeFrozenBubblePayload D p (Track prof) High) :\n    PolygonClass (TopCat.of Target) (GraphLabels ref) :=\n  match b with\n  | .sphere sphere _ _ =>\n      PolygonClass.absolute (X := TopCat.of Target) (GraphLabels ref)\n        (ContinuousMap.singularHomologyMap ℤ 2\n          (⟨sphere.val, sphere.property.1.continuous⟩ : C(OnePoint ℂ, Target))\n          equatorRiemannSphereClass)\n  | .disc false _ d _ _ =>\n      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) false\n        (TopPair.singularHomologyMap\n          (frozenLowerGraphPairMap G edge hRef upper hUpper a prof ref hprof href)\n          Zₘ 2 d.val.relClass)\n  | .disc true _ d _ _ =>\n      PolygonClass.disc (X := TopCat.of Target) (GraphLabels ref) true d.val.relClass"
+  },
+  "material_text_change": "Only frozenOutgoingGraphClass gains three explicit values for its already implicit ambient X argument. Five other public/private definition texts stay exact. Same maps, lower-pair shear, upper disc, absolute sphere class and original payload are retained.",
+  "primary_sources": [
+    {
+      "path": "JainFirst/RelativeEvaluationCore.lean",
+      "blob": "bd0bb2257d6534ed9ae069edb0be5d0c8f4d26ef",
+      "reference": "a3492f0be0d14dac68662aea4504881d12eef43b",
+      "read": "Namespace variable {X : TopCat} at56; disc at139 and absolute at144. X is the named implicit ambient, fixed by the current public return type."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/InteriorNativeSpherePayloadClass.lean",
+      "blob": "c50d39cbc0b6dffb7fa24c6c051497a74c5565c1",
+      "reference": "a3492f0be0d14dac68662aea4504881d12eef43b",
+      "read": "nativeFrozenSphereLabelledClass_eq_literal_absolute already states exactly this sphere class using explicit X, D and p."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationBubbles/NativeBubblePayload.lean",
+      "blob": "bb89ef1fc3329b5706a106cf8f4b340461d60140",
+      "read": "NativeFrozenBubblePayload constructor fixes the original D,p and retains the same sphere/disc."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean",
+      "blob": "7b5f474ae593177da8dc81b867f040f594eb62b5",
+      "read": "Existing map_absolute_class_of_identity and coefficientLabels_frozenClass support unchanged same-class readback."
+    },
+    {
+      "path": "JainFirst/Floer/Cards/PolygonMapDisc.lean",
+      "blob": "1d3d9b8a84ab9fd29fb6178e1c57fafb23ba9232",
+      "reference": "a3492f0be0d14dac68662aea4504881d12eef43b",
+      "read": "map_disc retains the same target and ordinary pair pushforward; no proof change here."
+    }
+  ],
+  "semantic_assessment": "No new hypothesis, representative, class equality, selector, graph-label identification or upper-brane invariance premise. Explicit implicit arguments constrain elaboration to the ambient/datum/site already required by the unchanged declarations. No heartbeat or transparency increase.",
+  "limits": [
+    "No local or hosted compilation is claimed for the replacement.",
+    "No branch/ref, workflow, audit inventory or active status changed.",
+    "The full material body must be rebound honestly in the next bounded inventory delta because its source text changes."
+  ]
+}

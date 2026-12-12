@@ -1,0 +1,67 @@
+{
+  "schema": "b88d-forest-ninth-root-windows-independent-check-v1",
+  "result": "PASS source-only",
+  "owner_receipt": "62f7401c7c763824cc174e4b7eb8500a9214cb66",
+  "failed_source": "b0a800abe6e1b2c3c1fd749360422e09edc43395",
+  "run": 48817534888,
+  "job": 150097177199,
+  "attempt": 1,
+  "complete_packet": "97fd7991408899682d2483a3c4a0989012c5926f",
+  "actual_block_lines": [
+    2460,
+    2475
+  ],
+  "complete_actual_block_sha256": "8f06986b86e2ff831bd0dfc0dab37cd0490c6889b28d3bb7168d3477d488a265",
+  "old": {
+    "blob": "9f8635cc22d9930d177c7b0fade0e5f7d8e8385c",
+    "sha256": "8f20f8c70e719ad6a53668acdeb52b961d02c09e4dd6207a6e6d6454947c9819",
+    "utf8_bytes": 6583,
+    "split_lines": 146
+  },
+  "candidate": {
+    "blob": "3b0830d4a0fa221781e4d7af6cc01661650fe80e",
+    "sha256": "27efd3a59f6fcb3e7658ae8c602cbf65111c014ce101b7b35ed96e85e414aa3c",
+    "utf8_bytes": 6581,
+    "split_lines": 146
+  },
+  "exact_regions": 1,
+  "exact_forward": true,
+  "exact_inverse": true,
+  "changed_line": 133,
+  "only_changed_tokens": [
+    "Function.comp_apply",
+    "Function.comp_def"
+  ],
+  "complete_public_headers": [
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.finite_physical_cuts_inside_level_windows",
+      "line": 52,
+      "sha256": "242290304615c0efd662536b9b4d32be0d915ab35ab359adcde473ee210a2e21"
+    },
+    {
+      "name": "JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.root_cuts_inside_original_level_windows",
+      "line": 111,
+      "sha256": "399bf5857f5e8a1abecec9e0fe3ca4e498f1720acdd57ee56173b9917e6deaff"
+    }
+  ],
+  "all_other_source_bytes_exact": true,
+  "module_prefix_exact": true,
+  "imports_variables_options_and_guards_exact": true,
+  "guards": [
+    "#print axioms JainFirst.Unconditional.ContinuationLevelClass.finite_physical_cuts_inside_level_windows",
+    "#print axioms JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.root_cuts_inside_original_level_windows"
+  ],
+  "material_definition_changes": 0,
+  "new_hypotheses": false,
+  "heartbeat_change": false,
+  "primary": {
+    "repository": "leanprover/lean4",
+    "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "path": "src/Init/Core.lean",
+    "blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+    "line": 70,
+    "exact_definition": "theorem Function.comp_def {α β δ} (f : β → δ) (g : α → β) : f ∘ g = fun x => f (g x) := rfl"
+  },
+  "reasoning": "The emitted witness is Tendsto of the function-level composition f ∘ σ, whereas the goal is Tendsto of fun n => f (σ n). The pinned comp_def has exactly this equality and proof rfl. Replacing the applied-composition simp lemma only normalizes that same original anchor witness; the selected clock, root family, physical support bound and entire public conclusion are unchanged.",
+  "no_typechecking_claim": true
+}

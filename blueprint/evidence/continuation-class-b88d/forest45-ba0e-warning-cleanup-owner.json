@@ -1,0 +1,103 @@
+{
+  "schema": "b88d-owner-forest-ba0e-warning-cleanup-v1",
+  "status": "Observed-warning source cleanup; strict retry pending",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCutDiagonalAllCharts",
+  "before": "28076b2894af534bedde7639341da5a8249cc0b6",
+  "after": "c9d90a492827b4069ad718f9a1670d03ad731c61",
+  "diagnostic_packet": "74151975da966800e7d3f83f18c79c8054e48cbb",
+  "classification": "Warning-only owner in ba0e; not one of its seven failed owned modules",
+  "exact_changes": "Four deprecated if_pos aliases become ite_eq_left, two if_neg aliases become ite_eq_right; the local rcases binder unit is renamed unitTag in its two occurrences.",
+  "primary": {
+    "repository": "leanprover/lean4",
+    "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "path": "src/Init/Core.lean",
+    "blob": "8e32158627177a2fa009755be2dd46b2e75f5319",
+    "definition": "if_pos hc := ite_eq_left hc; if_neg hnc := ite_eq_right hnc; both deprecated since2026-07-21"
+  },
+  "source_header_imports_guards_unchanged": true,
+  "no_material_definition_delta": true,
+  "diff": [
+    {
+      "kind": "+",
+      "newLine": 73,
+      "text": "    rcases tag with unitTag | tag"
+    },
+    {
+      "kind": "+",
+      "newLine": 74,
+      "text": "    · cases unitTag"
+    },
+    {
+      "kind": "-",
+      "oldLine": 73,
+      "text": "    rcases tag with unit | tag"
+    },
+    {
+      "kind": "-",
+      "oldLine": 74,
+      "text": "    · cases unit"
+    },
+    {
+      "kind": "+",
+      "newLine": 81,
+      "text": "          simpa only [weight,ite_eq_left (show ∃ q,F.parent node = some (parent,q) from ⟨q,hq⟩),"
+    },
+    {
+      "kind": "-",
+      "oldLine": 81,
+      "text": "          simpa only [weight,if_pos (show ∃ q,F.parent node = some (parent,q) from ⟨q,hq⟩),"
+    },
+    {
+      "kind": "+",
+      "newLine": 83,
+      "text": "        · simpa only [weight,ite_eq_right hParent] using"
+    },
+    {
+      "kind": "-",
+      "oldLine": 83,
+      "text": "        · simpa only [weight,if_neg hParent] using"
+    },
+    {
+      "kind": "+",
+      "newLine": 90,
+      "text": "          simpa only [weight,ite_eq_left hPair,Function.comp_def,inv_div] using h"
+    },
+    {
+      "kind": "+",
+      "newLine": 91,
+      "text": "        · simpa only [weight,ite_eq_right hPair] using"
+    },
+    {
+      "kind": "-",
+      "oldLine": 90,
+      "text": "          simpa only [weight,if_pos hPair,Function.comp_def,inv_div] using h"
+    },
+    {
+      "kind": "-",
+      "oldLine": 91,
+      "text": "        · simpa only [weight,if_neg hPair] using"
+    },
+    {
+      "kind": "+",
+      "newLine": 99,
+      "text": "    simpa only [weight,ite_eq_left (show ∃ q,F.parent node = some (parent,q) from ⟨q,hParent⟩),"
+    },
+    {
+      "kind": "-",
+      "oldLine": 99,
+      "text": "    simpa only [weight,if_pos (show ∃ q,F.parent node = some (parent,q) from ⟨q,hParent⟩),"
+    },
+    {
+      "kind": "+",
+      "newLine": 102,
+      "text": "    simpa only [weight,ite_eq_left (show node ≠ other ∧"
+    },
+    {
+      "kind": "-",
+      "oldLine": 102,
+      "text": "    simpa only [weight,if_pos (show node ≠ other ∧"
+    }
+  ],
+  "source_sha256": "5d5738342e5969b16b57ee917864bfd4438c536ded258db5a28023cd575c4921",
+  "limits": "This prevents the already observed warning output; it does not establish that the strict build has run. No linter or warning gate is suppressed."
+}

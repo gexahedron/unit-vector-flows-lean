@@ -1,0 +1,58 @@
+@JainFirst.Floer.TorusHomotopy.error_acyclic : ∀ {X K : Type} [inst : Fintype X] [inst_1 : Field K] (d h : Matrix X X K)
+  (endTerm : X → ℝ) (level : X → X → ℝ → ℤ → Prop),
+  (∀ (x y : X), d y x ≠ 0 → ∃ a, level x y a 1 ∧ Real.pi ≤ a + (endTerm x - endTerm y)) →
+    (∀ (x y : X), h y x ≠ 0 → ∃ a, level x y a (-1) ∧ -Real.pi < a + (endTerm x - endTerm y)) →
+      (∀ (x : X) (a : ℝ), JainFirst.Floer.TorusHomotopy.Matched level x x a 0 → a = 0) →
+        ∀ (x : X), ¬Relation.TransGen (fun u v => (d * h + h * d) v u ≠ 0) x x
+@JainFirst.Floer.TorusHomotopy.compact_error_acyclic : ∀ {K : Type} [inst : Field K] {E H M : Type}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I ∞ M] {form : SmoothTwoForm I M}
+  {A : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} [FiniteDimensional ℝ E] [CompactSpace M],
+  form.IsNondegenerate →
+    ∀ [inst_9 : Fintype (JainFirst.Floer.HamiltonianChord A L₀ L₁)]
+      (d h : Matrix (JainFirst.Floer.HamiltonianChord A L₀ L₁) (JainFirst.Floer.HamiltonianChord A L₀ L₁) K)
+      (D : ↑(Ici 0) → JainFirst.Floer.ContinuationData form)
+      (counted :
+        (T : ↑(Ici 0)) →
+          (x y : JainFirst.Floer.HamiltonianChord A L₀ L₁) → JainFirst.Floer.TorusHomotopy.Relative D T x y → Prop),
+      (∀ (T : ↑(Ici 0)), (D T).ExactOnStripData A (Iic (-↑T)) ∧ (D T).ExactOnStripData A (Ici (↑T + 1))) →
+        (∀ (T : ↑(Ici 0)), IntegrableOn (fun z => ⨆ m, |(D T).curvature z m|) JainFirst.Floer.openStrip volume) →
+          BddAbove (range fun t => ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip, ⨆ m, |(D t).curvature z m|) →
+            ⨆ t, ∫ (z : ℝ × ℝ) in JainFirst.Floer.openStrip, ⨆ m, |(D t).curvature z m| < Real.pi →
+              (∀ (x y : JainFirst.Floer.HamiltonianChord A L₀ L₁), d y x ≠ 0 → ∃ q, (↑q).energy = Real.pi) →
+                (∀ (x y : JainFirst.Floer.HamiltonianChord A L₀ L₁), h y x ≠ 0 → ∃ T u, 0 < ↑T ∧ counted T x y u) →
+                  (∀ (x : JainFirst.Floer.HamiltonianChord A L₀ L₁) (a : ℝ) (i : ℤ),
+                      JainFirst.Floer.TorusHomotopy.Matched (JainFirst.Floer.TorusHomotopy.Level D counted) x x a i →
+                        ∃ μ, 0 - i = μ ∧ 0 - a = Real.pi * ↑μ) →
+                    ∀ (x : JainFirst.Floer.HamiltonianChord A L₀ L₁),
+                      ¬Relation.TransGen (fun u v => (d * h + h * d) v u ≠ 0) x x
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy._aux_JainFirst_Floer_TorusHomotopyAcyclic___unexpand_Set_Ici_1","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy._aux_JainFirst_Floer_TorusHomotopyAcyclic___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.summand","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.below.join","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.rigid_area","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.recOn","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.error_acyclic","private":false,"required":true}
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy._aux_JainFirst_Floer_TorusHomotopyAcyclic___macroRules__private_JainFirst_Floer_TorusHomotopyAcyclic_0_JainFirst_Floer_TorusHomotopy_termNeck_1","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.relative_bound","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy._aux_JainFirst_Floer_TorusHomotopyAcyclic___macroRules__private_JainFirst_Floer_TorusHomotopyAcyclic_0_JainFirst_Floer_TorusHomotopy_termCh_1","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.compact_error_acyclic","private":false,"required":true}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.area","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.termNeck","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.below","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Relative","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":[],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.termCh","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.below.rec","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Level","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.casesOn","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.join","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.TorusHomotopy.end_eq","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.rec","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.area.eq_1","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.below.casesOn","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.one","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"_private.JainFirst.Floer.TorusHomotopyAcyclic.0.JainFirst.Floer.HamiltonianChord.hamiltonianIntegral.eq_1","private":true,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.below.one","private":false,"required":false}
+TORUS_HOMOTOPY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.TorusHomotopyAcyclic","name":"JainFirst.Floer.TorusHomotopy.Matched.brecOn","private":false,"required":false}
+TORUS_HOMOTOPY_CHECKED 29 declarations, 11 private

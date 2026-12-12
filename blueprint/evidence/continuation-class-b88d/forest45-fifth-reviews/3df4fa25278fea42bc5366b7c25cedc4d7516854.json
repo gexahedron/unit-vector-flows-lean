@@ -1,0 +1,44 @@
+{
+  "schema": "b88d-clock-quotation-compiler-repair-v1",
+  "status": "Exact source repair independently reviewed; fresh compilation pending",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalMatchedLevelClocks.lean",
+  "executed_before": "5d983f63cee95d0fa5e231d6f83f58399e64f695",
+  "previous_preventive": "ff0c391874579041b823a26ee6c897fdeed37448",
+  "after": "9c2e1a407cb43d321b17f75ae0d4593b32f32768",
+  "source_sha256": "75d0f7b5e8df337e23407c395b6bf88d527f8ae2ad9c1b805bc17d1d0c7a7f37",
+  "source_bytes": 11773,
+  "run_id": 48699954065,
+  "job_id": 149696741863,
+  "source_commit": "aa26f07f0d19d5f2ac0de7a98772a54b0e7180a1",
+  "primary_packet": "fa54be012eff6b114777c007a6279cf5a8b13dca",
+  "canonical_raw_manifest": "98a0c912f2ec979834ba6d2ecdea740ab1ffaf27",
+  "actual_failure": "Local SignedLower notation at line71 reports missing macro/quot_precheck for Lean.Parser.Term.letMVar. Subsequent matched-level names are cascades.",
+  "exact_delta_from_preventive": {
+    "from": "local notation \"SignedLower\" => (fun plus : Bool ↦ Lret (if plus then chordFinish else chordStart))",
+    "to": "local notation \"SignedLower\" => (fun plus : Bool ↦ Lret (ite (plus = true) chordFinish chordStart))"
+  },
+  "reason": "Write the very same Boolean-to-Prop condition as an explicit ite application, bypassing the failing if-syntax quotation expansion. The two canonical deprecated aliases were an independently reviewed preventive change, not a repair of this actual line71 error.",
+  "primary_api": [
+    {
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Coe.lean",
+      "definition": "instance boolToProp : Coe Bool Prop where coe b := Eq b true"
+    },
+    {
+      "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "path": "src/Init/Prelude.lean",
+      "definition": "def ite {α : Sort u} (c : Prop) [h : Decidable c] (t e : α) : α := dite c (fun _ => t) (fun _ => e)"
+    }
+  ],
+  "preserved": [
+    "All6 public declaration names/kinds and source headers",
+    "All2 public material definitions and1 private sameFullPaths body",
+    "All other proof expressions, implicit parameter scopes, imports, options and axiom-print blocks",
+    "Exact original sign, compactified endpoints, real profile clock and full continuation paths"
+  ],
+  "independent_review": "9b21b8fd7957f6929386b6ead1dc9b9a83283efe",
+  "prior_preventive_review": "f4de76758d99d1d7737a088fc2197e1aea977215",
+  "limits": [
+    "No compiled acceptance is claimed. The next unchanged strict and material audit must validate the candidate."
+  ]
+}

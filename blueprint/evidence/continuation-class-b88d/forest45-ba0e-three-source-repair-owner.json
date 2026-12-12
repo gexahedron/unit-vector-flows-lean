@@ -1,0 +1,122 @@
+{
+  "schema": "b88d-owner-second-forest-source-repairs-v1",
+  "status": "Source candidates; independent review and strict compilation pending",
+  "diagnostic_packet": "74151975da966800e7d3f83f18c79c8054e48cbb",
+  "source_commit": "ba0e19ffb539dfad4abb4307d83c0ef9e495b6d6",
+  "run": 48683158709,
+  "job": 149638994659,
+  "repairs": [
+    {
+      "module": "OriginalForestPostorderInduction",
+      "before": "151616c8b0e4592279578f332cd02504e515f346",
+      "result": {
+        "sha": "2fc00a0dd5f4ec8223bc900bbd35e07343a11a3b"
+      },
+      "sha256": "81385a049bd40e0a6465f8fc49b5f6b4173e1baa3996ebd4da5b1f856d5fb5ce",
+      "counts": [
+        1,
+        1
+      ],
+      "diff": [
+        {
+          "kind": "+",
+          "newLine": 60,
+          "text": "    | ind k ih =>"
+        },
+        {
+          "kind": "-",
+          "oldLine": 60,
+          "text": "    | h k ih =>"
+        },
+        {
+          "kind": "+",
+          "newLine": 97,
+          "text": "    | none => exact hp"
+        },
+        {
+          "kind": "-",
+          "oldLine": 97,
+          "text": "    | none => rfl"
+        }
+      ]
+    },
+    {
+      "module": "OriginalReadyParentConvergence",
+      "before": "5e97e6a1eda3dd51028abd9642f63e3e433ebf33",
+      "result": {
+        "sha": "9c3f468fab79cdc5dea12b3b703992d3628a6f7a"
+      },
+      "sha256": "5242be59c13175d050f2a1485757bd1eca6476f4b5da3c76576f79eda4186e5c",
+      "counts": [
+        2
+      ],
+      "diff": [
+        {
+          "kind": "+",
+          "newLine": 250,
+          "text": "    simpa only [σ,Function.comp_def,mul_zero,mul_div_assoc,mul_assoc] using (hSlow j ⟨q,hParent⟩).const_mul 2"
+        },
+        {
+          "kind": "-",
+          "oldLine": 250,
+          "text": "    simpa only [mul_zero,mul_div_assoc,mul_assoc] using (hSlow j ⟨q,hParent⟩).const_mul 2"
+        },
+        {
+          "kind": "+",
+          "newLine": 259,
+          "text": "    simpa only [σ,Function.comp_def,mul_zero,mul_div_assoc,mul_assoc] using"
+        },
+        {
+          "kind": "-",
+          "oldLine": 259,
+          "text": "    simpa only [mul_zero,mul_div_assoc,mul_assoc] using"
+        }
+      ]
+    },
+    {
+      "module": "OriginalFrozenCoefficientLabels",
+      "before": "0edb7cc3fd7717f7d09d40a001db95f2194ff26d",
+      "result": {
+        "sha": "21ec4892df40dc1c00b6f23fc8a27b5c3ded8fd5"
+      },
+      "sha256": "55e6e046a14ba1163bbec00dacc846ecac11275a4ae3fe4ba8eb0985b2c0cb4c",
+      "counts": [
+        1,
+        1
+      ],
+      "diff": [
+        {
+          "kind": "+",
+          "newLine": 93,
+          "text": "    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst]"
+        },
+        {
+          "kind": "+",
+          "newLine": 94,
+          "text": "    exact Category.comp_id _"
+        },
+        {
+          "kind": "-",
+          "oldLine": 93,
+          "text": "    rw [TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst, Category.comp_id]"
+        },
+        {
+          "kind": "-",
+          "oldLine": 94,
+          "text": "    rfl"
+        },
+        {
+          "kind": "+",
+          "newLine": 142,
+          "text": "set_option maxHeartbeats 16000000 in"
+        }
+      ]
+    }
+  ],
+  "rationale": {
+    "OriginalForestPostorderInduction": "Use the recursor's actual ind case name. In the none case, use the recorded F.parent i = none equality to prove set membership; rfl does not rewrite a recorded cases equation.",
+    "OriginalReadyParentConvergence": "Expose the locally defined σ = sel ∘ τ in the two endpoint-rate normalization steps. Original radius products, limits and source clock are unchanged.",
+    "OriginalFrozenCoefficientLabels": "Apply the categorical right-identity theorem after the two exported pair-map projection rewrites, avoiding rewrite matching under opaque pair-object projections. The source-reported1.6m deterministic elaboration timeout is given a16m local budget only for coefficientLabels_frozenClass; no proposition or proof-data definition changes."
+  },
+  "limits": "All public statements and material definitions remain unchanged. The local budget does not imply successful elaboration; normal compiler and axiom checks remain required."
+}

@@ -1,0 +1,1173 @@
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_mass : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {lower upper : JainFirst.Floer.ChordInterval → Set M} (D₀ : JainFirst.Floer.ContinuationData form)
+  {x y : C(JainFirst.Floer.ChordInterval, M)} (u : JainFirst.Floer.ContinuationStrip D₀ lower upper x y) (a : ℝ)
+  (z : ℝ × ℝ) (r : ℝ),
+  ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+      JainFirst.Floer.continuationDensity D₀ u.map (q + (a, 0)) =
+    ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall (z + (a, 0)) r,
+      JainFirst.Floer.continuationDensity D₀ u.map q
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_concentration_selection : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : ℕ → JainFirst.Floer.ContinuationData form} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {input output : ℕ → C(JainFirst.Floer.ChordInterval, M)}
+  (u : (n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) lower upper (input n) (output n)) (a : ℕ → ℝ) {A δ : ℝ},
+  0 < δ →
+    (∀ (n : ℕ), (u n).energy ≤ A) →
+      ∃ σ Z,
+        StrictMono σ ∧
+          ↑Z ⊆ JainFirst.Floer.closedStrip ∧
+            ↑Z.card * δ ≤ A ∧
+              (∀ z ∈ Z,
+                  ∀ r > 0,
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      δ ≤
+                        ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                          JainFirst.Floer.continuationDensity (D (σ n)) (u (σ n)).map (q + (a (σ n), 0))) ∧
+                ∀ z ∈ JainFirst.Unconditional.ContinuationEndWindowPassage.realUnpunctured Z,
+                  ∃ r > 0,
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                          JainFirst.Floer.continuationDensity (D (σ n)) (u (σ n)).map (q + (a (σ n), 0)) <
+                        δ
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_gradient_subwindow : ∀ {M Y : Type}
+  [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {i : M → Y} {δ C : ℝ},
+  0 < δ →
+    0 ≤ C →
+      ∀ (w : ℕ → ℝ × ℝ → M) (d : ℕ → ℝ × ℝ → ℝ),
+        (∀ (n : ℕ), MeasureTheory.IntegrableOn (d n) JainFirst.Floer.closedStrip MeasureTheory.volume) →
+          (∀ (n : ℕ), ∀ z ∈ JainFirst.Floer.openStrip, 0 ≤ d n z) →
+            (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                z ∈ JainFirst.Floer.closedStrip →
+                  0 < r →
+                    r ≤ 1 / 4 →
+                      r ^ 2 +
+                            ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                              d n q <
+                          δ →
+                        r ^ 2 * ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ^ 2 ≤
+                          C *
+                            (r ^ 2 +
+                              ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                d n q)) →
+              ∀ {z₀ : ℝ × ℝ} {r : ℝ},
+                0 < r →
+                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                      ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z₀ r, d n q <
+                        δ / 2) →
+                    ∃ B ≥ 0,
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ z ∈ JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z₀ (r / 2),
+                          ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ≤ B
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_gradient_compact : ∀ {E H M Y : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y]
+  {i : M → Y},
+  ContMDiff I (modelWithCornersSelf ℝ Y) 1 i →
+    ∀ {δ C : ℝ},
+      0 < δ →
+        0 ≤ C →
+          ∀ (w : ℕ → ℝ × ℝ → M) (d : ℕ → ℝ × ℝ → ℝ),
+            (∀ (n : ℕ), MeasureTheory.IntegrableOn (d n) JainFirst.Floer.closedStrip MeasureTheory.volume) →
+              (∀ (n : ℕ), ∀ z ∈ JainFirst.Floer.openStrip, 0 ≤ d n z) →
+                (∀ (n : ℕ), ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+                  (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                      z ∈ JainFirst.Floer.closedStrip →
+                        0 < r →
+                          r ≤ 1 / 4 →
+                            r ^ 2 +
+                                  ∫ (q : ℝ × ℝ) in
+                                    JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r, d n q <
+                                δ →
+                              r ^ 2 * ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ^ 2 ≤
+                                C *
+                                  (r ^ 2 +
+                                    ∫ (q : ℝ × ℝ) in
+                                      JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r, d n q)) →
+                    ∀ {Q : Set (ℝ × ℝ)},
+                      IsCompact Q →
+                        Q ⊆ JainFirst.Floer.closedStrip →
+                          (∀ z ∈ Q,
+                              ∃ r > 0,
+                                ∀ᶠ (n : ℕ) in Filter.atTop,
+                                  ∫ (q : ℝ × ℝ) in
+                                      JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r, d n q <
+                                    δ / 2) →
+                            ∃ B, ∀ (n : ℕ), ∀ z ∈ Q, ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ≤ B
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_values : ∀ {E H M Y : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y]
+  {i : M → Y},
+  Isometry i →
+    ContMDiff I (modelWithCornersSelf ℝ Y) 1 i →
+      ∀ {K : Set M},
+        IsCompact K →
+          ∀ {δ C : ℝ},
+            0 < δ →
+              0 ≤ C →
+                ∀ (w : ℕ → ℝ × ℝ → M) (d : ℕ → ℝ × ℝ → ℝ),
+                  (∀ (n : ℕ), MeasureTheory.IntegrableOn (d n) JainFirst.Floer.closedStrip MeasureTheory.volume) →
+                    (∀ (n : ℕ), ∀ z ∈ JainFirst.Floer.openStrip, 0 ≤ d n z) →
+                      (∀ (n : ℕ),
+                          ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+                        (∀ (n : ℕ), Set.MapsTo (w n) JainFirst.Floer.closedStrip K) →
+                          (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                              z ∈ JainFirst.Floer.closedStrip →
+                                0 < r →
+                                  r ≤ 1 / 4 →
+                                    r ^ 2 +
+                                          ∫ (q : ℝ × ℝ) in
+                                            JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                            d n q <
+                                        δ →
+                                      r ^ 2 * ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ^ 2 ≤
+                                        C *
+                                          (r ^ 2 +
+                                            ∫ (q : ℝ × ℝ) in
+                                              JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                              d n q)) →
+                            ∀ (Z : Finset (ℝ × ℝ)),
+                              (∀ z ∈ JainFirst.Floer.closedStrip \ ↑Z,
+                                  ∃ r > 0,
+                                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                                      ∫ (q : ℝ × ℝ) in
+                                          JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r, d n q <
+                                        δ / 2) →
+                                ∃ σ v,
+                                  StrictMono σ ∧
+                                    ContinuousOn v (JainFirst.Floer.closedStrip \ ↑Z) ∧
+                                      Set.MapsTo v (JainFirst.Floer.closedStrip \ ↑Z) K ∧
+                                        TendstoLocallyUniformlyOn (fun n => w (σ n)) v Filter.atTop
+                                          (JainFirst.Floer.closedStrip \ ↑Z)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentrates : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  {D : ℕ → JainFirst.Floer.ContinuationData form} →
+                    {low high : Set M} →
+                      {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} →
+                        ((n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (fun x => low) (fun x => high) (x n) (y n)) →
+                          (ℕ → ℝ) → (ℕ → ℕ) → Finset (ℝ × ℝ) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.recentered : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  {D : ℕ → JainFirst.Floer.ContinuationData form} →
+                    {low high : Set M} →
+                      {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} →
+                        ((n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (fun x => low) (fun x => high) (x n) (y n)) →
+                          (ℕ → ℝ) → ℕ → ℝ × ℝ → M
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.native_values : ∀ {E H M Y : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] [inst_6 : NormedAddCommGroup Y] [inst_7 : NormedSpace ℝ Y]
+  {form : TauCeti.SmoothTwoForm I M} {D : ℕ → JainFirst.Floer.ContinuationData form} {low high : Set M}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} [CompactSpace M] {i : M → Y},
+  Isometry i →
+    ContMDiff I (modelWithCornersSelf ℝ Y) 1 i →
+      ∀ (u : (n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (fun x => low) (fun x => high) (x n) (y n)) (s : ℕ → ℝ)
+        {δ C B : ℝ},
+        0 < δ →
+          0 ≤ C →
+            (∀ (n : ℕ), (u n).energy ≤ B) →
+              (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                  z ∈ JainFirst.Floer.closedStrip →
+                    0 < r →
+                      r ≤ 1 / 4 →
+                        r ^ 2 +
+                              ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                JainFirst.Floer.continuationDensity (D n) (u n).map q <
+                            δ →
+                          r ^ 2 *
+                              ‖fderivWithin ℝ (i ∘ JainFirst.Floer.stripMap (u n).map) JainFirst.Floer.closedStrip z‖ ^
+                                2 ≤
+                            C *
+                              (r ^ 2 +
+                                ∫ (q : ℝ × ℝ) in JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                  JainFirst.Floer.continuationDensity (D n) (u n).map q)) →
+                ∃ σ Z v,
+                  StrictMono σ ∧
+                    JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentrates u s σ Z (δ / 2) B ∧
+                      TendstoLocallyUniformlyOn
+                          (JainFirst.Unconditional.CompactHomotopyEquationPassage.recentered u s ∘ σ) v Filter.atTop
+                          (JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ) ∧
+                        ∀ (Q : Set (ℝ × ℝ)),
+                          IsCompact Q →
+                            Q ⊆ JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ →
+                              ∃ A,
+                                ∀ (n : ℕ),
+                                  ∀ z ∈ Q,
+                                    ‖fderivWithin ℝ
+                                          (i ∘
+                                            JainFirst.Unconditional.CompactHomotopyEquationPassage.recentered u s (σ n))
+                                          JainFirst.Floer.closedStrip z‖ ≤
+                                      A
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.translated : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  JainFirst.Floer.ContinuationData form → ℝ → JainFirst.Floer.ContinuationData form
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.shifted_agrees : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) (b a : ℝ) (z : ℝ × ℝ),
+  JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt
+    ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily F b).data a) (F.data a) z
+    (z + (b, 0))
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_agrees : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) (b : ℝ) (z : ℝ × ℝ),
+  JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt
+    (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated D b) D z (z + (b, 0))
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_zero : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  (D : JainFirst.Floer.ContinuationData form), JainFirst.Unconditional.CompactHomotopyEquationPassage.translated D 0 = D
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : TopologicalSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  (ℕ → JainFirst.Floer.ContinuationData form) → (ℕ → ℝ) → JainFirst.Floer.ContinuationData form → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit.subseq : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {D : ℕ → JainFirst.Floer.ContinuationData form} {s : ℕ → ℝ}
+  {D' : JainFirst.Floer.ContinuationData form},
+  JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D s D' →
+    ∀ {σ : ℕ → ℕ},
+      StrictMono σ → JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit (D ∘ σ) (s ∘ σ) D'
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.coefficient_limit_constant : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {D : ℕ → JainFirst.Floer.ContinuationData form} {s b : ℕ → ℝ}
+  (D' : JainFirst.Floer.ContinuationData form) {β : ℝ},
+  Filter.Tendsto b Filter.atTop (nhds β) →
+    (∀ (A : Set (ℝ × ℝ)),
+        IsCompact A →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ z ∈ A, JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt (D n) D' (z + (s n, 0)) (z + (b n, 0))) →
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D s
+        (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated D' β)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted : {M : Type} →
+  ℝ → ℝ → (ℝ × ℝ → M) → ℝ × ℝ → (ℝ × ℝ) × (ℝ × ℝ) × M
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_smooth : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (a b : ℝ) {w : ℝ × ℝ → M} {U : Set (ℝ × ℝ)},
+  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) w U →
+    ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ))
+      ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I)) (↑⊤)
+      (JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a b w) U
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_derivative : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] (a b : ℝ) {w : ℝ × ℝ → M} {z : ℝ × ℝ},
+  MDiffAt w z →
+    ∀ (v : ℝ × ℝ),
+      (mfderiv% (JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a b w) z) v = (0, v, (mfderiv% w z) v)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_equation_iff : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} (D : JainFirst.Floer.ContinuationData form) {w : ℝ × ℝ → M} {z : ℝ × ℝ},
+  JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt D w z ↔
+    (mfderiv% w z) (0, 1) =
+      (D.complexStructure.tangentEndomorphism (z, w z)) ((mfderiv% w z) (1, 0)) +
+        form.hamiltonianVectorField (fun x => D.hamiltonian (z, x)) (w z)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_equation_iff : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  [inst_6 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} (hf : form.IsNondegenerate)
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) (a b : ℝ) {w : ℝ × ℝ → M} {z : ℝ × ℝ},
+  MDiffAt w z →
+    (TauCeti.IsComplexLinearMap (TauCeti.AlmostComplexStructure.product ℝ)
+        ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.frozenFamilyStructure
+              (JainFirst.Unconditional.ContinuationHomotopySmallEnergy.physicalGraphFamily hf
+                F)).almostComplexStructureAt
+          (JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a b w z))
+        ↑(mfderiv% (JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a b w) z) ↔
+      JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt
+        ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily F b).data a) w z)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : MetricSpace M] →
+          [ChartedSpace H M] → ModelWithCorners ℝ E H → (ℕ → ℝ × ℝ → M) → (ℝ × ℝ → M) → Set (ℝ × ℝ) → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.real_jets : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] {w : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {V : Set (ℝ × ℝ)},
+  ContMDiffOn (modelWithCornersSelf ℝ ℂ) I (↑⊤) (v ∘ ⇑Complex.equivRealProdCLM)
+      (JainFirst.StripCompactness.complexStrip ∩ ⇑Complex.equivRealProdCLM ⁻¹' V) →
+    (∀ (p : M) (k : ℕ),
+        TendstoLocallyUniformlyOn
+          (fun n =>
+            iteratedFDerivWithin ℝ k (↑(extChartAt I p) ∘ w n ∘ ⇑Complex.equivRealProdCLM)
+              JainFirst.StripCompactness.complexStrip)
+          (iteratedFDerivWithin ℝ k (↑(extChartAt I p) ∘ v ∘ ⇑Complex.equivRealProdCLM)
+            JainFirst.StripCompactness.complexStrip)
+          Filter.atTop
+          (JainFirst.StripCompactness.complexStrip ∩ ⇑Complex.equivRealProdCLM ⁻¹' V ∩
+            v ∘ ⇑Complex.equivRealProdCLM ⁻¹' (extChartAt I p).source)) →
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets I w v V
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.graph_limit_equation : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  (J : TauCeti.SmoothAlmostComplexStructure I M) {w : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {V : Set (ℝ × ℝ)},
+  IsOpen V →
+    (∀ (n : ℕ), ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+      TendstoLocallyUniformlyOn w v Filter.atTop (JainFirst.Floer.closedStrip ∩ V) →
+        JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets I w v V →
+          (∀ z ∈ JainFirst.Floer.openStrip ∩ V,
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                TauCeti.IsComplexLinearMap (TauCeti.AlmostComplexStructure.product ℝ)
+                  (J.almostComplexStructureAt (w n z)) ↑(mfderiv% (w n) z)) →
+            ∀ z ∈ JainFirst.Floer.openStrip ∩ V,
+              TauCeti.IsComplexLinearMap (TauCeti.AlmostComplexStructure.product ℝ) (J.almostComplexStructureAt (v z))
+                ↑(mfderiv% v z)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.tame_window_jets : ∀ {E H M Y E₁ H₁ N₁ E₀ H₀ N₀ : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y]
+  [inst_10 : NormedAddCommGroup E₀] [inst_11 : NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup E₁] [inst_19 : NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁] {Ω : TauCeti.SmoothTwoForm I M}
+  (hΩ : Ω.IsNondegenerate) (J : TauCeti.SmoothAlmostComplexStructure I M) {j₀ : N₀ → M} {j₁ : N₁ → M},
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hΩ j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hΩ j₁ →
+      IsClosed (Set.range j₀) →
+        IsClosed (Set.range j₁) →
+          ∀ {e : M → Y},
+            Isometry e →
+              Manifold.IsImmersion I (modelWithCornersSelf ℝ Y) (↑⊤) e →
+                ∀ {u : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {V : Set (ℝ × ℝ)},
+                  IsOpen V →
+                    (∀ (n : ℕ),
+                        ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (u n) (JainFirst.Floer.closedStrip ∩ V)) →
+                      ContinuousOn v (JainFirst.Floer.closedStrip ∩ V) →
+                        v 0 ∈ JainFirst.Unconditional.ContinuationCentralSmallEnergy.graphTameLocus Ω J →
+                          (∀ (n : ℕ),
+                              Set.MapsTo (u n) (JainFirst.Floer.closedStrip ∩ V)
+                                (JainFirst.Unconditional.ContinuationCentralSmallEnergy.graphTameLocus Ω J)) →
+                            Set.MapsTo v (JainFirst.Floer.closedStrip ∩ V)
+                                (JainFirst.Unconditional.ContinuationCentralSmallEnergy.graphTameLocus Ω J) →
+                              TendstoLocallyUniformlyOn u v Filter.atTop (JainFirst.Floer.closedStrip ∩ V) →
+                                (∀ᶠ (n : ℕ) in Filter.atTop,
+                                    ∀ z ∈ JainFirst.Floer.openStrip ∩ V,
+                                      TauCeti.IsComplexLinearMap (TauCeti.AlmostComplexStructure.product ℝ)
+                                        (J.almostComplexStructureAt (u n z)) ↑(mfderiv% (u n) z)) →
+                                  (∀ (n : ℕ), ∀ z ∈ JainFirst.Floer.closedStrip ∩ V, z.2 = 0 → u n z ∈ Set.range j₀) →
+                                    (∀ (n : ℕ), ∀ z ∈ JainFirst.Floer.closedStrip ∩ V, z.2 = 1 → u n z ∈ Set.range j₁) →
+                                      (∀ (Q : Set ℂ),
+                                          IsCompact Q →
+                                            Q ⊆
+                                                JainFirst.StripCompactness.complexStrip ∩
+                                                  ⇑Complex.equivRealProdCLM ⁻¹' V →
+                                              ∃ C,
+                                                ∀ (n : ℕ),
+                                                  ∀ z ∈ Q,
+                                                    ‖fderivWithin ℝ (e ∘ u n ∘ ⇑Complex.equivRealProdCLM)
+                                                          JainFirst.StripCompactness.complexStrip z‖ ≤
+                                                      C) →
+                                        ContMDiffOn (modelWithCornersSelf ℝ ℂ) I (↑⊤) (v ∘ ⇑Complex.equivRealProdCLM)
+                                            (JainFirst.StripCompactness.complexStrip ∩
+                                              ⇑Complex.equivRealProdCLM ⁻¹' V) ∧
+                                          ∀ (p : M) (k : ℕ),
+                                            TendstoLocallyUniformlyOn
+                                              (fun n =>
+                                                iteratedFDerivWithin ℝ k
+                                                  (↑(extChartAt I p) ∘ u n ∘ ⇑Complex.equivRealProdCLM)
+                                                  JainFirst.StripCompactness.complexStrip)
+                                              (iteratedFDerivWithin ℝ k
+                                                (↑(extChartAt I p) ∘ v ∘ ⇑Complex.equivRealProdCLM)
+                                                JainFirst.StripCompactness.complexStrip)
+                                              Filter.atTop
+                                              (JainFirst.StripCompactness.complexStrip ∩
+                                                  ⇑Complex.equivRealProdCLM ⁻¹' V ∩
+                                                v ∘ ⇑Complex.equivRealProdCLM ⁻¹' (extChartAt I p).source)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_values : ∀ {M : Type} [inst : MetricSpace M]
+  {a b : ℕ → ℝ} {a₀ b₀ : ℝ},
+  Filter.Tendsto a Filter.atTop (nhds a₀) →
+    Filter.Tendsto b Filter.atTop (nhds b₀) →
+      ∀ {w : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {U : Set (ℝ × ℝ)},
+        TendstoLocallyUniformlyOn w v Filter.atTop U →
+          TendstoLocallyUniformlyOn
+            (fun n => JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted (a n) (b n) (w n))
+            (JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a₀ b₀ v) Filter.atTop U
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_gradient : ∀ {E H M Y : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : MetricSpace M] [inst_4 : ChartedSpace H M] [inst_5 : NormedAddCommGroup Y] [inst_6 : NormedSpace ℝ Y]
+  {i : M → Y},
+  ContMDiff I (modelWithCornersSelf ℝ Y) 1 i →
+    ∀ (a b : ℕ → ℝ) (w : ℕ → ℝ × ℝ → M),
+      (∀ (n : ℕ), ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+        ∀ {Q : Set ℂ},
+          Q ⊆ JainFirst.StripCompactness.complexStrip →
+            (∃ B,
+                ∀ (n : ℕ),
+                  ∀ q ∈ ⇑Complex.equivRealProdCLM '' Q, ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip q‖ ≤ B) →
+              ∃ B,
+                ∀ (n : ℕ),
+                  ∀ z ∈ Q,
+                    ‖fderivWithin ℝ
+                          (Prod.map id (Prod.map id i) ∘
+                            JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted (a n) (b n) (w n) ∘
+                              ⇑Complex.equivRealProdCLM)
+                          JainFirst.StripCompactness.complexStrip z‖ ≤
+                      B
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_window_jets : ∀ {E H M Y E₁ H₁ N₁ E₀ H₀ N₀ : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : MetricSpace M]
+  [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y]
+  [inst_10 : NormedAddCommGroup E₀] [inst_11 : NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup E₁] [inst_19 : NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {form : TauCeti.SmoothTwoForm I M} (hf : form.IsNondegenerate)
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {j₀ : N₀ → M} {j₁ : N₁ → M},
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+      IsClosed (Set.range j₀) →
+        IsClosed (Set.range j₁) →
+          ∀ {e : (ℝ × ℝ) × (ℝ × ℝ) × M → Y},
+            Isometry e →
+              Manifold.IsImmersion ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                  (modelWithCornersSelf ℝ Y) (↑⊤) e →
+                ∀ {u : ℕ → ℝ × ℝ → (ℝ × ℝ) × (ℝ × ℝ) × M} {v : ℝ × ℝ → (ℝ × ℝ) × (ℝ × ℝ) × M} {V : Set (ℝ × ℝ)},
+                  IsOpen V →
+                    ∀ {K : Set ((ℝ × ℝ) × (ℝ × ℝ) × M)},
+                      IsCompact K →
+                        (∀ (n : ℕ), Set.MapsTo (u n) (JainFirst.Floer.closedStrip ∩ V) K) →
+                          Set.MapsTo v (JainFirst.Floer.closedStrip ∩ V) K →
+                            (∀ (n : ℕ),
+                                ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ))
+                                  ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I)) (↑⊤)
+                                  (u n) (JainFirst.Floer.closedStrip ∩ V)) →
+                              ContinuousOn v (JainFirst.Floer.closedStrip ∩ V) →
+                                TendstoLocallyUniformlyOn u v Filter.atTop (JainFirst.Floer.closedStrip ∩ V) →
+                                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                                      ∀ z ∈ JainFirst.Floer.openStrip ∩ V,
+                                        TauCeti.IsComplexLinearMap (TauCeti.AlmostComplexStructure.product ℝ)
+                                          ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.frozenFamilyStructure
+                                                (JainFirst.Unconditional.ContinuationHomotopySmallEnergy.physicalGraphFamily
+                                                  hf F)).almostComplexStructureAt
+                                            (u n z))
+                                          ↑(mfderiv% (u n) z)) →
+                                    (∀ (n : ℕ),
+                                        ∀ z ∈ JainFirst.Floer.closedStrip ∩ V,
+                                          z.2 = 0 → u n z ∈ {q | q.2 = 0} ×ˢ {q | q.2 = 0} ×ˢ Set.range j₀) →
+                                      (∀ (n : ℕ),
+                                          ∀ z ∈ JainFirst.Floer.closedStrip ∩ V,
+                                            z.2 = 1 → u n z ∈ {q | q.2 = 0} ×ˢ {q | q.2 = 1} ×ˢ Set.range j₁) →
+                                        (∀ (Q : Set ℂ),
+                                            IsCompact Q →
+                                              Q ⊆
+                                                  JainFirst.StripCompactness.complexStrip ∩
+                                                    ⇑Complex.equivRealProdCLM ⁻¹' V →
+                                                ∃ C,
+                                                  ∀ (n : ℕ),
+                                                    ∀ z ∈ Q,
+                                                      ‖fderivWithin ℝ (e ∘ u n ∘ ⇑Complex.equivRealProdCLM)
+                                                            JainFirst.StripCompactness.complexStrip z‖ ≤
+                                                        C) →
+                                          ContMDiffOn (modelWithCornersSelf ℝ ℂ)
+                                              ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                              (↑⊤) (v ∘ ⇑Complex.equivRealProdCLM)
+                                              (JainFirst.StripCompactness.complexStrip ∩
+                                                ⇑Complex.equivRealProdCLM ⁻¹' V) ∧
+                                            ∀ (p : (ℝ × ℝ) × (ℝ × ℝ) × M) (k : ℕ),
+                                              TendstoLocallyUniformlyOn
+                                                (fun n =>
+                                                  iteratedFDerivWithin ℝ k
+                                                    (↑(extChartAt
+                                                          ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                            ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                          p) ∘
+                                                      u n ∘ ⇑Complex.equivRealProdCLM)
+                                                    JainFirst.StripCompactness.complexStrip)
+                                                (iteratedFDerivWithin ℝ k
+                                                  (↑(extChartAt
+                                                        ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                          ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                        p) ∘
+                                                    v ∘ ⇑Complex.equivRealProdCLM)
+                                                  JainFirst.StripCompactness.complexStrip)
+                                                Filter.atTop
+                                                (JainFirst.StripCompactness.complexStrip ∩
+                                                    ⇑Complex.equivRealProdCLM ⁻¹' V ∩
+                                                  v ∘ ⇑Complex.equivRealProdCLM ⁻¹'
+                                                    (extChartAt
+                                                        ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                          ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                        p).source)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_jets : ∀ {E H M Y E₁ H₁ N₁ E₀ H₀ N₀ : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y]
+  [inst_10 : NormedAddCommGroup E₀] [inst_11 : NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup E₁] [inst_19 : NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁] [CompactSpace M]
+  {form : TauCeti.SmoothTwoForm I M} (hf : form.IsNondegenerate)
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {j₀ : N₀ → M} {j₁ : N₁ → M},
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+      IsClosed (Set.range j₀) →
+        IsClosed (Set.range j₁) →
+          ∀ {i : M → Y},
+            Isometry i →
+              Manifold.IsImmersion I (modelWithCornersSelf ℝ Y) (↑⊤) i →
+                ∀ {a b : ℕ → ℝ} {a₀ b₀ : ℝ},
+                  Filter.Tendsto a Filter.atTop (nhds a₀) →
+                    Filter.Tendsto b Filter.atTop (nhds b₀) →
+                      ∀ {w : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} (Z : Finset (ℝ × ℝ)),
+                        (∀ (n : ℕ),
+                            ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+                          TendstoLocallyUniformlyOn w v Filter.atTop (JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ) →
+                            (∀ (A : Set (ℝ × ℝ)),
+                                IsCompact A →
+                                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                                    ∀ z ∈ JainFirst.Floer.openStrip ∩ A,
+                                      JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt
+                                        ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily
+                                              F (b n)).data
+                                          (a n))
+                                        (w n) z) →
+                              (∀ (n : ℕ) (z : ℝ × ℝ), z.2 = 0 → w n z ∈ Set.range j₀) →
+                                (∀ (n : ℕ) (z : ℝ × ℝ), z.2 = 1 → w n z ∈ Set.range j₁) →
+                                  (∀ (Q : Set (ℝ × ℝ)),
+                                      IsCompact Q →
+                                        Q ⊆ JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ →
+                                          ∃ C,
+                                            ∀ (n : ℕ),
+                                              ∀ z ∈ Q, ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ≤ C) →
+                                    have u := fun n =>
+                                      JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted (a n) (b n) (w n);
+                                    have g := JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted a₀ b₀ v;
+                                    have V := (↑Z)ᶜ;
+                                    ContMDiffOn (modelWithCornersSelf ℝ ℂ)
+                                        ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                          ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                        (↑⊤) (g ∘ ⇑Complex.equivRealProdCLM)
+                                        (JainFirst.StripCompactness.complexStrip ∩ ⇑Complex.equivRealProdCLM ⁻¹' V) ∧
+                                      ∀ (p : (ℝ × ℝ) × (ℝ × ℝ) × M) (k : ℕ),
+                                        TendstoLocallyUniformlyOn
+                                          (fun n =>
+                                            iteratedFDerivWithin ℝ k
+                                              (↑(extChartAt
+                                                    ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                      ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                    p) ∘
+                                                u n ∘ ⇑Complex.equivRealProdCLM)
+                                              JainFirst.StripCompactness.complexStrip)
+                                          (iteratedFDerivWithin ℝ k
+                                            (↑(extChartAt
+                                                  ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                    ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                  p) ∘
+                                              g ∘ ⇑Complex.equivRealProdCLM)
+                                            JainFirst.StripCompactness.complexStrip)
+                                          Filter.atTop
+                                          (JainFirst.StripCompactness.complexStrip ∩ ⇑Complex.equivRealProdCLM ⁻¹' V ∩
+                                            g ∘ ⇑Complex.equivRealProdCLM ⁻¹'
+                                              (extChartAt
+                                                  ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod
+                                                    ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I))
+                                                  p).source)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_limit : ∀ {E H M Y E₁ H₁ N₁ E₀ H₀ N₀ : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y]
+  [inst_10 : NormedAddCommGroup E₀] [inst_11 : NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup E₁] [inst_19 : NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁] [CompactSpace M]
+  {form : TauCeti.SmoothTwoForm I M} (hf : form.IsNondegenerate)
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {j₀ : N₀ → M} {j₁ : N₁ → M},
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+      IsClosed (Set.range j₀) →
+        IsClosed (Set.range j₁) →
+          ∀ {i : M → Y},
+            Isometry i →
+              Manifold.IsImmersion I (modelWithCornersSelf ℝ Y) (↑⊤) i →
+                ∀ {a b : ℕ → ℝ} {a₀ b₀ : ℝ},
+                  Filter.Tendsto a Filter.atTop (nhds a₀) →
+                    Filter.Tendsto b Filter.atTop (nhds b₀) →
+                      ∀ {w : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} (Z : Finset (ℝ × ℝ)),
+                        (∀ (n : ℕ),
+                            ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I (↑⊤) (w n) JainFirst.Floer.closedStrip) →
+                          TendstoLocallyUniformlyOn w v Filter.atTop (JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ) →
+                            (∀ (A : Set (ℝ × ℝ)),
+                                IsCompact A →
+                                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                                    ∀ z ∈ JainFirst.Floer.openStrip ∩ A,
+                                      JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt
+                                        ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily
+                                              F (b n)).data
+                                          (a n))
+                                        (w n) z) →
+                              (∀ (n : ℕ) (z : ℝ × ℝ), z.2 = 0 → w n z ∈ Set.range j₀) →
+                                (∀ (n : ℕ) (z : ℝ × ℝ), z.2 = 1 → w n z ∈ Set.range j₁) →
+                                  (∀ (Q : Set (ℝ × ℝ)),
+                                      IsCompact Q →
+                                        Q ⊆ JainFirst.Floer.closedStrip ∩ (↑Z)ᶜ →
+                                          ∃ C,
+                                            ∀ (n : ℕ),
+                                              ∀ z ∈ Q, ‖fderivWithin ℝ (i ∘ w n) JainFirst.Floer.closedStrip z‖ ≤ C) →
+                                    have V := (↑Z)ᶜ;
+                                    JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets I w v V ∧
+                                      (∀ z ∈ JainFirst.Floer.openStrip ∩ V,
+                                          JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt
+                                            ((JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily
+                                                  F b₀).data
+                                              a₀)
+                                            v z) ∧
+                                        (∀ z ∈ JainFirst.Floer.closedStrip ∩ V, z.2 = 0 → v z ∈ Set.range j₀) ∧
+                                          ∀ z ∈ JainFirst.Floer.closedStrip ∩ V, z.2 = 1 → v z ∈ Set.range j₁
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.NativeLimit : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  {D : ℕ → JainFirst.Floer.ContinuationData form} →
+                    {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} →
+                      {low high : Set M} →
+                        ((n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (fun x => low) (fun x => high) (x n) (y n)) →
+                          (ℕ → ℝ) → JainFirst.Floer.ContinuationData form → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.native_passage : ∀ {E H M Y E₁ H₁ N₁ E₀ H₀ N₀ : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y]
+  [inst_10 : NormedAddCommGroup E₀] [inst_11 : NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup E₁] [inst_19 : NormedSpace ℝ E₁]
+  [FiniteDimensional ℝ E₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {form : TauCeti.SmoothTwoForm I M} {D : ℕ → JainFirst.Floer.ContinuationData form}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} [CompactSpace M] (hf : form.IsNondegenerate) {j₀ : N₀ → M}
+  {j₁ : N₁ → M},
+  TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+    TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+      IsClosed (Set.range j₀) →
+        IsClosed (Set.range j₁) →
+          ∀ {i : M → Y},
+            Isometry i →
+              Manifold.IsImmersion I (modelWithCornersSelf ℝ Y) (↑⊤) i →
+                ∀
+                  (u :
+                    (n : ℕ) →
+                      JainFirst.Floer.ContinuationStrip (D n) (fun x => Set.range j₀) (fun x => Set.range j₁) (x n)
+                        (y n))
+                  (s : ℕ → ℝ) {D' : JainFirst.Floer.ContinuationData form},
+                  JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D s D' →
+                    ∀ {δ C B : ℝ},
+                      0 < δ →
+                        0 ≤ C →
+                          (∀ (n : ℕ), (u n).energy ≤ B) →
+                            (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                                z ∈ JainFirst.Floer.closedStrip →
+                                  0 < r →
+                                    r ≤ 1 / 4 →
+                                      r ^ 2 +
+                                            ∫ (q : ℝ × ℝ) in
+                                              JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                              JainFirst.Floer.continuationDensity (D n) (u n).map q <
+                                          δ →
+                                        r ^ 2 *
+                                            ‖fderivWithin ℝ (i ∘ JainFirst.Floer.stripMap (u n).map)
+                                                  JainFirst.Floer.closedStrip z‖ ^
+                                              2 ≤
+                                          C *
+                                            (r ^ 2 +
+                                              ∫ (q : ℝ × ℝ) in
+                                                JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                                JainFirst.Floer.continuationDensity (D n) (u n).map q)) →
+                              JainFirst.Unconditional.CompactHomotopyEquationPassage.NativeLimit u s D' (δ / 2) B
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.finite_limit : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ} {t q : ℝ},
+  Filter.Tendsto T Filter.atTop (nhds t) →
+    Filter.Tendsto s Filter.atTop (nhds q) →
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+        (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+        (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated
+          (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t c) q)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.exterior_limit : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  (∀ (n : ℕ), 0 ≤ T n) →
+    Filter.Tendsto (fun n => s n + T n) Filter.atTop Filter.atBot ∨
+        Filter.Tendsto (fun n => s n - T n) Filter.atTop Filter.atTop →
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+        (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+        (JainFirst.Floer.ContinuationData.ofStripData A)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.off_core : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {t : ℝ} (p : ℝ × ℝ),
+  p.1 ≤ 0 ∨ 1 ≤ p.1 →
+    JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt
+      (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t c)
+      ((JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRoundTrip Qf Qr bf br).data t) p p
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.forward_limit : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    ∀ {q : ℝ},
+      Filter.Tendsto (fun n => s n + T n) Filter.atTop (nhds q) →
+        JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+          (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+          (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated (Qf.family.data bf) q)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.reverse_limit : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    ∀ {q : ℝ},
+      Filter.Tendsto (fun n => s n - T n) Filter.atTop (nhds q) →
+        JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+          (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+          (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated (Qr.family.data br) q)
+JainFirst.Unconditional.CompactHomotopyEquationPassage.offset_subsequence : ∀ (s : ℕ → ℝ),
+  ∃ σ,
+    StrictMono σ ∧
+      (Filter.Tendsto (s ∘ σ) Filter.atTop Filter.atBot ∨
+        (∃ q, Filter.Tendsto (s ∘ σ) Filter.atTop (nhds q)) ∨ Filter.Tendsto (s ∘ σ) Filter.atTop Filter.atTop)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_windows : ∀ {T s : ℕ → ℝ},
+  Filter.Tendsto (fun n => s n + T n) Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun n => s n - T n) Filter.atTop Filter.atBot →
+      ∀ {K : Set (ℝ × ℝ)}, IsCompact K → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ z ∈ K, z.1 + s n ∈ Set.Icc (1 - T n) (T n)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_bounded : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun n => s n + T n) Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun n => s n - T n) Filter.atTop Filter.atBot →
+        ∀ {q : ℝ},
+          Filter.Tendsto s Filter.atTop (nhds q) →
+            JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+              (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+              (JainFirst.Floer.ContinuationData.ofStripData B)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_escaping : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun n => s n + T n) Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun n => s n - T n) Filter.atTop Filter.atBot →
+        Filter.Tendsto s Filter.atTop Filter.atBot ∨ Filter.Tendsto s Filter.atTop Filter.atTop →
+          JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+            (fun n => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) s
+            (JainFirst.Floer.ContinuationData.ofStripData B)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+          ↥JainFirst.Analysis.HilbertParameters →
+            ↥JainFirst.Analysis.HilbertParameters →
+              ↥JainFirst.Analysis.HilbertParameters →
+                (ℕ → ℝ) →
+                  (ℕ → ℝ) →
+                    JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.canonical_reading : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ},
+  (∀ (n : ℕ), 0 ≤ T n) →
+    ∀ {D' : JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c T s D' →
+        ∃ σ,
+          StrictMono σ ∧
+            JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+              ((fun n =>
+                  JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br (T n) c) ∘
+                σ)
+              (s ∘ σ) D'
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+          ↥JainFirst.Analysis.HilbertParameters →
+            ↥JainFirst.Analysis.HilbertParameters →
+              ↥JainFirst.Analysis.HilbertParameters →
+                Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) →
+                  Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.of_small_energy : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters)
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+  [low.model.Boundaryless] [high.model.Boundaryless],
+  JainFirst.NativeInterface.V2.BraneData.Valid
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate low →
+    JainFirst.NativeInterface.V2.BraneData.Valid
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate high →
+      ∀ {d C : ℝ},
+        0 < d →
+          0 ≤ C →
+            JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks Qf Qr bf br c low.support high.support d C →
+              JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages Qf Qr bf br c low.support high.support
+                (d / 2)
+@JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage : ∀ {V E : Type}
+  [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E)
+  (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)]
+  {a : JainFirst.Dart E → JainFirst.Vec3} {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (p : ↥JainFirst.Analysis.HilbertParameters) {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL) (stage : { s // edge ∉ s })
+  {image : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (RU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)) (P₀.data ↑stage))
+  (IU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data ↑stage)
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)))
+  (RO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)) image)
+  (IO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily image
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)))
+  (IW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data (insert edge ↑stage))
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)))
+  (RW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+      (P₀.data (insert edge ↑stage)))
+  (bu bu' bo bo' bt bt' : ↥JainFirst.Analysis.HilbertParameters)
+  (c :
+    ↥JainFirst.Analysis.HilbertParameters ×
+      ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+  ∃ d > 0,
+    have s := ↑stage;
+    have U₀ :=
+      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 1);
+    have O₀ :=
+      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0);
+    JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages RU IU bu bu' c.1 G.vertexConstraint U₀.support
+        d ∧
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages RO IO bo bo' c.2.1 G.vertexConstraint
+          O₀.support d ∧
+        JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages IW RW bt bt' c.2.2 G.vertexConstraint
+          (JainFirst.Pairwise.edgeStage (insert edge s)) d
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termM","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termW_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termM","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_jets","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.recentered","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termD_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIg","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_concentration_selection","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termI_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIp","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages._proof_2","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termTriple","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Concentration___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Concentration_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termW_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.tame_window_jets","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_equation_iff","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___unexpand_JainFirst_Unconditional_ContinuationEndWindowPassage_relativeBall_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termForm","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract___unexpand_JainFirst_Unconditional_ContinuationEndWindowPassage_relativeBall_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termS_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.native_passage","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIb","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_derivative","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_gradient_compact","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.native_values","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIG","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.exterior_limit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___unexpand_ModelWithCorners_prod_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage._proof_1_3","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termM","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termX","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_windows","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIG","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.SmoothJets._proof_1","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_bounded","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termS","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termS","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Concentration___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Concentration_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termS","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIP_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termW","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Extract_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termForm_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIP","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Coefficients___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Coefficients_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termW","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_gradient_subwindow","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.finite_limit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Gradient___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Gradient_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termW_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIP_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termI","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___unexpand_ModelWithCorners_prod_2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termM","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termS_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.forward_limit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.graph_limit_equation._simp_1_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.varying_values","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_window_jets","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIG_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.reverse_limit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIG_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termW_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termX","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termD","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termD","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.NativeLimit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termX","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage._proof_1_4","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical._proof_2","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termD_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termW","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termD","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termTriple_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.off_core","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.translated","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted.eq_1","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termW_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termVertex_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.canonical_reading","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIP_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termForm_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termS_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.shifted_agrees","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.middle_escaping","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Offsets","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.offset_subsequence","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termForm","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termI","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_values._simp_1_3","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termD_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termForm_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termS","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termVertex","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_zero","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.real_jets._simp_1_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.real_jets","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage._proof_1_2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termM","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termI","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termVertexModel","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical._proof_3","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termI_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit.subseq","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIg_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termX_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.reverse_limit._simp_1_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termI","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_limit","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_mass","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termS_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termD_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIb_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Directed_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termD_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.selected_compact_equation_passage._proof_1_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIC","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIR","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termI","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termΛ","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_smooth","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_values","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.of_small_energy","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Graph.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Graph_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termVertexModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termForm","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages._proof_1","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.graph_limit_equation","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Concentration___unexpand_JainFirst_Unconditional_ContinuationEndWindowPassage_relativeBall_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIC_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termD","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termForm","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termForm_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.physical_equation_iff","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termForm","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.coefficient_limit_constant","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentrates","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termS","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termΛ_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Directed.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termI_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Extract.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termW","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Bounds___unexpand_JainFirst_Unconditional_ContinuationEndWindowPassage_relativeBall_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIG","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Lift.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Lift_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIp_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Gradient___unexpand_JainFirst_Unconditional_ContinuationEndWindowPassage_relativeBall_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"JainFirst.Unconditional.ContinuationHomotopySmallEnergy.frozenFamilyLift.eq_1","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIP","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termL","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termR2","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termForm_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Upgrade.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Upgrade_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termX_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termX_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Passage.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Passage_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Jets.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Jets_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Projection_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIR_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Bounds","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.lifted_gradient","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Gradient.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Gradient___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Gradient_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Coefficients","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.translated_agrees","private":false,"required":true}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termD","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Application","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Application.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Application_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termI_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termS_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Projection.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termIP","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termM_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical._proof_1","private":false,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Tame.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Tame_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termL_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Canonical___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Middle.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Middle_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termI_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Finite.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Finite_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termR2_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Concentration.0.JainFirst.Unconditional.CompactHomotopyEquationPassage.termW","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopyEquationPassage.Window","name":"_private.JainFirst.Unconditional.CompactHomotopyEquationPassage.Window.0.JainFirst.Unconditional.CompactHomotopyEquationPassage._aux_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window___macroRules__private_JainFirst_Unconditional_CompactHomotopyEquationPassage_Window_0_JainFirst_Unconditional_CompactHomotopyEquationPassage_termIG_1","private":true,"required":false}
+COMPACT_EQUATION_PASSAGE_CHECKED 265 declarations, 212 private

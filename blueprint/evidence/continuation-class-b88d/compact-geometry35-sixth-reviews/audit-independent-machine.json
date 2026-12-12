@@ -1,0 +1,148 @@
+{
+  "schema": "b88d-independent-geometry-auditor-alpha-review-v1",
+  "status": "PASS — bounded source review; compiler acceptance remains pending",
+  "reviewer": "paper_audit",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.ConservationCompactGeometryB88dAudit",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/ConservationCompactGeometryB88dAudit.lean",
+  "execution": {
+    "source": "58d9dd9983e7d26b893c20f12d30f7d631b7780e",
+    "tree": "b59cc4e06ca8a44d5093f6570039187cff5bb9fc",
+    "run_id": 48792396839,
+    "job_id": 150008623248,
+    "packet_blob": "fc14de319b8c5f346a7a7bd4105b65272a24de5c",
+    "raw_sha256": "9e5efe69e6fffe32741f2e99c0153fcbfbccb282e8bcfdc9c41a7ed828efd394",
+    "actual_primary_error": "229:7 unexpected token 'matches'",
+    "strict_driver_invocations": 0
+  },
+  "author_evidence": {
+    "owner": "57e2d8cf5f1d20cfceccaf60a46cd8c575a87066",
+    "machine": "55754a37c612156167dfd4e3b6fd8db3739f5055"
+  },
+  "forward": true,
+  "reverse": true,
+  "originalNewNameAbsent": true,
+  "oldCount": 6,
+  "newCount": 6,
+  "oldRemaining": false,
+  "changedLines": [
+    {
+      "line": 229,
+      "before": "    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>",
+      "after": "    let resolvedNames := fullEnv.constants.fold (init := #[]) fun acc name _ =>"
+    },
+    {
+      "line": 236,
+      "before": "    unless matches.size == 1 do",
+      "after": "    unless resolvedNames.size == 1 do"
+    },
+    {
+      "line": 238,
+      "before": "    let name := matches[0]!",
+      "after": "    let name := resolvedNames[0]!"
+    },
+    {
+      "line": 354,
+      "before": "    let matches := fullEnv.constants.fold (init := #[]) fun acc name _ =>",
+      "after": "    let resolvedNames := fullEnv.constants.fold (init := #[]) fun acc name _ =>"
+    },
+    {
+      "line": 361,
+      "before": "    unless matches.size == 1 do",
+      "after": "    unless resolvedNames.size == 1 do"
+    },
+    {
+      "line": 363,
+      "before": "    let name := matches[0]!",
+      "after": "    let name := resolvedNames[0]!"
+    }
+  ],
+  "source_binding": {
+    "old": {
+      "blob": "112017732c4f93707cdd39f516e80d2e4f4b36cb",
+      "sha256": "6d0c2aa54e1e8367f609052aa4b1f7ae467d6b726f275ad01510430452db8c66",
+      "utf8_bytes": 36019,
+      "split_lines": 447
+    },
+    "new": {
+      "blob": "4c9083b5401672a09772ca4980fc8cd058285344",
+      "sha256": "73f564fe0847aca2217a07a44cb1049bd94297f985b8614707238939e9b474f7",
+      "utf8_bytes": 36055,
+      "split_lines": 447
+    }
+  },
+  "arrays": [
+    {
+      "name": "owners",
+      "expected_count": 35,
+      "sha256": "b56ae2a9e1bac23e36fb8e99a4d0ae4b106dc1016a87ca9d019fdc850c207851",
+      "exact": true,
+      "actual_count": 35
+    },
+    {
+      "name": "required",
+      "expected_count": 46,
+      "sha256": "6bd24f5500c10c5107c3c828ef9114dfb4176a255929e4c45d193c1da24514b9",
+      "exact": true,
+      "actual_count": 46
+    },
+    {
+      "name": "contractDefinitions",
+      "expected_count": 2,
+      "sha256": "cdf0530d33d2e5d6c191051430303d3b97dbd3104fa97fee2424ca044c8fbb33",
+      "exact": true,
+      "actual_count": 2
+    },
+    {
+      "name": "materialPrivate",
+      "expected_count": 0,
+      "sha256": "7b15971d0f2ef591a12b4854a31200e059e309ed5dd6a8a1ae7f6af9d7a1b5e1",
+      "exact": true,
+      "actual_count": 0
+    },
+    {
+      "name": "privateRequired",
+      "expected_count": 1,
+      "sha256": "350359e2c869fabbf8d68ac457c3a2646087ca3c2b1be4ed3d5a2cf65d400f4c",
+      "exact": true,
+      "actual_count": 1
+    }
+  ],
+  "controls": {
+    "imports_exact": true,
+    "imports_count": 71,
+    "options_exact": true,
+    "options_text": "set_option Elab.async false\nset_option maxHeartbeats 6400000\nset_option maxRecDepth 8192",
+    "strings_exact": true,
+    "output_statements_exact": true,
+    "output_statements_count": 6,
+    "recursive_origin_tail_exact": true,
+    "recursive_origin_tail_sha256": "22213800800781bb216401627c6ac11f1ce0d28cc0b43aaebee9229281ad8522"
+  },
+  "array_hash_convention": "Each complete local array declaration starts at its two-space `let` and ends immediately before the next declaration/loop marker; included inter-declaration whitespace is intentional.",
+  "required_public_kinds": {
+    "theorem": 44,
+    "definition": 2
+  },
+  "semantic_review": [
+    "Exactly two binding names and their four lexical uses change; resolvedNames was absent from the original file.",
+    "Both folds still select full-environment declarations by privateToUserName and exact actual module owner, require a unique result and then use the same selected Name.",
+    "Private visibility, declaration-kind and closed-type checks are unchanged. Material-private lookup remains generic although its geometry array is empty.",
+    "All required-public visibility/origin/kind/closed-type, complete type/body rendering, fingerprint, duplicate and material coverage checks are unchanged.",
+    "Actual-origin enumeration, collectAxioms recursive Std3 restriction, all summaries and emitted output syntax are unchanged."
+  ],
+  "implementation_owner_changes": 0,
+  "audit_scope": {
+    "implementation_origins": 35,
+    "public_declarations": 46,
+    "public_theorems": 44,
+    "public_definitions": 2,
+    "material_bodies": 2,
+    "required_private_types": 1,
+    "fresh_roots": 36
+  },
+  "optional_fixtures_run": false,
+  "compile_executed": false,
+  "ref_mutation": false,
+  "workflow_mutation": false,
+  "acceptance_or_closure_claimed": false
+}

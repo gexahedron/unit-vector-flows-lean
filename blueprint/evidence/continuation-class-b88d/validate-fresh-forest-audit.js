@@ -75,6 +75,10 @@ function validateFreshContinuationForestAudit(raw, expectedRows, expectedOwners,
   const instanceKey=(owner,head)=>owner+"|"+head;
   const expectedInstances=new Map(expectedMaterial.anonymous_instances.map(row=>[instanceKey(row.owner,row.class_name),row]));
   const expectedGenerated=new Map(expectedMaterial.generated_state_members.map(row=>[row.name,row]));
+  const instanceKinds=new Map([["ContractibleSpace","theorem"],["ChartedSpace","definition"],["IsManifold","theorem"]]);
+  for(const row of expectedInstances.values())
+    require(instanceKinds.has(row.class_name)&&row.kind===instanceKinds.get(row.class_name),
+      "Material instance declaration kind differs from its class: "+row.class_name);
   require(expectedPrivate.size===expectedMaterial.named_private_definitions.length,
     "Duplicate material private source identity");
   require(expectedInstances.size===expectedMaterial.anonymous_instances.length,
@@ -150,7 +154,9 @@ function validateFreshContinuationForestAudit(raw, expectedRows, expectedOwners,
   for(const [name] of expectedMap) require(axiomMap.has(name),"Public head omitted from actual-origin enumeration: "+name);
   for(const [name,r] of contractMap){
     const a=axiomMap.get(name);
-    require(a && a.module===r.module && a.kind==="definition" &&
+    const expectedKind=r.material_kind==="instance"
+      ? expectedInstances.get(instanceKey(r.module,r.instance_class)).kind : "definition";
+    require(a && a.module===r.module && a.kind===expectedKind &&
       a.private===r.private && a.type_fingerprint===r.type_fingerprint,
       "Material body/actual-origin type or identity mismatch: "+name);
   }

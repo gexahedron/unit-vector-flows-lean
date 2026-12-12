@@ -1,0 +1,55 @@
+{
+  "schema": "native-continuous-coefficient-node-excision-f79-independent-review/v1",
+  "verdict": "PASS_SOURCE_DELTA_COMPILER_PENDING",
+  "old_blob": "be9d07602baeab7f811dd41fcdcae0727cccc47d",
+  "new_blob": "b9fee7770b900a85e5241bb38144a66790099759",
+  "source_commit": "f79afbcc305c8995080001ab5367a6dd44412d5c",
+  "run_id": "48751640647",
+  "job_id": "149868595054",
+  "diagnostic_packet": "522f34c30317c16696cf111942c60e6af6f6d52e",
+  "raw_sha256": "f7cee056c674009e4a6a43a4e57e34d38f5eb728c24ad6f15ab387f22700495d",
+  "checks": {
+    "reverseExact": true,
+    "headersExact": true,
+    "controlsExact": true,
+    "heads": [
+      "coefficient_matched_forest_continuous_lower_node_excision",
+      "coefficient_matched_forest_continuous_upper_node_excision",
+      "coefficient_matched_forest_continuous_sphere_node_excision"
+    ],
+    "replacements": [
+      [
+        "    simpa only [neg_zero] using hScale.neg",
+        "    simpa only [Function.comp_apply,neg_zero] using hScale.neg"
+      ],
+      [
+        "    intro n z _\n    rw [planeRescale,Complex.real_smul])",
+        "    intro n z _\n    change stripMap (w n)\n      (L (planeRescale (P.center i (σ n)) (P.scale i (σ n)) z)) =\n        stripMap (w n) (L (P.center i (σ n)+(P.scale i (σ n):ℂ)*z))\n    rw [planeRescale,Complex.real_smul])"
+      ]
+    ]
+  },
+  "primaries": [
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.NativeInteriorGraphLeafExcision",
+      "blob": "c962366dc25fc0909e2d0b0d93e11751320b14a8",
+      "fact": "Existing explicit stripMap/affine readback before unchanged planeRescale/real_smul rewrite, lines161–164."
+    },
+    {
+      "module": "JainFirst.Unconditional.ContinuationLevelClass.SignedStripPhysicalMiddle",
+      "blob": "a81887e6499b7b37b9b1e0f01a3eefe34daa5795",
+      "fact": "signedStripPhysicalMap wraps the literal stripMap in a ContinuousMap; already directly import-all."
+    },
+    {
+      "module": "JainFirst.StableExtraction3PlaneRescaling",
+      "blob": "f765bd8a5569b713b3801be9d154c11fc37ac001",
+      "fact": "planeRescale is exposed c+ε•z and already directly import-all; no additional import needed."
+    }
+  ],
+  "source_contract": "All three complete public headers and axiom guards byte-identical. Same arbitrary continuous square, original frozen payload, literal class/cuts, labels/full paths, original selector and restoration premise.",
+  "changes_limited_to_two_proof_regions": true,
+  "new_premises": false,
+  "imports_changed": false,
+  "options_changed": false,
+  "no_branch_ref_mutation": true,
+  "no_local_lean_run": true
+}

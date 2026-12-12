@@ -1,0 +1,101 @@
+{
+  "schema": "closure-worker-independent-source-review-v1",
+  "status": "PASS-for-unpublished-worker-and-bound-saved-rehearsal-only",
+  "worker_blob": "e9fcfb7e0f894250c75f33f2790f50368da1b000",
+  "worker_sha256": "2b87866b6fa3a5c72f6a4efc000b871065c46f0ba3949b766dbc30cf01a3f311",
+  "request_blob": "39c8a80974fefded1e9c8be212bed6d00e7ab656",
+  "request_sha256": "253b83b83b917f6a78317c85359084bdc68e707eca4eef67be15d0735f882ad3",
+  "baseline_report": "2e8c81ab87e28115aee32c41db629616c51f54fb",
+  "rehearsal_report": "5a0270a8b02d5aa018e6a132164502b137c38bd2",
+  "negative_gate_report": "3d52f8b3f77025dd989db28848eb825ded06f060",
+  "bound_source_commit": "5540b7a7cd6707adc3952da36af914702e7d9579",
+  "bound_source_tree": "8802288b289d40c91c7acd7b32e472c04481521f",
+  "input_binding_sha256": "307997326e55829fdecfb6594ce30aa3bfd2f0238fc51cce289f39d84f67f03b",
+  "local_binding_recheck": {
+    "files": 5551,
+    "bytes": 153769024,
+    "hash_mismatches": 0,
+    "binding_sha256": "307997326e55829fdecfb6594ce30aa3bfd2f0238fc51cce289f39d84f67f03b",
+    "negative_cases": {
+      "schema": "continuation-level-class-closure-gate-negative-tests-v1",
+      "status": "PASS",
+      "worker_sha256": "2b87866b6fa3a5c72f6a4efc000b871065c46f0ba3949b766dbc30cf01a3f311",
+      "request_sha256": "253b83b83b917f6a78317c85359084bdc68e707eca4eef67be15d0735f882ad3",
+      "tests": [
+        {
+          "name": "no acceptance seal",
+          "exit": 1,
+          "stderr": "ValueError: Final assembly requires an independent acceptance seal",
+          "output_created": false
+        },
+        {
+          "name": "pending rehearsal request with disabled seal",
+          "exit": 1,
+          "stderr": "ValueError: A rehearsal request cannot authorize assembly",
+          "output_created": false
+        }
+      ],
+      "no_fabricated_acceptance": true
+    }
+  },
+  "target_document_checks": [
+    {
+      "path": "blueprint/milestones.json",
+      "target_changed_keys": [
+        "evidence",
+        "files",
+        "status"
+      ],
+      "other_nodes_exact": true,
+      "other_document_fields_exact": true,
+      "states": [
+        "open",
+        "proved"
+      ]
+    },
+    {
+      "path": "blueprint/atomic/catalogue.json",
+      "target_changed_keys": [
+        "evidence",
+        "files",
+        "status"
+      ],
+      "other_nodes_exact": true,
+      "other_document_fields_exact": true,
+      "states": [
+        "open",
+        "proved"
+      ]
+    }
+  ],
+  "local_render_checks": {
+    "svg_geometry_exact": true,
+    "baseline_svg_bytes_exact": true,
+    "builder_exact": true,
+    "preserved_files_exact": true
+  },
+  "recorded_counts": {
+    "baseline": {
+      "proved": 608,
+      "open": 52,
+      "conditional": 0
+    },
+    "unpublished_rehearsal": {
+      "proved": 609,
+      "open": 51,
+      "conditional": 0
+    }
+  },
+  "five_declared_outputs_checked": true,
+  "saved_output_fingerprints_match": true,
+  "worker_full_source_read": true,
+  "assemble_gate_before_output_creation": true,
+  "limits": [
+    "Input binding reviewed locally only; full path inventory was not exported",
+    "Two saved positive runs and negative cases reviewed; no new build was executed by reviewer",
+    "Assembly seal fields/immutable refs are a review handoff, not a substitute for validating proof evidence",
+    "Historical5540 rehearsal request is not applicable to later955a without a fresh bound request",
+    "No launch/assembly/publication authorization or action closure",
+    "Current action remains Open until actual proof stages accepted"
+  ]
+}

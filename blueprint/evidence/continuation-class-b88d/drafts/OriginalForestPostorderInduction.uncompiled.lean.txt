@@ -57,7 +57,7 @@ theorem processed_state_induction
       State s → State Finset.univ := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro s hCard hChildren hs
       by_cases hAll : ∀ i,i ∈ s
       · have hEq : s = Finset.univ := by
@@ -94,7 +94,7 @@ theorem fully_processed_frontier_eq_roots :
   constructor
   · rintro ⟨_,h⟩
     cases hp : F.parent i with
-    | none => rfl
+    | none => exact hp
     | some row =>
       exact (h row.1 ⟨row.2,hp⟩ (Finset.mem_univ _)).elim
   · intro hp

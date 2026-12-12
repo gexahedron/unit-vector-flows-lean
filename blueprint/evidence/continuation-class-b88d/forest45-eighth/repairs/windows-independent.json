@@ -1,0 +1,74 @@
+{
+  "schema": "b88d-independent-forest-a349-root-windows-repair-v1",
+  "result": "PASS_SOURCE_REVIEW_ONLY",
+  "reviewer": "build_environment",
+  "repository": "gexahedron/unit-vector-flows-lean",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalRootCutLevelWindows",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalRootCutLevelWindows.lean",
+  "before_blob": "9591f3a62a7d750eafa9e95cdc4a94caace88ede",
+  "after_blob": "9f8635cc22d9930d177c7b0fade0e5f7d8e8385c",
+  "before_sha256": "58ced9846d90e9994913dd0f586ac7a32df08190580d4c8a9c1f02315545db48",
+  "after_sha256": "8f20f8c70e719ad6a53668acdeb52b961d02c09e4dd6207a6e6d6454947c9819",
+  "before_utf8_bytes": 6519,
+  "after_utf8_bytes": 6583,
+  "actual_failed_execution": {
+    "source_commit": "a3492f0be0d14dac68662aea4504881d12eef43b",
+    "run_id": 48766651866,
+    "job_id": 149919965743,
+    "canonical_manifest": "57e0239447b2e86adc43b06b763200495d6f2ce0",
+    "primary_packet": "8027ceaf02e696bdd6075361fa228a7465764601",
+    "full_owner_block_lines": [
+      4020,
+      4042
+    ],
+    "raw_sha256": "1f3f741dc1c4cc5fe5092ee39df29897a33f31a6844612233695ca5f3efff3ac"
+  },
+  "author_receipt": "eb88ff9093dd11250d75a1a9b393942ee3b6b4b0",
+  "author_machine": "8e262ceb7376a04743f1d852cbecac2f757e0a75",
+  "exact_operations": [
+    {
+      "before": "    have hEstimate := hRe.trans (hTriangle.trans (add_le_add_right hDist _))",
+      "after": "    have hEstimate := hRe.trans\n      (hTriangle.trans (add_le_add hDist (le_refl ‖center j n-(shift j n:ℂ)‖)))"
+    },
+    {
+      "before": "    (fun j ↦ L.symm (site (Q.root j)))",
+      "after": "    (fun j ↦ Complex.equivRealProdCLM.symm (site (Q.root j)))"
+    }
+  ],
+  "forward_reverse_full_file_match": true,
+  "public_headers": [
+    {
+      "name": "finite_physical_cuts_inside_level_windows",
+      "sha256": "242290304615c0efd662536b9b4d32be0d915ab35ab359adcde473ee210a2e21",
+      "unchanged": true
+    },
+    {
+      "name": "root_cuts_inside_original_level_windows",
+      "sha256": "399bf5857f5e8a1abecec9e0fe3ca4e498f1720acdd57ee56173b9917e6deaff",
+      "unchanged": true
+    }
+  ],
+  "public_names_kinds_unchanged": true,
+  "unchanged_imports_options_notations_and_axiom_prints": [
+    "public import JainFirst.Unconditional.ContinuationLevelClass.OriginalCoefficientCutStateGeometry",
+    "set_option autoImplicit false",
+    "set_option Elab.async false",
+    "set_option backward.isDefEq.respectTransparency false",
+    "set_option maxHeartbeats 8500000",
+    "set_option maxRecDepth 8192",
+    "local notation \"CI\" => ChordInterval",
+    "local notation \"Sq\" => CI × CI",
+    "local notation \"R2\" => (ℝ × ℝ)",
+    "local notation \"L\" => Complex.equivRealProdCLM",
+    "#print axioms JainFirst.Unconditional.ContinuationLevelClass.finite_physical_cuts_inside_level_windows",
+    "#print axioms JainFirst.Unconditional.ContinuationLevelClass.CoefficientForestCutState.root_cuts_inside_original_level_windows"
+  ],
+  "material_definition_changes": 0,
+  "private_declaration_changes": 0,
+  "mathematical_checks": [
+    "hDist bounds the first summand norm(z-center) by width. add_le_add hDist (le_refl norm(center-shift)) preserves the second summand literally, so its left side is exactly hTriangle's right side. Composing hRe and hTriangle yields the same real longitudinal estimate and preserves the existing finite sum bound and strict final radius.",
+    "The local notation L is exactly Complex.equivRealProdCLM. The explicit inverse names the same map from the original site pair to its complex physical coordinate; only the notation-dot parse is bypassed.",
+    "The actual center, level assignment, original retained clock R.select composed with sigma, all original physical cuts, parent-none root predicate and all universal quantifiers are unchanged. Existing anchor convergence, physical_small and support hypotheses remain the only inputs."
+  ],
+  "limits": "No compilation or forest acceptance is claimed. This review covers only the two observed RootCutLevelWindows repairs; ReadyCutUpdate has its separate independent reviewer. No source, workflow or branch ref was changed."
+}

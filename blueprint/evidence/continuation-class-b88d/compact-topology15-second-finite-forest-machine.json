@@ -1,0 +1,80 @@
+{
+  "schema": "continuation-class-b88d-compact-finite-forest-first-repair-machine-v1",
+  "source_commit": "24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+  "run_id": 48847050555,
+  "job_id": 150202207852,
+  "diagnostic_packet": "3489d825a722ccf6a7fe3af0ea428104834ef70d",
+  "raw_sha256": "2549b1f8b1dd37bcb2d52000f325d1f5d364c91a7b560923db01cc942f07793f",
+  "source_path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalFiniteForestExcision.lean",
+  "old_blob": "43c04fe8123b1d52782b41f21e030447b29c6ca7",
+  "new_blob": "da2983ff780ec965e86942fcdf33f4bce7410b87",
+  "old_sha256": "4ff1a2be7e88e3a0e73394e4298157920dc1cc0d46ff28367608032ceda6d0cb",
+  "sha256": "c8e522c70e8368d086fd8f5b245534a453369def23d8178f05cb8af4e505d404",
+  "old_utf8_bytes": 7398,
+  "utf8_bytes": 7628,
+  "old_utf16": 7096,
+  "utf16": 7330,
+  "old_split_lines": 150,
+  "split_lines": 152,
+  "old_physical_lines": 149,
+  "physical_lines": 151,
+  "header_sha256": "99683ebe4e65b34c2b6a294cb393497af89782eec0895ac3fb640084444b6de7",
+  "header_bytes": 773,
+  "header_start_line": 54,
+  "whole_file_inverse": true,
+  "regions": [
+    {
+      "before": "  have hr₀ : range jlo = L₀ := by\n    change Bl.support = L₀\n    exact hrL",
+      "after": "  have hr₀ : range jlo = L₀ := by\n    simpa only [jlo, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrL"
+    },
+    {
+      "before": "  have hr₁ : range jhi = L₁ := by\n    change Bu.support = L₁\n    exact hrU",
+      "after": "  have hr₁ : range jhi = L₁ := by\n    simpa only [jhi, SmoothEmbedding.coe_ofIsSmoothEmbedding,\n      BraneData.support] using hrU"
+    },
+    {
+      "before": "      (hParent.refine extra hExtra).refine η hη",
+      "after": "      CompactActualForestPacking.ParentExteriorJunctions.refine A\n        (CompactActualForestPacking.ParentExteriorJunctions.refine A hParent extra hExtra)\n        η hη"
+    }
+  ],
+  "proof_contract": {
+    "public_heads": 1,
+    "public_materials": 0,
+    "private_declarations": 0,
+    "public_name": "JainFirst.Unconditional.ContinuationBubbles.CompactOriginalAllSiteExtraction.exists_complete_fixed_pair_cut_state",
+    "header": "theorem exists_complete_fixed_pair_cut_state\n    (hL : CompactRemovalBraneAt L₀) (hU : CompactRemovalBraneAt L₁)\n    (hB : ∀ n,(u n).energy ≤ B)\n    (X : CompactOriginalAllSiteExtraction W)\n    (hNearest : NativeForestNearestRows X.trees.forest)\n    {commonClock : ℕ → ℕ} (hCommon : StrictMono commonClock)\n    (hParent : X.chosen.ParentExteriorJunctions X.trees.forest commonClock) :\n    ∀ extra : ℕ → ℕ,StrictMono extra →\n      ∃ final : ℕ → ℕ,StrictMono final ∧\n        Nonempty (CoefficientForestCutState (lo := L₀) (hi := L₁)\n          X.chosen.actual X.trees (fun _ ↦ Subset.rfl) (fun _ ↦ Subset.rfl)\n          (fun n ↦ (u n).atLower) (fun n ↦ (u n).atUpper)\n          Finset.univ (commonClock ∘ extra ∘ final)) := by",
+    "prefix_sha256": "35d01ac1bd5d8a7ccbaa6b269136f6b97ffbe834404a9468de76d1c2f9d37366",
+    "tail_sha256": "70c295aab7b8cf318df4bb3430f7d27f3641e0170f7cd8059f953e396338681d",
+    "complete_header_identical": true,
+    "all_other_bytes_identical_after_three_inverses": true,
+    "imports_options_variables_namespace_identical": true,
+    "guard_text_identical": true
+  },
+  "primaries": [
+    {
+      "key": "braneData",
+      "url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/contents/JainFirst/NativeInterface/V2/Data.lean?ref=24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+      "blob_sha": "892debbd5d2d239c59f8b0adb28b7dbc04dc31dc",
+      "sha256": "3c18f7601d9a994607d2cec7db4dd2cc8b338a4b9569d99d261f78baa97e9df4"
+    },
+    {
+      "key": "braneAt",
+      "url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/contents/JainFirst/Unconditional/ContinuationRemovable/CompactRemovedLevelsPaper.lean?ref=24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+      "blob_sha": "9a0a9c5968ac70e50780f1cefd688540162fffd2",
+      "sha256": "ed0fb3b4e159cb3c7c95ba9211e278589595b52008833c3a95d3ff07cfb7a2f6"
+    },
+    {
+      "key": "smoothEmbedding",
+      "url": "https://api.github.com/repos/TauCetiProject/TauCeti/contents/TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean?ref=aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "blob_sha": "04571d35cba8bc9f993177653ebe555aba0345e6",
+      "sha256": "455b144fc75bdb91f438b4bf890959132b854472f78b144f4c55e66d911e8727"
+    },
+    {
+      "key": "parentCertificate",
+      "url": "https://api.github.com/repos/gexahedron/unit-vector-flows-lean/contents/JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalParentJunctionCertificate.lean?ref=24dc2bc8595664d8b47c0912dedc7cabe0395ac6",
+      "blob_sha": "bde6faa225dce3fcef67d0ce5a16b45c68352f23",
+      "sha256": "184cfd75257db7c5249c3e2243b07a130a00e7b548fc2908dc912ffd75364b96"
+    }
+  ],
+  "readback_exact": true,
+  "status": "source-only candidate; no compilation or acceptance claim"
+}

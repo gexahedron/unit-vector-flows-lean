@@ -1,0 +1,103 @@
+{
+  "schema": "continuation-moving-coefficient-class-inclusion-compiler-repair/v1",
+  "source_commit": "f79afbcc305c8995080001ab5367a6dd44412d5c",
+  "source_tree": "9f9b124ac5fc9eff8d03ea9f52567d8918f46d5e",
+  "run_id": "48751640647",
+  "job_id": "149868595054",
+  "diagnostic_packet": "522f34c30317c16696cf111942c60e6af6f6d52e",
+  "raw_sha256": "f7cee056c674009e4a6a43a4e57e34d38f5eb728c24ad6f15ab387f22700495d",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientClassInclusion.lean",
+  "old_blob": "b6b0344cefb875843724487d19e015d966cdff1f",
+  "new_blob": "67105a5b97d8c9cf3dfda8c79d4353456cc01148",
+  "exact_edits": [
+    {
+      "label": "private identity map target and MapsTo proof",
+      "old": "      (X := TopCat.of M) (stripLabels lo high) (stripLabels low high)\n      (𝟙 (TopCat.of M)) id h) := by",
+      "new": "      (X := TopCat.of M) (Y := TopCat.of M)\n      (stripLabels lo high) (stripLabels low high)\n      (𝟙 (TopCat.of M)) id (by\n        intro b z hz\n        change z ∈ stripLabels low high b\n        exact h b hz)) := by"
+    },
+    {
+      "label": "private criterion ambient parameter",
+      "old": "  apply PolygonClass.inclusion_map_injective_of_label_retractions\n    (stripLabels lo high) (stripLabels low high) h E",
+      "new": "  apply PolygonClass.inclusion_map_injective_of_label_retractions\n    (X := TopCat.of M) (stripLabels lo high) (stripLabels low high) h E"
+    },
+    {
+      "label": "physical profile map target and MapsTo proof",
+      "old": "      (X := TopCat.of Target) (stripLabels (Track prof) High) (stripLabels Low High)\n      (𝟙 (TopCat.of Target)) id\n      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s prof)) := by",
+      "new": "      (X := TopCat.of Target) (Y := TopCat.of Target)\n      (stripLabels (Track prof) High) (stripLabels Low High)\n      (𝟙 (TopCat.of Target)) id (by\n        intro b z hz\n        change z ∈ stripLabels Low High b\n        exact physicalProfile_coefficientLabels_subset\n          G edge hRef upper hUpper a hR s prof b hz)) := by"
+    },
+    {
+      "label": "selected profile map target and MapsTo proof",
+      "old": "      (X := TopCat.of Target)\n      (stripLabels\n        (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack\n          G edge hRef upper hUpper W a forward q) High)\n      (stripLabels Low High) (𝟙 (TopCat.of Target)) id\n      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n        (Pairwise.NativeCylindricalSelectedComparison.movingProfile W forward q))) := by",
+      "new": "      (X := TopCat.of Target) (Y := TopCat.of Target)\n      (stripLabels\n        (Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack\n          G edge hRef upper hUpper W a forward q) High)\n      (stripLabels Low High) (𝟙 (TopCat.of Target)) id (by\n        intro b z hz\n        change z ∈ stripLabels Low High b\n        exact physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n          (Pairwise.NativeCylindricalSelectedComparison.movingProfile W forward q) b hz)) := by"
+    },
+    {
+      "label": "relative profile map target and MapsTo proof",
+      "old": "      (X := TopCat.of Target)\n      (stripLabels\n        (Pairwise.NativeRelativeContinuationMoving.lowerTrack\n          G edge hRef upper hUpper W a forward T q) High)\n      (stripLabels Low High) (𝟙 (TopCat.of Target)) id\n      (physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n        (Pairwise.NativeRelativeContinuationMoving.profile W forward T q))) := by",
+      "new": "      (X := TopCat.of Target) (Y := TopCat.of Target)\n      (stripLabels\n        (Pairwise.NativeRelativeContinuationMoving.lowerTrack\n          G edge hRef upper hUpper W a forward T q) High)\n      (stripLabels Low High) (𝟙 (TopCat.of Target)) id (by\n        intro b z hz\n        change z ∈ stripLabels Low High b\n        exact physicalProfile_coefficientLabels_subset G edge hRef upper hUpper a hR s\n          (Pairwise.NativeRelativeContinuationMoving.profile W forward T q) b hz)) := by"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "stripLabels_inclusion_injective_of_lower_retraction",
+      "private": true
+    },
+    {
+      "name": "physicalProfile_coefficientLabels_subset",
+      "private": false
+    },
+    {
+      "name": "physicalProfile_coefficientClass_injective",
+      "private": false
+    },
+    {
+      "name": "selectedTrack_coefficientClass_injective",
+      "private": false
+    },
+    {
+      "name": "relativeTrack_coefficientClass_injective",
+      "private": false
+    }
+  ],
+  "declaration_heads_unchanged": true,
+  "guards_prints_unchanged": true,
+  "public_proof_bodies_unchanged": [
+    {
+      "name": "physicalProfile_coefficientLabels_subset",
+      "equal": true
+    },
+    {
+      "name": "physicalProfile_coefficientClass_injective",
+      "equal": true
+    },
+    {
+      "name": "selectedTrack_coefficientClass_injective",
+      "equal": true
+    },
+    {
+      "name": "relativeTrack_coefficientClass_injective",
+      "equal": true
+    }
+  ],
+  "material_definition_count": 0,
+  "semantic_contract": "Same four public propositions; three signatures replace implicit target inference and a subset proof argument by explicit target and pointwise proof of the identical MapsTo proposition. The private generic statement has the same elaboration repair. Map data, labels, Boolean identity indexing, and hypotheses are unchanged; proof arguments are irrelevant.",
+  "primary_signatures": [
+    {
+      "path": "JainFirst/Floer/Cards/PolygonMapCore.lean",
+      "blob": "b24d2a28e22c9a354cccfceef9a2d8463409dd1e",
+      "fact": "map has implicit {ι κ : Type} {X Y : TopCat}; hf is ∀i,MapsTo f(L i)(A(label i))."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/PolygonClassLabelRetraction.lean",
+      "blob": "c8f516f6e0c22732882379f951be80b300bc9893",
+      "fact": "The generic criterion takes X:TopCat and the identical subset, homotopy-equivalence and exact-retraction data. It built in this run."
+    },
+    {
+      "path": "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientLabelHomotopy.lean",
+      "blob": "9398c38b5401ac3adad4c4aa42512074fc8ca18b",
+      "fact": "Actual profile/selected/relative equivalences and literal inclusion/retraction hypotheses match the existing call sites."
+    }
+  ],
+  "no_option_import_or_guard_changes": true,
+  "no_ref_changes": true,
+  "compiler_acceptance": "pending; no local Lean run or heartbeat increase"
+}

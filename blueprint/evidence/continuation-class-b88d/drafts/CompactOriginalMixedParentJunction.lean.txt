@@ -113,7 +113,7 @@ theorem CompactActualForestPacking.exists_mixed_parent_junction_clock
   have hIn' (t : ℝ) (ht : R₀ ≤ t) :
       Tendsto (fun n ↦ selectedBubbleWindowMap u ((P).subsequence ∘ sel) (shift ∘ sel) n
         (L (((P).center inner (sel n)-(shift (sel n):ℂ))+
-          ((|(P).scale inner (sel n)|*t:ℝ):ℂ))))
+          ((|(P).scale inner (sel n)| * t:ℝ):ℂ))))
         atTop (𝓝 ((P).map inner ((k ()*t:ℝ):ℂ))) := by
     refine (hIn t ht).congr' ?_
     filter_upwards [hSel.tendsto_atTop.eventually ((P).scale_nonzero inner)] with n hn

@@ -8,13 +8,21 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The active blueprint has **633 actions and 1558 arrows: 609 Formalized, 24 Open and 0 Conditional**. The full theorem remains Open.
+The [blueprint](blueprint/index.html) has **31 Open, 5 Conditional and 563 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction.
 
-The combined reduction series takes the integration baseline from **52 to 24 Open actions**, with no new actions. [PR #310](https://github.com/gexahedron/unit-vector-flows-lean/pull/310) preserves eight reviewed deductions and accepts Quadradot's proper-ray proof. [PR #311](https://github.com/gexahedron/unit-vector-flows-lean/pull/311) derives the original composition preglue; [PR #312](https://github.com/gexahedron/unit-vector-flows-lean/pull/312) derives actual homotopy equation passage. [PR #314](https://github.com/gexahedron/unit-vector-flows-lean/pull/314) supplies physical sphere/disc extraction for the same selected relative family, including both boundary cases. [PR #313](https://github.com/gexahedron/unit-vector-flows-lean/pull/313) removes sixteen additional actions using the original selected data and explicit source-bound deductions; overlapping work is counted once.
+At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish, provided the comparison and compactness hypotheses hold. The proof no longer requires gluing a disc to a strip.
 
-The twenty-seven retired mathematical tasks use existing results with their complete original applications recorded. They are distinct from the one newly accepted proper-ray action; no new specialized homotopy-wrapper compilation is claimed. Original full contracts are archived, and every surviving contract, selected witness and prerequisite closure is preserved. Full energy, class, geometric-index, native-atlas and global ordered-extraction work remains Open. The earlier [recovered-index audit](blueprint/evidence/proof-reduction-3282-index-review/recovered-index-review.md) records why the weaker attachment shortcut fails; PR313 instead supplies the explicit same-solution weighted completed-operator comparison on an admissible realized tuple. The [ordered-level audit](blueprint/evidence/proof-reduction-3282-bubble/ordered-levels-residual-review.md) remains applicable. [Final integration evidence](blueprint/evidence/proof-reduction-20261211-b3c/reconciliation-0c2/).
+The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. The [contribution reports](docs/jain-current-20261212.md) track subsequent proofs and the remaining hypotheses of the invariant quadratic.
 
-The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf), active blueprint, complete original records, source bindings and independent build/review evidence are included. Action counts measure the active proof plan, not a percentage of mathematical completion.
+## Previous reconciliation
+
+The [11 December reconciliation](blueprint/evidence/finish-reconciliation-20261211/README.md) exposes the remaining compact-relative and nonlinear obligations, separates disc normalization, inverse growth and quantitative coverage, and replaces unnecessary strictification with the existing four-retraction endpoint. It preserves all existing Lean results and their acceptance boundaries. The higher action count corrects earlier hidden work; it is not a reduction in remaining workload.
+
+The earlier 24-Open and pasted 73-Open figures describe other proposed or historical inventories. The current registry and its complete chosen-proof closure govern this status. Source proofs and complete prior affected contracts are preserved. No new Lean compilation or full proof is claimed.
+
+The [layout correction](blueprint/evidence/layout-integration-20261211/README.md) places the new actions alongside their related analysis and gluing tasks.
+
+See the [actual blueprint](blueprint/index.html), [dependency tree](blueprint/dependency-tree.html) and [qualified manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
 
 ## Earlier contribution notes
 

@@ -1,0 +1,92 @@
+{
+  "schema": "b88d-forest-I17-collared-clock-owner-review-v1",
+  "status": "source-only minimal actual-error repair; compiler acceptance pending",
+  "actual_execution": {
+    "commit": "5b23f16307ab671038c1b9516e11b19ef475efd6",
+    "tree": "fe16eb66be9bce1f6a57e895b11678ce2afc7263",
+    "run": 48868456497,
+    "job": 150278105247,
+    "attempt": 1,
+    "diagnostic_packet": "595a4515ad6e58552ab83e40ea383b4b9e0cf8ec",
+    "raw_sha256": "94b45e581dd6f4953cb472352cf5bce6a52502d8f9a5ab10b581964403e738a3",
+    "raw_utf8_bytes": 405622,
+    "owner_lines": [
+      2479,
+      2497
+    ],
+    "complete_owner_raw_equal": true,
+    "prior_coefficient_normal_built_line": 2478,
+    "strict_invocations": 0,
+    "audit_rows": 0
+  },
+  "old_source": {
+    "git_blob": "49bd2eb5aad2758be5b41b9aeb906c2088f2e352",
+    "sha256": "cc9d0a6448a990c2ed9a2726299f6579236b9224c21349e830840fd1cf9931c6",
+    "utf8_bytes": 8716,
+    "utf16_code_units": 8578,
+    "physical_lines": 159,
+    "split_lf_count": 160
+  },
+  "new_source": {
+    "git_blob": "b25b109585b48eff7990461e6973dde16c3173cc",
+    "sha256": "f3bafc841ae4e1d14422b9086256be4aadeda0aed498b47201918be7212de566",
+    "utf8_bytes": 8752,
+    "utf16_code_units": 8614,
+    "physical_lines": 159,
+    "split_lf_count": 160
+  },
+  "replacement": {
+    "source_line": 134,
+    "before": "    (movingBoundaryClock forward) (continuous_movingBoundaryClock forward)",
+    "after": "    (NativeCylindricalSelectedComparison.movingBoundaryClock forward) (continuous_movingBoundaryClock forward)",
+    "occurrences": 1,
+    "utf8_delta": 36,
+    "line_delta": 0,
+    "exact_forward": true,
+    "exact_inverse": true,
+    "all_other_bytes_equal": true
+  },
+  "public_contract": {
+    "name": "JainFirst.Unconditional.ContinuationLevelClass.selectedMoving_original_forest_collared_conservation",
+    "line": 87,
+    "source_header_sha256": "d8980ad9726ab7f0918d26e5afe492a40044296ed99dad9eaed6155dd3240494",
+    "full_source_header_equal": true,
+    "full_source_header": "theorem selectedMoving_original_forest_collared_conservation\n    (K : CylFamily) (c : HilbertParameters) (he : edge ∉ s)\n    {i : HamiltonianChord Aret (Lret chordFinish) Uret}\n    {o : HamiltonianChord Aret (Lret chordStart) Uret}\n    (u : ℕ → ContinuationStrip (K.family.data c) Lret (fun _ ↦ Uret) i.val o.val)\n    {δc δe B χ : ℝ} (hB : ∀ n,(u n).energy ≤ B)\n    (A : CylindricalBubbleAllSiteLevelReadback hQ W s p b K c u δc δe B χ)\n    (P : CylindricalBubbleAllSitePacking hQ W s p b A)\n    (C : MatchedLevelChain (fun _ ↦ Aret)\n      (fun positive ↦ Lret (if positive then chordFinish else chordStart))\n      (fun _ ↦ Uret) (fun _ ↦ Bret) u A.ordered δc δe B χ\n        A.centralPunctures A.centralLimit)\n    (hMatch : C.Matched) :\n    ∃ X : CylindricalBubbleAllSiteExtraction hQ W s p b A,\n      X.chosen = P ∧ NativeForestNearestRows X.trees.forest ∧\n        HEq X.trees.forest.bubble (fun k ↦ (P.payload.terminal k).payload) ∧\n        ∃ σ : ℕ → ℕ,StrictMono σ ∧\n          StrictMono (X.chosen.packing.subsequence ∘ σ) ∧\n          ∀ᶠ n in atTop,\n            actualCollaredClass WB (continuous_movingBoundaryClock forward)\n              (u (X.chosen.packing.subsequence (σ n))) Support Uret\n              (fun _ ↦ rfl) (fun _ ↦ rfl) =\n            (∑ j : Fin (A.length+1),\n              actualCollaredClass WB ((A.matchedLevelProfileClock_data C).1 j)\n                (A.matchedLevelContinuationPiece C j).2.2 Support Uret\n                (A.matchedLevelContinuationPiece_lower C j) (fun _ ↦ rfl)) +\n            ∑ j,originalOutgoingGraphNodeClass G edge hRef Up hUp a hR s\n              (WB).outgoingProfile\n              (contDiff_cylindricalTestProfile (WB).H ((WB).C + 1)).continuous\n              (fun r : A.Site ↦ A.siteDatum r.1) (fun r : A.Site ↦ r.2.val)\n              (fun r : A.Site ↦ NativeCylindricalSelectedComparison.movingProfile\n                WB forward (cylindricalOrderedRootTime\n                  A.ordered.zeroIndex A.endSign r.1 r.2.val))\n              (fun r : A.Site ↦ (contDiff_movingProfile_at_boundary WB forward\n                (cylindricalOrderedRootTime\n                  A.ordered.zeroIndex A.endSign r.1 r.2.val)).continuous)\n              (fun r : A.Site ↦ A.filledLevel r.1 r.2.val) X.trees j"
+  },
+  "controls": {
+    "imports_options_guard_print_lines_equal": true,
+    "complete_unchanged_prefix_sha256": "1952972e8de05dac0b80bdf909e81396f54f4f574cbcbd784fc362c3d62c5ea7",
+    "complete_unchanged_suffix_sha256": "b4e242422809dce915cf507bd8468023c21b3a62baa4648ba35705235ef20bc3",
+    "private_declarations": 0,
+    "material_declarations": 0,
+    "local_instances": 0
+  },
+  "primary_sources": [
+    {
+      "path": "JainFirst/Pairwise/NativeCylindricalSelectedComparisonGeometry.lean",
+      "git_blob": "e1b3f82a3b3585f94ee2426461fcb57e0479ca19",
+      "sha256": "ca802d8db98f18cd6d9ec50fa2b15f64a66bb734b6e761cc65ca019fb65f80d9",
+      "utf8_bytes": 16813
+    },
+    {
+      "path": "JainFirst/Pairwise/NativeSelectedContinuationSectionGauge.lean",
+      "git_blob": "30bb8c018447c33f6f36fd740cca65f425d3a2ea",
+      "sha256": "32acc636890412127193fcc086ebcb4bc5f7987a5eccce0a61b3143afacafe7d",
+      "utf8_bytes": 9263
+    }
+  ],
+  "meaning": "The selected namespace is already used by Lret and movingProfile and is precisely the namespace of continuous_movingBoundaryClock supplied immediately after the clock argument. The change resolves the observed two-name ambiguity without changing its intended clock, maps, payloads, class expression, assumptions or theorem conclusion.",
+  "downstream_check": {
+    "source_blob": "a52c9c1654f2e16d6045f2054468467fe200bc6b",
+    "sha256": "6ebb4f800ea3120d49b2a36d279ba264b594469ad3fc79d0cf430e7b240b2767",
+    "module": "JainFirst.Unconditional.ContinuationLevelClass.OriginalCylindricalConservationExistence",
+    "bare_movingBoundaryClock_occurrences": 0,
+    "continuous_movingBoundaryClock_occurrences": 2,
+    "source_changed": false
+  },
+  "limits": [
+    "No fresh acceptance is inferred from the prior normal Built line.",
+    "This candidate has not yet been executed.",
+    "No branch, workflow, inventory, scope, theorem hypothesis or action status is changed by this owner review."
+  ]
+}

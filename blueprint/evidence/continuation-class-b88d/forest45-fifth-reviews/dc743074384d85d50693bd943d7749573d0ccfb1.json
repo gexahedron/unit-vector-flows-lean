@@ -1,0 +1,63 @@
+{
+  "schema": "b88d-bounded-frozen-class-elaboration-repair-v1",
+  "status": "Source repair and independent source review complete; compiler/runtime validation pending",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/OriginalFrozenCoefficientLabels.lean",
+  "before": "dc528f4c74a21d41a6dfc9df4ac973e133bcb681",
+  "after": "7b5f474ae593177da8dc81b867f040f594eb62b5",
+  "source_bytes": 9874,
+  "source_sha256": "a4683a065f76e89b1416d6565febf2f21b4ea0dd941549b831c8bc9ffbcb9120",
+  "source_lines": 215,
+  "run": {
+    "id": 48699954065,
+    "job": 149696741863,
+    "head": "aa26f07f0d19d5f2ac0de7a98772a54b0e7180a1"
+  },
+  "primary_packet": "fa54be012eff6b114777c007a6279cf5a8b13dca",
+  "raw_manifest": "98a0c912f2ec979834ba6d2ecdea740ab1ffaf27",
+  "raw_sha256": "876d1e79368f2862bc3a7a5df4d934f5dff453cea1139b456a7b89caa3e13fc2",
+  "observed_failure": "The16m deterministic timeout is located at the first branch's change target, line165:55, while elaborating d.val.relClass. The composition rewrite introduced in the previous candidate occurs later and was not reached.",
+  "exact_replacements": [
+    [
+      "      · change PolygonClass.map _ _ _ _ _\n          (PolygonClass.disc (stripLabels lo hi) false d.val.relClass) =\n            PolygonClass.disc (stripLabels low high) false\n              (d.val.coefficientBoundary hLo).relClass",
+      "      · dsimp only [NativeFrozenBubblePayload.coefficientLabels,\n          NativeFrozenBubblePayload.frozenLabelledClass]"
+    ],
+    [
+      "      · change PolygonClass.map _ _ _ _ _\n          (PolygonClass.disc (stripLabels lo hi) true d.val.relClass) =\n            PolygonClass.disc (stripLabels low high) true\n              (d.val.coefficientBoundary hHi).relClass",
+      "      · dsimp only [NativeFrozenBubblePayload.coefficientLabels,\n          NativeFrozenBubblePayload.frozenLabelledClass]"
+    ],
+    [
+      "exact congrArg (PolygonClass.disc (stripLabels low high) false)",
+      "exact congrArg (PolygonClass.disc (X := TopCat.of M) (stripLabels low high) false)"
+    ],
+    [
+      "exact congrArg (PolygonClass.disc (stripLabels low high) true)",
+      "exact congrArg (PolygonClass.disc (X := TopCat.of M) (stripLabels low high) true)"
+    ]
+  ],
+  "reason": "Reduce the two existing exposed payload constructor definitions directly using dsimp only, without asking the elaborator to reconstruct a fresh PolygonClass.map application with five inferred holes and a dependent relative-class argument. The subsequent existing map_disc naturality composition proof is retained; the final congrArg maps now explicitly fix the ambient TopCat.of M.",
+  "primary_definitions": [
+    {
+      "sha": "470b5c5f1cf9d9d20485f7a59e3097f08ae13e39",
+      "declaration": "NativeFrozenBubblePayload.frozenLabelledClass",
+      "finding": "On a disc constructor it is exactly PolygonClass.disc at that Bool label with the same d.val.relClass, using cases on the Bool."
+    },
+    {
+      "sha": "1d3d9b8a84ab9fd29fb6178e1c57fafb23ba9232",
+      "declaration": "PolygonClass.map_disc",
+      "finding": "disc L i ≫ map L A f label hf equals singularHomologyMap(labelPairMap ...) ≫ disc A(label i)."
+    }
+  ],
+  "preserved": [
+    "All10public names/kinds and all theorem propositions",
+    "All4 public material definitions/abbreviations and complete bodies",
+    "All imports, axiom-print guards, ambient option values and16m local ceiling",
+    "Actual disc map, original side label, original relative class and identity ambient inclusion",
+    "Sphere proof branch and final original-node pushforward theorem"
+  ],
+  "independent_review": "8ad2fc2521ad22c0abef4cbe1bdba9c1e063baf1",
+  "independent_reverse_check": "714290bd01d4a1d4fcf113ffc01f16bd81eb3e5f",
+  "limits": [
+    "No local Lean compilation or performance pass was available; only a fresh hosted rerun can resolve the observed elaboration cost.",
+    "No extra geometric premise, axiom, heartbeat increase, linter suppression or audit change is introduced."
+  ]
+}

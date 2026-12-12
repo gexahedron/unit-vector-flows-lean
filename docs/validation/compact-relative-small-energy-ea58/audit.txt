@@ -1,0 +1,507 @@
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_physical_pairing_bound : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} [inst_6 : FiniteDimensional ℝ E] (hf : form.IsNondegenerate)
+  (D : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form)
+  (Ω : TauCeti.SmoothTwoForm ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I) ((ℝ × ℝ) × M)) {A : Set ℝ},
+  IsCompact A →
+    ∀ {S : Set (ℝ × ℝ)},
+      IsCompact S →
+        ∀ {K : Set M},
+          IsCompact K →
+            ∃ C > 0,
+              ∀ a ∈ A,
+                ∀ p ∈ S ×ˢ K,
+                  ∀ (v : TangentSpace ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I) p),
+                    TauCeti.SmoothBundleForm.eval₂ Ω p v
+                        ((fun x =>
+                            ⇑((JainFirst.Unconditional.ContinuationCentralSmallEnergy.continuationPhysicalGraphACS hf
+                                    (D.data a)).toEndomorphism
+                                x))
+                          p v) ≤
+                      C *
+                        (v.1.1 ^ 2 + v.1.2 ^ 2 +
+                          TauCeti.SmoothBundleForm.eval₂ form p.2 v.2
+                            (((D.data a).complexStructure.tangentEndomorphism p) v.2))
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_physical_density_bound : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} [FiniteDimensional ℝ E],
+  form.IsNondegenerate →
+    ∀ (D : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form)
+      (Ω : TauCeti.SmoothTwoForm ((modelWithCornersSelf ℝ (ℝ × ℝ)).prod I) ((ℝ × ℝ) × M)) {A : Set ℝ},
+      IsCompact A →
+        ∀ {S : Set (ℝ × ℝ)},
+          IsCompact S →
+            ∀ {K : Set M},
+              IsCompact K →
+                ∃ C > 0,
+                  ∀ a ∈ A,
+                    ∀ (w : ℝ × ℝ → M) (z : ℝ × ℝ),
+                      MDiffAt w z →
+                        JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt (D.data a) w z →
+                          z ∈ S →
+                            w z ∈ K →
+                              Ω.floerEnergyDensity (fun x x_1 => 0) (fun x x_1 => 0)
+                                  (JainFirst.Unconditional.ContinuationCentralSmallEnergy.fixedPhysicalGraph w) z ≤
+                                C *
+                                  (1 +
+                                    JainFirst.Unconditional.ContinuationChordEnds.continuationRawDensity (D.data a) w z)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_uniform_physical_gradient : ∀ {E H M Y : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y] {B₀ H₀ N₀ B₁ H₁ N₁ : Type}
+  [inst_10 : NormedAddCommGroup B₀] [inst_11 : NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup B₁] [inst_19 : NormedSpace ℝ B₁]
+  [FiniteDimensional ℝ B₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {form : TauCeti.SmoothTwoForm I M} {ι : M → Y},
+  ContMDiff I (modelWithCornersSelf ℝ Y) (↑⊤) ι →
+    Topology.IsEmbedding ι →
+      ∀ (hf : form.IsNondegenerate) (D : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {j₀ : N₀ → M}
+        {j₁ : N₁ → M},
+        TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+          TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+            IsClosed (Set.range j₀) →
+              IsClosed (Set.range j₁) →
+                ∀ {A : Set ℝ},
+                  IsCompact A →
+                    ∀ {S : Set (ℝ × ℝ)},
+                      IsCompact S →
+                        ∀ {K : Set M},
+                          IsCompact K →
+                            ∃ δ > 0,
+                              ∃ C ≥ 0,
+                                ∀ a ∈ A,
+                                  ∀ ⦃w : ℝ × ℝ → M⦄ ⦃z : ℝ × ℝ⦄ ⦃r : ℝ⦄,
+                                    z ∈ JainFirst.Floer.closedStrip →
+                                      |z.1| ≤ 5 / 4 →
+                                        0 < r →
+                                          r ≤ 1 / 4 →
+                                            ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I 3 w
+                                                JainFirst.Floer.closedStrip →
+                                              (∀ q ∈ Metric.ball z r,
+                                                  q ∈ JainFirst.Floer.openStrip →
+                                                    JainFirst.Unconditional.ContinuationChordEnds.ContinuationEquationAt
+                                                      (D.data a) w q) →
+                                                (∀ q ∈ Metric.ball z r, q.2 = 0 → w q ∈ Set.range j₀) →
+                                                  (∀ q ∈ Metric.ball z r, q.2 = 1 → w q ∈ Set.range j₁) →
+                                                    Metric.ball z r ∩ JainFirst.Floer.closedStrip ⊆ S →
+                                                      Set.MapsTo w (Metric.ball z r ∩ JainFirst.Floer.closedStrip) K →
+                                                        MeasureTheory.IntegrableOn
+                                                            (JainFirst.Unconditional.ContinuationChordEnds.continuationRawDensity
+                                                              (D.data a) w)
+                                                            (Metric.ball z r ∩ JainFirst.Floer.closedStrip)
+                                                            MeasureTheory.volume →
+                                                          r ^ 2 +
+                                                                ∫ (q : ℝ × ℝ) in
+                                                                  Metric.ball z r ∩ JainFirst.Floer.closedStrip,
+                                                                  JainFirst.Unconditional.ContinuationChordEnds.continuationRawDensity
+                                                                    (D.data a) w q <
+                                                              δ →
+                                                            r ^ 2 *
+                                                                ‖fderivWithin ℝ (ι ∘ w) JainFirst.Floer.closedStrip z‖ ^
+                                                                  2 ≤
+                                                              C *
+                                                                (r ^ 2 +
+                                                                  ∫ (q : ℝ × ℝ) in
+                                                                    Metric.ball z r ∩ JainFirst.Floer.closedStrip,
+                                                                    JainFirst.Unconditional.ContinuationChordEnds.continuationRawDensity
+                                                                      (D.data a) w q)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_uniform_fixed_reading_gradient : ∀ {E H M Y : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M]
+  [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y] {B₀ H₀ N₀ B₁ H₁ N₁ : Type}
+  [inst_10 : NormedAddCommGroup B₀] [inst_11 : NormedSpace ℝ B₀] [FiniteDimensional ℝ B₀]
+  [inst_13 : TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ B₀ H₀} [I₀.Boundaryless] [inst_15 : TopologicalSpace N₀]
+  [inst_16 : ChartedSpace H₀ N₀] [IsManifold I₀ (↑⊤) N₀] [inst_18 : NormedAddCommGroup B₁] [inst_19 : NormedSpace ℝ B₁]
+  [FiniteDimensional ℝ B₁] [inst_21 : TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ B₁ H₁} [I₁.Boundaryless]
+  [inst_23 : TopologicalSpace N₁] [inst_24 : ChartedSpace H₁ N₁] [IsManifold I₁ (↑⊤) N₁]
+  {form : TauCeti.SmoothTwoForm I M} {ι : M → Y},
+  ContMDiff I (modelWithCornersSelf ℝ Y) (↑⊤) ι →
+    Topology.IsEmbedding ι →
+      ∀ (hf : form.IsNondegenerate) (D : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {j₀ : N₀ → M}
+        {j₁ : N₁ → M},
+        TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₀ hf j₀ →
+          TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianEmbedding I₁ hf j₁ →
+            IsClosed (Set.range j₀) →
+              IsClosed (Set.range j₁) →
+                ∀ {A : Set ℝ},
+                  IsCompact A →
+                    ∀ {K : Set M},
+                      IsCompact K →
+                        ∃ δ > 0,
+                          ∃ C ≥ 0,
+                            ∀ a ∈ A,
+                              ∀ {D₀ : JainFirst.Floer.ContinuationData form}
+                                {lower : JainFirst.Floer.ChordInterval → Set M}
+                                {input output : C(JainFirst.Floer.ChordInterval, M)}
+                                (u : JainFirst.Floer.ContinuationStrip D₀ lower (fun x => Set.range j₁) input output)
+                                {z z' : ℝ × ℝ} {shift r : ℝ},
+                                JainFirst.Unconditional.ContinuationHomotopySmallEnergy.SourceReading D₀ (D.data a)
+                                    (fun s => lower (JainFirst.Floer.stripParameter s)) (fun x => Set.range j₀) z z'
+                                    shift r →
+                                  z ∈ JainFirst.Floer.closedStrip →
+                                    |z'.1| ≤ 5 / 4 →
+                                      0 < r →
+                                        r ≤ 1 / 4 →
+                                          Set.MapsTo (JainFirst.Floer.stripMap u.map) JainFirst.Floer.closedStrip K →
+                                            r ^ 2 +
+                                                  ∫ (q : ℝ × ℝ) in Metric.ball z r ∩ JainFirst.Floer.closedStrip,
+                                                    JainFirst.Floer.continuationDensity D₀ u.map q <
+                                                δ →
+                                              r ^ 2 *
+                                                  ‖fderivWithin ℝ (ι ∘ JainFirst.Floer.stripMap u.map)
+                                                        JainFirst.Floer.closedStrip z‖ ^
+                                                    2 ≤
+                                                C *
+                                                  (r ^ 2 +
+                                                    ∫ (q : ℝ × ℝ) in Metric.ball z r ∩ JainFirst.Floer.closedStrip,
+                                                      JainFirst.Floer.continuationDensity D₀ u.map q)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.selectedCompactRelativeData_fixedDirection_jointSmooth : ∀
+  {E : Type} [inst : Fintype E] {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters),
+  ContMDiff
+    (((modelWithCornersSelf ℝ ℝ).prod (modelWithCornersSelf ℝ (ℝ × ℝ))).prod
+      (JainFirst.Floer.sphereProductModel (JainFirst.Dart E)))
+    (modelWithCornersSelf ℝ ℝ) ↑⊤ fun q =>
+    (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br q.1.1 c).hamiltonian
+      (q.1.2, q.2)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+          ↥JainFirst.Analysis.HilbertParameters →
+            ↥JainFirst.Analysis.HilbertParameters →
+              ↥JainFirst.Analysis.HilbertParameters →
+                JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily
+                  (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily_data : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) (T : ℝ),
+  (JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily Qf Qr bf br c).data T =
+    JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        ↥JainFirst.Analysis.HilbertParameters →
+          JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily
+            (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily_agrees : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℝ},
+  1 ≤ T →
+    ∀ {s : ℝ},
+      s ∈ Set.Icc (1 - T) T →
+        ∀ (t : ℝ),
+          JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt
+            (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c)
+            ((JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily Qf c).data
+              (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T))
+            (s, t) (s, t)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+      Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) →
+        ℝ × ℝ →
+          ℝ →
+            JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily
+                (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+              Prop
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.reads_constant : ∀ {E : Type} [inst : Fintype E]
+  {D D' : JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  {P Q : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+  D'.ExactOnStripData P (Set.Iic 0) →
+    D'.ExactOnStripData Q (Set.Ici 1) →
+      ∀ {L : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} {z z' : ℝ × ℝ} {s r : ℝ},
+        r ≤ 1 / 4 →
+          JainFirst.Unconditional.ContinuationHomotopySmallEnergy.SourceReading D D' (fun x => L) (fun x => L) z z' s
+              r →
+            JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads D L z r
+              (JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily.constant D')
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.short_reading : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℝ},
+  T ∈ Set.Icc 0 (3 / 2) →
+    ∀ (L : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)) (z : ℝ × ℝ) {r : ℝ},
+      r ≤ 1 / 4 →
+        JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads
+            (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) L z r
+            (JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily
+              (JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily Qf Qr bf br c) (-(1 / 2))) ∨
+          JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads
+            (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) L z r
+            (JainFirst.Unconditional.ContinuationHomotopySmallEnergy.sourceShiftSmoothFamily
+              (JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily Qf Qr bf br c) (3 / 2))
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.long_reading : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℝ},
+  3 / 2 ≤ T →
+    ∀ (L : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)) (z : ℝ × ℝ) {r : ℝ},
+      r ≤ 1 / 4 →
+        JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads
+            (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) L z r
+            (JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily.constant (Qf.family.data bf)) ∨
+          JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads
+              (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) L z r
+              (JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily.constant (Qr.family.data br)) ∨
+            JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads
+              (JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br T c) L z r
+              (JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily Qf c)
+JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform : (ℝ → ℝ → Prop) → Prop
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.and : ∀ {P Q : ℝ → ℝ → Prop},
+  JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform P →
+    JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform Q →
+      JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform fun δ C => P δ C ∧ Q δ C
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.EstimateAt : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+      Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) →
+        Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → ℝ × ℝ → ℝ → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+          ↥JainFirst.Analysis.HilbertParameters →
+            ↥JainFirst.Analysis.HilbertParameters →
+              ↥JainFirst.Analysis.HilbertParameters →
+                Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) →
+                  Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.ForReadings : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+      Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.uniform_for_readings : ∀ {E : Type} [inst : Fintype E]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+  [low.model.Boundaryless] [high.model.Boundaryless],
+  JainFirst.NativeInterface.V2.BraneData.Valid
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate low →
+    JainFirst.NativeInterface.V2.BraneData.Valid
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate high →
+      ∀
+        (F :
+          JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily
+            (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+        JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform
+          (JainFirst.Unconditional.CompactHomotopySmallEnergy.ForReadings F low.support high.support)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.uniform_compact_gradient : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters)
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+      (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+  [low.model.Boundaryless] [high.model.Boundaryless],
+  JainFirst.NativeInterface.V2.BraneData.Valid
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate low →
+    JainFirst.NativeInterface.V2.BraneData.Valid
+        (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate high →
+      JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform
+        (JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks Qf Qr bf br c low.support high.support)
+@JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (p : ↥JainFirst.Analysis.HilbertParameters) {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL) (stage : { s // edge ∉ s })
+  {image : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (RU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)) (P₀.data ↑stage))
+  (IU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data ↑stage)
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)))
+  (RO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)) image)
+  (IO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily image
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)))
+  (IW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data (insert edge ↑stage))
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)))
+  (RW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+      (P₀.data (insert edge ↑stage)))
+  (bu bu' bo bo' bt bt' : ↥JainFirst.Analysis.HilbertParameters)
+  (c :
+    ↥JainFirst.Analysis.HilbertParameters ×
+      ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+  ∃ d > 0,
+    ∃ C ≥ 0,
+      have s := ↑stage;
+      have U₀ :=
+        JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 1);
+      have O₀ :=
+        JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+          (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0);
+      JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks RU IU bu bu' c.1 G.vertexConstraint U₀.support d C ∧
+        JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks RO IO bo bo' c.2.1 G.vertexConstraint O₀.support d
+            C ∧
+          JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks IW RW bt bt' c.2.2 G.vertexConstraint
+            (JainFirst.Pairwise.edgeStage (insert edge s)) d C
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termD","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termΛ_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIb","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.long_reading","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termD_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termM_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termΛ","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_5","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termI","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termI_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termForm","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy._proof_1_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIb_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termI_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIb","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termForm_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termTriple","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termForm","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIb_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termI","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termM","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termI","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.EstimateAt","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_3","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_uniform_fixed_reading_gradient","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.reads_constant","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIg_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.window_distance","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termS_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy._proof_1_3","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_4","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIg_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termS","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termForm_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIg","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termM_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily_data","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_1","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_4","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termS","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termΛ_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termS_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termVertexModel","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Reading___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Reading_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIb_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_3","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termForm_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termForm","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIg","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.ForReadings","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termTriple_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termI_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termM","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_1","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily._proof_4","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily._proof_2","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIf","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_physical_pairing_bound","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_2","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termΛ","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termS","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_6","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termS_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termM_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termΛ_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_physical_density_bound","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termIf_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_7","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_uniform_physical_gradient._simp_1_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Reading.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Reading___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Reading_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termM_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.and","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily_agrees","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termΛ","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termForm","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.short_reading","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termM","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily._proof_1","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termM","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termΛ","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termR2_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks._proof_1","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Long_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termΛ_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_8","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.uniform_compact_gradient","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termIb","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Long","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Long.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termR2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termS_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Family.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Family___unexpand_ModelWithCorners_prod_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Uniform_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termForm_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termVertexModel_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termI","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Reads._proof_6","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termVertex","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.uniform_for_readings","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termΛ_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.EstimateAt._proof_2","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Windows_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termI_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termS","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph___macroRules__private_JainFirst_Unconditional_CompactHomotopySmallEnergy_Graph_0_JainFirst_Unconditional_CompactHomotopySmallEnergy_termVertex_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.middleFamily._proof_3","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy._proof_1_2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.EstimateAt._proof_1","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Models.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Models___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Family","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.exists_uniform_physical_gradient","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___unexpand_ModelWithCorners_prod_1","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Energy.0.JainFirst.Unconditional.CompactHomotopySmallEnergy._aux_JainFirst_Unconditional_CompactHomotopySmallEnergy_Energy___unexpand_ModelWithCorners_prod_2","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_5","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Uniform","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Windows.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.termΛ","private":true,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.selectedCompactRelativeData_fixedDirection_jointSmooth","private":false,"required":true}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Models","name":"JainFirst.Unconditional.CompactHomotopySmallEnergy.neckFamily._proof_2","private":false,"required":false}
+COMPACT_SMALL_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph","name":"_private.JainFirst.Unconditional.CompactHomotopySmallEnergy.Graph.0.JainFirst.Unconditional.CompactHomotopySmallEnergy.selected_compact_small_energy._proof_1_4","private":true,"required":false}
+COMPACT_SMALL_ENERGY_CHECKED 139 declarations, 97 private

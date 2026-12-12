@@ -1,0 +1,94 @@
+{
+  "schema": "b88d-compact-mixed-parent-junction-a3fb-owner-repair-v1",
+  "status": "source-only compiler repair; awaiting independent review and re-execution",
+  "module": "JainFirst.Unconditional.ContinuationLevelClass.CompactOriginalMixedParentJunction",
+  "path": "JainFirst/Unconditional/ContinuationLevelClass/CompactOriginalMixedParentJunction.lean",
+  "execution": {
+    "source_commit": "a3fb77fa74f8debf7c4d2b6d035d280539d351a2",
+    "source_tree": "e26d66116a5116ecc778adf2065947fcbac0c9c9",
+    "run_id": 48782896665,
+    "job_id": 149975689697,
+    "diagnostic_blob": "bef461104d08b46b2823b25d91f816f6114dbb58",
+    "owner_raw_lines": [
+      2568,
+      2600
+    ],
+    "raw_sha256": "5db7cecbdb22754cf30211acf5624693a6e375415ee140b0f71bc5de0c618fee",
+    "strict_driver_invocations": 0,
+    "primary_source_lines": [
+      136,
+      155
+    ]
+  },
+  "before": {
+    "blob": "4f6d0ac539b38bead755b4863788573a1fa3114d",
+    "sha256": "045a6f1f68159a7eda2d7cdda0c3044a998f7ceb063bdd29a9385258e906fa56",
+    "utf8_bytes": 12492,
+    "utf16_length": 11998,
+    "split_lines": 219
+  },
+  "after": {
+    "blob": "0ce7dc874db0c8e27d62a4dc9d99ef5a599d00af",
+    "sha256": "6aa37a243d256c2d9f37778044a41e492836ff95951aea6ae1ce132190e81d68",
+    "utf8_bytes": 12619,
+    "utf16_length": 12119,
+    "split_lines": 222,
+    "readback_exact": true
+  },
+  "edits": [
+    {
+      "reason": "Expose the actual embedding application before commuting its two addends.",
+      "before": "    simpa only [compactMixedBoundaryOffsetEmbedding] using hSigned z",
+      "after": "    have hz := hSigned z\n    change z ∈ Zsigned ↔\n      (if top then Complex.I else -Complex.I)+compactBoundaryPhysicalOffset top z ∈ Zphys at hz\n    simpa only [add_comm] using hz",
+      "before_line": 136,
+      "after_line": 136
+    },
+    {
+      "reason": "Unfold the local distance function so nonnegativity of dist removes its absolute value.",
+      "before": "    simpa only [Function.comp_def,abs_div,abs_of_nonneg dist_nonneg] using hRatios.2.2",
+      "after": "    simpa only [distance,Function.comp_def,abs_div,abs_of_nonneg dist_nonneg] using hRatios.2.2",
+      "before_line": 155,
+      "after_line": 158
+    }
+  ],
+  "preserved": {
+    "complete_public_header": true,
+    "header_sha256": "473a599fbf789ff5412eee8b9afa518ad91f19f3f453f5873fd47aae00946459",
+    "header_utf16_length": 1475,
+    "header_convention": "From theorem keyword to immediately before ` := by`; unchanged enclosing variables/imports/options included separately by full prefix binding.",
+    "module_prefix_through_proof_introduction_sha256": "7307835527a8ae3c9a148e35844369ae5c8f4268e9d8f22db8ef1a2076199a15",
+    "imports": true,
+    "options": true,
+    "guards": true,
+    "controls_sha256": "9b11f42f18f22b95596e2ffb37d34455d7ffaf3bee68647d1ce76a79e85a9f09",
+    "material_body_count": 0,
+    "public_declaration_count": 1,
+    "all_remaining_source_bytes": true,
+    "reverse_replacement_exact": true
+  },
+  "primary": {
+    "blob": "69af2af6216881181da22e9a2f8f74ddf3508251",
+    "path": "JainFirst/Unconditional/ContinuationBubbles/CompactBubbleBoundaryRootMixedCleanBranches.lean",
+    "declaration": "compactMixedBoundaryOffsetEmbedding",
+    "line": 49,
+    "body": "⟨fun z ↦ pivot+compactBoundaryPhysicalOffset top z, fun _ _ h ↦ compact_boundary_physical_offset_injective top (add_left_cancel h)⟩",
+    "path_binding": "Fetched by exact path at executed a3fb source; returned blob and full content match the separately read primary."
+  },
+  "semantic_reason": [
+    "The actual hSigned source is an embedding application whose map is pivot+offset. Explicitly expose that application, then use commutativity to match the pre-existing offset+pivot interface; same top, z, and finite sets.",
+    "The absolute-ratio goal contains |distance n| while the supplied endpoint limit contains dist. Unfold the local definition distance so the existing abs_of_nonneg dist_nonneg step applies. The denominator, original indices, and supplied ratio limit are unchanged."
+  ],
+  "scope": {
+    "new_hypotheses": false,
+    "weakened_hypotheses": false,
+    "new_selection": false,
+    "map_or_payload_change": false,
+    "new_declarations": false,
+    "imports_changed": false,
+    "options_changed": false,
+    "guards_changed": false,
+    "ref_mutation": false,
+    "local_compile": false,
+    "compiler_acceptance_claimed": false
+  }
+}
