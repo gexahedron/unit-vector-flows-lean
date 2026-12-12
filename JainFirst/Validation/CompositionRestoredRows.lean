@@ -110,8 +110,8 @@ theorem CompositionReadoutWitness.wholeFibre_eq
     (hdisp : f.2.2.2.2.2 v = g.2.2.2.2.2 w) :
     A.readout (f,v) = A.readout (g,w) := by
   rw [N.readout_eq]
-  change planarGaugeAmbientMotion W f.2.2.1 (N.baseReadout (f.2.2.2,v)) =
-    planarGaugeAmbientMotion W g.2.2.1 (N.baseReadout (g.2.2.2,w))
+  change JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1 (N.baseReadout (f.2.2.2,v)) =
+    JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W g.2.2.1 (N.baseReadout (g.2.2.2,w))
   rw [hσ, N.natural f.2.2.2 g.2.2.2 v w ht hpt hdisp]
 
 private theorem denseRange_stripParameter_composition : DenseRange stripParameter := by
@@ -270,7 +270,7 @@ theorem exists_originalComposition_sameCarrier_framedSections
   have hFrame (q : Sq) : ∃ e : Fibre ≃L[ℝ] TangentSpace Model (v q), ∀ w,
       M q w = mfderiv Model 𝓘(ℝ, Ambient) incl (v q) (e w) := by
     obtain ⟨x, hx, e, he⟩ := hBaseAct _ (hBaseK q)
-    have hh : x = v q := incl.isSmoothEmbedding.isEmbedding.injective hx
+    have hh : x = v q := (incl).isSmoothEmbedding.isEmbedding.injective hx
     subst x
     exact ⟨e, he⟩
   let Fr := frameOfActual incl v M hFrame hM
@@ -278,10 +278,10 @@ theorem exists_originalComposition_sameCarrier_framedSections
     ContinuousMap.ext fun _ ↦ rfl
   have hv₀ (q : ChordInterval) : v (q, chordStart) ∈ range j₀ := by
     obtain ⟨x, hx⟩ := hL₀r (hAt₀ q)
-    exact ⟨x, incl.isSmoothEmbedding.isEmbedding.injective hx⟩
+    exact ⟨x, (incl).isSmoothEmbedding.isEmbedding.injective hx⟩
   have hv₁ (q : ChordInterval) : v (q, chordFinish) ∈ range j₁ := by
     obtain ⟨x, hx⟩ := hL₁r (hAt₁ q)
-    exact ⟨x, incl.isSmoothEmbedding.isEmbedding.injective hx⟩
+    exact ⟨x, (incl).isSmoothEmbedding.isEmbedding.injective hx⟩
   have hfK (q : Sq) : cobordismFixedBoundaryFeature incl v Fr.matrix q ∈ Kbase := hBaseK q
   obtain ⟨TC, hTCr, hTCro⟩ := hTube v Fr.matrix Fr.frame Fr.matrix_eq hfK hAt₀ hAt₁
   have hSm : A.radius ≤ TC.radius := hRad.trans hTCr.ge
@@ -363,13 +363,17 @@ theorem exists_originalComposition_sameCarrier_framedSections
 end JainFirst.Validation.CompositionRestoredRows
 
 /--
-info: 'JainFirst.Validation.CompositionRestoredRows.exists_originalComposition_sameCarrier_framedSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionRestoredRows.exists_originalComposition_sameCarrier_framedSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionRestoredRows.exists_originalComposition_sameCarrier_framedSections
 
 /--
-info: 'JainFirst.Validation.CompositionRestoredRows.CompositionReadoutWitness.wholeFibre_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionRestoredRows.CompositionReadoutWitness.wholeFibre_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionRestoredRows.CompositionReadoutWitness.wholeFibre_eq

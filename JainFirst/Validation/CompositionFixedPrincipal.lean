@@ -100,11 +100,11 @@ variable {form : SmoothTwoForm (ModelWithCorners.prod (ModelWithCorners.prod �
 feature. The vertical derivative holds all three fixed. -/
 def principalPhysicalReadout (readout : Base × Fibre → Ambient) :
     Feature × Fibre → Ambient :=
-  fun p ↦ planarGaugeAmbientMotion W p.1.2.1 (readout (p.1.2.2, p.2))
+  fun p ↦ JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W p.1.2.1 (readout (p.1.2.2, p.2))
 
 theorem contDiff_principalPhysicalReadout {q : Base × Fibre → Ambient}
     (hq : ContDiff ℝ ∞ q) : ContDiff ℝ ∞ (principalPhysicalReadout W q) :=
-  (contDiff_planarGaugeAmbientMotion W).comp
+  (JainFirst.Pairwise.NativeCylindricalSelectedComparison.contDiff_planarGaugeAmbientMotion W).comp
     (contDiff_fst.snd.fst.prodMk (hq.comp (contDiff_fst.snd.snd.prodMk contDiff_snd)))
 
 /-- The sole principal coefficient of the same displaced physical tube. -/
@@ -127,7 +127,7 @@ theorem contDiffOn_fixedAnchorPrincipal {q : Base × Fibre → Ambient} (hq : Co
   have hL : ContDiffOn ℝ ∞ (fun p ↦ cobordismFixedBoundary_smoothLeftInverse (vertical Q p)) D :=
     contDiffOn_cobordismFixedBoundary_smoothLeftInverse.comp hV.contDiffOn (fun _ hp ↦ hp.1)
   have hJ := contDiffOn_spatialAmbientStructure incl fullAmbientNormalize A.complexStructure
-    isOpen_ambientSphereOpen incl.contMDiff contMDiffOn_fullAmbientNormalize
+    isOpen_ambientSphereOpen (incl).contMDiff contMDiffOn_fullAmbientNormalize
   have hJq : ContDiffOn ℝ ∞ (fun p : Feature × Fibre ↦
       spatialAmbientStructure incl fullAmbientNormalize A.complexStructure (p.1.1, Q p)) D :=
     hJ.comp (contDiff_fst.fst.prodMk hQ).contDiffOn (fun _ hp ↦ ⟨mem_univ _, hp.2⟩)
@@ -194,17 +194,17 @@ theorem fixedAnchorPrincipal_matches_original
       rw [← P.compactTube_pullback z u]
       change (relativeMovingTube W forward S 0 T).compactTube (q, u) = _
       rw [relativeMovingTube_compactTube, hRetain]
-    change planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q)
+    change JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q)
       (readout (cobordismFixedBoundaryFeature incl v M q, u)) = _
-    rw [← hCommon, ← TC.exact_readout q u huC, planarGaugeAmbientMotion_inclusion, htube]
+    rw [← hCommon, ← TC.exact_readout q u huC, JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion_inclusion, htube]
   have hr : ContDiff ℝ ∞ readout := hCommon ▸ TC.readout_smooth
   have hV (u : Fibre) : V u = di (e.symm u) :=
-    vertical_of_exact_fibre_readout P incl incl.contMDiff Q
+    vertical_of_exact_fibre_readout P incl (incl).contMDiff Q
       (contDiff_principalPhysicalReadout W hr) χ hz hRead hxP u
   have hVi : Injective V := by
     intro a b h
     apply e.symm.injective
-    apply incl.isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) y
+    apply (incl).isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) y
     exact (hV a).symm.trans (h.trans (hV b))
   have hInv (u : TangentSpace Model y) :
       cobordismFixedBoundary_smoothLeftInverse V (di u) = e u := by
@@ -227,7 +227,7 @@ theorem fixedAnchorPrincipal_matches_original
     calc
       _ = di (A.complexStructure.tangentEndomorphism (z.2, y) u) :=
         spatialAmbientStructure_apply_inclusion incl fullAmbientNormalize A.complexStructure
-          isOpen_ambientSphereOpen incl.contMDiff contMDiffOn_fullAmbientNormalize
+          isOpen_ambientSphereOpen (incl).contMDiff contMDiffOn_fullAmbientNormalize
           (fun p _ ↦ inclusion_mem_ambientSphereOpen p) fullAmbientNormalize_inclusion z.2 y u
       _ = _ := congrArg di (DFunLike.congr_fun hJcl.symm u)
   apply ContinuousLinearMap.ext
@@ -242,12 +242,16 @@ end Match
 end JainFirst.Validation.CompositionFixedPrincipal
 
 /--
-info: 'JainFirst.Validation.CompositionFixedPrincipal.fixedAnchorPrincipal_matches_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionFixedPrincipal.fixedAnchorPrincipal_matches_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionFixedPrincipal.fixedAnchorPrincipal_matches_original
 /--
-info: 'JainFirst.Validation.CompositionFixedPrincipal.contDiffOn_fixedAnchorPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionFixedPrincipal.contDiffOn_fixedAnchorPrincipal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionFixedPrincipal.contDiffOn_fixedAnchorPrincipal

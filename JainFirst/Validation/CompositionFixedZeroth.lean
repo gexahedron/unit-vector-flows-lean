@@ -144,7 +144,7 @@ theorem contDiffOn_fixedAnchorZeroth
     ContDiffOn ℝ ∞ (fixedAnchorZeroth W Kplus Kminus bplus bminus c readout)
       (univ ×ˢ domain (principalPhysicalReadout W readout) (ambientSphereOpen (D := Index))) := by
   have hJ₀ := contDiffOn_spatialAmbientStructure incl fullAmbientNormalize A.complexStructure
-    isOpen_ambientSphereOpen incl.contMDiff contMDiffOn_fullAmbientNormalize
+    isOpen_ambientSphereOpen (incl).contMDiff contMDiffOn_fullAmbientNormalize
   have hJ : ContDiffOn ℝ ∞ (zerothAmbientStructure A)
       (univ ×ˢ ambientSphereOpen (D := Index)) :=
     hJ₀.comp (contDiff_fst.snd.snd.prodMk contDiff_snd).contDiffOn
@@ -220,7 +220,7 @@ theorem fixedAnchorZeroth_matches_original
     hTyped.2.2.2.1 w
   have hHor (u : Point) : horizontal Q p u =
       di (mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z u) :=
-    horizontal_of_exact_tube_readout P incl incl.contMDiff Q
+    horizontal_of_exact_tube_readout P incl (incl).contMDiff Q
       (contDiff_principalPhysicalReadout W hr) χ hχ hz hxP hRead u
   have hJ₀ : D.complexStructure.tangentEndomorphism (z, y) =
       A.complexStructure.tangentEndomorphism (z.2, y) := by
@@ -234,7 +234,7 @@ theorem fixedAnchorZeroth_matches_original
     calc
       _ = di (A.complexStructure.tangentEndomorphism (z.2, y) u) :=
         spatialAmbientStructure_apply_inclusion incl fullAmbientNormalize A.complexStructure
-          isOpen_ambientSphereOpen incl.contMDiff contMDiffOn_fullAmbientNormalize
+          isOpen_ambientSphereOpen (incl).contMDiff contMDiffOn_fullAmbientNormalize
           (fun w _ ↦ inclusion_mem_ambientSphereOpen w) fullAmbientNormalize_inclusion z.2 y u
       _ = _ := congrArg di (DFunLike.congr_fun hJ₀.symm u)
   have hX :
@@ -265,12 +265,16 @@ end Match
 end JainFirst.Validation.CompositionFixedZeroth
 
 /--
-info: 'JainFirst.Validation.CompositionFixedZeroth.fixedAnchorZeroth_matches_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionFixedZeroth.fixedAnchorZeroth_matches_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionFixedZeroth.fixedAnchorZeroth_matches_original
 /--
-info: 'JainFirst.Validation.CompositionFixedZeroth.contDiffOn_fixedAnchorZeroth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionFixedZeroth.contDiffOn_fixedAnchorZeroth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionFixedZeroth.contDiffOn_fixedAnchorZeroth

@@ -179,7 +179,7 @@ def actualSpliceBase (T : ℝ) (P : C(Sq, Target)) (pstar : Bool ⊕ D → UnitS
     (m : C(Sq, Matrices)) : C(Sq, Base) :=
   ⟨fun q ↦ ((q.2 : ℝ), incl (sectionGaugePhysicalMap W forward T 0 P q), movingAssemble pstar (m q)),
     (continuous_subtype_val.comp continuous_snd).prodMk
-      ((incl.contMDiff.continuous.comp (sectionGaugePhysicalMap W forward T 0 P).continuous).prodMk
+      (((incl).contMDiff.continuous.comp (sectionGaugePhysicalMap W forward T 0 P).continuous).prodMk
         ((contDiff_movingAssemble pstar).continuous.comp m.continuous))⟩
 
 theorem actualSpliceBase_eq_frame (T : ℝ) (P : C(Sq, Target))
@@ -298,7 +298,7 @@ theorem exists_actualSplice_compactAugmentedJet
   let f : Pt → Clock × Ambient × Matrices :=
     fun z ↦ (compositionHChannels T z, (incl (stripMap (P T) z), stripMap (m T) z))
   have hys : ContDiffOn ℝ ∞ (fun z ↦ incl (stripMap (P T) z)) JainFirst.Floer.closedStrip :=
-    (incl.contMDiff.comp_contMDiffOn hPs).contDiffOn
+    ((incl).contMDiff.comp_contMDiffOn hPs).contDiffOn
   have hf : ContDiffOn ℝ ∞ f JainFirst.Floer.closedStrip :=
     (contDiff_hChannels T).contDiffOn.prodMk (hys.prodMk hMs)
   have hMem (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) : f z ∈ K₀ :=
@@ -358,7 +358,9 @@ theorem exists_actualSplice_compactAugmentedJet
 end JainFirst.Validation.CompositionAugmentedWholeJets
 
 /--
-info: 'JainFirst.Validation.CompositionAugmentedWholeJets.exists_actualSplice_compactAugmentedJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionAugmentedWholeJets.exists_actualSplice_compactAugmentedJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionAugmentedWholeJets.exists_actualSplice_compactAugmentedJet

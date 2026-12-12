@@ -184,8 +184,8 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
   have hJ₁ : IsProperMap Jup := upperEmbedding_isProperMap edge hR s
   let L₀ : Set Ambient := incl '' (Kv ∩ range Jlow)
   let L₁ : Set Ambient := incl '' (Kv ∩ range Jup)
-  have hL₀ : IsCompact L₀ := (hKv.inter_right hJ₀.isClosed_range).image incl.contMDiff.continuous
-  have hL₁ : IsCompact L₁ := (hKv.inter_right hJ₁.isClosed_range).image incl.contMDiff.continuous
+  have hL₀ : IsCompact L₀ := (hKv.inter_right hJ₀.isClosed_range).image (incl).contMDiff.continuous
+  have hL₁ : IsCompact L₁ := (hKv.inter_right hJ₁.isClosed_range).image (incl).contMDiff.continuous
   have hL₀r : L₀ ⊆ range (incl ∘ Jlow) := by
     rintro _ ⟨y, ⟨_,x,rfl⟩, rfl⟩
     exact ⟨x,rfl⟩

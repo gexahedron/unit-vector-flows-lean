@@ -185,7 +185,9 @@ def centeredData {Y : C(Square, E → UnitSphere)} {τ : ℝ}
     have h := hN.right q (by simpa only [zero_add] using hq)
     rw [show -(2*τ/2)-0 = -τ by ring] at h
     exact congrFun h d
-  smooth := hN.smooth d
+  smooth := by
+    refine (hN.smooth d).congr fun z _ ↦ ?_
+    simp only [JainFirst.Floer.stripMap, stripSphereCoordinate_apply_eq]
 
 /-- The original fixed transports, actual preglue, actual cutoff, and
 all columns are retained on the entire strip, not just on its ends. -/
@@ -657,10 +659,14 @@ theorem held_moving_cut_inputs
   refine ⟨hk,hSY,hj,⟨fun q hq ↦ ?_,fun q hq ↦ ?_,fun i ↦ ?_⟩,?_⟩
   · change sphereCoords (Y τ q) =
       sphereCoords (a (lengthShift (2*τ/2-0) q.1,q.2))
-    rw [show 2*τ/2-0 = τ by ring,he.2.1 q (by simpa only [zero_sub] using hq)]
+    have hq' : q.1 ≤ stripParameter (-1) :=
+      Subtype.coe_le_coe.mp (by simpa only [zero_sub] using hq)
+    rw [show 2*τ/2-0 = τ by ring,he.2.1 q hq']
   · change sphereCoords (Y τ q) =
       sphereCoords (b (lengthShift (-(2*τ/2)-0) q.1,q.2))
-    rw [show -(2*τ/2)-0 = -τ by ring,he.2.2 q (by simpa only [zero_add] using hq)]
+    have hq' : stripParameter 1 ≤ q.1 :=
+      Subtype.coe_le_coe.mp (by simpa only [zero_add] using hq)
+    rw [show -(2*τ/2)-0 = -τ by ring,he.2.2 q hq']
   · exact (raw_sphereCoordsC_smooth _ hSY i).congr fun z _ ↦ raw_stripMap_sphereCoordsC _ i z
   · intro i z hz
     rw [fderivWithin_congr' (fun w _ ↦ raw_stripMap_sphereCoordsC (Y τ) i w) hz]
@@ -730,7 +736,7 @@ theorem held_moving_rawPhysicalJets
   have hm (τ : ℝ) (ht : T ≤ τ) :
       RawLaws Ta Tb (sphereCoords (γ chordStart)) (fun r ↦ sphereCoordsC (Y r)) τ (m τ) ∧
       ∀ z ∈ S₀, ‖fderivWithin ℝ (stripMap (m τ)) S₀ z‖ ≤ BM := by
-    simp only [m,dif_pos ht]
+    simp only [m,dite_eq_left ht]
     exact (hT τ ht).choose_spec
   refine ⟨JP,BM,m,hJP,hBM,?_,?_,?_⟩
   · filter_upwards [hYB] with τ hτ
@@ -791,7 +797,7 @@ set_option maxHeartbeats 4500000
 local notation "Point" => (ℝ × ℝ)
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Buffer" => (Set.prod (Set.Icc (-2 : ℝ) 2) (Set.Icc (0 : ℝ) 1))
-local notation "Λ" => HilbertParameters
+local notation "Λ" => JainFirst.Analysis.HilbertParameters
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
@@ -820,7 +826,7 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
     (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
   (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
     (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
-  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
+  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : JainFirst.Analysis.HilbertParameters)
   (forward : Bool)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
@@ -1000,7 +1006,7 @@ set_option maxHeartbeats 4500000
 local notation "Point" => (ℝ × ℝ)
 local notation "Square" => (ChordInterval × ChordInterval)
 local notation "Buffer" => (Set.prod (Set.Icc (-2 : ℝ) 2) (Set.Icc (0 : ℝ) 1))
-local notation "Λ" => HilbertParameters
+local notation "Λ" => JainFirst.Analysis.HilbertParameters
 
 variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq E]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
@@ -1029,7 +1035,7 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
     (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) a U}
   (hQ : EndMembers G φ edge (Native.Slice.Block.productStructure_compatible (Dart E))
     (manuscriptUpper hR edge) (manuscriptUpper_compatible hR edge) hR a U Q)
-  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : HilbertParameters)
+  (W : NativeCylindricalTestWindow hR) (s : Finset E) (p b : JainFirst.Analysis.HilbertParameters)
   (forward : Bool)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
@@ -1368,7 +1374,8 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
     unfold HeldCut
     filter_upwards [hLiteral] with T ht
     rintro ⟨q,t⟩
-    rcases chordInterval_cases q with rfl | rfl | ⟨r,rfl⟩
+    rcases JainFirst.Unconditional.ContinuationBreakingPreglue.chordInterval_cases q with
+      rfl | rfl | ⟨r,rfl⟩
     · rw [compactifyStrip_start,compactStripShift_apply]
       change Y T (chordStart,t) =
         u₁.map (JainFirst.Native.BlockG2.lengthShift T chordStart,t)

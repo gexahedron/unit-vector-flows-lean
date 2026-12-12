@@ -150,14 +150,14 @@ theorem contDiffOn_boundedAmbientHamiltonianVector (hω : form.IsNondegenerate) 
   have hH : ContMDiff (𝓘(ℝ, Clock).prod Model) 𝓘(ℝ) ((∞ : ℕ∞ω) + 1)
       (Function.uncurry (boundedHamiltonian Kplus Kminus bplus bminus c)) :=
     (contMDiff_boundedHamiltonian Kplus Kminus bplus bminus c).of_le (by simp)
-  have hX : ContMDiff (𝓘(ℝ, Clock).prod Model) Model.tangent ∞ X :=
+  have hX : ContMDiff (𝓘(ℝ, Clock).prod Model) (Model).tangent ∞ X :=
     hω.contMDiff_hamiltonianVectorField_uncurry (J := 𝓘(ℝ, Clock)) (n := ∞) (by simp) hH
   have ht : ContMDiffOn 𝓘(ℝ, Clock × Ambient) 𝓘(ℝ, Clock) ∞
       (Prod.fst : Clock × Ambient → Clock) V := contDiff_fst.contDiffOn.contMDiffOn
   have hy : ContMDiffOn 𝓘(ℝ, Clock × Ambient) 𝓘(ℝ, Ambient) ∞
       (Prod.snd : Clock × Ambient → Ambient) V := contDiff_snd.contDiffOn.contMDiffOn
   have hn := contMDiffOn_fullAmbientNormalize.comp hy (fun _ h ↦ h.2)
-  have he := (incl.contMDiff.contMDiff_mvfderiv_apply (m := ∞) (by simp)).comp_contMDiffOn
+  have he := ((incl).contMDiff.contMDiff_mvfderiv_apply (m := ∞) (by simp)).comp_contMDiffOn
     (hX.comp_contMDiffOn (ht.prodMk hn))
   refine he.contDiffOn.congr fun q _ ↦ ?_
   exact (mvfderiv_apply_eq_mfderiv_apply incl (fullAmbientNormalize q.2)
@@ -203,9 +203,9 @@ theorem exists_fixedFullHamiltonianVector_readout
     let q : ChordInterval × ChordInterval := (stripParameter z.1, chordParameter z.2)
     let y := sectionGaugeMotion W forward 0 T q y₀
     have hPush : Q (sectionGaugeClock forward 0 T q, (f, x)) = incl y := by
-      change planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q) (readout (f, x)) = incl y
-      exact (congrArg (planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q)) hRead).trans
-        (planarGaugeAmbientMotion_inclusion W _ _)
+      change JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q) (readout (f, x)) = incl y
+      exact (congrArg (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q)) hRead).trans
+        (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion_inclusion W _ _)
     have hEq : boundedHamiltonian Kplus Kminus bplus bminus c (compositionHChannels T z) =
         fun w ↦ (translatedData Kplus Kminus bplus bminus T c).hamiltonian (z, w) :=
       funext (boundedHamiltonian_eq_translatedData Kplus Kminus bplus bminus c hT z)
@@ -221,13 +221,17 @@ end «Ambient»
 end JainFirst.Validation.CompositionBoundedHamiltonian
 
 /--
-info: 'JainFirst.Validation.CompositionBoundedHamiltonian.exists_compact_compositionHChannels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionBoundedHamiltonian.exists_compact_compositionHChannels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionBoundedHamiltonian.exists_compact_compositionHChannels
 
 /--
-info: 'JainFirst.Validation.CompositionBoundedHamiltonian.exists_fixedFullHamiltonianVector_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionBoundedHamiltonian.exists_fixedFullHamiltonianVector_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionBoundedHamiltonian.exists_fixedFullHamiltonianVector_readout

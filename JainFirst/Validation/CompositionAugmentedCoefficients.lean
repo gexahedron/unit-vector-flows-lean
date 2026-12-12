@@ -212,12 +212,16 @@ end Match
 end JainFirst.Validation.CompositionAugmentedCoefficients
 
 /--
-info: 'JainFirst.Validation.CompositionAugmentedCoefficients.augmentedCoefficients_match_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionAugmentedCoefficients.augmentedCoefficients_match_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionAugmentedCoefficients.augmentedCoefficients_match_original
 /--
-info: 'JainFirst.Validation.CompositionAugmentedCoefficients.contDiffOn_augmentedCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionAugmentedCoefficients.contDiffOn_augmentedCoefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionAugmentedCoefficients.contDiffOn_augmentedCoefficients

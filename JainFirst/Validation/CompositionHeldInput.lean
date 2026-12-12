@@ -182,7 +182,9 @@ theorem exists_selectedComposition_originalChart_andPreglue
 end JainFirst.Validation.CompositionHeldInput
 
 /--
-info: 'JainFirst.Validation.CompositionHeldInput.exists_selectedComposition_originalChart_andPreglue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionHeldInput.exists_selectedComposition_originalChart_andPreglue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionHeldInput.exists_selectedComposition_originalChart_andPreglue

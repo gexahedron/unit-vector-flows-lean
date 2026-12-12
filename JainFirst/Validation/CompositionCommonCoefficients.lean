@@ -61,14 +61,14 @@ variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR)
 private theorem vertical_augmentedReadout_base_formula
     (readout : Base × Fibre → Ambient) (hro : ContDiff ℝ ∞ readout) (f : F) :
     vertical (augmentedReadout W readout) (f, 0) =
-      (fderiv ℝ (planarGaugeAmbientMotion W f.2.2.1) (readout (f.2.2.2, 0))).comp
+      (fderiv ℝ (JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1) (readout (f.2.2.2, 0))).comp
         (fiberDerivative readout (f.2.2.2, 0)) := by
   let Q := augmentedReadout W readout
-  let M := planarGaugeAmbientMotion W f.2.2.1
+  let M := JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1
   have hQ : ContDiff ℝ ∞ Q := contDiff_augmentedReadout W hro
   have hv := hasFDerivAt_fiberDerivative readout (hro.differentiable (by simp) (f.2.2.2, 0))
   have hm : ContDiff ℝ ∞ M :=
-    (contDiff_planarGaugeAmbientMotion W).comp (contDiff_const.prodMk contDiff_id)
+    (JainFirst.Pairwise.NativeCylindricalSelectedComparison.contDiff_planarGaugeAmbientMotion W).comp (contDiff_const.prodMk contDiff_id)
   have h₁ : HasFDerivAt (fun x : Fibre ↦ Q (f, x)) (vertical Q (f, 0)) 0 :=
     ((hQ.differentiable (by simp) (f, 0)).hasFDerivAt.comp 0 (hasFDerivAt_prodMk_right f 0))
   have h₂ : HasFDerivAt (fun x : Fibre ↦ Q (f, x))
@@ -104,13 +104,13 @@ theorem exists_fixedCompositionCoefficients_sameCarrier
     refine ⟨?_, ?_⟩
     · change Injective (vertical (augmentedReadout W readout) (f, 0))
       rw [vertical_augmentedReadout_base_formula W readout hro, (hCenter f hf).1]
-      apply (injective_fderiv_planarGaugeAmbientMotion W _ _).comp
+      apply (JainFirst.Pairwise.NativeCylindricalSelectedComparison.injective_fderiv_planarGaugeAmbientMotion W _ _).comp
       intro v w hvw
       apply e.injective
-      apply incl.isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) y
+      apply (incl).isSmoothEmbedding.isImmersion.mfderiv_injective (by simp) y
       rwa [← he, ← he]
-    · change planarGaugeAmbientMotion W f.2.2.1 (readout (f.2.2.2, 0)) ∈ ambientSphereOpen
-      rw [(hCenter f hf).2, ← hy, planarGaugeAmbientMotion_inclusion]
+    · change JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W f.2.2.1 (readout (f.2.2.2, 0)) ∈ ambientSphereOpen
+      rw [(hCenter f hf).2, ← hy, JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion_inclusion]
       exact inclusion_mem_ambientSphereOpen _
   obtain ⟨U, r, hU, hKJU, hr, hrr₀, hDom⟩ :=
     exists_uniformCoefficientDomain Q hQ isOpen_ambientSphereOpen hJ
@@ -149,7 +149,9 @@ theorem exists_fixedCompositionCoefficients_sameCarrier
 end JainFirst.Validation.CompositionCommonCoefficients
 
 /--
-info: 'JainFirst.Validation.CompositionCommonCoefficients.exists_fixedCompositionCoefficients_sameCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'JainFirst.Validation.CompositionCommonCoefficients.exists_fixedCompositionCoefficients_sameCarrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms JainFirst.Validation.CompositionCommonCoefficients.exists_fixedCompositionCoefficients_sameCarrier
