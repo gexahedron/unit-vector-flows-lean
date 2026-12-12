@@ -8,7 +8,7 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The [blueprint](blueprint/index.html) has **34 Open, 5 Conditional and 560 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction.
+The [blueprint](blueprint/index.html) has **33 Open, 5 Conditional and 561 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction.
 
 At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish, provided the comparison and compactness hypotheses hold. The proof no longer requires gluing a disc to a strip.
 
