@@ -4,6 +4,11 @@ public import JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEn
 import all JainFirst.Unconditional.CylindricalEndData.Selection.CommonTorusEnd
 import Lean
 
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 500000
+set_option maxHeartbeats 4500000
+
 /-! Inspect the common choice of collar, parameter, weight and end tuple. -/
 
 #check @JainFirst.Unconditional.CylindricalEndData.Selection.common_regular_end_member

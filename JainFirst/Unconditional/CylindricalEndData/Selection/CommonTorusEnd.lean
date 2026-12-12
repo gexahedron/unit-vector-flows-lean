@@ -2,6 +2,7 @@ module
 
 public import JainFirst.Unconditional.CylindricalEndData.Selection.Main
 public import JainFirst.Unconditional.CylindricalEndData.Main
+public import JainFirst.Pairwise.NearbyTransverseHeight
 
 /-!
 # One incoming end member for the different incidence orders
@@ -19,7 +20,7 @@ open scoped ContDiff Manifold
 
 namespace JainFirst.Unconditional.CylindricalEndData.Selection
 
-open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise JainFirst.NativeInterface.V2
+open JainFirst.Floer JainFirst.Floer.V4 JainFirst.Pairwise.GraphTrace JainFirst.Pairwise JainFirst.NativeInterface.V2
 open JainFirst.Analysis JainFirst.Native.StripAnalysis
 open JainFirst.Pairwise.NativeCylindricalOriginalEnds
 open JainFirst.Unconditional.CylindricalEndData JainFirst.Unconditional.CylindricalEndData.Boundary
@@ -52,7 +53,7 @@ theorem common_regular_end_member (a : D → Vec3)
       NondegenerateChordEndpoints (I₀ := IV) (I₁ := nativeStageModel i.1) (P a i)
         (vertexBraneParam G (φ j))
         (nativeTraceEndStageParam hR (Fact.out (p := R < 1 / 8)) edge i))
-    (hFinite : ∀ i : Finset E × Bool, Finite (EndChord G edge hR (P a i) i))
+    (original : ι)
     (ordinary : ι' → ℝ) (hOrd : ∀ j, 0 < ordinary j) :
     ∃ U : Set Pt, EndCollar G edge hJ₀ Up hUp hR a U ∧
       ∃ β : ℝ, 0 < β ∧
@@ -64,6 +65,14 @@ theorem common_regular_end_member (a : D → Vec3)
           ∀ c : Λ, ∀ r : ℝ, 0 < r →
             ∃ p ∈ ball c r, ∀ j,
               EndTupleRegular G (φ j) edge hJ₀ Up hUp hR a U Q p δ := by
+  have hFinite (i : Finset E × Bool) : Finite (EndChord G edge hR (P a i) i) := by
+    unfold EndChord
+    rw [← range_vertexBraneParam G (φ original)]
+    exact finite_chords_of_nondegenerate_endpoints _
+      (sphereProductForm_isSymplectic (Dart E)).isNondegenerate _ _
+      (contMDiff_vertexBraneParam G (φ original)).continuous
+      (contMDiff_nativeTraceEndStageParam hR (Fact.out (p := R < 1 / 8)) edge i).continuous
+      (hEnd original i)
   choose N hN hcap using fun j ↦ endTuple_at_height G (φ j) edge hR a (hEnd j) hFinite
   obtain ⟨U, hsub, hU⟩ :=
     smallCollars G edge hJ₀ Up hUp hR a hFinite (⋂ j, N j) (Filter.iInter_mem.mpr hN)
