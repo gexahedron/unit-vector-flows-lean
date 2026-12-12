@@ -299,7 +299,7 @@ theorem exists_originalComposition_sameCarrier_framedSections
   obtain ⟨S, hRetain, hr, hCenter, _, hEnds, hSides⟩ :=
     exists_nativeContinuationWeightedTube_retainingCompact incl j₀ j₁ v Fr.matrix Fr.frame Fr.matrix_eq
       hv₀ hv₁ hV Fr.matrix_smooth TC A.radius A.radius_pos hSm δ hδ
-  let g := relativeContinuationTubeGauge W forward 0 T
+  let g := relativeContinuationTubeGauge (D := D) W forward 0 T
   let S' := relativeMovingTube W forward S 0 T
   let Dt := translatedData Kplus Kminus bplus bminus T c
   let lo := gaugeBraneAt W forward j₀ T chordStart
