@@ -88,6 +88,7 @@ local instance compositionSelectedBaseFinite : FiniteDimensional ℝ Base := by
   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
   infer_instance
 
+set_option synthInstance.maxSize 1024 in
 local instance compositionSelectedJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Pt →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
@@ -212,9 +213,23 @@ theorem exists_selectedComposition_actualBranes_framedSections_retaining_admissi
       exact (mul_le_mul ht₁ hc (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
     have hPos' (q : Sq) : v T q ∈ Kv :=
       ⟨(sectionGaugeClock forward T 0 q, P T q), ⟨hs q, hPos q⟩, rfl⟩
-    have hSmooth : ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) JainFirst.Floer.closedStrip :=
-      (sectionGaugePhysicalMap_jointSmooth WB forward T (P T) hP).comp
-        (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn (fun _ hz ↦ ⟨mem_univ _, hz⟩)
+    have hSmooth : ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (stripMap (v T)) JainFirst.Floer.closedStrip := by
+      let arg0 : Pt → ℝ × Pt := fun z ↦ (0, z)
+      have hArgC : ContDiff ℝ ∞ arg0 :=
+        (show ContDiff ℝ ∞ (fun _ : Pt ↦ (0 : ℝ)) from contDiff_const).prodMk
+          (show ContDiff ℝ ∞ (id : Pt → Pt) from contDiff_id)
+      have hArg : ContMDiffOn 𝓘(ℝ, Pt) 𝓘(ℝ, ℝ × Pt) ∞ arg0 JainFirst.Floer.closedStrip :=
+        hArgC.contMDiff.contMDiffOn
+      have hMaps : Set.MapsTo arg0 JainFirst.Floer.closedStrip
+          ((univ : Set ℝ) ×ˢ JainFirst.Floer.closedStrip) := fun _ hz ↦ ⟨mem_univ _, hz⟩
+      let jointMap : ℝ × Pt → Target := fun p ↦
+        stripMap (sectionGaugePhysicalMap WB forward T p.1 (P T)) p.2
+      have hJoint : ContMDiffOn 𝓘(ℝ, ℝ × Pt) Model ∞ jointMap
+          ((univ : Set ℝ) ×ˢ JainFirst.Floer.closedStrip) :=
+        sectionGaugePhysicalMap_jointSmooth WB forward T (P T) hP
+      have hSlice := hJoint.comp hArg hMaps
+      change ContMDiffOn 𝓘(ℝ, Pt) Model ∞ (jointMap ∘ arg0) JainFirst.Floer.closedStrip
+      exact hSlice
     refine ⟨hSmooth, fun q ↦ ⟨_, ⟨hPos' _, ?_⟩, rfl⟩,
       fun q ↦ ⟨_, ⟨hPos' _, ?_⟩, rfl⟩, hEnds, hRes⟩
     · rw [hj₀ q]
