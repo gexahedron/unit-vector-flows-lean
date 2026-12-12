@@ -3077,24 +3077,259 @@
       ]
     },
     "continuation-maps--fixed-index-energy": {
-      "nodeSha256": "e8bafc7652941cd950e85e4d2ab7259e5e738c0eea32caf89c2f2097af4dd1ad",
+      "nodeSha256": "f1c124d0ff4160c5feae5c4937a8b7c1931acea31a35fcc4975c1fadf988e648",
       "reviewBasis": [
         "integration-overrides/60-continuation-referee.json",
         "fixedMapSplit20261211",
-        "statementSharpening20261211"
+        "statementSharpening20261211",
+        "docs/validation/fixed-k-energy-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Floer/ContinuationCore.lean",
           "declaration": "ContinuationData / ContinuationStrip",
           "line": 30,
-          "materialHypotheses": "Continuation structures and Hamiltonians depend on the longitudinal source coordinate; these are not autonomous ordinary Strip equations."
+          "materialHypotheses": "Continuation structures and Hamiltonians depend on the longitudinal source coordinate; these are not autonomous ordinary Strip equations.",
+          "scope": "Specifies the longitudinally dependent continuation equation, its full end paths and the integral defining energy."
         },
         {
           "path": "JainFirst/Pairwise/HamiltonianImageContinuationRoundTrip.lean",
           "declaration": "cylindricalContinuationRoundTrip_curvatureCost_le",
           "line": 150,
-          "materialHypotheses": "A fixed pair P,Q and the same round-trip parameterized continuation Hamiltonian; curvature is uniformly controlled, but this alone is not index-energy calibration."
+          "materialHypotheses": "A fixed pair P,Q and the same round-trip parameterized continuation Hamiltonian; curvature is uniformly controlled, but this alone is not index-energy calibration.",
+          "scope": "Controls curvature for the round trip. The fixed-member proof instead compares actual signed areas before applying the curvature estimate for that member."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/PaperIndexed.lean",
+          "scope": "Retains all required families and chooses one common parameter with the actual indices attached."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndex/CompactActualStates.lean",
+          "scope": "Compares the indices of actual represented states by the compact Maslov index."
+        },
+        {
+          "path": "JainFirst/Floer/SignedSquareReparametrization.lean",
+          "scope": "Identifies the signed square after reparametrizing its length."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredClass/TransverseCorrection.lean",
+          "scope": "Cancels the transverse reparametrization correction at identical full paths."
+        },
+        {
+          "path": "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
+          "scope": "Calculates the limit of finite-window areas including signed curvature."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageNativeMaslov.lean",
+          "scope": "Proves the stage area formula using the native Maslov section."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalFactorTrine.lean",
+          "scope": "Supplies the trine product area calculation for the vertex factor."
+        },
+        {
+          "path": "JainFirst/Pairwise/OutgoingEdgeHamiltonian.lean",
+          "scope": "Realizes the outgoing brane by the specified Hamiltonian path."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKNativeRegularIndex.lean",
+          "scope": "Compares two state indices on the original moving strips at the common weight."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationCollaredAreaDegree/Core.lean",
+          "scope": "Identifies the closed area with twice pi times the original graph degree."
+        },
+        {
+          "path": "JainFirst/Unconditional/CylindricalContinuationEnergy/Bounds.lean",
+          "scope": "Bounds cylindrical energy in the degree of the actual collared class."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeContinuationEndpointInvariantAreaBranes.lean",
+          "scope": "Gives distinct names to the two local trace instances so that the original phase and area calculations can be imported together. The theorem and its proof are unchanged."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Rapid.lean",
+          "scope": "Derives decay faster than every reciprocal power for each spatial derivative from the exponential estimates."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/TailSeam.lean",
+          "scope": "Proves differentiability with derivative zero on the seam after inversion of the end coordinate."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/TailDerivative.lean",
+          "scope": "Expresses derivatives on either side of the seam using the same inverted coordinate."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/TailSmooth.lean",
+          "scope": "Proves smoothness across each seam to all orders."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Stretch.lean",
+          "scope": "Constructs the increasing longitudinal reparametrization and identifies its compactified endpoints."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Readout.lean",
+          "scope": "Extends smooth Euclidean readouts to the plane by the original chord paths."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/SmoothSquare.lean",
+          "scope": "Recovers smoothness of the entire reparametrized square in the target manifold."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/SignedClass.lean",
+          "scope": "Identifies differences of the original signed classes after reparametrization in both coordinates."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/SignedArea.lean",
+          "scope": "Evaluates the signed square by the integral of the symplectic form on the smooth representative."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/AreaInterval.lean",
+          "scope": "Proves the change of variables formula on compact subintervals."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Exhaust.lean",
+          "scope": "Exhausts the square up to its two measure-zero faces."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/AreaEnergy.lean",
+          "scope": "Computes the integral on the entire square using the cylindrical Hamiltonian terms."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/CorrectedDifference.lean",
+          "scope": "Cancels the full end integrals on each closed difference and fixes the curvature sign."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Bound.lean",
+          "scope": "Bounds energy on an arbitrary family of solutions with vanishing relative area."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Calibration.lean",
+          "scope": "Extends the area identity on labelled discs to closed classes by simple connectivity."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/LabelArea.lean",
+          "scope": "Defines the area associated to each labelled brane with its own support atlas."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/LabelledArea.lean",
+          "scope": "Realizes both individual areas and the signed square integral by one homomorphism."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Brane.lean",
+          "scope": "States the single-brane identity in terms of its actual squared determinant section."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Stage.lean",
+          "scope": "Calibrates the native stage brane."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Vertex.lean",
+          "scope": "Calibrates both the vertex brane and its final parametrization."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Pair.lean",
+          "scope": "Relates labelled area and the retained compact Maslov index for the original pair."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Slices.lean",
+          "scope": "Proves continuity of the tangent maps of a smooth family of embeddings."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/FamilySection.lean",
+          "scope": "Constructs a continuous squared determinant section along the family."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/WindingPath.lean",
+          "scope": "Proves invariance of the disc winding under a homotopy of the lifted maps."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Moving.lean",
+          "scope": "Identifies the brane at each time of the chord flow and proves validity of its tangent data."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/MovingSection.lean",
+          "scope": "Produces the continuous section along the transported tangent planes."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/RayTransport.lean",
+          "scope": "Reads the winding at a fixed time in the determinant ray of the transported brane."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/WindingEquality.lean",
+          "scope": "Compares both endpoint windings under the same flow."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/FlowCalibration.lean",
+          "scope": "Transports the labelled area identity by the symplectic chord flow."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Outgoing.lean",
+          "scope": "Obtains the identity for the outgoing trace using the actual Hamiltonian lift."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/CompactBound.lean",
+          "scope": "Bounds the energy of every compact strip at the indicated state index, including the empty product."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Ordinary.lean",
+          "scope": "Applies the estimate to the original ordinary comparison."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Ends.lean",
+          "scope": "Applies it to the physical and final compact end problems."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Incoming.lean",
+          "scope": "Treats both directions of the ordinary and incoming comparisons."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Selected.lean",
+          "scope": "Treats the selected compact comparison and both directions with selected incoming data."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Cylinder.lean",
+          "scope": "Computes the cylindrical Maslov index as twice the original graph degree on closed classes."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/CollaredDegree.lean",
+          "scope": "Applies the degree formula to the signed difference with the original lower collars."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/KChart.lean",
+          "scope": "Records the index of the actual weighted derivative at a represented moving solution."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/KComparison.lean",
+          "scope": "Compares the two moving indices on the native collared class of the given strips."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/KDegree.lean",
+          "scope": "Proves constancy of the graph degree at a fixed index."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/KBound.lean",
+          "scope": "Uses the native cylindrical energy estimate on the whole fibre of that index."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Paper.lean",
+          "scope": "Applies the bound to all nine types of comparison at the same selected parameter."
+        },
+        {
+          "path": "JainFirst/Unconditional/FixedContinuationEnergy/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 1588 owned declarations, including 1154 private declarations."
+        },
+        {
+          "path": "docs/validation/fixed-k-energy-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/fixed-k-energy-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for e07f00cab."
+        },
+        {
+          "path": "docs/validation/fixed-k-energy-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ]
     },
@@ -62331,7 +62566,54 @@
     "JainFirst/Unconditional/ContinuationActualIndexAttachment/RetainedKIndexAudit.lean": "7c4fff9279c87d6c6a91868b060e43ff8d03c665e91b569d6f35e2e08ea51567",
     "docs/validation/continuation-k-index-ea58/README.md": "8c7f20045a10f5dbd705b3e59d5b56eb354256ff3d9db175ce09e66569950afe",
     "docs/validation/continuation-k-index-ea58/checked.json": "a48c68f39f7ad8cef046a411949a5cb3ab3798e3ab2050385800172d6ce0f18b",
-    "docs/validation/continuation-k-index-ea58/audit.txt": "9e8c1d57e47b528afef24f650bbd2322a5c337287fdd520ebe4360bd5df71371"
+    "docs/validation/continuation-k-index-ea58/audit.txt": "9e8c1d57e47b528afef24f650bbd2322a5c337287fdd520ebe4360bd5df71371",
+    "JainFirst/Pairwise/NativeContinuationEndpointInvariantAreaBranes.lean": "3971ffc54a812cbbd0443c595f2b8037df77d5c4f3ca1e84442c8fcb7c44a8d5",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Rapid.lean": "65c14ed91960cd6d42b6d509b0e702256eb2e7c7eed7b79746bf71b4a08f3dd2",
+    "JainFirst/Unconditional/FixedContinuationEnergy/TailSeam.lean": "202fb84c4eccd6d3f894a51a2e2cbe468376f9af65a0bcfa764c7973251c4e32",
+    "JainFirst/Unconditional/FixedContinuationEnergy/TailDerivative.lean": "7bfcf5bfe9b69eabb04332a503c56874a7c4dec677cd54805b46a1096400d392",
+    "JainFirst/Unconditional/FixedContinuationEnergy/TailSmooth.lean": "a9dd7ecb10f81ed730805084c1592fe560c40331f8497e111fbc702da5c3f169",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Stretch.lean": "48dedbd258f8127916780e9dfb368913d90ea01bfec3d65e12e4fb89b125eae7",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Readout.lean": "0713f8077a9d8326bb7775a7c33fbc47db6fcc5a49c2f24ab4250362411abb37",
+    "JainFirst/Unconditional/FixedContinuationEnergy/SmoothSquare.lean": "148aafe44a467179fd5b84643e5344f7c8052fd66ba02528fccf72238d602159",
+    "JainFirst/Unconditional/FixedContinuationEnergy/SignedClass.lean": "a758c4c470d351aaa4236856835f94900875d35ea0c7f704713d236792c35c8e",
+    "JainFirst/Unconditional/FixedContinuationEnergy/SignedArea.lean": "fbfc5c18afee433e72288a8e5128d610907c5df8004ecf430456cbb46edb5e68",
+    "JainFirst/Unconditional/FixedContinuationEnergy/AreaInterval.lean": "7f095f25188f39d5747d9c3fc9653eb0e6cc8d9a49a9a9d84202b2d393a7937b",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Exhaust.lean": "7d1816a74a51049e1aebc981204e4250e7a5853009a780237b788bddce59ad2f",
+    "JainFirst/Unconditional/FixedContinuationEnergy/AreaEnergy.lean": "17fc99bc49d796cbe9d51e7f76a4151cbf9a2d7a91657a7cf5405fa4d3de59ea",
+    "JainFirst/Unconditional/FixedContinuationEnergy/CorrectedDifference.lean": "9faa31781ad00b5bd4a5689ede399e96456afb8d6e0728a0673f0dff200e610f",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Bound.lean": "3081785e2b99d8ab3870b16edc7f9ab0ade460e6803a9157fe14ba7d4ad644f6",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Calibration.lean": "eaf8fb6cc307fbbcababca09fd54d3de5f20d87011eb2dc7984628001f448dad",
+    "JainFirst/Unconditional/FixedContinuationEnergy/LabelArea.lean": "d2d4682f46e4eec23f01e34d7f7cc4940a93a90dcea1bd45f19598c08f9a06d3",
+    "JainFirst/Unconditional/FixedContinuationEnergy/LabelledArea.lean": "aff05820d0d796d31c1847c410e77c9a695dc4531ce40f0f259413e5c07f8601",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Brane.lean": "ec84077daa7822ee9c8b3b94c733898ddc14983de792f66e7e95e1b1f0f86598",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Stage.lean": "8c2a9f58b1cf4d72cce274ff8bb6d3ede22286d86696ee33e8a586e9a633fab4",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Vertex.lean": "b7d2855a56d4007b9d5a0745496e59196ea97932baa3d37662d78681e5811200",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Pair.lean": "ce22a1111d510bb403b5ea1c55c6a76ac6cf36b891d440ed811a9fadce7fbe4f",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Slices.lean": "72968268f3dea5adc639ef58c25733d0572f12bc4f4ee6afaa966d2307723a3f",
+    "JainFirst/Unconditional/FixedContinuationEnergy/FamilySection.lean": "1751caf4d33861d226b9e15c29b4c6de2db1aabd63ec7fe2444204b4456ff0ce",
+    "JainFirst/Unconditional/FixedContinuationEnergy/WindingPath.lean": "8138b17f116e860e01cc87d1d2c2fa842de6867c9c27a1471bcedf0986f6588a",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Moving.lean": "23d89a720638f4ac0098cf60f8dd6ed093da3d3871e6d1c1b0f5f078880f6a44",
+    "JainFirst/Unconditional/FixedContinuationEnergy/MovingSection.lean": "8bb2453f6ad0d49b3086e19bcf65582e9740ca684b6657e0c87e838ff91152a3",
+    "JainFirst/Unconditional/FixedContinuationEnergy/RayTransport.lean": "26e470080193f3d078a586d40cbe60c9f6a01e2b9169d2bdb3055d553ae72598",
+    "JainFirst/Unconditional/FixedContinuationEnergy/WindingEquality.lean": "21aa7ae5404593497f52f4c306902ebd06c4481093f8159f43445102a53d9ea5",
+    "JainFirst/Unconditional/FixedContinuationEnergy/FlowCalibration.lean": "66468e0659e9489fd853119b1e34f94dd6e0f9684534775bd8cf4ca9fdcabd61",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Outgoing.lean": "cab5e9319de4b9607708d76f1f75fee35afee4f281cf48c2dafb1e0c24745ace",
+    "JainFirst/Unconditional/FixedContinuationEnergy/CompactBound.lean": "ce43cbf92175eac07baeaef3438e5749239727effd591edb90cf0e944bf29b38",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Ordinary.lean": "cd4462c88b4018fc41d362422cc04d4fc12fa0679df6b7c5f592c955a5036565",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Ends.lean": "cd544512cd6475256a0721d1224629244522a0d36e8e5605d8962692b6a934eb",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Incoming.lean": "303926cf993db9b75dd8578cbb1df7de018898b42071857dd9f7972da73d0343",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Selected.lean": "944bf43fb6bf817bb1751991bb467821bff74db12ec56cc06b27e477a4b92269",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Cylinder.lean": "69b85bb181ea8247d4b10dba81da506f20e21a1ada0a1e8f3e51e9192a8cae2e",
+    "JainFirst/Unconditional/FixedContinuationEnergy/CollaredDegree.lean": "7c91e6e58a86e9d795eb9bf9f5f1f541efae462beda8fc76c34c767546447819",
+    "JainFirst/Unconditional/FixedContinuationEnergy/KChart.lean": "aef063fe448b944982f03b86c505b3bfe62d8dbda357a0d53ad16298eced3e16",
+    "JainFirst/Unconditional/FixedContinuationEnergy/KComparison.lean": "41e9ac463bd7afce4b6e0eb41f5ac5aaa3c92ea09188a1ac659c2c55c38039c0",
+    "JainFirst/Unconditional/FixedContinuationEnergy/KDegree.lean": "9092091f1a8767dfcc1b97b8ea5376cf4c73e528cd5b4bba9d6bf0cda7986884",
+    "JainFirst/Unconditional/FixedContinuationEnergy/KBound.lean": "c4a9ffa4d6db449c7b64ee4fef20717e2153f43d61e6c1a7b00900ace026fad2",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Paper.lean": "00bf94976ff8755d366ad8e03ef4c7ae4c4ca40c7f8095cdf82fdb3c7acdd0e4",
+    "JainFirst/Unconditional/FixedContinuationEnergy/Audit.lean": "15443f057a25ef50803654e09edc445c610da58d8cdb34734e81f339e535b599",
+    "docs/validation/fixed-k-energy-ea58/README.md": "c181bd1853ec69dca76579a438b48b94fdb656ae5997a210cab23d827d485be4",
+    "docs/validation/fixed-k-energy-ea58/checked.json": "958b1ae83beff35c1920c44c5900dce34ef28c8274c9a69ad5c803539a259551",
+    "docs/validation/fixed-k-energy-ea58/audit.txt": "b15c71883dcf6b96e3b02fe9e2e6bf81a694bee243215d8bde67fbeeb58426e2"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -62548,8 +62830,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 563,
-    "open": 31,
+    "proved": 564,
+    "open": 30,
     "conditional": 5
   },
   "trineCoherentCorrections": {
