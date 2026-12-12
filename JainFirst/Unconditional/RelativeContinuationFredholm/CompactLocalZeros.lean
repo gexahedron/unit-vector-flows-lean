@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Unconditional.RelativeContinuationFredholm.CompactSelected
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeCoverage
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph
@@ -210,6 +211,30 @@ theorem compactJointZeroChart_of_retained
     hBop hFop hBL' P.reference.tube.region P.reference.tube.region_isOpen
     P.reference.tube.zero_mem_region (compactNeckNeighborhood p₀.1)
     hQOpen hQCenter physicalMap u.map hMap0 hPhysical native hNative hJointCoverage hRead
+
+open JainFirst.Unconditional.RelativeHomotopyChartCover in
+omit [I₀.Boundaryless] [I₁.Boundaryless] [IsManifold I₀ ∞ N₀] [IsManifold I₁ ∞ N₁] in
+/-- Put the very same joint chart into the original weighted interface.
+This retains every solution over the supplied centre and the exact domain
+on which the local section was constructed. -/
+theorem CompactJointZeroChart.original {L₀ L₁ : Set Target} {centre : C(Square, Target)}
+    (h : CompactJointZeroChart P L₀ L₁ centre) :
+    let family := fun q : Parameter ↦ selectedCompactRelativeData Qf Qr bf br q.1 q.2
+    let lo := fun (_ : Parameter) (_ : ChordInterval) ↦ L₀
+    let hi := fun (_ : Parameter) (_ : ChordInterval) ↦ L₁
+    ∃ (N : Set (StripW1p δ P.reference.planes 4 × Parameter)),
+      (0,p₀) ∈ N ∧ N ⊆ P.reference.tube.region ×ˢ compactNeckNeighborhood p₀.1 ∧
+      ∃ C : OriginalZeroChart (nativeTime family lo hi input output)
+          (nativeParameter family lo hi input output) (nativeMap family lo hi input output)
+          P.sectionMap (fun x ↦ P.reference.tube.map x.1) N,
+        ∀ z, z.val = (p₀, centre) → z ∈ C.nativeDomain := by
+  intro family lo hi
+  obtain ⟨N,O,hN,h0,hSub,hO,hCentre,e,he⟩ := h
+  obtain ⟨C,hC⟩ := exists_originalZeroChart_of_open_map_space
+    (read := fun x ↦ P.reference.tube.map x.1) hN hO e he
+  refine ⟨N,h0,hSub,C,fun z hz ↦ ?_⟩
+  rw [hC]
+  exact show z.val ∈ O from hz.symm ▸ hCentre
 
 end Retained
 

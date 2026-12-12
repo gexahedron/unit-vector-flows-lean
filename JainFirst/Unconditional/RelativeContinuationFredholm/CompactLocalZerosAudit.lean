@@ -10,6 +10,8 @@ public import JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegular
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph
 import all JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph
+public import JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions
+import all JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions
 public import JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros
 import all JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros
 import Lean
@@ -41,6 +43,10 @@ set_option maxHeartbeats 5000000
 #check @JainFirst.Unconditional.RelativeContinuationFredholm.exists_originalCompactLocalZeros_of_endpointSupplier
 #check @JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros
 #check @JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros
+#check @JainFirst.Unconditional.RelativeHomotopyChartCover.exists_originalZeroChart_of_open_map_space
+#check @JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.restrictTime
+#check @JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.overlap
+#check @JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart.original
 
 open Lean Elab Command
 
@@ -54,6 +60,7 @@ run_cmd do
     `JainFirst.Pairwise.NativeRelativeContinuationSectionCompactNativeRecovery,
     `JainFirst.Pairwise.NativeRelativeContinuationSectionCompactRegularity,
     `JainFirst.Pairwise.NativeRelativeContinuationSectionMovingHomeomorph,
+    `JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions,
     `JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros]
   let contracts : Array (Name × Name × Bool) := #[
     (`JainFirst.Floer.ConfinedContinuationEnergy.exists_continuationDensity_bound_on_compact_of_structure_cap_at,
@@ -97,6 +104,14 @@ run_cmd do
     (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_selectedCompactRelative_localZeros,
       `JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros, true),
     (`JainFirst.Unconditional.RelativeContinuationFredholm.exists_ordinaryRelative_localZeros,
+      `JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros, true),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.exists_originalZeroChart_of_open_map_space,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions, true),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.restrictTime,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions, true),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.overlap,
+      `JainFirst.Unconditional.RelativeHomotopyChartCover.NativeTransitions, true),
+    (`JainFirst.Unconditional.RelativeContinuationFredholm.CompactJointZeroChart.original,
       `JainFirst.Unconditional.RelativeContinuationFredholm.CompactLocalZeros, true)]
   for owner in owners do
     unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
