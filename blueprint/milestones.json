@@ -16570,7 +16570,7 @@
       "id": "vertex-zero--invariant-quadratic",
       "title": "Determine the invariant quadratic",
       "statement": "For the actual vertex values x,y,z the numerator xyz q belongs to {0, x²+xy+y²}.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "pair-square--degree-support",
         "vertex-zero--incidence-order",
@@ -16580,15 +16580,30 @@
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Pairwise/GenericGraphCirculation.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
+        "JainFirst/Pairwise/VertexInvariantQuadraticAudit.lean",
+        "docs/validation/vertex-invariant-quadratic-ea58/README.md",
+        "docs/validation/vertex-invariant-quadratic-ea58/checked.json",
+        "docs/validation/vertex-invariant-quadratic-ea58/audit.txt"
       ],
       "assumptions": "The three values are nonzero linear forms in the circuit indeterminates over 𝔽₂, with z=x+y. Thus x,y are independent coordinates. The same Laurent polynomial is evaluated in each order. Use the support restriction and the two transpositions.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "JainFirst.Pairwise.VertexQuadratic.vertex_numerator proves the alternative at the original circulation given one six-term polynomial and equality at the two transpositions. The tested differences are multiples of z² and x². The fresh audit of 80a402b5b (PR #333) covers 15 declarations, nine private, with only propext, Classical.choice and Quot.sound. The geometric support and order comparisons remain open. See docs/validation/vertex-invariant-quadratic-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Determine the invariant quadratic"
+      "label": "Determine the invariant quadratic",
+      "conditionalOn": [
+        {
+          "node": "pair-square--degree-support",
+          "hypothesis": "One binary Laurent polynomial on the six specified degrees gives the same diagonal q in all three orders of the chosen vertex data."
+        },
+        {
+          "node": "vertex-zero--incidence-order",
+          "hypothesis": "The values of that diagonal agree after (12) and (23) on the original circulation at this vertex."
+        }
+      ]
     },
     {
       "id": "compact-homotopies--composition-coverage",
