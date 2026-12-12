@@ -1,6 +1,7 @@
 module
 
 public import JainFirst.Pairwise.SimultaneousHamiltonianImage
+public import JainFirst.Pairwise.TorusChordBound
 public import JainFirst.Pairwise.NativeCylindricalEndsSimultaneousImage
 import all JainFirst.Pairwise.MixedStageEndWeights
 import all JainFirst.Floer.V4.Cards.GeneratorsFlow
@@ -150,5 +151,56 @@ theorem exists_common_nearby_end_height {R : ℝ}
   obtain ⟨W, hw, ho, ha⟩ := mem_nhds_iff.mp hO
   obtain ⟨a, ha', hg⟩ := hpick W ho ⟨a₀, ha₀, ha⟩
   exact ⟨a, ⟨ha'.1, hw ha'.2⟩, fun j i P ↦ hg (j, i) P⟩
+
+open Filter TrineAmbient Floer.SplitProduct
+
+omit [Fintype V] [Fintype E] [DecidableEq E] in
+private theorem tendsto_split_axes (φ₀ : ∀ v, Fin 3 ≃ G.Incident v) :
+    Tendsto (splitTorusAxes G φ₀) (𝓝 0) (𝓝 0) := by
+  have hc : Continuous (splitTorusAxes G φ₀) := by
+    refine continuous_pi fun d ↦ ?_
+    unfold splitTorusAxes
+    split_ifs
+    · change Continuous (fun ε : ℝ ↦ WithLp.toLp 2
+        (Pi.single (0 : Fin 3) (-ε) : Fin 3 → ℝ))
+      apply (PiLp.continuous_toLp 2 _).comp
+      refine continuous_pi fun i ↦ ?_
+      by_cases hi : i = 0
+      · subst i
+        simp only [Pi.single_eq_same]
+        exact continuous_id.neg
+      · simp only [Pi.single_eq_of_ne hi]
+        exact continuous_const
+    · exact continuous_const
+  have h0 : splitTorusAxes G φ₀ 0 = 0 := by
+    funext d
+    simp [splitTorusAxes]
+  simpa only [h0] using hc.tendsto 0
+
+/-- At every sufficiently small positive split height choose a *single*
+vector in the prescribed neighbourhood with both the original cardinal
+bound and all the end transversality conclusions. -/
+theorem exists_bounded_common_end_height
+    (φ₀ : ∀ v, Fin 3 ≃ G.Incident v) {R : ℝ}
+    (hR : 0 < R) (hsmall : R < 1 / 8) (e : E) (reference : StripData Ω) :
+    ∀ᶠ ε : ℝ in 𝓝 0, 0 < ε → ε < Real.pi →
+      ∀ D : StripData trineProductForm,
+      (∀ t x, D.hamiltonian (t, x) = firstSphereHeightHamiltonian ε x) →
+      ∀ O ∈ 𝓝 (splitTorusAxes G φ₀ ε), ∃ a ∈ O,
+        (∀ P : StripData Ω, Finite (HamiltonianChord (sphereHeightStripData P a)
+            G.vertexConstraint (edgeStage (∅ : Finset E))) ∧
+          Nat.card (HamiltonianChord (sphereHeightStripData P a) G.vertexConstraint
+            (edgeStage (∅ : Finset E))) ≤ 4 ^ Fintype.card V) ∧
+        ∀ j (i : Finset E × Bool) (P : StripData Ω),
+          NondegenerateChordEndpoints (I₀ := Iᵥ) (I₁ := nativeStageModel i.1)
+            (sphereHeightStripData P a) (vertexBraneParam G (φ j))
+            (nativeTraceEndStageParam hR hsmall e i) := by
+  obtain ⟨U, hU, hzero, hpick⟩ :=
+    exists_common_nearby_end_height G φ hR hsmall e reference
+  filter_upwards [(tendsto_split_axes G φ₀) (hU.mem_nhds hzero)] with ε hεU
+  intro hε hπ D hH O hO
+  have hc := nearby_torus_chord_bound G φ₀ D ε hH hε hπ
+  obtain ⟨a, ha, hp⟩ := hpick (splitTorusAxes G φ₀ ε) hεU _ (inter_mem hO hc)
+  exact ⟨a, ha.2.1, fun P ↦ ha.2.2 (sphereHeightStripData P a) (fun _ _ ↦ rfl), hp⟩
 
 end JainFirst.Pairwise

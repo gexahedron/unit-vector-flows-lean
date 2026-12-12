@@ -45,6 +45,7 @@ end JainFirst.Pairwise
 
 #check @JainFirst.Floer.V4.exists_nearby_simultaneous_height
 #check @JainFirst.Pairwise.exists_common_nearby_end_height
+#check @JainFirst.Pairwise.exists_bounded_common_end_height
 
 open Lean Elab Command
 
@@ -53,7 +54,7 @@ run_cmd do
   let full := env.setExporting false
   let exported := env.setExporting true
   let owner := `JainFirst.Pairwise.NearbyTransverseHeight
-  let required : Array Name := #[`JainFirst.Floer.V4.exists_nearby_simultaneous_height, `JainFirst.Pairwise.exists_common_nearby_end_height]
+  let required : Array Name := #[`JainFirst.Floer.V4.exists_nearby_simultaneous_height, `JainFirst.Pairwise.exists_common_nearby_end_height, `JainFirst.Pairwise.exists_bounded_common_end_height]
   unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
       env.imports.any (fun i ↦ i.module == owner && i.isExported) do
     throwError "need direct public and import-all views of the implementation"
