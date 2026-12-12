@@ -1,6 +1,6 @@
 # Remaining work on the manuscript proof
 
-The [active blueprint](blueprint/index.html) has **69 Open and 3 Conditional** actions. The [current proof note](blueprint/evidence/energy-and-ends-20261211/README.md) gives the single-diagonal calculation, the weaker inverse and remainder tests, the low-index energy comparison and the cut argument. The geometric steps still require the original selected data. The [ledger](blueprint/evidence/energy-and-ends-20261211/migration.json) distinguishes new obligations from deductions.
+The [active blueprint](blueprint/index.html) has **65 Open and 3 Conditional** actions. The [current proof note](blueprint/evidence/support-20261212/README.md) explains the restriction to six possible bubble degrees, the comparison of different incidence orders and the remaining continuation estimates. The first torus comparison uses one common auxiliary end and a strict bound on the Hamiltonian derivative. The [ledger](blueprint/evidence/support-20261212/migration.json) lists the new obligations and the [archive](blueprint/atomic/history/support-20261212.json) preserves the earlier statements.
 
 ## Earlier checkpoints
 

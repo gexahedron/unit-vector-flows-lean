@@ -378,20 +378,19 @@ AI-Slop\\[-1pt]
 
 \begin{abstract}
 \noindent\newthought{Abstract. }
-Jain conjectured that every bridgeless graph has a flow whose
-values are unit vectors in $\R^3$. We give a conditional reduction
-to counts of pseudoholomorphic strips. For a cubic graph, the
-flow equations describe the intersection of two products of
-Lagrangian submanifolds, one indexed by vertices and the other
-by edges. A nowhere-zero circulation in characteristic two
-determines the weights in the counts. Two symmetries reduce the
-vertex calculation to a single diagonal entry. A Lagrangian
-cobordism then allows us to impose the edge constraints one at
-a time. The argument requires a local disc-gluing theorem and
-compatible continuation maps with specified homotopies. We state
-the missing estimates and comparison hypotheses explicitly.
-Under these hypotheses the flow can be chosen with real
-algebraic coordinates.
+Jain conjectured that every bridgeless graph admits a flow with
+values on the unit sphere in $\R^3$. We give a conditional reduction
+to weighted counts of pseudoholomorphic strips. For cubic graphs
+the flow equations describe an intersection of two products of
+Lagrangian submanifolds. At a vertex, compactness restricts a
+diagonal entry of the square of the strip operator to six monomials.
+A comparison of the three possible choices of a distinguished edge
+then reduces the calculation to a quadratic over $\Ftwo$.
+A symmetry of the strips forces this quadratic to vanish.
+A Lagrangian cobordism introduces the edge constraints one at a time.
+The argument depends on regularity, index and gluing results for
+the continuation maps and their homotopies. Under these hypotheses
+one can choose a flow with real algebraic coordinates.
 \end{abstract}
 
 \noindent\rule{\linewidth}{0.4pt}
@@ -430,19 +429,25 @@ finite weighted strip counts exist for a common choice of
 regular data with the vertex symmetries of \Cref{lem:vertex}.
 Start with the product of the vertex data and allow the terminal
 Hamiltonian to be zero when the graph Lagrangians are disjoint.
-At each vertex assume the diagonal count \eqref{eq:pair-square}.
+Assume the fixed-boundary index formula for closed strings of
+strips. At each vertex assume compactness with preservation of the
+integral degrees at energy $2\pi$ and the ordinary broken-strip
+collars described in \Cref{sec:intersection}.
 For each edge replacement assume the triangular comparison and
-the continuation and endpoint identifications specified in
-\Cref{prop:cone}, including \eqref{eq:test-curve-retract} and
-\eqref{eq:compact-one-sided-retracts}. Then every finite bridgeless
-graph admits an $S^2$-flow.
+the continuation and endpoint identifications of \Cref{prop:cone},
+including \eqref{eq:test-curve-retract} and
+\eqref{eq:compact-one-sided-retracts}. At the first edge require
+the torus comparison for the choices of distinguished half-edge
+in \Cref{lem:order}, with the same auxiliary end and the bound
+\eqref{eq:small-trip}. Then every finite bridgeless graph admits
+an $S^2$-flow.
 \end{theorem}
 
-The proposed proof of the diagonal count needs the disc estimates
-\hyperref[par:disc-gluing-hypotheses]{(D1) and (D2)}. The moving
-and fixed-boundary comparisons require regularity, the relative
-index formula for matched chains and gluing for the chosen data.
-These analytic questions remain open.
+The continuation argument below still requires regularity of the
+parameterized equations, the relative index formula on matched
+chains and gluing with uniform estimates. We specify where these
+hypotheses enter. At a vertex we use the possible classes of
+bubbles only. The argument requires no gluing theorem at a disc.
 
 Several earlier papers develop other approaches to vector flows.
 Houdrouge, Miraftab, and Morin \citep{HMM26} give a geometric
@@ -472,14 +477,16 @@ The intermediate Lagrangian $T$ is the product of equators
 (the Clifford torus). Choose a nowhere-zero circulation $f$ over
 a rational function field of characteristic two. Give both
 hemispheres of each half-edge sphere weight $\lambda_e=f_e^{-1}$.
-At a vertex the relation $f_1+f_2+f_3=0$ makes the disc potential
-vanish. A rotation in one sphere gives four generators. Antipodal
-reversal cancels the counts between the two generators on each
-intersection circle. A permutation of the sphere factors acts on
-the remaining counts through an involution of the coefficient
-field. Together these symmetries show that one diagonal equation
-for the square of the operator forces the operator itself to vanish.
-Taking products gives the initial stage $(L_V,T)$.
+At each vertex an ordering of the incident edges specifies a
+small rotation in the first sphere. It gives four generators
+on two circles. Antipodal reversal cancels the counts within each
+circle. The other entries occur in pairs related by a transposition.
+We study the square of this four-dimensional operator before
+attempting to prove its vanishing. Its scalar value is unchanged
+when we move the rotation to another sphere. This follows by
+comparing the split operators with one auxiliary operator at the
+first edge. The relation $f_1+f_2+f_3=0$ then allows us to
+determine the scalar and hence the operator itself.
 
 For each edge we use a cobordism with two negative ends, a torus
 and an antidiagonal sphere, and one positive end, a Hamiltonian
@@ -756,21 +763,8 @@ and antidiagonals, use the product of the standard complex
 structures on the round spheres. We call this the round product
 structure. On a
 Hamiltonian image $\phi(L)$, take $\phi_*J_L$ and transport the
-disc character by $\phi$. The Maslov-two discs and their
-one-point constraints are regular for these choices; see
-\Cref{lem:round-disc-regularity}.
+disc character by $\phi$.
 
-For $B\in H_2(M,L;\mathbb Z)$ with $\mu(B)=2$, let
-$n_B(p;J_L)\in\Ftwo$ be the parity of the finite set of
-unparametrized $J_L$-holomorphic discs in class $B$ with one
-boundary marked point mapped to $p\in L$.
-The symmetry argument below makes this number independent of $p$;
-write it as $n_B(J_L)$ and set
-\[
- m_0(L;J_L)=\sum_{\mu(B)=2}n_B(J_L)\,\delta_L(B).
-\]
-We call this weighted Maslov-two count the \emph{disc potential}
-and write $m_0(L)$ when the structure is clear.
 For every strip and fixed-boundary continuation problem on $(P,Q)$,
 we require
 \begin{equation}\label{eq:fixed-boundary-structures}
@@ -782,7 +776,7 @@ transversality, by the injective-point argument of
 continuation families. Thus all boundary bubbles use the fixed
 structures just specified.
 
-We use the analytic constructions of transverse monotone Lagrangian
+We follow the conventions of transverse monotone Lagrangian
 Floer theory \bothcite[0.3cm]{Oh93}, including the minimal-Maslov-two
 case \bothcite{Oh95}, with the multiplicative weights constructed above.
 Our Hamiltonian convention is
@@ -872,38 +866,53 @@ the inclusion. If a second homotopy gives
 $\id_{C'}=ip+d'k+kd'$, the two operators satisfy
 \eqref{eq:kernel-image} simultaneously.
 
-\paragraph{One diagonal count.}
-For the vertex pair $(L_\triangle,T_\lambda)$ take the constant
-chord $x=M_+=C_+(0)$ of \Cref{lem:local-clean-circle}. Consider
-only index-two strips from $x$ to $x$ modulo translation. A
-broken end consists of two rigid strips $x\to z$ and $z\to x$.
-We must sum over \emph{all} intermediate chords $z$. The class of
-a glued strip is the sum of the component classes, so for
-$D_{yx}=[y]Dx$ the contribution is
+\paragraph{The support of a diagonal entry.}
+\label{par:diagonal-support}
+Take $a=M_+$ for the height perturbation of the vertex pair
+$(L_\triangle,T_\lambda)$ in \Cref{sec:vertex}. Temporarily use
+three independent variables $X_i$ in place of $f_i$.
+Give a closed pair of strips of total integral degree $d$ weight
+$X^{-d}=\prod_i X_i^{-d_i}$. Use the doubled projection
+degrees on the triangle and the coordinate half-Maslov indices
+on the torus. On sphere classes these give the same three
+integers, so capping the two boundary loops gives a well-defined
+degree for the pair. By \eqref{eq:pair-weight} the product of the
+two open weights has this value, independently of reference caps.
+The coefficient of $X^{-d}$ in
 \[
- \sum_z\left(\sum_{[u]:z\to x}w(u)\right)
-       \left(\sum_{[v]:x\to z}w(v)\right)=(D^2)_{xx}.
+ q=(D^2)_{aa}=\sum_z D_{az}D_{za}
 \]
-The remaining ends are stationary strips at $x$ with a marked
-Maslov-two disc on either boundary. A sphere would contribute at
-least four to the index. The disc contributions are the two
-complete evaluation fibres over $x$, counted with their original
-multiplicities and characters.
+is the parity of all ordered pairs of rigid strips
+$a\to z\to a$ of that degree, over the complete set of chords $z$.
 
-If these ends are exhausted by the gluing families below, cutting
-off their tails gives a compact one-manifold with one boundary
-point for each end, as explained in
-\hyperref[par:cutting-ends]{the cutting argument}. Its weighted
-boundary sum is zero in characteristic two. Thus the required
-identity is just
+Consider the unbroken index-two strips from $a$ to $a$ modulo
+translation, of this same degree. Their energy is $2\pi$.
+A sphere costs at least $4\pi$. A disc consumes all the energy,
+so the principal strip is stationary and the degree is that of
+a single Maslov-two disc by degree preservation in the limit.
+The possible degrees on the torus are $e_i$, by
+\Cref{lem:torus-potential}. Those on the triangle are
+$-e_i+e_j+e_k$, by \Cref{lem:triangle-classes,lem:triangle-lift},
+where $\{i,j,k\}=\{1,2,3\}$.
+
+Fix any degree outside this list. The only possible ends are
+two-level breakings. Use the ordinary broken-strip collars,
+one for each pair, in the sum of the two labelled classes.
+Local constancy of degree restricts the regular slice charts to
+this space. The \hyperref[par:cutting-ends]{cutting argument}
+with weight one gives even parity in each full class of this
+degree. Only finitely many classes contain a broken pair, since
+the rigid fibres are finite. Summing gives zero for the coefficient
+of $X^{-d}$ even if degree does not determine the class. Thus
 \begin{equation}\label{eq:pair-square}
- (D^2)_{xx}=m_0(L_\triangle)+m_0(T_\lambda).
+ X_1X_2X_3\,q
+   =\sum_{i=1}^3 (a_i X_j X_k+b_i X_i^2),
+ \qquad a_i,b_i\in\Ftwo .
 \end{equation}
-Both potentials vanish for our choice of weights. The use of
-this single equation in \Cref{lem:vertex} depends on both
-symmetries of the counting data.
+We make no assertion about the number of ends in the six
+remaining degrees. The coefficients count broken pairs modulo two.
 
-For the other comparisons we count index-zero continuation strips
+In the continuation problems we count index-zero strips
 to obtain maps intertwining the two operators. One-parameter
 families supply the homotopies in \eqref{eq:operator-retract}.
 The index bound below rules out concentration for these counts
@@ -937,46 +946,13 @@ an ordinary finite sum:
 \begin{equation}\label{eq:finite-strip-count}
  [y]Dx=\sum_{[u]:x\to y\ \mathrm{rigid}}w(u).
 \end{equation}
-At a Maslov-two disc end, let $u_\varepsilon:z\to z$ be the
-recovered strip. The stationary strip at $z$ has Fredholm
-index zero and energy zero. Once the labelled class of $u_\varepsilon$
-is the class of the attached disc, \eqref{eq:relative-index-area}
-gives $\operatorname{ind}D_{u_\varepsilon}=2$, and
-\eqref{eq:fixed-index-energy} gives $E(u_\varepsilon)=2\pi$.
-Both conclusions hold on the same interval of gluing parameters
-as the class identity. Finiteness of the required face set allows
-one common restriction of these intervals for all faces.
 
-For the diagonal in \eqref{eq:pair-square}, every index-two
-strip has energy $2\pi$ by comparison with the stationary strip.
-To identify a concentrating limit with its designated disc face,
-retain the extracted subsequence, root translations $c_n$, physical
-disc centres $z_n\to z_0$ and positive scales $\varepsilon_n\to0$.
-The low-index alternative gives a stationary principal strip and
-one marked Maslov-two disc, with source energy and disc area both
-$2\pi$. Away from $z_0$, the limiting energy density of the
-principal strip is zero. Energy on each compact half-ball there
-therefore tends to zero; the punctured equation-convergence and
-boundary regularity estimates give convergence of all derivatives
-to that same stationary strip. At the disc, use the original
-physical rescalings, including their moving centres. Their smooth
-limit is the original marked disc on its original boundary side.
-
-These are compatible domain reparametrizations for one stable
-configuration: the root uses $c_n$, while the disc uses
-$c_n+\operatorname{Re}z_n$;
-their relative centre tends to $\operatorname{Re}z_0$ and the
-disc width tends to zero. In the strip-domain normalization of
-width $\pi$, this disc-window width is $\pi\varepsilon_n$.
-The strip equation converges in the
-root coordinates, and the disc equation converges to the fixed boundary
-complex structure in the rescaled disc coordinates. The marked attachment,
-the eventual equality of the full signed relative class with the disc
-class, and the common energy $2\pi$ supply the remaining stable
-convergence conditions. Thus this same subsequence converges to
-the assigned stationary-strip--disc face, with its original mark
-and multiplicity. Together with the unbroken and two-level limits,
-this gives the designated subsequence compactness used above.
+For the vertex diagonal, comparison with the stationary strip
+in \eqref{eq:fixed-index-energy} gives the claimed energy $2\pi$.
+At concentration use the compactness assertion that the integral
+degree eventually equals the degree of the rescaled disc. This
+is a statement about the approaching strips themselves. It does
+not require a parametrization of strips near the disc.
 For nondegenerate ends we use the asymptotic estimates of Robbin
 and Salamon \bothcite{RS01}.
 
@@ -1044,13 +1020,13 @@ the intermediate graph. We require the relative index
 formula for a strip and a matched chain, with consistent
 trivializations at every intermediate chord. It gives
 \[
- q=k-\sum_j i_j,\qquad
- A(u_n)-\sum_j A(v_j)=\pi q,\qquad q\in 2\Z .
+ \Delta=k-\sum_j i_j,\qquad
+ A(u_n)-\sum_j A(v_j)=\pi \Delta,\qquad \Delta\in 2\Z .
 \]
 Indeed, cap the paths in the same way on both sides. Internal
 paths occur twice with opposite signs, and the outer paths cancel
 in the difference. This gives a closed class regardless of how
-the sequence approaches the chain. Its Maslov index is $q$.
+the sequence approaches the chain. Its Maslov index is $\Delta$.
 Capping the boundary loops in the simply connected ambient space
 expresses the index as a sum of disc indices and twice a Chern
 number. The compact factors and the cobordism have even Maslov
@@ -1066,21 +1042,21 @@ regular, and at infinite neck the two continuation levels each
 have nonnegative index. All nonstationary autonomous levels have
 index at least one, since translation gives a nonzero kernel
 vector. Stationary autonomous levels have index zero. Thus in
-every case $q\le1$, whence $q\le0$.
+every case $\Delta\le1$, whence $\Delta\le0$.
 
 Set $B(v)=E(v)-A(v)$. We verify
 $B(u_n)\to\sum_j B(v_j)$ in
 \hyperref[par:correction-limits]{the transition integral calculation}
 below. Consequently
 \[
- E(u_n)=\sum_j E(v_j)+\pi q+o(1).
+ E(u_n)=\sum_j E(v_j)+\pi \Delta+o(1).
 \]
 Choose compact subsets of the punctured level domains capturing
 all but $\epsilon$ of the sum of their energies. This is possible
 because the exceptional sets have measure zero. After translation
 these subsets are eventually disjoint. The integrals there converge
 by local smooth convergence. Nonnegativity therefore gives
-$\pi q\ge-\epsilon$ for every $\epsilon>0$. Hence $q=0$, and
+$\pi \Delta\ge-\epsilon$ for every $\epsilon>0$. Hence $\Delta=0$, and
 the energy outside the translated subsets is eventually at most
 $2\epsilon$. This excludes loss even on an expanding neck. It
 also excludes each concentration point, since a small neighbourhood
@@ -1092,10 +1068,11 @@ For a fixed comparison, after suppressing stationary repetitions,
 $k=0$ leaves only the central level. For $k=1$ the only broken
 case has central index zero and one autonomous level of index
 one at one end. Its quotient by translation is zero-dimensional.
-The diagonal vertex calculation has $k=2$, so the argument
-deliberately leaves its disc ends to be treated separately.
+At index two for the autonomous vertex problem the defect can
+be two. This explains
+the restriction to particular degrees in \eqref{eq:pair-square}.
 
-\paragraph{Unbroken continuation limits.}
+\paragraph{Unbroken continuation limits.}\label{par:unbroken}
 Suppose an extraction for a fixed continuation equation has only
 its central level and no concentration point. Vanishing energy on
 windows escaping that level makes every sufficiently remote slice
@@ -1107,32 +1084,10 @@ neighbourhood of that same chord. This gives uniform tail control
 without a common exponential decay rate. Convergence on a compact
 central rectangle, together with the prescribed chords of the
 central limit, gives uniform convergence on the compactified strip
-along the same subsequence. The identity $q=0$ gives the index
+along the same subsequence. The identity $\Delta=0$ gives the index
 of the central limit.
 
-\paragraph{Maslov-two discs and point constraints.}
-A Maslov-two disc has area $2\pi$ and is simple. Its moduli space
-with one boundary marked point has dimension $\dim L$.
-For the prescribed structures, boundary evaluation is a
-submersion, so each point fibre is zero-dimensional.
-No splitting into two nonconstant components is possible:
-every nonconstant disc has area at least $2\pi$, and every
-nonconstant sphere has area at least $4\pi$.
-A constant boundary component carrying only the marked point and
-one node is unstable and is contracted. Compactness therefore
-makes the entire point fibre finite, including all its relative classes.
-
-The compact connected group acting transitively on each of our
-round Lagrangians preserves the chosen complex structure.
-Every group element is isotopic to the identity through maps of
-the pair, so it preserves each relative class and its weight.
-An element carrying $p$ to $q$ consequently gives a bijection
-between their evaluation fibres in each relative class. On a Hamiltonian image,
-conjugate this action by the Hamiltonian diffeomorphism.
-This proves the asserted point independence for all the disc counts
-used here.
-
-\paragraph{Correction by contraction.}
+\paragraph{Correction by contraction.}\label{par:contraction}
 One quantitative contraction argument suffices for continuation
 breaking, composition, and breakings at either end of a homotopy
 strip; see also \cite[Section~3.3]{Sa99} for the standard pregluing,
@@ -1153,7 +1108,9 @@ so that
  \operatorname{im}Q_R=\ker\lambda_R.
 \]
 For composition set $\lambda_R=0$, so the slice is all of $E_R$.
-At an end breaking of a homotopy strip, the source also contains
+We call the separation of an autonomous strip at either end of
+the central homotopy strip an \emph{end breaking}. In this case
+the source also contains
 the real displacement of the homotopy parameter, in its prescribed
 interval. On a common closed ball of radius $r_0$, the nonlinear
 remainder satisfies
@@ -1163,40 +1120,58 @@ remainder satisfies
  \|N_R(x)-N_R(y)\|\le L(\|x\|+\|y\|)\|x-y\|.
  \end{gathered}
 \]
-For the homotopies we need these estimates uniformly in the
-gluing length. Here is the proposed estimate in a smooth family
-of tubes with the required uniform bounds. The coefficients depend
-on the two translated source coordinates in the perturbations,
-on the lower boundary parameter $\rho$ and its first derivatives,
-and on the two cutoff factors $g$ and $\alpha$ defined below.
-Each perturbation is constant in the source coordinate outside
-a fixed interval, so we may truncate its argument there. The
-resulting parameters, centres and frames range over compact sets.
-On a smaller closed ball in each fibre, compactness bounds the
-derivatives of the principal coefficient. For the zeroth order
-term, subtract its value at zero and integrate its derivative
-along radial segments to obtain a linear factor in the state.
+For the homotopies one can obtain this estimate pointwise. Write $p=(y,\sigma)$ at a breaking, with
+$y$ the state and $\sigma$ the parameter increment. For composition
+omit $\sigma$. Write $v_p=(V_Ry,\sigma)$ for the pointwise values,
+where $V_Ry$ is the continuous representative. Let $J_p$ comprise
+the weighted first jet of $y$ and the additional component
+$e^{\delta|s|}\mathbf1_W\sigma$. Here $W$ is a fixed bounded
+strip window about the transition at the given finite parameter.
+Outside $W$ the equation, including the boundary shear, is
+independent of $\sigma$. The first-jet norm and the fixed size
+of $W$ give $\|J_p\|_4\le C\|p\|$.
 
-At an end breaking, retain the increment $\sigma$.
-All positive-order $\sigma$ derivatives vanish outside one fixed
-physical source window about $\tau_0$, independently of the gluing
-neck $R$. In the original product source the equation has the form
+In the chosen frames the equation is affine in the derivatives
+of $y$. For the term $b$ with no derivatives subtract $b(0)$
+and integrate its fibre derivative along $t v_p$, $0\le t\le1$.
+This includes the parameter derivative of the zeroth order term
+even at a centre with nonzero residual. The resulting coefficient
+matrix $B_R$ satisfies the exact pointwise formula
 \[
- \begin{aligned}
- \mathcal F_R(x,\sigma)={}&e_R+A_sx+P_R(\sigma,V_Rx)A_tx\\
-                         &+B_R(\sigma,V_Rx)A_0x+c_R(\sigma).
- \end{aligned}
+ \mathcal F_R(p)=\mathcal F_R(0)+B_R(v_p)J_p.
 \]
-where $A_s,A_t,A_0$ are the weighted jet projections, $V_R$ is
-the bounded evaluation map, and $e_R=\mathcal F_R(0,0)$ is retained.
-The term $c_R$ is the change of the zeroth coefficient at
-zero state. Its first two parameter derivatives have bounded
-weighted $L^4$ norms because their support is in that fixed window.
-Compact coefficient bounds and the uniform bound for evaluation
-therefore give a common Hessian bound on a smaller original product
-ball. Integration along segments gives the displayed quadratic
-estimate, including every state--parameter term. In particular,
-neither the nonzero offset nor a parameter derivative is discarded.
+We suppress the source variables. The column multiplying the
+increment may be taken zero off $W$. We need the following
+uniform estimate on the whole smaller closed fibre ball,
+independently of the size of the first jet:
+\begin{equation}\label{eq:jet-lipschitz}
+ |B_R(v)-B_R(w)|\le C|v-w|.
+\end{equation}
+For each boundary geometry use the smooth coefficient function
+of the point value, parameter increment and bounded first jets
+of the centre and frame. Before inserting a preglued map, allow
+all such jets in the fixed compact coordinate set. In the translated
+profiles the arguments $s,s+\tau,s-\tau$ can be truncated where
+the profiles become constant. A displacement replaces the latter
+two by $s+\tau+\sigma,s-\tau-\sigma$, so for $|\sigma|\le1$
+enlarge the truncation intervals by one. The scalar cutoffs
+$g,\alpha$ below have bounded derivatives through order two.
+The same is true for the relative shear on the confined window.
+The chain rule thus bounds the first fibre derivative of $B_R$,
+including the integral of the second derivative of $b$. This gives \eqref{eq:jet-lipschitz} in the chosen frames. For composition simply
+restrict to zero displacement. At a breaking only, the column
+multiplying the increment is needed in the weighted norm, and
+the finite limiting parameter fixes $W$.
+
+Since $D_Rp=B_R(0)J_p$, subtraction and H\"older's inequality give
+\begin{equation}\label{eq:mixed-jet}
+ \|N_R(p)-N_R(q)\|_4
+ \le C\bigl(\|v_p\|_\infty\|J_{p-q}\|_4+
+              \|v_{p-q}\|_\infty\|J_q\|_4\bigr).
+\end{equation}
+The uniform Sobolev bound for values gives the contraction
+estimate. Taking $q=0$ first preserves the small factor
+$\|v_p\|_\infty$ even for a state of large weighted norm.
 
 Choose $0<r<r_0$ with $4MLr<1$, and increase the threshold until
 $M\|\mathcal F_R(0)\|<r/4$. The Newton map is a contraction on
@@ -1270,121 +1245,6 @@ formula gives a uniform bound on the physical displacement caused
 by small coordinate values in all the constructions. These choices
 retain the full residual of the preglued centre in the equation.
 
-\paragraph{Disc-gluing hypotheses.}
-\label{par:disc-gluing-hypotheses}
-Fix the vertex data, the positive weight and the coordinate tubes
-once. For the chord $x=M_+$ consider all marked discs in the two
-evaluation fibres above. Choose representatives and attaching
-points before taking a common small scale. Write $f$ for such a
-choice and $\mathcal F_{f,\varepsilon}$ for the equation in the
-tube of the splice at scale $\varepsilon$. All norms below are
-the given weighted norms. Write $D$ for the derivative at zero
-and $N(u)=\mathcal F(u)-\mathcal F(0)-Du$, suppressing the
-subscripts. On a fixed ball of radius $\rho_0$ the estimates are
-\[
- \|\mathcal F(0)\|\le A\sqrt\varepsilon,\qquad
- \|N(u)-N(v)\|\le L(\|u\|+\|v\|)\|u-v\|,
-\]
-with $A,L>0$ independent of $f,\varepsilon$.
-
-Choose two position and scale conditions which pull back to
-continuous linear functionals on the source, with common kernel
-$K_{f,\varepsilon}$. They must vary continuously in operator norm
-in the local identifications at positive scales. An approaching
-sequence must admit translations and scales tending to the given
-disc in these coordinates, with the conditions satisfied exactly.
-One candidate uses a regular interior point of the rescaled disc.
-Project the coordinate value there to its real tangent two-plane.
-The infinitesimal translation and dilation of the half-plane
-span the tangent space at that point. Verifying this choice in
-the weighted spaces and obtaining the normalized representatives
-are part of the construction.
-
-\emph{(D1) A bound for the first Newton step.}
-Assume that $D|_{K_{f,\varepsilon}}$ is an isomorphism onto the
-target. Let $Q$ denote its inverse with values included in the
-source, and put $a=\|Q\mathcal F(0)\|$. For every sufficiently
-small $\varepsilon$ assume
-\[
-                 4L\|Q\|a\le\tfrac12 .
-\]
-This tests the inverse on the specific error of the splice. For
-example, $\|Q\|^2\sqrt\varepsilon\to0$ suffices by the residual
-estimate.
-
-\emph{(D2) A bound for approaching solutions.}
-For each sequence converging to one of these disc ends use the
-translations and scales from the chosen normalization. Let $y_m$
-be the inverse tube coordinates of these solutions at the resulting
-scales $\varepsilon_m\to0$. They belong to the same kernels and
-solve the same equations. Assume that eventually
-\[
-            \|Q_m N_m(y_m)\|\le\tfrac12\|y_m\|.
-\]
-Only the value of the remainder at the approaching solution is
-tested. We have no proof of either estimate. In particular,
-uniform convergence of the coordinate values gives no rate to
-offset possible growth of the inverse.
-
-\paragraph{Conditional disc corrections.}
-Under (D1) take $r=2a$. Since
-\[
- a^2\le a\|Q\|\|\mathcal F(0)\|
-       \le A\sqrt\varepsilon/(8L),
-\]
-the closed $r$-ball in the slice is eventually contained in the
-fixed ball. On it the map
-\[
-                   T(u)=-Q\mathcal F(0)-QN(u)
-\]
-has Lipschitz constant at most $2L\|Q\|r\le1/2$ and
-$\|T(0)\|=r/2$. It maps the ball to itself, even if $a=0$.
-Its unique fixed point $x_{f,\varepsilon}$ is a zero of the
-equation and has norm at most $2a$. Uniform bounds for evaluation
-place the corrected map inside the tube. Uniqueness is needed
-only on this shrinking ball.
-
-We check continuity at each positive scale. The two normalization
-functionals need not be independent for this argument.
-Work in the fixed coordinates of a positive base scale $a$, with
-source $X$ and target $Y$. Write the transported derivative, right
-inverse and normalization as
-\[
- \widehat D_\varepsilon:X\to Y,\qquad
- \widehat Q_\varepsilon:Y\to X,\qquad
- \widehat\Lambda_\varepsilon:X\to\mathbb R^2.
-\]
-They satisfy
-\[
- \widehat D_\varepsilon\widehat Q_\varepsilon=\id,\qquad
- \operatorname{im}\widehat Q_\varepsilon
- =\ker\widehat\Lambda_\varepsilon.
-\]
-The restriction of $\widehat\Lambda_a$ to $Z=\ker\widehat D_a$
-is injective, so $Z$ is finite-dimensional. Choose a continuous
-linear left inverse $\ell:\mathbb R^2\to Z$ of that restriction.
-The block operator
-\[
- B_\varepsilon v=
- (\widehat D_\varepsilon v,\ell\widehat\Lambda_\varepsilon v)
- :X\longrightarrow Y\oplus Z
-\]
-has inverse $B_a^{-1}(y,k)=\widehat Q_a y+k$ at $a$.
-The original $C^1$ equation continuity at zero and continuity
-of the normalizations imply $B_\varepsilon\to B_a$ in operator
-norm. The Neumann-series criterion makes $B_\varepsilon$ invertible
-nearby. Its second component $\ell\widehat\Lambda_\varepsilon$
-is therefore surjective and has kernel exactly
-$\operatorname{im}\widehat Q_\varepsilon$: apply $B_\varepsilon$
-to $v$ and $\widehat Q_\varepsilon\widehat D_\varepsilon v$.
-Thus the included slice inverse varies continuously at each
-positive scale. Iterate $T$ from zero. Each iterate is continuous
-in the local identifications. The error after $n$ iterations is
-at most $2^{-n}r$ in the given norm. These norms are locally
-uniformly equivalent near the positive base scale, so the limit
-is continuous there. This uses no uniform equivalence as the
-scale tends to zero.
-
 \paragraph{Zeros and the physical equation.}
 The equation in these weighted coordinates retains the full residual
 of the preglued map, including its nonzero constant term.
@@ -1421,7 +1281,7 @@ identifications. Smooth recovery and both implications then apply
 with that value of $\sigma$. No replacement of the preglued centre
 or of the homotopy parameter is involved.
 
-\paragraph{Choice of the frames.}
+\paragraph{Choice of the frames.}\label{par:frames}
 Choose the component transports once, and use their explicit orthogonal
 splice at every neck. In composition, use the fixed matching chord as
 the reference point for the sphere frame. The midpoint of the preglued
@@ -1491,13 +1351,8 @@ equation and its derivative at zero give
  \le K\bigl(\|V_Ry\|_\infty+|\sigma|\bigr)
              \|(y,\sigma)\|.
 \]
-Indeed, the principal and Hadamard coefficient differences are
-Lipschitz in the fibre value and $\sigma$ on the same compact
-domain, while
-$c_R(\sigma)-c_R'(0)\sigma=O(\sigma^2)$ in the original weighted
-target. The derivative $c_R'(0)$ includes the frame and
-parameter contributions at the nonzero pregluing residual.
-For composition omit $\sigma$. If a regional zero is in the
+This is \eqref{eq:mixed-jet} with $q=0$. For composition
+omit $\sigma$. If a zero in this coordinate region lies in the
 original phase slice and its values and increment are at most
 $\nu$, choose $\nu$ with $2MK\nu<1/2$. Apply the original
 slice inverse to the equation and absorb the remainder to obtain
@@ -1507,100 +1362,7 @@ slice inverse to the equation and absorb the remainder to obtain
 The residual decay puts this very zero in the already chosen
 Newton ball for all sufficiently late necks. Its original uniqueness
 then identifies both its state and its increment with the
-same correction. This is a value estimate on every regional zero,
-not a consequence of the source-norm quadratic estimate alone.
-
-
-\paragraph{Disc gluing and its class.}
-Fix a marked minimal disc and its attaching point. Write $p_\varepsilon$
-for the preglued map, $\xi_\varepsilon$ for its correction and
-$g_\varepsilon$ for the corrected map. Let $d_\infty$ denote uniform
-distance on the compactified strip. At each scale use the original
-tube for both maps and the original weighted source norm for the
-correction. Under (D1), the correction estimate, the uniform bound
-for point evaluation and the uniform Lipschitz bound for the tube
-give, for sufficiently small positive $\varepsilon$,
-\[
- d_\infty(g_\varepsilon,p_\varepsilon)
- \le BC\|\xi_\varepsilon\|
- \le 2BC\|Q_\varepsilon\mathcal F_\varepsilon(0)\|
- \longrightarrow0.
-\]
-Here $B,C$ are independent of $\varepsilon$, and the last
-limit follows from (D1).
-Both maps have the prescribed asymptotic chord paths, so the
-estimate includes the compactified strip ends. For the fixed marked
-disc and attaching point, stability of the integral relative class
-gives $r>0$ and $\varepsilon_1>0$: whenever
-$0<\varepsilon\le\varepsilon_1$, every strip within uniform distance
-$r$ of $p_\varepsilon$ has class equal to the sum of the stationary
-strip class and the original disc class. The displayed estimate
-therefore gives that same class for $g_\varepsilon$.
-The stationary class is zero. Since the marked-disc fibres are finite,
-one common positive scale bound suffices after the attaching points
-have been fixed.
-
-The same maps have the required smooth limits in the original
-strip variables. Use the graph construction for the fixed Floer
-equation of the local vertex datum: $(s,t)\mapsto(s,t,g_\varepsilon(s,t))$
-is pseudoholomorphic for one fixed almost complex structure on
-$\mathbb R^2\times M$. A holomorphic affine change of the source,
-including either signed boundary rescaling at the original scale,
-therefore leaves this graph equation fixed. The uniform estimate
-above and the preglued map formula give local uniform convergence
-to the same stationary strip away from the node and to the same
-marked disc in its original rescaling.
-
-Here local uniform convergence implies convergence of all spatial
-derivatives, including at the relevant boundary. To apply the local
-estimates, choose a fixed auxiliary strip containing the requested
-compact half-plane window below half its height. On an enlarged
-compact source window containing every unit neighbourhood used by
-the rescaling argument, all graph values lie in one compact set.
-The physical graph coordinates stay in a bounded rectangle, and
-the original target is compact. Near a root boundary point, first
-choose the fixed affine chart small enough that this enlarged
-window avoids the node. Choose a tame neighbourhood of that compact
-set and retain the Lagrangian graph label on the one boundary
-that the window meets. A diverging derivative would, after the usual
-normalization, give a plane or this one-sided half-plane limit with
-normalized derivative one. Local uniform convergence forces this
-limit to be constant, a contradiction. The opposite artificial
-boundary stays a positive distance away and cannot occur in the
-rescaling limit. The resulting local derivative bound and elliptic
-boundary regularity give every higher derivative. Undoing the fixed
-auxiliary affine chart gives the assertion at the original scale;
-no scale, marked representative or subsequence is changed. This
-argument proves spatial convergence, not differentiation in
-$\varepsilon$, and does not replace the separate signed class
-identity above.
-
-\paragraph{Conditional converse disc gluing.}
-\label{par:disc-quantitative-coverage}
-In the notation of (D2), apply the inverse on the slice to
-the equation $\mathcal F_m(y_m)=0$. This gives
-\[
- \|y_m\|\le\|Q_m\mathcal F_m(0)\|+\|Q_m N_m(y_m)\|
-            \le a_m+\tfrac12\|y_m\|.
-\]
-Thus $y_m$ belongs to the very ball of radius $2a_m$ used for
-the construction. Uniqueness identifies the approaching strip
-with the chosen correction. As $\varepsilon_m\to0$, every
-sufficiently late strip belongs to each prescribed small-scale
-tail. A sufficient test for (D2) follows from the estimate
-\[
- \|N_m(y_m)\|\le 2K\|V_m y_m\|_\infty\|y_m\|,
-\]
-where $V_m y_m$ denotes the coordinate section evaluated on the
-strip. It suffices that $2K\|Q_m\|\|V_m y_m\|_\infty\le1/2$
-eventually. The direct bound in (D2) also allows cancellation
-when applying $Q_m$.
-
-Continuous dependence of the corrections under the local source
-identifications gives continuity of the corrected maps at every
-positive scale. We construct the punctured collar inside the image
-of this family, with a cofinal parameter chosen by the following
-elementary argument.
+same correction.
 
 \paragraph{Cofinal rays.}
 Let $X$ be a Hausdorff space locally homeomorphic to open intervals
@@ -1675,38 +1437,6 @@ arc and choosing $t_n$ at its initial endpoint gives $\theta$.
 The displayed bounds give both its boundedness on bounded intervals and
 the stated equivalence for divergent sequences.
 \end{proof}
-
-For disc gluing, take $X$ to be the original strip quotient in a
-fixed relative class, with Fredholm index two before quotienting
-by translation, and put
-$c(t)=[g_{\varepsilon_0/(t+1)}]$, with one sufficiently small
-$\varepsilon_0>0$ for all the marked-disc faces.
-The regular slice charts make $X$ locally homeomorphic to open
-intervals in $\R$. Convergence to an
-unbroken strip agrees with the original quotient topology, and
-uniqueness of the limiting stable configuration gives uniqueness
-of sequential limits. These facts imply that $X$ is Hausdorff:
-otherwise decreasing countable neighbourhood bases at two distinct
-points would produce a sequence converging to both.
-
-Use convergence of the original corrected family to its prescribed
-stationary strip with the marked disc, before choosing any collar.
-The curve $c$ eventually leaves every compact subset of $X$.
-Indeed, failure of escape would give times tending to infinity
-whose images lie in one compact set. First countability supplies
-a convergent subsequence there. Its unbroken limit and its prescribed
-disc limit would be two different stable limits of the same sequence.
-
-Apply the construction to each disc end. The image of
-$\gamma((n,\infty))$ is exactly the image of the original
-curve for times greater than $t_n$. The converse just proved
-places every sufficiently late term of an approaching sequence
-in this image, since its physical scale is eventually below
-$\varepsilon_0/(t_n+1)$. The corrected maps themselves approach
-the prescribed marked disc. Distinct ends therefore have disjoint
-sufficiently late tails by uniqueness of the marked limit, including
-its boundary side. Every point on a tail has the weight of the
-corresponding disc.
 
 \begin{lemma}[Vanishing end caps]\label{lem:vanishing-end-caps}
 Suppose that a finite-energy strip for smooth data $H_t,J_t$, with
@@ -1800,33 +1530,6 @@ fibre. Write $[y]Dx$ for the coefficient of $y$ in $Dx$. Then
 If every factor strip operator is zero, the product operator is zero.
 On a nonempty product generator set it fails \eqref{eq:kernel-image}:
 any nonzero vector belongs to its kernel and not to its image.
-
-For the potentials, choose split almost-complex structures and a
-product boundary point $p=(p_v)$. Monotonicity and orientability imply
-that every nonconstant factor of a holomorphic disc has positive even
-Maslov index. A Maslov-two product disc therefore has exactly one
-nonconstant factor, of Maslov index two; its other factors are constant
-at the prescribed points $p_w$. For regular factor data, the point-constrained moduli space is
-therefore the disjoint union of the corresponding factor moduli
-spaces.
-
-This decomposition also describes the linearized problem.
-The operator is the direct sum of the active factor operator
-and the constant-disc operators. A constant factor has kernel
-$T_{p_w}L_w$ and zero cokernel; evaluation identifies this kernel
-with $T_{p_w}L_w$. The infinitesimal action of the disc
-automorphisms fixing the marked point is zero in these inactive
-factors. A slice in the active factor thus extends by taking its
-product with the inactive variation spaces. The sliced index is
-$\sum_v\dim L_v$, and surjectivity of the operator and of boundary
-evaluation follows from the corresponding factor statements.
-For our round factors these statements hold by
-\Cref{lem:round-disc-regularity}.
-
-Each disc has the weight of its nonconstant factor. Consequently
-\[
- m_0\Bigl(\prod_vL_v\Bigr)=\sum_v m_0(L_v).
-\]
 
 \subsection{The cobordism comparison}\label{subsec:cobordism}
 
@@ -1959,8 +1662,8 @@ $d\pi(X_{H_{s,t}})=0$ near the fibre are used.
 
 
 \begin{proposition}\label{prop:cone}
-Suppose that $P,L,L_1,L_2$, with the prescribed boundary structures,
-have zero weighted disc potential. Let $d_0,d_1,d_2$ be the
+Equip $P,L,L_1,L_2$ with the prescribed compatible weights
+and boundary structures. Let $d_0,d_1,d_2$ be the
 weighted strip-counting operators for regular data on
 $(P,L)$, $(P,L_1)$ and $(P,L_2)$, respectively.
 Fix $j\in\{1,2\}$ and let $k$ be the other incoming index.
@@ -2183,7 +1886,7 @@ selecting the comparison members and their auxiliary parameters.
 The endpoint admissibility conditions hold for every positive weight
 below a common cap, so imposing this extra bound preserves the same
 selection order. Keep that one weight throughout the argument.
-\paragraph{Uniform curvature along the relative homotopies.}
+\paragraph{Uniform curvature along the relative homotopies.}\label{par:curvature}
 Fix the two selected comparison parameters $b_+$ and $b_-$, and
 write $P^\pm_b$ for their original auxiliary Hamiltonian families.
 Choose smooth functions $g,\alpha$ on the neck parameter with
@@ -2253,7 +1956,7 @@ allowances to the geometric area bounds gives the required
 energy bounds. There are finitely many comparison problems,
 so their maximum is one common allowance.
 
-\paragraph{Local convergence for the homotopy.}
+\paragraph{Local convergence for the homotopy.}\label{par:local-convergence}
 Fix the selected relative parameter $c_*$ and write
 $H_\tau=H_{\tau,c_*}$. Put $S=\mathbb R\times[0,1]$.
 Fix the small-energy constants before choosing any sequence.
@@ -2423,7 +2126,7 @@ transition integrals. This proves $B(u_n)\to\sum_jB(v_j)$ in
 each case, without integrating derivatives of the maps across
 the exceptional points.
 
-\paragraph{Matching the extracted levels.}
+\paragraph{Matching the extracted levels.}\label{par:matching}
 Retain one ordered extraction, together with all its maps and centres.
 Its exhaustion statement is at every positive tolerance: outside a
 fixed distance from the level centres and transition windows,
@@ -2467,7 +2170,7 @@ The original maps then converge uniformly on the compactified strip,
 with the parameter converging as well. Weighted coordinates for
 such maps are obtained separately.
 
-\paragraph{The low-index possibilities for the relative family.}
+\paragraph{The low-index possibilities for the relative family.}\label{par:low-index}
 In the moving-boundary family $H_{\tau,c}$, let $k$ denote the
 Fredholm index of the linearization with $\tau$ fixed.
 The derivative including the real parameter $\tau$ has index
@@ -2516,7 +2219,7 @@ of the listed ends. We will place such a subsequence in the
 corresponding gluing family. The integral class of that family
 can then be read from its splice.
 
-\paragraph{Linearizations at a recovered strip.}
+\paragraph{Linearizations at a recovered strip.}\label{par:recovered}
 At a recovered solution $g$, compare its gluing coordinates with
 the weighted solution chart for the same original continuation
 problem. Their fibre derivatives $E_1(z)$ and $E_2(z)$ identify
@@ -2542,7 +2245,7 @@ not only of their principal symbols. Their Fredholm indices therefore
 agree. This one-map linear comparison requires neither a new nonlinear
 chart selector nor continuity of sources across necks.
 
-\paragraph{Composition pregluing and correction.}
+\paragraph{Composition pregluing and correction.}\label{par:composition}
 Fix a pair $(u_1,u_2)$ of index-zero strips for the selected
 comparison data, with their same full matching chord $z$.
 Choose one common-chord flow chart using the original transverse
@@ -2672,7 +2375,8 @@ parameterized solution space. Its two recentered limits are
 $u_1,u_2$ by uniform smallness of the correction and the formula
 for the splice.
 
-For an interior end breaking, fix the prescribed pair $(v,w)$,
+\label{par:phase-test}
+For an end breaking at a finite positive parameter, fix the pair $(v,w)$,
 where $v$ is an autonomous strip of index one and $w$ is a strip
 of $H_{\tau_0}$ of fixed-parameter index $-1$, with $\tau_0>0$.
 Choose the parameter-dependent tube by applying the relative
@@ -2693,8 +2397,7 @@ derivative bounds independent of $R$. Increasing the lower bound
 on $R$ puts the translated autonomous phase test in the identity
 region, so its original normalization is retained.
 
-Here is the precise slice used in this construction. Since $v$ is
-nonstationary, choose a smooth covector field $\beta$ along $v$ with compact support
+Since $v$ is nonstationary, choose a smooth covector field $\beta$ along $v$ with compact support
 in the open strip and
 \[
  \int\beta(\partial_s v)=1.
@@ -2704,8 +2407,7 @@ this compact window. On the translated window, the canonical frame
 at any later neck differs from the reference frame by one constant
 orthogonal fibre isomorphism. The naturality of the common tube
 formula gives equality of the two tubes on the whole fibre ball,
-after this isomorphism and the prescribed recentering. This is an
-identity of maps, not just of their values or derivatives at zero.
+after this isomorphism and the prescribed recentering. This identity holds on the whole coordinate domain.
 The relative boundary shear is the identity on the same window for
 every admitted $\sigma$. Thus, for every state in the original
 coordinate region,
@@ -2715,9 +2417,7 @@ coordinate region,
 \]
 where $\lambda_R$ is a nonzero continuous linear functional on the
 original weighted source. Its kernel is a closed codimension-one
-slice. Only the autonomous component is
-normalized: the continuation component and $\sigma$ carry no phase
-condition.
+slice. Only the autonomous strip carries a phase condition.
 
 The phase normalization of a convergent sequence uses only its
 maps on compact end windows. Indeed, suppose the original signed
@@ -2810,7 +2510,7 @@ Joint value uniqueness identifies both coordinates with the same
 chosen pair $(x_r,\sigma_r)$. Hence $(\tau_R,g_R)$ is continuous;
 no state-space identification between different necks is needed.
 
-\paragraph{Converse gluing and collar tails.}
+\paragraph{Converse gluing and collar tails.}\label{par:coverage}
 For a sequence approaching a broken end we compare with the splice
 on the entire strip. The \hyperref[par:energy-defect]{energy argument}
 gives vanishing energy on every fixed-size window escaping the
@@ -2843,7 +2543,7 @@ coordinate representative $\zeta_k$ satisfies
 \]
 The full weighted residual, including its centre value, reads the
 physical equation of $w_k$, hence vanishes. The uniqueness estimate
-applies to every regional zero with sufficiently small continuous
+applies to every zero in the coordinate region with sufficiently small continuous
 coordinate values. It identifies $y_k$ with the already chosen
 correction. Thus every sufficiently late point is exactly
 $(\tau_k,g_{\tau_k})$, in every prescribed physical tail.
@@ -2878,7 +2578,8 @@ to our target is second-countable for the uniform topology.
 The translation quotient inherits second countability since the
 saturation of each open set is a union of translates.
 
-Let $F$ be the finite set of ends. Suppose that for each $b\in F$
+An \emph{end} here means a prescribed limiting
+configuration. Let $F$ be the finite set of ends. Suppose that for each $b\in F$
 we have a continuous curve $c_b:[0,\infty)\to X$ which leaves
 every compact set. Assume that distinct curves have disjoint
 sufficiently late tails and that every sequence in $X$ has a
@@ -2917,26 +2618,52 @@ $X$, their maps would have a uniformly convergent subsequence.
 Every escaping translated window would then have a limit
 independent of $s$. This contradicts the
 nonstationary autonomous component. The same argument applies
-to a fixed continuation equation. At a vertex take the disjoint
-union of the index-two class fibres. Here local class constancy
-follows by homotopy of uniformly close maps. The broken-strip
-collars and the marked disc curves described above supply its
-ends, using uniqueness of the limiting configurations.
+to a fixed continuation equation. For the vertex calculation, restrict to a degree outside
+the list in \eqref{eq:pair-square}. Homotopies of uniformly close
+maps preserve that degree. The assumed broken-strip collars escape
+compact sets by convergence to their two levels. Uniqueness of the
+limit up to translation separates their tails. The compactness
+alternative in this degree and coverage by these collars give
+the required subsequences. The same uniqueness makes the slice
+quotient Hausdorff, since two inseparable points in its countable
+local bases would be limits of one sequence.
 
-To verify separation, suppose two tails meet arbitrarily late.
-For homotopies the parameter distinguishes zero, positive finite
-and infinite limits. At zero the underlying chord is unique.
-At infinity the two prescribed translations identify both maps.
-At a breaking the unshifted maps identify the central component.
-An escaping window in the opposite direction, or at unbounded
-distance from the first autonomous centre, would see a stationary
-path by the splice formula and uniform smallness of the correction.
-Thus the two centres differ by a bounded amount along a subsequence.
-Taking a limit of their differences identifies the autonomous
-maps up to translation. The two ends coincide. Finally, the
-subsequence alternative follows from extraction and the preceding
-converse gluing argument. These checks use only the topology
-of $X$.
+For continuation, a single estimate describes all the splices.
+Let $u,v$ be continuous on the compactified strip with a common
+intermediate chord. Let $l_n<r_n$ be their centres and $m_n$
+the cut between them, with $m_n-l_n,r_n-m_n\to\infty$.
+For the corrected map $g_n$ we have
+\begin{equation}\label{eq:splice-distance}
+ \begin{aligned}
+ &\sup_{s\le m_n,t}d(g_n(s,t),u(s-l_n,t))\\
+ &\quad+\sup_{s\ge m_n,t}d(g_n(s,t),v(s-r_n,t))\longrightarrow0.
+ \end{aligned}
+\end{equation}
+Outside the bounded band about the cut the preglue is exactly
+the indicated component. On the band both components converge
+uniformly to the same full chord. In its straightened chart
+both coordinates tend to zero, hence so does their cutoff sum.
+Restoring the flow is uniformly continuous on a smaller closed
+tube. The correction and any relative shear tend uniformly to
+zero. This proves \eqref{eq:splice-distance} with the chosen maps.
+
+Suppose two tails meet arbitrarily late. For homotopies the
+parameter distinguishes zero, positive finite and infinite limits.
+At zero the underlying chord is unique. At infinity both centres
+are prescribed by the parameter, so translation to each centre
+identifies the corresponding maps. At a breaking the fixed
+window identifies the central map. At the escaping centre choose
+two longitudinal points at the same time where the autonomous
+map takes distinct values. If the two escaping centres were
+arbitrarily far apart, pass to a subsequence on which the distance
+diverges. In the other description both test values approach
+the same chord by \eqref{eq:splice-distance}, even if the cut
+lies between the points. This is impossible. A converging
+subsequence of the bounded shift differences now identifies the
+autonomous maps up to translation. The complete intermediate
+chords agree as their end limits. This proves separation for
+both fixed and varying equations. Extraction and converse gluing
+give the subsequence alternative.
 
 The weights are locally constant on the unbroken parameterized
 moduli space. To see this, fix a local solution chart at $(\tau_0,u)$.
@@ -2956,11 +2683,23 @@ label $\mathbb C\times P'$. These two homotopies preserve the
 original integral labelled class, before evaluation of its character.
 They apply also in the relative local solution chart at $\tau_0=0$.
 
-Class addition on the glued strips gives the product weight on
-each broken tail. Local constancy at zero gives the weight of the
-identity strip. The cutting argument therefore applies with the
-original character, without assigning a class to any sequence
-before gluing.
+For class addition take half the smaller distance from the
+cut to the two centres as window radius. By \eqref{eq:splice-distance}
+the maps approach their respective components on both growing
+windows. On the gap and the two exterior regions they approach
+the corresponding chords by uniform end convergence. Equivalently,
+reparametrize each component to reach the common chord across
+the gap, leaving the two central windows unchanged. The resulting
+continuous concatenation is uniformly close to $g_n$. Uniformly
+close squares with the prescribed sides and full chord paths are
+homotopic relative to those paths through maps with the same
+boundary labels. One may use a neighbourhood retraction onto
+each label along its own side, extending the side homotopies
+over a thin collar. The two component images form a compact
+reference set. Thus the signed class of $g_n$ is eventually the
+sum of the two classes by subdivision. This gives the product
+weight on each tail, including the moving case with lower label
+$\CC\times P'$. At zero use local constancy in the identity chart.
 
 Let $F:E_1\oplus E_2\to E_0$ and $G:E_0\to E_1\oplus E_2$
 be the two moving-boundary continuation maps. Use the round trip
@@ -3041,8 +2780,8 @@ identities. It constructs none of the stated geometric inputs.
 \Needspace{8\baselineskip}
 \section{The edge factor}\label{sec:edge}
 
-Write $\mathcal E\subset S^2$ for the equator. We first record the only torus
-potential calculation that will be needed.
+Write $\mathcal E\subset S^2$ for the equator. We record the degree of a
+Maslov-two disc on a product of equators.
 
 \begin{lemma}[Torus weights]\label{lem:torus-potential}
 Let $T=\mathcal E^N\subset(S^2)^N$ and choose $\lambda_i\in K^\times$.
@@ -3053,8 +2792,8 @@ Each $\mu_i(B)$ is even, $T$ is monotone, and
  \delta_T(B)=\prod_i\lambda_i^{\mu_i(B)/2}
 \]
 is a disc weight with sphere values $q_i=\lambda_i^2$ and weight
-$\lambda_i$ on either hemisphere in factor $i$. Its disc potential
-is zero.
+$\lambda_i$ on either hemisphere in factor $i$. For a round holomorphic disc of
+Maslov index two, $(\mu_i(B)/2)_i$ is a coordinate vector.
 \end{lemma}
 
 \begin{proof}
@@ -3100,15 +2839,6 @@ reflecting each coordinate across the equator: its Maslov index
 is twice the degree of the resulting holomorphic sphere, so the
 nonnegative coordinate degrees sum to one.
 
-Through each point of $T$, each of the two hemispheres in
-coordinate $i$ gives one disc with a boundary marked point,
-modulo reparametrization. Both have weight $\lambda_i$. Hence
-\[
- m_0(T;J_{\mathrm{prod}})
-   =\sum_{i=1}^N(\lambda_i+\lambda_i)=0.
-\]
-The same description and count transport to a Hamiltonian image
-with its transported complex structure and character.
 \end{proof}
 
 Now take $X_e=S^2\times S^2$, with equal weights
@@ -3121,8 +2851,7 @@ hemisphere classes.
 
 \begin{lemma}\label{lem:edge}
 The antidiagonal $A$ is a monotone Lagrangian sphere with minimal
-Maslov number four. It has a unique disc weight with the prescribed sphere values, and
-$m_0(A)=0$.
+Maslov number four. It has a unique disc weight with the prescribed sphere values.
 \end{lemma}
 
 \begin{proof}
@@ -3141,7 +2870,7 @@ in $A$, whose two component degrees are $(d,-d)$. Since the two
 sphere weights are equal, this sphere has weight $q^dq^{-d}=1$.
 The definition is therefore independent of the filling. It is the
 unique disc weight with the prescribed sphere values, since every
-relative disc can be capped in $A$. In particular $m_0(A)=0$.
+relative disc can be capped in $A$.
 \end{proof}
 
 \begin{lemma}[The Lagrangian trace of curve surgery]\label{lem:elementary-curve-trace}
@@ -3626,8 +3355,8 @@ and the same base coordinates preserve embeddedness. The end formulas give three
 Let $M=X_e\times M'$, where $M'$ is a product of the same-area
 spheres. Let $R\subset M'$ be a product of equators and
 antidiagonals, and let $P\subset M$ be a product of triangle
-Lagrangians. Equip both with the round structures and disc weights
-of potential zero. Let $d_A$ and $d_T$ be the operators obtained
+Lagrangians. Equip both with the round structures and compatible
+disc weights. Let $d_A$ and $d_T$ be the operators obtained
 from regular strip data on $(P,A\times R)$ and
 $(P,T^e_\lambda\times R)$ with these product weights. Assume the
 comparisons of \Cref{prop:cone} and the outgoing identification
@@ -3956,7 +3685,7 @@ end character.
 Finally use the product cobordism
 $V_e\times R:A''\times R\leadsto(T^e_\lambda\times R,A\times R)$,
 with the product character. It is monotone of minimal Maslov
-number two, and its three ends have zero potential.
+number two.
 Write $s=d_A$, $t=d_T$ for the original selected ordinary-stage
 operators and $Q_U,Q_W,Q_O$ for the incoming sphere,
 incoming torus and outgoing sphere operators. The incoming
@@ -4013,45 +3742,14 @@ satisfy
      =\Bigl(\sum_i u_i\Bigr)\cdot(\xi\times\zeta)=0.
 \]
 
-\begin{lemma}[Round disc regularity]\label{lem:round-disc-regularity}
-Let $L'$ be a product of triangle Lagrangians, equators and
-antidiagonals in a product of round spheres. Every Maslov-two
-holomorphic disc with boundary on $L'$ is regular, and evaluation
-at one boundary marked point is a submersion. At a constant disc
-with value $p$, the linearized operator is onto and its kernel
-consists of the constant sections with values in $T_pL'$.
-These statements also hold for a Hamiltonian image with the
-transported complex structure.
-\end{lemma}
-
-\begin{proof}
-The diagonal $\SO(3)$ action is holomorphic and Hamiltonian
-on both $(S^2)^3$ and $(S^2)^2$. The triangle Lagrangian and the
-antidiagonal are orbits of these respective actions.
-An equator is an orbit of a circle of rotations. Their products
-are therefore homogeneous Lagrangians under products of these
-compact connected groups; the complexified actions are diagonal
-M\"obius transformations and coordinate $\CC^\times$ actions.
-The regularity assertion is therefore
-\cite[Lemma~3.3.1]{EL15}.\sidenote{\raggedright
+This is a homogeneous Lagrangian in the sense of
+\cite[Section~3]{EL15}.\sidenote{\raggedright
   J.~D.~Evans and Y.~Lekili.
   \href{https://doi.org/10.1007/s00029-014-0171-9}{%
     \emph{Floer cohomology of the Chiang Lagrangian}}.
   Selecta Math. (N.S.) \textbf{21} (2015), 1361--1404.}
-Indeed, the infinitesimal group actions give holomorphic
-sections of the pullback tangent bundle whose boundary values
-span the tangent space of the Lagrangian. These sections also
-make the derivative of the boundary evaluation surjective.
-For a constant disc, the linearization is the ordinary
-$\bar\partial$ operator with a constant totally real boundary
-plane. Schwarz reflection shows that its kernel consists of
-constant tangent sections; surjectivity follows from the same
-homogeneous regularity argument. Maslov-two discs are simple
-by minimality of their area.
-A Hamiltonian diffeomorphism identifies the disc equations and
-their linearizations for the transported structure, and carries
-the evaluation map to the transported evaluation map.
-\end{proof}
+Here the possible classes of holomorphic discs can be read off
+from intersections with three diagonals.
 
 \paragraph{The three relative intersection coordinates.}
 For $\{i,j,k\}=\{1,2,3\}$ let
@@ -4120,9 +3818,8 @@ Every relative class satisfies
 \[
  \mu(B)=2\sum_i I_i(B),\qquad \omega(B)=\pi\mu(B).
 \]
-Every class with nonzero Maslov-two disc count has intersection
-vector $e_1,e_2$, or $e_3$. The total counts of these three types
-are equal.
+Every round holomorphic disc of Maslov index two has intersection
+vector $e_1,e_2$, or $e_3$.
 \end{lemma}
 
 \begin{proof}
@@ -4152,18 +3849,9 @@ Apply these identities to $s=S(B)$ and cancel two. Thus
 Summing the first identity gives $\sum_i I_i(B)=\sum_i d_i(B)$.
 Hence $\mu(B)=2\sum_iI_i(B)$ and $\omega(B)=\pi\mu(B)$.
 
-A Maslov-two disc has the least positive area, $2\pi$, and is
-therefore simple. By \Cref{lem:round-disc-regularity}, the product
-complex structure and every point constraint on $L$ are regular
-for these discs. Equation~\eqref{eq:triangle-intersection-positivity} then
-makes the three nonnegative intersection numbers sum to one.
-Thus every disc in the point-constrained count has one of the
-three stated types. Cyclic permutation of factors preserves
-$L$ and the product structure and cyclically permutes the types.
-A diagonal rotation returns the image of the constrained point
-to the original point. Such rotations preserve the intersection
-coordinates. These bijections give
-$n_1=n_2=n_3=:n\in\mathbb F_2$.
+For a holomorphic disc of Maslov index two the three intersection
+numbers are nonnegative by \eqref{eq:triangle-intersection-positivity}
+and sum to one.
 \end{proof}
 
 \begin{lemma}\label{lem:triangle-lift}
@@ -4178,13 +3866,8 @@ For nonzero $f_1,f_2,f_3$ in a characteristic-two field put
 \end{equation}
 The character $\delta_L$ extends
 $\chi(s)=\prod_i(\lambda_i^2)^{\deg((p_i)_*s)}$ on absolute classes.
-In particular its factor-sphere values are $q_i=\lambda_i^2$, and
-\begin{equation}\label{eq:triangle-potential}
- m_0(L)=n(b_1+b_2+b_3)
-   =n\,\frac{(f_1+f_2+f_3)^2}{f_1f_2f_3}.
-\end{equation}
-Consequently $f_1+f_2+f_3=0$ gives $m_0(L)=0$.
-Moreover $\delta_L(\rho_*B)=\delta_L(B)^{-1}$.
+Its value on a disc of intersection type $e_i$ is $b_i$,
+and $\delta_L(\rho_*B)=\delta_L(B)^{-1}$.
 \end{lemma}
 
 \begin{proof}
@@ -4205,10 +3888,7 @@ The period calculation gives
 \]
 Thus a disc of intersection type $e_i$ has doubled projection
 degrees $-e_i+e_j+e_k$ and weight $b_i$.
-The three total counts are equal by \Cref{lem:triangle-classes},
-so the potential is $n(b_1+b_2+b_3)$. Putting this sum over a
-common denominator and using characteristic two gives
-\eqref{eq:triangle-potential}. Finally, naturality of the doubled absolute class under
+Naturality of the doubled absolute class under
 antipodal composition gives $d(\rho_*B)=-d(B)$ and hence
 the inverse weight.
 \end{proof}
@@ -4217,7 +3897,7 @@ the inverse weight.
 
 Let $T=\mathcal E^3$, with $T_\lambda$ assigning weight
 $\lambda_i$ to each of the two hemispheres in factor $i$.
-Its potential is zero by \Cref{lem:torus-potential}.
+These are the weights of \Cref{lem:torus-potential}.
 
 Writing equatorial points as unit complex numbers and
 $\xi=e^{2\pi i/3}$, we have
@@ -4288,7 +3968,7 @@ The two symmetry identities follow directly from the definition
 of $H_\varepsilon$.
 \end{proof}
 
-\subsection{The vertex: two commuting symmetries}
+\subsection{Two commuting symmetries}
 \label{sec:antipodal-vertex}
 
 Let $K$ be a field of characteristic two, and let
@@ -4325,11 +4005,9 @@ make $0$ isolated in this zero set, so its dimension is zero.
 \end{proof}
 
 \begin{lemma}\label{lem:vertex}
-Assume regular data for the height perturbation with the two
-symmetries below and the diagonal count \eqref{eq:pair-square}
-for these data. Then the weighted strip operator of
-$(L,T_\lambda)$ vanishes on all four generators. Consequently
-its strip module fails \eqref{eq:kernel-image}.
+For regular data with the two symmetries below, the four-generator
+operator satisfies $D^2=q\,\id$, with $q=(D^2)_{M_+M_+}$.
+If $q=0$, then $D=0$.
 \end{lemma}
 
 \begin{proof}
@@ -4633,26 +4311,24 @@ The same-circle coefficients are zero, and parity leaves
  Dm_+&=s_1m_-,&\qquad Dm_-&=s_3m_+.
  \end{aligned}
 \end{equation}
-At $x=M_+$ the two potentials in \eqref{eq:pair-square} vanish
-by the vertex relation and the hemisphere weights. Hence
+The two diagonal entries of $D^2$ on the $M$ generators are
+$s_2s_4$. Reversing both strips of a closed pair and reversing
+their order preserves its weight. Indeed $-\rho_*$ preserves
+the character on closed classes. This pairs the product count
+at $M_+$ with that at $m_+$ and gives
 \begin{equation}\label{eq:vertex-cross-product}
-               0=(D^2)_{xx}=s_2s_4 .
+ q=s_2s_4=s_1s_3,\qquad D^2=q\,\id .
 \end{equation}
-The factor swap takes $M_+\to M_-$ to $M_-\to M_+$.
-Reversal takes these two ordered pairs to $m_-\to m_+$ and
-$m_+\to m_-$ respectively. Reindexing each finite sum using
-\eqref{eq:vertex-reversal-relation} and the factor swap gives
-units $b,c,d\in K^\times$ with
+The swap interchanges the ends of each of the two kinds of
+crossing. Hence for units $b,b'$,
 \begin{equation}\label{eq:vertex-swap-relations}
- s_4=b\,\sigma(s_2),\qquad s_3=c\,s_2,\qquad s_1=d\,s_4 .
+ s_4=b\,\sigma(s_2),\qquad s_3=b'\,\sigma(s_1).
 \end{equation}
-As $K$ is a field and $\sigma$ is injective, $s_2s_4=0$ implies
-$s_2=s_4=0$. Reversal then gives $s_1=s_3=0$. Thus $D=0$.
-By \eqref{eq:pair-weight}, a different compatible evaluation
-conjugates the operator by diagonal units and preserves its
-vanishing. Its kernel is therefore the whole four-dimensional
-module, while its image is zero. This proves the claimed failure
-of \eqref{eq:kernel-image}.
+The relations follow by summing the weight identities over
+the two complete fibres. If $q=0$, the field property and
+injectivity of $\sigma$ force both pairs of entries to vanish.
+A change of evaluation conjugates the matrix by diagonal units
+and leaves its scalar square unchanged.
 \end{proof}
 
 
@@ -4662,16 +4338,16 @@ of \eqref{eq:kernel-image}.
 
 By \Cref{lem:cubic-reduction}, it suffices to construct an $S^2$-flow
 on a nonempty loopless bridgeless cubic graph $G=(V,E)$.
-Order its edges as $e_0,\ldots,e_{m-1}$, and choose a circuit
-$C_j$ containing $e_j$. Introduce independent variables
-$U_0,\ldots,U_{m-1}$ and put
+Order its edges as $e_0,\ldots,e_{m-1}$. For each $j$ choose
+a circulation $\gamma_j:E\to\Ftwo$ with $\gamma_j(e_j)=1$.
+For example, take the indicator of a circuit through $e_j$.
+Introduce independent variables $U_0,\ldots,U_{m-1}$ and put
 \[
  K=\Ftwo(U_0,\ldots,U_{m-1}),\qquad
- f_e=\sum_{j:e\in C_j}U_j.
+ f_e=\sum_j\gamma_j(e)U_j .
 \]
-Every circuit uses zero or two incident edges at a vertex, so
-$f_1+f_2+f_3=0$ there. The coefficient of $U_j$ in $f_{e_j}$
-is one; thus every $f_e$ is nonzero.
+Then $f_1+f_2+f_3=0$ at every vertex, and every $f_e$ is
+nonzero by its own coefficient.
 
 We verify the coefficient symmetry required in \Cref{lem:vertex}.
 At a vertex, regard $f_1,f_2,f_3$ as linear forms on $\Ftwo^m$.
@@ -4679,11 +4355,10 @@ There is a vector $w\in\Ftwo^m$ such that
 \[
  f_1(w)=0,\qquad f_2(w)=f_3(w)=1.
 \]
-Indeed, if one of the chosen circuits contains both the second
-and third edges, its coordinate vector works. Otherwise, the chosen
-circuit through the second edge uses the first and second edges,
-and the chosen circuit through the third uses the first and third.
-The sum of their coordinate vectors then works.
+Indeed $f_1,f_2$ are nonzero and distinct, since $f_3\ne0$.
+Over $\Ftwo$ they are therefore linearly independent. Prescribe
+their values to be zero and one, respectively, and use
+$f_3=f_1+f_2$.
 Define a substitution on the polynomial ring by
 \[
  \sigma(U_j)=U_j+w_jf_1.
@@ -4799,8 +4474,8 @@ both relative characters with the products of the vertex-factor
 characters. Use these characters in the product comparison of
 \Cref{sec:intersection}; all weights and counts lie in $K$.
 At fixed ends, the weight of an inserted strip differs from its
-factor weight by one common unit. The vanishing factor counts
-therefore give vanishing counts with the graph coefficients.
+factor weight by one common unit. Thus vanishing of the factor counts would imply vanishing
+with the graph coefficients.
 A cut adds the labelled classes, so it adds $\nu$ and multiplies
 the weights. A stationary strip has zero labelled class, including
 when its Hamiltonian chord is nonconstant, and hence $\nu=0$.
@@ -4853,34 +4528,211 @@ used in \Cref{prop:cone}. Their multiplicativity follows from the
 same labelled-chain identity throughout the comparison.
 
 
+\subsection{Independence of the distinguished half-edge}
+
+Choose the same small height and regular symmetric vertex data
+throughout. An ordering $\phi$ of the half-edges at each vertex
+identifies its three sphere factors with the ordered model.
+Use the pullback of that model, including its almost complex
+structure. Write $d_\phi$ for the split strip operator on the
+graph at the torus stage. With the product evaluation we have
+\begin{equation}\label{eq:split-square}
+ d_\phi^2=\left(\sum_{v\in V}q(f_{\phi_v(1)},f_{\phi_v(2)},
+                                     f_{\phi_v(3)})\right)\id .
+\end{equation}
+Here $f_h$ is the value on the edge containing $h$. Indeed each
+inactive stationary strip is isolated by the local exactness
+argument of \Cref{lem:vertex}. Thus \eqref{eq:product-differential}
+with the product evaluation is the sum of the factor operators
+on the tensor product. Distinct factors commute and their mixed
+terms cancel in characteristic two. Apply \eqref{eq:vertex-cross-product}
+in each factor. The general evaluation gives the same formula
+by diagonal conjugacy. Independent changes of basis on the
+individual matrix entries would not suffice.
+
+\begin{lemma}[Changing the distinguished half-edge]\label{lem:order}
+Fix one ordering. At one vertex make either of the transpositions
+$(12),(23)$, leaving every other vertex unchanged. Assume that the
+first torus comparisons below exist with a common auxiliary end
+and with \eqref{eq:small-trip}. Assume the relative index formula
+for closed strings of strips in these data. Then the value of
+$q$ at that vertex is unchanged.
+\end{lemma}
+
+\begin{proof}
+\emph{The common end.}
+Keep the first edge of the graph fixed. In the torus comparison
+of \eqref{eq:compact-one-sided-retracts} write $W$ for the
+auxiliary incoming torus module and $Q$ for its operator. We use
+the same $W,Q$ for the original ordering and each of the finitely
+many changes at one vertex. Their ordinary modules $C_\phi$
+all have dimension $4^{|V|}$. We require
+\begin{equation}\label{eq:torus-chords}
+ \dim W\le 4^{|V|}.
+\end{equation}
+
+Here is the choice of data for this comparison. The lower
+Lagrangian as a subset of the half-edge product is independent
+of the ordering, as are both its character and the equators.
+Use a Hamiltonian which is a sum of small linear heights on the
+individual spheres. At the split height for the original ordering,
+the torus chords are transverse by \Cref{lem:local-clean-circle}.
+The implicit function theorem isolates each solution uniquely
+for nearby height vectors. No further solutions can appear,
+since a sequence of initial points outside those neighbourhoods
+would have a converging subsequence on the compact lower
+Lagrangian. Its limit would be a further chord at the split
+height. This proves \eqref{eq:torus-chords} on a neighbourhood.
+
+Choose the height vector in that neighbourhood transverse to
+all the required upper ends. Near zero, variation of the height
+axis spans the tangent plane of the endpoint on each sphere,
+by differentiation of the rotation at zero and compactness.
+Thus the universal endpoint map is a submersion there. Sard's
+theorem applied to the inverse images of the upper Lagrangians
+excludes only finitely many sets of measure zero. Choose the
+initial split height small enough to lie in this range.
+The nonempty interval of admissible vertex heights can first
+be restricted by the size bounds below. After choosing the two
+heights, take the common subcollar of the permitted cylindrical
+collars. Use the minimum of the finitely many positive bounds
+for the weight, including those for the ordinary stages. Select
+the symmetric local structure at that weight and use its pullbacks
+at every vertex. In the common space of auxiliary end perturbations
+take the finite intersection of the residual sets for the different
+orders. Keep the same full paths and caps there. Different
+compatible choices of reference surfaces would only conjugate
+$Q$ by diagonal units. The comparisons out of the different
+$C_\phi$ may be selected separately.
+
+\emph{The energy allowance.}
+For each of these comparisons write $H_{\tau}$ for the
+Hamiltonian of its homotopy based at $C_\phi$. Choose
+\begin{equation}\label{eq:small-trip}
+ \sup_{\tau\ge0}\int_{\R\times[0,1]}
+      \max_{p\in M}|\partial_sH_{\tau}(s,t,p)|\,ds\,dt<\pi .
+\end{equation}
+Only the torus round trip at the first edge needs this bound.
+To see the choice of sizes, interpolate the two small endpoint
+Hamiltonians with a fixed cutoff and take the two perturbations
+in small balls. Each resulting Hamiltonian $K$ has small
+$\|K\|_\infty+\int\max_M|\partial_sK|$ since the perturbation
+has bounded source support and bounded $C^1$ norm per unit
+parameter. Translating the two transitions preserves these
+bounds. Splicing with a fixed cutoff $\beta(s)$ costs at most
+$\|\beta'\|_1(\|K_1\|_\infty+\|K_2\|_\infty)$ in addition to
+their two derivative bounds, even where the windows overlap.
+The cutoff contracting the splice to the base depends only
+on $\tau$. The relative perturbation has bounded amplitude
+and fixed source support, so its contribution can also be made
+arbitrarily small by the choice of parameter ball. These sizes
+are set before regular selection.
+
+\emph{The comparison map.}
+For a fixed ordering abbreviate $d=d_\phi$. The required
+relations are
+\[
+ Q\circ I=I\circ d,\qquad RI=\id+dh+hd ,
+\]
+where $I:C_\phi\to W$ and $R:W\to C_\phi$.
+Every nonzero entry of $d$ is realized by a rigid strip of
+energy $\pi$. Indeed only one vertex changes, by the swap $P$
+of \Cref{lem:vertex}. Applying $P$ to the active strip gives
+a return strip of equal energy. The closed pair has total
+index two and Hamiltonian end terms cancel, so its energy
+is $2\pi$ by \eqref{eq:closed-labelled-area} and the relative
+index formula.
+
+Draw an arrow from $x$ to $y$ for a nonzero entry of $dh+hd$.
+A cycle of length $r>0$ would give a closed string with $r$
+such rigid strips and $r$ strips counted by $h$. For each arrow
+choose a nonzero summand in the matrix product. The $h$ strips
+have index $-1$ with the parameter held fixed. The sum of the
+indices is zero. In the index formula the two occurrences of
+each reference cap have opposite signs, so the summed area
+is zero. This uses the formula for a string with possibly
+different finite parameters, always with the same base ends.
+The endpoint Hamiltonian terms telescope as well. By
+\eqref{eq:small-trip} the total energy is strictly less than
+$r\pi$, contradicting the contribution of the rigid strips.
+
+A finite directed graph without cycles has bounded path length.
+Thus $dh+hd$ is nilpotent, $RI$ is invertible and $I$ is
+injective. By \eqref{eq:torus-chords} it is an isomorphism.
+Consequently $Q^2=I d_\phi^2 I^{-1}$ for every ordering under
+consideration. The common space is nonzero. The scalars in
+\eqref{eq:split-square} therefore agree. Cancelling the other
+vertices proves the assertion.
+\end{proof}
+
+\subsection{The quadratic at a vertex}
+
+\begin{lemma}\label{lem:quadratic}
+Under the preceding hypotheses the scalar $q$ is zero at every
+vertex.
+\end{lemma}
+
+\begin{proof}
+Write $x=f_1$, $y=f_2$ and $z=f_3=x+y$. The nonzero forms
+$x,y$ are distinct, hence linearly independent over $\Ftwo$.
+Extending them to a basis of linear forms shows that $x,y$
+are algebraically independent. By \eqref{eq:pair-square},
+\[
+ xyz\,q(x,y,z)=A x^2+Bxy+C y^2,\qquad A,B,C\in\Ftwo.
+\]
+The two transpositions of \Cref{lem:order} leave the left
+side unchanged. Comparing coefficients under $x\leftrightarrow y$
+gives $A=C$, and replacing $y$ by $x+y$ gives $B=C$.
+Thus the only possible nonzero numerator is $x^2+xy+y^2$.
+
+We can test this possibility using only closed classes.
+If the fibre $M_+\to M_-$ is empty then $q=0$. Otherwise fix
+one strip $u_0$ in it and put
+\[
+ c=w(u_0)w(Pu_0),\qquad S=\sum_{[u]:M_+\to M_-}
+                              \frac{w(u)}{w(u_0)}.
+\]
+The product defining $c$ is the weight of a closed pair.
+Each summand in $S$ is the weight of a closed difference.
+Thus $c$ is a unit and $S$ an element of
+$\Ftwo[x,y,1/(xyz)]$, irrespective of the reference caps.
+The ratio $w(Pu)/w(Pu_0)$ is the conjugate of
+$w(u)/w(u_0)$. Reindexing the return sum by $P$ gives
+\begin{equation}\label{eq:closed-norm}
+ q=c\,S\,\sigma(S).
+\end{equation}
+
+Take $\omega^2+\omega+1=0$ in $\mathbb F_4$. In the ring of
+dual numbers $\mathbb F_4[\eta]/(\eta^2)$ put
+\[
+ x=1,\qquad y=\omega+\eta,\qquad z=\omega^2+\eta .
+\]
+This substitution is defined on the indicated localization
+since all three values are units. It intertwines $\sigma$
+with the automorphism conjugating constants by Frobenius and
+fixing $\eta$. The proposed numerator becomes $\eta$.
+If the constant term of $q$ vanishes then the constant terms
+of both conjugate factors in \eqref{eq:closed-norm} vanish.
+Their product is zero modulo $\eta^2$, contradicting
+$xyz\,q=\eta$. This proves $q=0$.
+\end{proof}
+
 \begin{theorem}[Conditional intersection]\label{thm:intersection}
 Under the counting and comparison hypotheses of \Cref{thm:main},
-the sphere weights above give $L_V$ and $L_E$ disc weights of
-potential zero, and
 \[
  L_V\cap L_E\ne\varnothing .
 \]
 \end{theorem}
 
 \begin{proof}
-\emph{The weighted Lagrangians.} At a vertex $v$ with incident edges $e_1,e_2,e_3$ the
-values $f_i=f_{e_i}$ satisfy $f_1+f_2+f_3=0$. \Cref{lem:triangle-lift}
-gives the disc weight on the factor $L_{\triangle,v}\subset X_v$, with potential
-zero by \eqref{eq:triangle-potential}. On an edge both factors carry the
-weight $q_e$, and \Cref{lem:edge} gives the disc weight on $A_e\subset X_e$,
-with potential zero. Pulling back along the coordinate projections and
-multiplying gives disc weights on $L_V=\prod_vL_{\triangle,v}$ and
-$L_E=\prod_eA_e$. The product formula for the potentials gives
-$m_0(L_V)=m_0(L_E)=0$. Both are compact, connected, orientable and
-monotone, with minimal Maslov number at least two, by
-\Cref{lem:triangle-classes,lem:edge}.
-
-Let $T=\prod_{h\in\mathcal H}\mathcal E$ be the Clifford torus and $T_\lambda$ the weighted Lagrangian
-whose two hemisphere discs in the factor of a half-edge of $e$ both
-have weight $\lambda_e$. It is the product of the weighted Lagrangians
-$T_{\lambda,v}\subset X_v$ of \Cref{subsec:real-torus}, and also the
-product of the weighted Lagrangians $T^e_{\lambda_e}\subset X_e$ of \Cref{sec:edge}.
-Its potential is zero.
+\emph{The weighted Lagrangians.}
+Use the characters of \Cref{lem:graph-integral-weights} on
+$L_V=\prod_vL_{\triangle,v}$ and $L_E=\prod_eA_e$.
+By \Cref{lem:triangle-classes,lem:edge} both are compact,
+connected, orientable and monotone of minimal Maslov number at
+least two. Let $T_\lambda$ be the product of the equators with
+the weights of \Cref{lem:torus-potential}. Grouping the half-edges
+by vertices or by edges gives the same character.
 
 \emph{The strip operators at the graph stages.}
 For $0\le k\le m$ put
@@ -4889,10 +4741,10 @@ For $0\le k\le m$ put
       \prod_{j\ge k}T^{e_j}_{\lambda_{e_j}},
 \]
 so $Y_0=T_\lambda$ and $Y_m=L_E$. Each $Y_k$ is an orientable
-weighted Lagrangian of potential zero. Choose regular strip data
+weighted Lagrangian. Choose regular strip data
 for these finitely many stages, and write $C_k,d_k$ for their
 modules and operators. At $k=0$ use the split data from
-\Cref{lem:vertex}. Each vertex factor has four generators and
+\Cref{lem:vertex}. By \Cref{lem:quadratic} each factor has four generators and
 zero operator. Formula~\eqref{eq:product-differential} gives
 $d_0=0$ on a nonempty product of four-element generator sets.
 Hence

@@ -8,9 +8,11 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The [blueprint](blueprint/index.html) has **68 Open, 3 Conditional and 609 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) states a conditional reduction.
+The [blueprint](blueprint/index.html) has **65 Open, 3 Conditional and 531 Formalized** actions. The full theorem remains Open. The [manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a conditional reduction.
 
-The [energy and end-counting argument](blueprint/evidence/energy-and-ends-20261211/README.md) reduces the vertex calculation to one diagonal, excludes energy loss in low-index continuation problems by an even index difference and counts ends by cutting off tails. The two weaker disc estimates and the remaining comparison constructions are unproved. The change from 76 to 69 Open actions includes the new obligations. No new Lean acceptance is claimed.
+At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish, provided the comparison and compactness hypotheses hold. The proof no longer requires gluing a disc to a strip.
+
+The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. No new Lean acceptance is claimed.
 
 ## Previous reconciliation
 

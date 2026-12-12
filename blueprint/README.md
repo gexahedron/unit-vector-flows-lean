@@ -28,7 +28,7 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **680 actions and 1,689 arrows**, with **609 Formalized, 68 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/energy-and-ends-20261211/README.md) explains the reduction from 76 Open actions, the two weaker disc estimates and the outstanding steps. One Formalized extraction result for continuation bubbles is now outside the active proof. Its source and earlier record are preserved.
+Both views contain **599 actions and 1,516 arrows**, with **531 Formalized, 65 Open and 3 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
 
 ## Previous reconciliation
 
@@ -41,7 +41,7 @@ Shared fixed-K compact/moving analysis and existing compact data/section/Fredhol
 The following checkpoint is historical; its counts are not the current census.
 
 
-The current active blueprint has **660 actions and 1600 arrows: 608 Formalized,
+That blueprint had **660 actions and 1,600 arrows**, with **608 Formalized,
 52 Open and 0 Conditional**. The [final five proof deductions](evidence/proof-reduction-0afad-final/README.md)
 remove five Open applications from the actual integration parent, reducing
 **57 to 52 unfinished actions**. They derive the original homotopy physical-map
@@ -285,7 +285,7 @@ The [original bundled records](bundled.html) preserve all 208 cards before this 
 
 ## Rebuild
 
-The graph is arranged in seven lightly shaded proof areas, divided into 27 smaller panels. Within each panel, prerequisites are above their results and dependency arrows run downward. The softly tinted area pills in the header zoom to a region; **Fit** returns to the whole proof. Node colors still indicate proof status. An Open node has a bold dark border when all its inputs are Formalized; this is recalculated on every rebuild and does not change its status. Its width adapts to zoom, staying visible in the overview without overwhelming small nodes. Connections between panels are lighter, and hovering or focusing a node highlights its incoming and outgoing arrows.
+The graph is arranged in seven lightly shaded proof areas, divided into 34 smaller panels. Within each panel, prerequisites are above their results and dependency arrows run downward. The softly tinted area pills in the header zoom to a region; **Fit** returns to the whole proof. Node colors still indicate proof status. An Open node has a bold dark border when all its inputs are Formalized; this is recalculated on every rebuild and does not change its status. Its width adapts to zoom, staying visible in the overview without overwhelming small nodes. Connections between panels are lighter, and hovering or focusing a node highlights its incoming and outgoing arrows.
 
 The area assignments are in `layout_areas.json`; they do not change the mathematical groups, statements or dependencies. The positions are saved in the frozen layout and reused by ordinary rebuilds. An explicitly requested visual reorganization uses `python3 blueprint/build.py --relayout "the user request"`; that command checks that the mathematical structure is unchanged.
 
