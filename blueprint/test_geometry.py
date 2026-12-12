@@ -214,13 +214,17 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(defect['segment_a'], ((120, 200), (370, 200)))
         self.assertEqual(defect['segment_b'], ((320, 200), (120, 200)))
 
-    def test_same_direction_shared_routes_are_permitted(self):
+    def test_input_output_same_direction_straight_overlap_is_rejected(self):
         root, data, classification = example()
         group(root, 'edge', 'c->b').find(NS + 'path').set(
             'd', 'M350,235 L350,300 L100,300 L100,170 L300,170 L300,315 L100,315 L100,330')
         report = audit_geometry(root, data, classification)
         self.assertNotIn('opposing_straight_route_overlap', report['issues'])
         self.assertEqual(report['route_sharing']['opposing_straight_overlaps'], 0)
+        defect = report['issues']['input_output_route_overlap'][0]
+        self.assertEqual((defect['node'], defect['incoming'], defect['outgoing']), ('c', 'a->c', 'c->b'))
+        with self.assertRaisesRegex(GeometryError, 'input_output_route_overlap'):
+            assert_geometry(root, data, classification)
 
     def test_shared_endpoint_and_close_parallel_routes_are_permitted(self):
         root, data, classification = example()
@@ -242,7 +246,7 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(defects[0]['kind'], 'Q')
         self.assertEqual(report['route_sharing']['opposing_curve_overlaps'], 1)
 
-    def test_same_direction_quadratic_route_is_permitted(self):
+    def test_input_output_same_direction_quadratic_overlap_is_rejected(self):
         root, data, classification = example()
         group(root, 'edge', 'a->c').find(NS + 'path').set(
             'd', 'M100,135 L100,160 Q100,170 110,170 L340,170 Q350,170 350,180 L350,200')
@@ -251,6 +255,31 @@ class GeometryTests(unittest.TestCase):
         report = audit_geometry(root, data, classification)
         self.assertNotIn('opposing_curve_route_overlap', report['issues'])
         self.assertEqual(report['route_sharing']['opposing_curve_overlaps'], 0)
+        self.assertIn('Q', {d['kind'] for d in report['issues']['input_output_route_overlap']})
+
+    def test_input_output_detects_a_subdivided_quadratic(self):
+        root, data, classification = example()
+        group(root, 'edge', 'a->c').find(NS + 'path').set(
+            'd', 'M100,135 L100,160 Q100,170 110,170 L340,170 Q350,170 350,180 L350,200')
+        group(root, 'edge', 'c->b').find(NS + 'path').set(
+            'd', 'M350,235 L90,235 L100,160 Q100,165 102.5,167.5 L100,330')
+        report = audit_geometry(root, data, classification)
+        self.assertEqual(report['route_sharing']['input_output_pairs_checked'], 1)
+        self.assertEqual([d['kind'] for d in report['issues']['input_output_route_overlap']], ['Q'])
+
+    def test_short_shared_segment_below_half_a_point_is_rejected(self):
+        root, data, classification = example()
+        group(root, 'edge', 'c->b').find(NS + 'path').set(
+            'd', 'M350,235 L90,235 L90,170 L100.25,170 L100,330')
+        report = audit_geometry(root, data, classification)
+        self.assertEqual(report['route_sharing']['input_output_overlaps'], 1)
+
+    def test_crossing_is_not_a_shared_lane(self):
+        root, data, classification = example()
+        group(root, 'edge', 'c->b').find(NS + 'path').set(
+            'd', 'M350,235 L350,300 L225,300 L225,150 L185,150 L185,310 L100,310 L100,330')
+        report = audit_geometry(root, data, classification)
+        self.assertEqual(report['route_sharing']['input_output_overlaps'], 0)
 
 
 if __name__ == '__main__':

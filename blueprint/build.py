@@ -96,15 +96,17 @@ def layout_element(data):
     return element
 
 
-def rerouted_frozen_graph(data):
+def rerouted_frozen_graph(data, tree=False):
     """Change arrow paths only, retaining the exact saved scene geometry."""
-    lock = json.loads((HERE / 'frozen.lock.json').read_text())
+    lock_name = 'dependency_tree.lock.json' if tree else 'frozen.lock.json'
+    layout_name = 'dependency_tree_layout.json' if tree else 'frozen_layout.json'
+    lock = json.loads((HERE / lock_name).read_text())
     for name,digest in lock['files'].items():
         assert hashlib.sha256((HERE/name).read_bytes()).hexdigest() == digest, \
             f'Frozen blueprint changed: {name}'
     assert structure(data) == json.loads((HERE/'frozen.json').read_text()), \
         'A route-only change cannot change the mathematical structure'
-    svg = layout_element(json.loads((HERE/'frozen_layout.json').read_text()))
+    svg = layout_element(json.loads((HERE/layout_name).read_text()))
     graph = svg.find(f'{{{SVG_NS}}}g')
     transform = re.fullmatch(r'translate\(0 ([\d.]+)\)',graph.get('transform',''))
     assert transform, 'Unexpected frozen graph transform'
@@ -114,23 +116,42 @@ def rerouted_frozen_graph(data):
     width = float(svg.get('viewBox').split()[2])
     before = [layout_data(g) for g in graph if g.get('class') != 'edge']
     from route_layout import route_edges
-    classification = json.loads((HERE/'layout_areas.json').read_text())
-    route_edges(graph,classification['areas'],width,height)
+    if tree:
+        # Match the single opacity group used by global_tree.render.
+        areas = [{'panels': [{'id': 'global', 'nodeIds': [n['id'] for n in data['nodes']]}]}]
+    else:
+        areas = json.loads((HERE/'layout_areas.json').read_text())['areas']
+    routing = route_edges(graph, areas, width, height)
     assert before == [layout_data(g) for g in graph if g.get('class') != 'edge'], \
         'A route-only change moved a node, panel or area'
-    return svg
+    return svg, routing
 
 
 def freeze(data, reason, routes_only=False):
     """Explicit structural revision, used only for a user-authorized refreeze."""
     assert reason.strip(), 'Record the explicit user request authorizing this freeze'
-    svg = rerouted_frozen_graph(data) if routes_only else ET.fromstring(dependency_graph(data))
+    if routes_only:
+        from geometry import assert_geometry
+        svg, _ = rerouted_frozen_graph(data)
+        tree_svg, routing = rerouted_frozen_graph(data, tree=True)
+        assert_geometry(tree_svg, data)
+    else:
+        svg = ET.fromstring(dependency_graph(data))
     area_file = HERE / 'layout_areas.json'
     if area_file.exists():
         from geometry import assert_geometry
         assert_geometry(svg, data, json.loads(area_file.read_text()))
-    # Validate the candidate before replacing any frozen files.
-    (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
+    # Validate both candidates before replacing any frozen files.
+    if routes_only:
+        name = 'dependency_tree_layout.json'
+        old_tree = json.loads((HERE / name).read_text())
+        if layout_data(tree_svg) != old_tree:
+            metrics = json.loads((HERE / 'dependency_tree.lock.json').read_text())['metrics']
+            metrics['width'], metrics['height'] = map(float, tree_svg.get('viewBox').split()[2:])
+            metrics['routing'] = routing
+            save_tree_layout(data, reason, tree_svg, metrics)
+    else:
+        (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
     layout = layout_data(svg)
     (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
@@ -150,6 +171,10 @@ def refresh_tree_layout(data, reason):
     from geometry import assert_geometry
     svg, metrics = render(data)
     assert_geometry(svg, data)
+    save_tree_layout(data, reason, svg, metrics)
+
+
+def save_tree_layout(data, reason, svg, metrics):
     name = 'dependency_tree_layout.json'
     (HERE / name).write_text(json.dumps(layout_data(svg), ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,

@@ -10,7 +10,19 @@ same complete mathematical DAG, node details, status legend, hover colors and
 zoom controls. The dependency tree uses one top-down layout without area or
 panel boxes; it retains every dependency, including shared prerequisites.
 
-Ordinary builds reuse both frozen layouts:
+Hovering over a node highlights its inputs in blue and outputs in orange.
+The two colors must never share a stretch of line or curve, even if they
+travel in the same direction. Single crossings are allowed. Each build
+checks every input and output pair on the rendered paths in both views.
+Unrelated arrows may use a shared lane only in the same direction.
+
+For an authorized change to arrow routes, preserve all saved positions with
+
+```sh
+python3 blueprint/build.py --relayout 'Describe the requested arrow change' --routes-only
+```
+
+Ordinary builds reuse both frozen layouts.
 
 ```sh
 python3 blueprint/build.py
