@@ -48,7 +48,7 @@ example {E H M Λ : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
       (∫ z in (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1, f z) = ∫ z in openStrip, f z :=
     setIntegral_congr_set he.symm
   simp_rw [eq]
-  exact (h' bf br c hbf hbr hc (F bf) (G br) (hf bf) (hg br)).2
+  exact (h' bf br c hbf hbr hc (F bf) (G br) (hf bf) (hg br)).2.2
 
 end JainFirst.Pairwise.NativeRelativeContinuation
 

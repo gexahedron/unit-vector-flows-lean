@@ -345,6 +345,8 @@ theorem small_round_trip (form : SmoothTwoForm I M) :
         Kr = (cylindricalContinuationBetween B A).perturbHamiltonian (Q br) 1 →
         (∀ T : Ici (0 : ℝ), IntegrableOn
           (fun z ↦ ⨆ x, |(relativeRoundTrip A Kf Kr (P c) T).curvature z x|) openStrip) ∧
+        BddAbove (Set.range (fun T : Ici (0 : ℝ) ↦ ∫ z in openStrip,
+          ⨆ x, |(relativeRoundTrip A Kf Kr (P c) T).curvature z x|)) ∧
         (⨆ T : Ici (0 : ℝ), ∫ z in openStrip,
           ⨆ x, |(relativeRoundTrip A Kf Kr (P c) T).curvature z x|) < Real.pi := by
   obtain ⟨C, hC, hχ⟩ := cutoff_bound
@@ -383,7 +385,10 @@ theorem small_round_trip (form : SmoothTwoForm I M) :
     · rintro ⟨hl, hh⟩
       exact ho (Or.inr ⟨⟨hl, by linarith⟩, ht⟩)
   let : Nonempty (Ici (0 : ℝ)) := ⟨⟨0, le_rfl⟩⟩
-  refine ⟨fun T ↦ (bound T).1, (ciSup_le fun T ↦ (bound T).2).trans_lt ?_⟩
+  refine ⟨fun T ↦ (bound T).1, ?_, (ciSup_le fun T ↦ (bound T).2).trans_lt ?_⟩
+  · refine ⟨3 * (18 * (C * δ)), ?_⟩
+    rintro _ ⟨T, rfl⟩
+    exact (bound T).2
   rw [hscale]
   linarith [Real.pi_pos]
 
