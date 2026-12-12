@@ -251,7 +251,10 @@ theorem fixedAnchorZeroth_matches_original
   refine ⟨hHor, ?_⟩
   let ds := mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (1, 0)
   let dt := mfderiv 𝓘(ℝ, Point) Model (fun w ↦ P.tube (w, x)) z (0, 1)
-  simp only [SpatialStripTube.continuationZerothResidualInFrame, dite_eq_left hxP]
+  have hball : x ∈ ball 0 (relativeMovingTube W forward S 0 T).radius := by
+    rw [relativeMovingTube_radius]
+    exact hx
+  rw [SpatialStripTube.continuationZerothResidualInFrame, dite_eq_left hball]
   change cobordismFixedBoundary_smoothLeftInverse V
       (horizontal Q p (1, 0) +
         zerothAmbientStructure A ((compositionHChannels T z, (0, z.2)), Q (χ z, x))

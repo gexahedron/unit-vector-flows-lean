@@ -831,7 +831,8 @@ variable {Q : EndFamily (Native.Slice.Block.productStructure_compatible (Dart E)
 
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 local notation "Datum" => retainedData hQ W p s b
-local notation "Track" => movingLowerTrack G edge hRef Up hUp WB a
+local notation "Track" =>
+  JainFirst.Pairwise.NativeCylindricalSelectedComparison.movingLowerTrack G edge hRef Up hUp WB a
 
 local notation "RoundTrack" => lowerTrack G edge hRef Up hUp WB a forward
 
@@ -1072,8 +1073,7 @@ theorem heldCut_both_hPre_rails_and_full_original_branedata
             (profile_smooth WB forward 0 chordStart))).continuationGaugeImage
               ((relativeContinuationTubeGauge WB forward 0 T).action (q,chordStart))).support) ∧
       ∀ q, Y T (q,chordFinish) ∈
-        ((cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s)).
-          continuationGaugeImage
+        ((cobordismFixedBoundary_embeddingBrane (upperEmbedding edge hR s)).continuationGaugeImage
             ((relativeContinuationTubeGauge WB forward 0 T).action (q,chordFinish))).support := by
   have hH := retainedData_hamiltonian_zero hQ W s p b
   have hFlow : C.flow 1 ⁻¹' ((upperBrane edge hR s).support) = ((upperBrane edge hR s).support) := by

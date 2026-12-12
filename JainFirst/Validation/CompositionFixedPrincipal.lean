@@ -196,7 +196,8 @@ theorem fixedAnchorPrincipal_matches_original
       rw [relativeMovingTube_compactTube, hRetain]
     change JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion W (sectionGaugeClock forward 0 T q)
       (readout (cobordismFixedBoundaryFeature incl v M q, u)) = _
-    rw [← hCommon, ← TC.exact_readout q u huC, JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion_inclusion, htube]
+    rw [← hCommon, ← TC.exact_readout q u huC, JainFirst.Pairwise.NativeCylindricalSelectedComparison.planarGaugeAmbientMotion_inclusion, htube,
+      sectionGaugeMotion]
   have hr : ContDiff ℝ ∞ readout := hCommon ▸ TC.readout_smooth
   have hV (u : Fibre) : V u = di (e.symm u) :=
     vertical_of_exact_fibre_readout P incl (incl).contMDiff Q
@@ -232,7 +233,10 @@ theorem fixedAnchorPrincipal_matches_original
       _ = _ := congrArg di (DFunLike.congr_fun hJcl.symm u)
   apply ContinuousLinearMap.ext
   intro u
-  simp only [SpatialStripTube.continuationPrincipalInFrame, dite_eq_left hxP]
+  have hball : x ∈ ball 0 (relativeMovingTube W forward S 0 T).radius := by
+    rw [relativeMovingTube_radius]
+    exact hx
+  rw [SpatialStripTube.continuationPrincipalInFrame, dite_eq_left hball]
   change cobordismFixedBoundary_smoothLeftInverse V
       (spatialAmbientStructure incl fullAmbientNormalize A.complexStructure (z.2, Q (χ z, x)) (V u)) =
     e (J (e.symm u))
