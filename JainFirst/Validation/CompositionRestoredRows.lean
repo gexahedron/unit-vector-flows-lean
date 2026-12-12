@@ -73,6 +73,7 @@ local instance compositionRestoredBaseFinite : FiniteDimensional ℝ Base := by
   let _ : FiniteDimensional ℝ (Fibre →L[ℝ] Ambient) := ContinuousLinearMap.finiteDimensional
   infer_instance
 
+set_option synthInstance.maxSize 1024 in
 local instance compositionRestoredJetProper : ProperSpace Jet := by
   let _ : FiniteDimensional ℝ (Pt →L[ℝ] F) := ContinuousLinearMap.finiteDimensional
   exact FiniteDimensional.proper ℝ Jet
@@ -149,7 +150,8 @@ private theorem exists_compactified_augmentedFeature (forward : Bool) (T : ℝ)
       ((q.2 : ℝ), (sectionGaugeClock forward 0 T q, base q))) =
       (((continuationBoundedLength 2 (z.1+T), continuationBoundedLength 2 (z.1-T)),
         (JainFirst.Pairwise.NativeRelativeContinuation.relativeScale T, z.2)), (z.2, (sectionGaugeClock forward 0 T q, base q)))
-    simp only [q, lengthShift_stripParameter, hℓ, ht, sub_eq_add_neg]
+    rw [ht]
+    simp only [q, lengthShift_stripParameter, hℓ, sub_eq_add_neg]
   refine ⟨χ, he, (fun _ ↦ rfl), fun q ↦ ?_⟩
   have hC : IsClosed ((fun t : ChordInterval ↦ χ (t,q.2)) ⁻¹' KF) :=
     hKF.preimage (χ.continuous.comp (continuous_id.prodMk continuous_const))
@@ -158,7 +160,11 @@ private theorem exists_compactified_augmentedFeature (forward : Bool) (T : ℝ)
     have hz : (s, (q.2 : ℝ)) ∈ JainFirst.Floer.closedStrip := q.2.property
     have hh := hMem _ hz
     rw [← he _ hz] at hh
-    simpa only [stripMap, chordParameter_val] using hh
+    have hq : chordParameter (q.2 : ℝ) = q.2 := projIcc_val zero_le_one q.2
+    change χ (stripParameter s, chordParameter (q.2 : ℝ)) ∈ KF at hh
+    rw [hq] at hh
+    change χ (stripParameter s, q.2) ∈ KF
+    exact hh
   exact (closure_minimal hS hC) (denseRange_stripParameter_composition q.1)
 
 variable {R : ℝ} {hR : 0 < R} (W : NativeCylindricalTestWindow hR) (forward : Bool)
@@ -261,7 +267,12 @@ theorem exists_originalComposition_sameCarrier_framedSections
     hAug.congr fun z hz ↦ hχ z hz
   have hχB (z : Pt) (hz : z ∈ JainFirst.Floer.closedStrip) : ‖fderivWithin ℝ (stripMap χ) JainFirst.Floer.closedStrip z‖ ≤ B := by
     rw [fderivWithin_congr' hχ hz]
-    exact mem_closedBall_zero_iff.mp (hPair z hz).2
+    have hDist : dist (fderivWithin ℝ (augmentedFeatureAt forward T base)
+        JainFirst.Floer.closedStrip z) (0 : Pt →L[ℝ] F) ≤ B :=
+      Metric.mem_closedBall.mp (hPair z hz).2
+    rw [dist_zero_right
+      (fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z)] at hDist
+    exact hDist
   have hBaseK (q : Sq) : base q ∈ Kbase := ⟨χ q, hχK q, hχBase q⟩
   let M : C(Sq, Fibre →L[ℝ] Ambient) := ⟨fun q ↦ movingAssemble pstar (m T q),
     (contDiff_movingAssemble pstar).continuous.comp (m T).continuous⟩

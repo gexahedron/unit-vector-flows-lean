@@ -284,7 +284,7 @@ theorem exists_actualSplice_compactAugmentedJet
           fderivWithin ℝ (augmentedFeatureAt forward T base) JainFirst.Floer.closedStrip z) ∈
           K ×ˢ closedBall (0 : Pt →L[ℝ] F) B := by
   obtain ⟨KC, hKC, hClockMem⟩ := exists_compact_compositionHChannels
-  obtain ⟨BC, hBC0, hBC⟩ := exists_uniform_hChannel_derivatives
+  obtain ⟨BC, _, hBC⟩ := exists_uniform_hChannel_derivatives
   obtain ⟨BP, hBP⟩ := hJP.exists_bound_of_continuousOn continuous_snd.continuousOn
   let K₀ : Set (Clock × Ambient × Matrices) :=
     KC ×ˢ (Prod.fst '' JP) ×ˢ rotationFamilies (Bool ⊕ D)
@@ -294,7 +294,7 @@ theorem exists_actualSplice_compactAugmentedJet
   have hΦ : ContDiff ℝ ∞ Φ := contDiff_augmentedFromCompactInput W forward pstar
   obtain ⟨CΦ, hCΦ0, hCΦ⟩ := exists_fderiv_bound_of_compact hΦ hK₀
   let B₀ := max BC (max BP BM)
-  have hB₀ : 0 ≤ B₀ := hBC0.trans (le_max_left _ _)
+  have hB₀ : 0 ≤ B₀ := hBM.trans ((le_max_right BP BM).trans (le_max_right BC (max BP BM)))
   let readBase (x : F) := x.2.2.2
   have hReadBase : Continuous readBase := continuous_snd.snd.snd
   let readPlanar (x : Base) : ℂ := x.2.1.1.1
