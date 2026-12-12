@@ -16654,7 +16654,7 @@
       "id": "vertex-zero--dual-numbers",
       "title": "Rule out the nonzero numerator",
       "statement": "The diagonal q at M₊ of the selected height matrix vanishes.",
-      "status": "open",
+      "status": "conditional",
       "needs": [
         "vertex-zero--invariant-quadratic",
         "weights--fixed-first",
@@ -16664,15 +16664,33 @@
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
         "JainFirst/Pairwise/NativeHeightFiniteLaurentCount.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/VertexDualNumbers.lean",
+        "JainFirst/Pairwise/VertexDualNumbersAudit.lean",
+        "docs/validation/vertex-dual-numbers-ea58/README.md",
+        "docs/validation/vertex-dual-numbers-ea58/checked.json",
+        "docs/validation/vertex-dual-numbers-ea58/audit.txt",
+        "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
+        "JainFirst/Pairwise/NativeHeightCompletedSwap.lean",
+        "JainFirst/Pairwise/TrineFrozenEndNeighbourhoods.lean",
+        "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean",
+        "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
+        "JainFirst/Pairwise/GenericCirculation.lean",
+        "JainFirst/Pairwise/GenericGraphCirculation.lean"
       ],
       "assumptions": "Use the preceding alternative for the same vertex. For a nonempty M₊→M₋ fibre fix u₀ in it. Put S=Σ w(u)/w(u₀) and c=w(u₀)w(Pu₀). Closed differences and a closed pair give q=c S σ(S) in 𝔽₂[x,y,1/(xyz)], with c a unit, σ fixing x and interchanging y,z. An empty fibre gives zero. Evaluate at x=1, y=ω+η, z=ω²+η over 𝔽₄[η]/(η²), with ω²+ω+1=0. Only this localized ring is specialized.",
-      "evidence": "Open. The proof and exact source scope are given in blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Conditional. JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero gives the vanishing product of the actual two crossing entries from the invariant numerator alternative. The order comparison underlying that alternative is still needed. The fresh PR #344 audit of ba707b38d checks 43 declarations including 35 private with only propext, Classical.choice and Quot.sound. See docs/validation/vertex-dual-numbers-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Rule out the nonzero numerator"
+      "label": "Rule out the nonzero numerator",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero--invariant-quadratic",
+          "hypothesis": "For these two complete crossing entries in the original order, xyz times their product is either zero or x² + xy + y²."
+        }
+      ]
     },
     {
       "id": "compact-comparisons--chain-map-identities",
