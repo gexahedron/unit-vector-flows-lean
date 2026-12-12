@@ -87,7 +87,9 @@ private theorem vertical_readback_at_zero
       DFunLike.congr_fun hV w
     _ = (mfderiv I 𝓘(ℝ, Amb) incl (t 0)) ((S.tube.tube_frame z 0 h0).symm w) :=
       congrArg (mfderiv I 𝓘(ℝ, Amb) incl (t 0)) (S.tube.tube_frame_symm z 0 h0 w).symm
-    _ = _ := by rw [he, hc]
+    _ = _ := congrArg₂
+      (fun (x : M) (L : X ≃L[ℝ] X) ↦ mfderiv I 𝓘(ℝ, Amb) incl x (L.symm w))
+      hc.symm he.symm
 
 /-- The ambient estimate on the original physical preglue transfers to
 the completed offset in the same framed section. The coefficient of the
@@ -159,7 +161,7 @@ local notation "Sq" => (ChordInterval × ChordInterval)
 /-- Compare the two actual rates without changing the strip or the end chord. -/
 private theorem endJetsAt_weaken
     {K : ContinuationData form} {lower upper : ChordInterval → Set M}
-    {input output : C(Sq, M)} {u : ContinuationStrip K lower upper input output}
+    {input output : C(ChordInterval, M)} {u : ContinuationStrip K lower upper input output}
     {out : Bool} {g : C(ChordInterval, M)} {μ r : ℝ} (hμ : μ ≤ r)
     (hj : ContinuationEndJetsAt u out g r) : ContinuationEndJetsAt u out g μ := by
   have hExp (s : ℝ) : Real.exp (-r * |s|) ≤ Real.exp (-μ * |s|) :=
