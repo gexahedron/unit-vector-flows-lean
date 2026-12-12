@@ -1,0 +1,54 @@
+@energy_tightness_of_even_defect : ∀ {ι : Type u_1} [inst : Fintype ι] {I : Set ℝ},
+  IsLocallyClosed I →
+    ∀ (e : ℕ → ℝ × ℝ → ℝ) (f : ι → ℝ × ℝ → ℝ),
+      (∀ (n : ℕ), IntegrableOn (e n) {z | z.2 ∈ I} volume) →
+        (∀ (i : ι), IntegrableOn (f i) {z | z.2 ∈ I} volume) →
+          ∀ (a : ι → ℕ → ℝ),
+            (∀ (i j : ι), i ≠ j → Tendsto (fun n => |a i n - a j n|) atTop atTop) →
+              ∀ (Z : ι → Set (ℝ × ℝ)),
+                (∀ (i : ι), (Z i).Finite) →
+                  (∀ (i : ι) (C : Set (ℝ × ℝ)),
+                      IsCompact C →
+                        C ⊆ {z | z.2 ∈ I} \ Z i →
+                          Tendsto (fun n => ∫ (z : ℝ × ℝ) in C, e n (z + (a i n, 0))) atTop
+                            (𝓝 (∫ (z : ℝ × ℝ) in C, f i z))) →
+                    ∀ (q : ℤ),
+                      Tendsto (fun n => ∫ (z : ℝ × ℝ) in {z | z.2 ∈ I}, e n z) atTop
+                          (𝓝 ((∑ i, ∫ (z : ℝ × ℝ) in {z | z.2 ∈ I}, f i z) + Real.pi * ↑q)) →
+                        Even q →
+                          q ≤ 1 →
+                            ∀ (ε : ℝ),
+                              0 < ε →
+                                ∃ C,
+                                  (∀ (i : ι), IsCompact (C i) ∧ C i ⊆ {z | z.2 ∈ I} \ Z i) ∧
+                                    ∀ᶠ (n : ℕ) in atTop,
+                                      ∫ (z : ℝ × ℝ) in {z | z.2 ∈ I} \ ⋃ i, (fun w => w + (a i n, 0)) '' C i, e n z < ε
+@even_energy_defect_eq_zero : ∀ {ι : Type u_1} [inst : Fintype ι] {I : Set ℝ},
+  IsLocallyClosed I →
+    ∀ (e : ℕ → ℝ × ℝ → ℝ) (f : ι → ℝ × ℝ → ℝ),
+      (∀ (n : ℕ), IntegrableOn (e n) {z | z.2 ∈ I} volume) →
+        (∀ (i : ι), IntegrableOn (f i) {z | z.2 ∈ I} volume) →
+          ∀ (a : ι → ℕ → ℝ),
+            (∀ (i j : ι), i ≠ j → Tendsto (fun n => |a i n - a j n|) atTop atTop) →
+              ∀ (Z : ι → Set (ℝ × ℝ)),
+                (∀ (i : ι), (Z i).Finite) →
+                  (∀ (i : ι) (C : Set (ℝ × ℝ)),
+                      IsCompact C →
+                        C ⊆ {z | z.2 ∈ I} \ Z i →
+                          Tendsto (fun n => ∫ (z : ℝ × ℝ) in C, e n (z + (a i n, 0))) atTop
+                            (𝓝 (∫ (z : ℝ × ℝ) in C, f i z))) →
+                    ∀ (q : ℤ),
+                      Tendsto (fun n => ∫ (z : ℝ × ℝ) in {z | z.2 ∈ I}, e n z) atTop
+                          (𝓝 ((∑ i, ∫ (z : ℝ × ℝ) in {z | z.2 ∈ I}, f i z) + Real.pi * ↑q)) →
+                        Even q → q ≤ 1 → (∀ (n : ℕ), 0 ≤ᵐ[volume.restrict {z | z.2 ∈ I}] e n) → q = 0
+TIGHTNESS_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.energy_tightness_of_even_defect._proof_1_1","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"JainFirst.Floer.even_energy_defect_eq_zero","private":false,"required":true}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.outside_lt_defect_add","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.eventually_disjoint_translates","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.punctured_exhaustion","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":[],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.termPlane","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":[],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer._aux_JainFirst_Floer_ContinuationEnergyTightness___macroRules__private_JainFirst_Floer_ContinuationEnergyTightness_0_JainFirst_Floer_termPlane_1","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"JainFirst.Floer.energy_tightness_of_even_defect","private":false,"required":true}
+TIGHTNESS_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.even_energy_defect_eq_zero._proof_1_1","private":true,"required":false}
+TIGHTNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Floer.ContinuationEnergyTightness","name":"_private.JainFirst.Floer.ContinuationEnergyTightness.0.JainFirst.Floer.eventually_outside_eq","private":true,"required":false}
+TIGHTNESS_CHECKED 10 declarations, 8 private

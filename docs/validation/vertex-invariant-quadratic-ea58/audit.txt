@@ -1,0 +1,40 @@
+@JainFirst.Pairwise.VertexQuadratic.invariant_quadratic : ∀ {K : Type} [inst : Field K] [inst_1 : CharP K 2]
+  (a b : Fin 3 → ZMod 2) {x y z : K},
+  x ≠ 0 →
+    y ≠ 0 →
+      z ≠ 0 →
+        x + y = z →
+          JainFirst.Pairwise.VertexQuadratic.sixTerms a b x y z =
+              JainFirst.Pairwise.VertexQuadratic.sixTerms a b y x z →
+            JainFirst.Pairwise.VertexQuadratic.sixTerms a b x y z =
+                JainFirst.Pairwise.VertexQuadratic.sixTerms a b x z y →
+              x * y * z * JainFirst.Pairwise.VertexQuadratic.sixTerms a b x y z ∈ {0, x ^ 2 + x * y + y ^ 2}
+@JainFirst.Pairwise.VertexQuadratic.vertex_numerator : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (hb : G.Bridgeless) (v : V) (φ : Fin 3 ≃ G.Incident v)
+  (q :
+    JainFirst.Pairwise.GenericCirculation.Coeff E →
+      JainFirst.Pairwise.GenericCirculation.Coeff E →
+        JainFirst.Pairwise.GenericCirculation.Coeff E → JainFirst.Pairwise.GenericCirculation.Coeff E),
+  (∃ a b,
+      ∀ (x y z : JainFirst.Pairwise.GenericCirculation.Coeff E),
+        x ≠ 0 → y ≠ 0 → z ≠ 0 → q x y z = JainFirst.Pairwise.VertexQuadratic.sixTerms a b x y z) →
+    have f := fun i => ↑(JainFirst.Pairwise.GenericCirculation.circulation G hb (↑(φ i)).1);
+    q (f 0) (f 1) (f 2) = q (f 1) (f 0) (f 2) →
+      q (f 0) (f 1) (f 2) = q (f 0) (f 2) (f 1) →
+        f 0 * f 1 * f 2 * q (f 0) (f 1) (f 2) ∈ {0, f 0 ^ 2 + f 0 * f 1 + f 1 ^ 2}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_6","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_2","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_7","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"JainFirst.Pairwise.VertexQuadratic.sixTerms","private":false,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"JainFirst.Pairwise.VertexQuadratic.vertex_numerator","private":false,"required":true}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.fixed_binary_quadratic","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_4","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_8","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_5","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"ZMod.castHom.congr_simp","private":false,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"JainFirst.Pairwise.VertexQuadratic.invariant_quadratic","private":false,"required":true}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"JainFirst.Pairwise.VertexQuadratic.sixTerms._proof_2","private":false,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"_private.JainFirst.Pairwise.VertexInvariantQuadratic.0.JainFirst.Pairwise.VertexQuadratic.clear_denominators._simp_1_3","private":true,"required":false}
+VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Pairwise.VertexInvariantQuadratic","name":"JainFirst.Pairwise.VertexQuadratic.sixTerms._proof_1","private":false,"required":false}
+VERTEX_QUADRATIC_CHECKED 15 declarations, 9 private
