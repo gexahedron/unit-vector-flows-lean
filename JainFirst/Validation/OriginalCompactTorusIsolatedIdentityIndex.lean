@@ -140,9 +140,11 @@ private theorem torus_native_whole_orbit (v : Strip A i o) (hn : v.Nonstationary
     change w ∈ (fun u : Strip A i o ↦ u.map) ⁻¹' V ↔ _
     rw [hpreV]
     change (⟨w,hw⟩ : {u : Strip A i o // u.Nonstationary}) ∈ Subtype.val ⁻¹' U ↔ _
-    simp only [hpreU,mem_preimage,mem_singleton_iff]
+    simp only [hpreU,mem_preimage]
+    exact Iff.rfl
   have hmv := (hmem v hn).mpr rfl
-  obtain ⟨s,s',t,hne⟩ := hn
+  have hnon := hn
+  obtain ⟨s,s',t,hne⟩ := hnon
   let W := {m : C(Square,M) | m (stripParameter s,t) ≠ m (stripParameter s',t)}
   have hW : IsOpen W := isOpen_ne_fun
     (continuous_eval_const (stripParameter s,t)) (continuous_eval_const (stripParameter s',t))
