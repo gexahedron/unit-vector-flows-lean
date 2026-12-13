@@ -92,7 +92,9 @@ private theorem fixed_readout_dimension_le_one
       (show IsEmbedding (Subtype.val : E → B) from .subtypeVal)
   let read : E → M := fun a ↦ (e (up a)).val.2
   have hp (a : E) : (e (up a)).val = (p,read a) :=
-    Prod.ext (congrArg Prod.fst (he (up a))) rfl
+    by
+      have hfst := congrArg Prod.fst (he (up a))
+      exact Prod.ext hfst rfl
   have hr : IsEmbedding read := by
     have hc : Continuous read :=
       continuous_snd.comp (continuous_subtype_val.comp (e.continuous.comp hup.continuous))
@@ -176,7 +178,7 @@ private theorem nearby_identity_translates {i o : R.Outer} (v : Strip R.base i o
   let read : A → C(Square,Target) := fun a ↦ a.val.map
   have hind : IsInducing read := by
     have hi : IsInducing (fun a : Strip R.base i o ↦ a.map) := ⟨rfl⟩
-    exact hi.comp .subtypeVal
+    exact hi.comp (show IsInducing (Subtype.val : A → Strip R.base i o) from ⟨rfl⟩)
   have hopen := hiso.preimage (isQuotientMap_stripPoint R.base i o).continuous
   obtain ⟨V,hV,he⟩ := hind.isOpen_iff.mp hopen
   have hv : v.map ∈ V := by
