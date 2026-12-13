@@ -129,7 +129,7 @@ private theorem torus_native_orbit_clock (v : Strip A i o) (hn : v.Nonstationary
   exact hd.not_ge (hs.trans (dist_compactStripShift_le (-(invFun γ x)) y x))
 
 private theorem torus_native_whole_orbit (v : Strip A i o) (hn : v.Nonstationary)
-    (hq : IsOpen (Set.singleton (stripPoint A i o ⟨v,hn⟩) : Set (StripModuli i o))) :
+    (hq : IsOpen (Set.singleton (stripPoint A i o ⟨v,hn⟩) : Set (Floer.StripModuli i o))) :
     ∃ W : Set C(Square,M), IsOpen W ∧ v.map ∈ W ∧
       ∀ w : Strip A i o, w.map ∈ W → w.map ∈ range (fun a : ℝ ↦ compactStripShift a v.map) := by
   have hpre := hq.preimage (isQuotientMap_stripPoint A i o).continuous
@@ -226,7 +226,8 @@ private theorem torus_fixed_state_index_of_orbit
     have hzkl : z k hk = z l hl := by
       apply e.injective
       apply Subtype.ext
-      rw [hez k hk,hez l hl,hsame]
+      rw [hez k hk,hez l hl]
+      exact Prod.ext rfl hsame
     have hstate : φ k = φ l := congrArg (fun q : Z ↦ q.val.1) hzkl
     exact R.chart.symm.injOn hk hl (Subtype.ext hstate)
   have hlower : D.index ≠ 0 := by
@@ -295,7 +296,7 @@ theorem isolated_first_torus_identity_index
     {i o : HamiltonianChord (P₀.data ∅) G.vertexConstraint (edgeStage (∅ : Finset E))}
     {v : Strip (P₀.data ∅) i o}
     (Q : RetainedBaseProductChoice G φ F aL P₀ δ i o v) (hn : v.Nonstationary)
-    (hq : IsOpen (Set.singleton (stripPoint (P₀.data ∅) i o ⟨v,hn⟩) : Set (StripModuli i o)))
+    (hq : IsOpen (Set.singleton (stripPoint (P₀.data ∅) i o ⟨v,hn⟩) : Set (Floer.StripModuli i o)))
     {B : StripData (sphereProductForm (Dart E))}
     (IU : CompactContinuationFamily (E := E) (P₀.data ∅) B)
     (RU : CompactContinuationFamily (E := E) B (P₀.data ∅))
