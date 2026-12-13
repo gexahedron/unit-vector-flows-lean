@@ -8,8 +8,6 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The [v2 proof results](blueprint/index.html#v2) count each numbered result in the proof of Jain’s conjecture once. Select a result to see its claims, Lean declarations and unfinished prerequisites. The [manuscript report](docs/v2-results.md) also covers the three later corollaries. The action count below measures individual steps, so a single open comparison can affect several numbered results.
-
 The [blueprint](blueprint/index.html) has **6 Open, 5 Conditional and 588 Formalized** actions. The full Lean theorem remains Open. The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed unconditional proof. Its [comparison arguments](docs/v2-comparisons-20261212.md) still need independent mathematical review.
 
 At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish. The manuscript derives the required comparison identities by counting the ends of the strip moduli spaces. The proof no longer requires gluing a disc to a strip.

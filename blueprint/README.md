@@ -4,20 +4,6 @@
 
 The [version 2 reading guide](../docs/v2-comparisons-20261212.md) links the new comparison arguments to their uses in the proposed proof. A node’s status describes its Lean evidence. Revising the manuscript alone leaves that status unchanged.
 
-## Numbered results in the proof
-
-Select **Proof results** in the status legend of the [grouped view](index.html#v2) or the [dependency tree](dependency-tree.html#v2). The list follows the numbered argument for Theorem 1.1. Open a row for the manuscript statement, its separate mathematical actions and links to the relevant graph steps and Lean declarations. Each graph step links back to the results that cite it or to the closest downstream uses. Only the [separate manuscript report](../docs/v2-results.md) includes the three corollaries.
-
-The two percentages answer different questions. A result counts once if all its conclusions have Lean matches under the printed hypotheses. The graph counts each step needed by the chosen proof once. For example, [Lemma 3.1](index.html#v2/lem:vanishing-end-caps) asks for caps at one constant end. The [paired cap action](index.html#vanishing-end-caps) supplies what the graph uses under assumptions at both ends. The single-end conclusion keeps its own Open action.
-
-The [proof register](v2-actions.json) is keyed by TeX labels. Its `uses` links follow the paper’s argument, including uses of individual conclusions. They guide reading without adding edges to the Lean graph. The build traverses these links from Theorem 1.1 and checks that every proof entry is reached. Follow-on results live in [the separate consequences file](../docs/v2-consequences.json). The published views contain only the proof entries.
-
-- Use `node` when a printed conclusion is already a graph action. It inherits the statement, hypotheses and current status.
-- Use `match` with the exact source declarations and an explanation when the conclusion corresponds to a general theorem or several Lean results. Check that the hypotheses suffice and that all uses retain the same witnesses.
-- Use `gap` for a missing conclusion or broader quantifier. Give the exact statement and explain what the existing evidence leaves open. A supporting theorem alone cannot promote the action.
-
-Run `python3 blueprint/build.py` and `python3 -m unittest discover -s blueprint` from the repository root. The build checks the numbered statements against the manuscript, verifies the named declarations and source digests, and generates both views and the report. Review the affected mathematical claims before updating any digest. These checks do not run Lean or replace the project’s proof acceptance process.
-
 ## Views and builds
 
 The first-line header switch opens either the **Grouped** view (`index.html`,
