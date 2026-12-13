@@ -192,21 +192,27 @@ theorem paper_inverse (W : NativeCylindricalTestWindow hR)
   · exact ⟨(ho 1).1, (ho' 1).2⟩
   · exact ⟨(hu' 2).1, (hu 2).2⟩
 
-set_option pp.width 200
-
-/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_members_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_members_eq' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound] -/
 #guard_msgs in
 #print axioms JainFirst.Unconditional.CompactCompositionInverse.paper_members_eq
 
-/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_supplied' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_supplied' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound] -/
 #guard_msgs in
 #print axioms JainFirst.Unconditional.CompactCompositionInverse.paper_supplied
 
-/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_frames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_frames' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound] -/
 #guard_msgs in
 #print axioms JainFirst.Unconditional.CompactCompositionInverse.paper_frames
 
-/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'JainFirst.Unconditional.CompactCompositionInverse.paper_inverse' depends on axioms: [propext,
+  Classical.choice,
+  Quot.sound] -/
 #guard_msgs in
 #print axioms JainFirst.Unconditional.CompactCompositionInverse.paper_inverse
 
