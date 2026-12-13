@@ -73,9 +73,6 @@ private theorem actual_unmask (B : Fields W) (l : ℝ) (hl : W.start ≤ l)
       (show e.length + u ∈ Ioo (e.length - 1) (e.length + 1) from
         ⟨by linarith [hu.1],by linarith [hu.2]⟩) R.c
   have h₀ : (0 : ℝ) ∈ Ioo (-1 : ℝ) 1 := by constructor <;> norm_num
-  have hv' : v ∈ ball 0 T.radius := by
-    rw [show T.radius = W.coefficients.radius from W.radius l hl]
-    exact ball_subset_ball B.le hv
   have hJ := ((he 0 h₀).complexStructure _ hs z.2 (T.tube (z,v))).trans
     ((he σ hσ).complexStructure _ hs z.2 (T.tube (z,v))).symm
   rw [show (z.1,z.2) = z from Prod.eta z] at hJ
@@ -84,7 +81,7 @@ private theorem actual_unmask (B : Fields W) (l : ℝ) (hl : W.start ≤ l)
   obtain ⟨hp,hf⟩ := B.native l hl z hz v hv σ hσ
   rw [hy,hp₀,hf₀,hp,hf]
   refine ⟨?_,T.continuationZerothResidualInFrame_eq_of_exactData (he 0 h₀) (he σ hσ) z hs v⟩
-  simp only [SpatialStripTube.continuationPrincipalInFrame,dite_eq_left hv']
+  unfold SpatialStripTube.continuationPrincipalInFrame
   rw [hJ]
 
 /-- Decode the localized jet of this completed coordinate, with the same real
