@@ -1,0 +1,17 @@
+# Compact continuation collars for coupled Hamiltonian flows
+
+## Which comparison uses this construction
+
+The outgoing compact comparisons in both directions use the actual image of the ordinary stage under the [upper-boundary isotopy](../../../JainFirst/Unconditional/CompactCompositionFrames/Outgoing.lean#L51-L77). Its Hamiltonian flow can couple the coordinates of the product. The previously checked [nine cases](../../../JainFirst/Pairwise/NativeSelectedContinuationRegularityPaper.lean#L63-L84) do not list this pair. The two directions here share the same lower and upper branes and each uses its own exact endpoint data.
+
+[The application](../../../JainFirst/Unconditional/CompactPhysicalCollar/Family.lean) works at **every** parameter of a compact continuation family given the two nondegenerate ends and complete limit levels. It constructs a single family of frames over a whole ray for each sign, then provides the local source and target gauges at each base length for that same family. These are the original weighted trace spaces. The construction permits any finite-dimensional chord-flow coordinates at the matched chord.
+
+[The matrix calculation](../../../JainFirst/Unconditional/CompactPhysicalCollar/Raw.lean) evaluates the frame on the compactified strip with the physical flow restored. [On the transition region](../../../JainFirst/Unconditional/CompactPhysicalCollar/Joint.lean) the splice is smooth in position and length. [On the two exterior regions](../../../JainFirst/Unconditional/CompactPhysicalCollar/Sides.lean) the continuation side is fixed while the autonomous strip is translated. [The translation estimates](../../../JainFirst/Unconditional/CompactPhysicalCollar/Jets.lean) control the first jet after the full ambient flow. This gives uniform control on the closed strip and [continuity of the equation](../../../JainFirst/Unconditional/CompactPhysicalCollar/Gauges.lean) in the original local gauges. The trace planes, the centre and the derivative of the readout are retained in [both collars](../../../JainFirst/Unconditional/CompactPhysicalCollar/Collar.lean).
+
+## Verification
+
+[Checked source](https://github.com/gexahedron/unit-vector-flows-lean/commit/087c1c963a2f602af4f3b9f00b64f6d92eaf728e) · [contribution manifest](https://github.com/gexahedron/unit-vector-flows-lean/blob/087c1c963a2f602af4f3b9f00b64f6d92eaf728e/ci/lean/contributions/compact-physical-collar-ea58.json) · [compiler receipts](checked.json) · [all declarations](audit.txt)
+
+Fresh Mac run `1797197425956737000` checked 18 roots with warnings treated as errors. I verified the owned sources at this commit, direct dependencies, fresh outputs, controller and compiler hashes and 107793 inherited digests. The recursive axiom audit includes 972 declarations, 863 of them private. It found only `propext`, `Quot.sound` and `Classical.choice`. The inputs to this result were reviewed against the original geometric statement above.
+
+The [Linux run](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/49167167534/attempts/1) for the checked source, [job 151249278048](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/49167167534/job/151249278048), was still running when reviewed. There was no published checkpoint or failing root at that point. This extends the coupled endpoint case of `continuation-maps--breaking-equation-continuity`. The sliced inverse and coverage actions remain open.
