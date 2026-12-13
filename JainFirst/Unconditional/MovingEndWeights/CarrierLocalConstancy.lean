@@ -46,6 +46,8 @@ open JainFirst.Unconditional.ContinuationLevelClass
 open JainFirst.Unconditional.RelativeHomotopyChartCover
 
 set_option autoImplicit false
+set_option quotPrecheck false
+set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 4096
 set_option synthInstance.maxSize 1200
@@ -83,8 +85,8 @@ variable {U : Set (Dart E → UnitSphere)}
 local notation "WB" => NativeCylindricalAdmissible.bufferedWindow W
 
 variable (forward : Bool)
-  (Kplus : Family G φ edge hRef upper hUpper hR WB s a (retainedData hQ W p s b) forward)
-  (Kminus : Family G φ edge hRef upper hUpper hR WB s a (retainedData hQ W p s b) (!forward))
+  (Kplus : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) forward)
+  (Kminus : Family G φ edge hRef upper hUpper hR (NativeCylindricalAdmissible.bufferedWindow W) s a (retainedData hQ W p s b) (!forward))
   (bp bm : HilbertParameters) (c : HilbertParameters × HilbertParameters)
 
 local notation "Param" => (ℝ × (HilbertParameters × HilbertParameters))
@@ -95,7 +97,7 @@ local notation "Hi" => (fun (_ : Param) (_ : CI) ↦ High)
 local notation "HView" t:max w:max =>
   relativeStripCoefficientView G edge hRef upper hUpper hR WB s a forward t w
 
-variable {input output : C(CI,Target)}
+variable {input output : C(ChordInterval,CylindricalTarget edge)}
 
 local notation "N" => NativeCarrier Fam Lo Hi input output
 local notation "nm" => nativeMap Fam Lo Hi input output
