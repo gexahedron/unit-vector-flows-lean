@@ -1,0 +1,15 @@
+# Compact energy at a fixed index-zero member
+
+This continues [Quadradot’s argument in #433](https://github.com/gexahedron/unit-vector-flows-lean/pull/433). The correction makes the sphere-product binders explicit, targets the central-level conditional without rewriting either end datum, and applies the calibration to the precise element of the boundary kernel. It also bounds elaboration and uses the current dependent-if lemma. The original theorem statement, contribution manifest and declaration audit are preserved.
+
+Take the original two calibrated branes and suppose a sequence of index-zero members at the same parameter has a matched chain. Give the central and autonomous levels their actual represented indices. The limiting energy along the prescribed subsequence equals the sum of all level energies minus π times the sum of those indices. Each end term includes the integral of the original Hamiltonian and the transverse reparametrization class of the complete path. Matching cancels these terms, including at the central level. The curvature integral passes to the limit there and vanishes on the autonomous levels. The remaining closed class has Maslov index zero minus the sum of the level indices, giving the stated sign.
+
+This argument uses no sign bound on the indices. It requires the extracted matched chain and its index witnesses. Nonnegativity, exhaustion and the boundary count are separate steps in [#492](https://github.com/gexahedron/unit-vector-flows-lean/issues/492).
+
+## Verification
+
+[Checked source](https://github.com/gexahedron/unit-vector-flows-lean/commit/964ec001d47879559b55ff5dff42a269729a1b2b) · [contribution manifest](https://github.com/gexahedron/unit-vector-flows-lean/blob/964ec001d47879559b55ff5dff42a269729a1b2b/ci/lean/contributions/compact-chain-map-fixed-member-matched-energy.json) · [compiler receipts](checked.json) · [all declarations](audit.txt)
+
+Fresh Mac run `1797193419923825000` checked 2 roots with warnings treated as errors. I verified the owned sources at this commit, direct dependencies, fresh outputs, controller and compiler hashes and 44876 inherited digests. The recursive axiom audit includes 38 declarations, 33 of them private. It found only `propext`, `Quot.sound` and `Classical.choice`. The inputs to this result were reviewed against the original geometric statement above.
+
+The [original Linux attempt](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/49076005156/attempts/1) for [`bf7f69ae3`](https://github.com/gexahedron/unit-vector-flows-lean/commit/bf7f69ae384b6bd47eecfad4a63122efce29e51e) timed out in dependencies after `JainFirst.Unconditional.CylindricalEndData.ImageEnd.Embeddings` at 21768/21788. Its [checkpoint](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/49076005156/artifacts/16670705162) supplies no proof verdict. The [Linux run on this repair](https://github.com/gexahedron/unit-vector-flows-lean/actions/runs/49159346726/attempts/1) was pending at review. Both owned roots passed locally. This supporting proof leaves `compact-comparisons--chain-map-identities` open.
