@@ -86,20 +86,20 @@ variable {V K : Type} [DecidableEq E] [Field K]
   (G : Graph V E) (φ : ∀ v, Fin 3 ≃ G.Incident v)
   {radius : ℝ} (hR : 0 < radius) (hs : radius < 1 / 8)
   (edge : E) (tag : Finset E × Bool) (f : E → Kˣ)
-  {L U : Set Target}
+  {L U : Set (Dart E → UnitSphere)}
 
 /-- Read the existing physical character at the two actual supports.
 For the outgoing tag the upper set is the transported upper, not the
 untransported graph stage. -/
 def compositionPhysicalWeight (hL : L = G.vertexConstraint)
     (hU : U = nativeTraceEndUpperSupport hR hs edge tag) :
-    ↥(PolygonClass (TopCat.of Target) (stripLabels L U)) → Kˣ := by
+    ↥(PolygonClass (TopCat.of (Dart E → UnitSphere)) (stripLabels L U)) → Kˣ := by
   subst L
   exact compactPhysicalClassWeight G φ hR hs edge tag f hU
 
 private theorem compositionPhysicalWeight_add (hL : L = G.vertexConstraint)
     (hU : U = nativeTraceEndUpperSupport hR hs edge tag)
-    (x y : ↥(PolygonClass (TopCat.of Target) (stripLabels L U))) :
+    (x y : ↥(PolygonClass (TopCat.of (Dart E → UnitSphere)) (stripLabels L U))) :
     compositionPhysicalWeight G φ hR hs edge tag f hL hU (x + y) =
       compositionPhysicalWeight G φ hR hs edge tag f hL hU x *
       compositionPhysicalWeight G φ hR hs edge tag f hL hU y := by

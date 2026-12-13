@@ -113,9 +113,13 @@ private theorem clamped_physical_clocks (p : R.Matched) {ε : ℝ} (hε : 0 < ε
   refine ⟨l, r, ?_, ?_⟩
   · intro s t
     rcases param_cases s with rfl | rfl | ⟨x, rfl⟩
-    · rw [l.source, (p.outer_chords hg t).1, p.left.atOutput, dist_self]
+    · rw [l.source]
+      change dist (p.preglue T (chordStart, t)) (p.left.map (chordStart, t)) < ε / 2
+      rw [(p.outer_chords hg t).1, p.left.atOutput, dist_self]
       exact half_pos hε
-    · rw [l.target, p.left.atInput]
+    · rw [l.target]
+      change dist (p.preglue T (stripParameter 0, t)) (p.left.map (chordFinish, t)) < ε / 2
+      rw [p.left.atInput]
       exact (hmid 0 ⟨by norm_num, zero_le_one⟩ t).trans (by linarith only [hε])
     change dist (p.preglue T (min (lengthShift (-T) (stripParameter x)) (stripParameter 0), t)) _ < _
     rw [lengthShift_stripParameter]
@@ -132,14 +136,18 @@ private theorem clamped_physical_clocks (p : R.Matched) {ε : ℝ} (hε : 0 < ε
     refine hjoin _ _ t ?_ hn
     by_cases h' : x + -T ≤ 0
     · rw [min_eq_left (stripParameter_strictMono.monotone h')]
-      exact hmid _ ⟨(lt_of_not_ge h).le, h'⟩ t
+      exact hmid _ ⟨(lt_of_not_ge h).le, h'.trans zero_le_one⟩ t
     · rw [min_eq_right (stripParameter_strictMono.monotone (le_of_not_ge h'))]
       exact hmid 0 ⟨by norm_num, zero_le_one⟩ t
   · intro s t
     rcases param_cases s with rfl | rfl | ⟨x, rfl⟩
-    · rw [r.source, p.right.atOutput]
+    · rw [r.source]
+      change dist (p.preglue T (stripParameter 0, t)) (p.right.map (chordStart, t)) < ε / 2
+      rw [p.right.atOutput]
       exact (hmid 0 ⟨by norm_num, zero_le_one⟩ t).trans (by linarith only [hε])
-    · rw [r.target, (p.outer_chords hg t).2, p.right.atInput, dist_self]
+    · rw [r.target]
+      change dist (p.preglue T (chordFinish, t)) (p.right.map (chordFinish, t)) < ε / 2
+      rw [(p.outer_chords hg t).2, p.right.atInput, dist_self]
       exact half_pos hε
     change dist (p.preglue T (max (lengthShift T (stripParameter x)) (stripParameter 0), t)) _ < _
     rw [lengthShift_stripParameter]
@@ -180,17 +188,20 @@ theorem exists_compact_signed_splice_radius (p : R.Matched)
     m.nondegenerate.1.isSmoothEmbedding
   let j₁ := SmoothEmbedding.ofIsSmoothEmbedding m.high.embedding
     m.nondegenerate.2.1.isSmoothEmbedding
-  have h₀ : range j₀ = R.lower := m.low_support
-  have h₁ : range j₁ = R.upper := m.high_support
+  have h₀ : range j₀ = R.lower := by
+    simpa only [j₀, SmoothEmbedding.coe_ofIsSmoothEmbedding, BraneData.support] using m.low_support
+  have h₁ : range j₁ = R.upper := by
+    simpa only [j₁, SmoothEmbedding.coe_ofIsSmoothEmbedding, BraneData.support] using m.high_support
   have hret : Nonempty (SquareNeighborhoodRetracts Target (Dart E → Vec3) R.lower R.upper) := by
     have hn₀ : R.lower.Nonempty := ⟨_, p.left.atLower 0⟩
     have hn₁ : R.upper.Nonempty := ⟨_, p.left.atUpper 0⟩
     let : Nonempty Target := ⟨p.output.val 0⟩
     let : Nonempty m.low.carrier := range_nonempty_iff_nonempty.mp (h₀.symm ▸ hn₀)
     let : Nonempty m.high.carrier := range_nonempty_iff_nonempty.mp (h₁.symm ▸ hn₁)
-    rw [← h₀, ← h₁]
-    exact nonempty_squareNeighborhoodRetracts_of_ambientEmbedding
+    have hr := nonempty_squareNeighborhoodRetracts_of_ambientEmbedding
       (cobordismFixedBoundary_sphereProductInclusion (Dart E)) j₀ j₁
+    exact (congrArg₂ (fun A B : Set Target ↦
+      Nonempty (SquareNeighborhoodRetracts Target (Dart E → Vec3) A B)) h₀ h₁) ▸ hr
   obtain ⟨ret⟩ := hret
   obtain ⟨ε, hε, hclass⟩ := exists_pos_signedClass_eq_sum_near_reference_sewn_clocks
     ret (show IsCompact (univ : Set Target) from isCompact_univ) hl hu
