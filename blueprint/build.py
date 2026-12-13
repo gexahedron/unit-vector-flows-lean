@@ -277,6 +277,12 @@ def fixed_graph(data, view='grouped'):
     assert edges == expected_edges, "Frozen SVG edge mismatch"
     for key, group in svg_nodes.items():
         node = live[key]
+        if node.get('paperResult'):
+            number = group.find(f'.//{{{SVG_NS}}}text')
+            assert number is not None and number.text == node['paperLabel'], \
+                f'Frozen paper number differs from the action: {key}'
+            number.set('font-weight', 'bold')
+            number.set('fill', '#203951')
         fill, stroke = COLORS[node["status"]]
         inputs_formalized = open_with_formalized_inputs(node, live)
         group.set('data-inputs-formalized', str(inputs_formalized).lower())
@@ -586,6 +592,10 @@ def add_math_references(data, reference_dir=None):
         keys = binding["references"]
         assert keys and len(keys) == len(set(keys)), f"Missing/duplicate mathematical references: {node['id']}"
         assert all(key in references for key in keys), f"Unknown mathematical reference: {node['id']}"
+        if node.get("paperResult"):
+            first = references[keys[0]]
+            assert first["source"] == "manuscript" and first.get("texLabel") == node["paperResult"], \
+                f"Wrong manuscript statement for {node['id']}"
         assert binding["context"], f"Missing mathematical context: {node['id']}"
         node["mathReferences"] = keys
         node["mathContext"] = binding["context"]

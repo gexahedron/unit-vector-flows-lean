@@ -416,7 +416,8 @@ function show(id) {
     body.append(element('h3','Dependencies')); const list=element('ul');
     const conditions=new Map((n.conditionalOn || []).map(input=>[input.node,input.hypothesis]));
     for(const key of n.needs) {
-      const input=nodes.get(key), li=element('li'), a=element('a',input.title);
+      const input=nodes.get(key), li=element('li');
+      const a=element('a',input.paperResult ? input.paperLabel+' · '+input.title : input.title);
       a.href='#'+key; a.onclick=e=>{e.preventDefault();show(key);};
       li.append(a,element('span',' · '+statusNames[input.status],'meta'));
       if(conditions.has(key)) li.append(element('p',conditions.get(key),'meta'));
@@ -431,6 +432,7 @@ function show(id) {
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
+  dialog.scrollTop = 0;
   pointer = null; updateHover(null);
 }
 function showAlias(id) {
