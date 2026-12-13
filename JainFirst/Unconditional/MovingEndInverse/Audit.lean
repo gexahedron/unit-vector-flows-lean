@@ -1,0 +1,1594 @@
+module
+
+public import JainFirst.Unconditional.MovingEndInverse.Slice
+import all JainFirst.Unconditional.MovingEndInverse.Slice
+public import JainFirst.Unconditional.MovingEndInverse.Splice
+import all JainFirst.Unconditional.MovingEndInverse.Splice
+public import JainFirst.Unconditional.MovingEndInverse.Column
+import all JainFirst.Unconditional.MovingEndInverse.Column
+public import JainFirst.Unconditional.MovingEndInverse.Models
+import all JainFirst.Unconditional.MovingEndInverse.Models
+public import JainFirst.Unconditional.MovingEndInverse.Uniform
+import all JainFirst.Unconditional.MovingEndInverse.Uniform
+public import JainFirst.Unconditional.MovingEndInverse.Gauge
+import all JainFirst.Unconditional.MovingEndInverse.Gauge
+public import JainFirst.Unconditional.MovingEndInverse.Native
+import all JainFirst.Unconditional.MovingEndInverse.Native
+public import JainFirst.Unconditional.MovingEndInverse.Weighted
+import all JainFirst.Unconditional.MovingEndInverse.Weighted
+public import JainFirst.Unconditional.MovingEndInverse.Ordinary
+import all JainFirst.Unconditional.MovingEndInverse.Ordinary
+public import JainFirst.Unconditional.MovingEndInverse.Support
+import all JainFirst.Unconditional.MovingEndInverse.Support
+public import JainFirst.Unconditional.MovingEndInverse.Response
+import all JainFirst.Unconditional.MovingEndInverse.Response
+public import JainFirst.Unconditional.MovingEndInverse.Local
+import all JainFirst.Unconditional.MovingEndInverse.Local
+public import JainFirst.Unconditional.MovingEndInverse.Observation
+import all JainFirst.Unconditional.MovingEndInverse.Observation
+public import JainFirst.Unconditional.MovingEndInverse.Recoveries
+import all JainFirst.Unconditional.MovingEndInverse.Recoveries
+public import JainFirst.Unconditional.MovingEndInverse.Recenter
+import all JainFirst.Unconditional.MovingEndInverse.Recenter
+public import JainFirst.Unconditional.MovingEndInverse.Center
+import all JainFirst.Unconditional.MovingEndInverse.Center
+public import JainFirst.Unconditional.MovingEndInverse.Cutoffs
+import all JainFirst.Unconditional.MovingEndInverse.Cutoffs
+public import JainFirst.Unconditional.MovingEndInverse.Plateau
+import all JainFirst.Unconditional.MovingEndInverse.Plateau
+public import JainFirst.Unconditional.MovingEndInverse.Merge
+import all JainFirst.Unconditional.MovingEndInverse.Merge
+public import JainFirst.Unconditional.MovingEndInverse.Parameter
+import all JainFirst.Unconditional.MovingEndInverse.Parameter
+public import JainFirst.Unconditional.MovingEndInverse.Signed
+import all JainFirst.Unconditional.MovingEndInverse.Signed
+public import JainFirst.Unconditional.MovingEndInverse.Three
+import all JainFirst.Unconditional.MovingEndInverse.Three
+public import JainFirst.Unconditional.MovingEndInverse.EndInverse
+import all JainFirst.Unconditional.MovingEndInverse.EndInverse
+public import JainFirst.Unconditional.MovingEndInverse.Fixed
+import all JainFirst.Unconditional.MovingEndInverse.Fixed
+public import JainFirst.Unconditional.MovingEndInverse.Matches
+import all JainFirst.Unconditional.MovingEndInverse.Matches
+public import JainFirst.Unconditional.MovingEndInverse.Separate
+import all JainFirst.Unconditional.MovingEndInverse.Separate
+public import JainFirst.Unconditional.MovingEndInverse.State
+import all JainFirst.Unconditional.MovingEndInverse.State
+public import JainFirst.Unconditional.MovingEndInverse.Fibres
+import all JainFirst.Unconditional.MovingEndInverse.Fibres
+public import JainFirst.Unconditional.MovingEndInverse.Fields
+import all JainFirst.Unconditional.MovingEndInverse.Fields
+public import JainFirst.Unconditional.MovingEndInverse.Framed
+import all JainFirst.Unconditional.MovingEndInverse.Framed
+public import JainFirst.Unconditional.MovingEndInverse.Attach
+import all JainFirst.Unconditional.MovingEndInverse.Attach
+public import JainFirst.Unconditional.MovingEndInverse.ParameterAE
+import all JainFirst.Unconditional.MovingEndInverse.ParameterAE
+public import JainFirst.Unconditional.MovingEndInverse.Tail
+import all JainFirst.Unconditional.MovingEndInverse.Tail
+public import JainFirst.Unconditional.MovingEndInverse.Motion
+import all JainFirst.Unconditional.MovingEndInverse.Motion
+public import JainFirst.Unconditional.MovingEndInverse.ObservationSupport
+import all JainFirst.Unconditional.MovingEndInverse.ObservationSupport
+public import JainFirst.Unconditional.MovingEndInverse.Columns
+import all JainFirst.Unconditional.MovingEndInverse.Columns
+public import JainFirst.Unconditional.MovingEndInverse.Image
+import all JainFirst.Unconditional.MovingEndInverse.Image
+public import JainFirst.Unconditional.MovingEndInverse.Physical
+import all JainFirst.Unconditional.MovingEndInverse.Physical
+public import JainFirst.Unconditional.MovingEndInverse.Transport
+import all JainFirst.Unconditional.MovingEndInverse.Transport
+public import JainFirst.Unconditional.MovingEndInverse.Offset
+import all JainFirst.Unconditional.MovingEndInverse.Offset
+public import JainFirst.Unconditional.MovingEndInverse.Symbol
+import all JainFirst.Unconditional.MovingEndInverse.Symbol
+public import JainFirst.Unconditional.MovingEndInverse.Adopt
+import all JainFirst.Unconditional.MovingEndInverse.Adopt
+public import JainFirst.Unconditional.MovingEndInverse.Displaced
+import all JainFirst.Unconditional.MovingEndInverse.Displaced
+public import JainFirst.Unconditional.MovingEndInverse.PointModel
+import all JainFirst.Unconditional.MovingEndInverse.PointModel
+public import JainFirst.Unconditional.MovingEndInverse.Variation
+import all JainFirst.Unconditional.MovingEndInverse.Variation
+public import JainFirst.Unconditional.MovingEndInverse.ReadSymbol
+import all JainFirst.Unconditional.MovingEndInverse.ReadSymbol
+public import JainFirst.Unconditional.MovingEndInverse.Fibre
+import all JainFirst.Unconditional.MovingEndInverse.Fibre
+public import JainFirst.Unconditional.MovingEndInverse.Index
+import all JainFirst.Unconditional.MovingEndInverse.Index
+public import JainFirst.Unconditional.MovingEndInverse.JointGauge
+import all JainFirst.Unconditional.MovingEndInverse.JointGauge
+public import JainFirst.Unconditional.MovingEndInverse.IndexAt
+import all JainFirst.Unconditional.MovingEndInverse.IndexAt
+public import JainFirst.Unconditional.MovingEndInverse.Slope
+import all JainFirst.Unconditional.MovingEndInverse.Slope
+public import JainFirst.Unconditional.MovingEndInverse.Location
+import all JainFirst.Unconditional.MovingEndInverse.Location
+public import JainFirst.Unconditional.MovingEndInverse.Changes
+import all JainFirst.Unconditional.MovingEndInverse.Changes
+public import JainFirst.Unconditional.MovingEndInverse.Traces
+import all JainFirst.Unconditional.MovingEndInverse.Traces
+public import JainFirst.Unconditional.MovingEndInverse.Length
+import all JainFirst.Unconditional.MovingEndInverse.Length
+public import JainFirst.Unconditional.MovingEndInverse.Agreement
+import all JainFirst.Unconditional.MovingEndInverse.Agreement
+public import JainFirst.Unconditional.MovingEndInverse.Patch
+import all JainFirst.Unconditional.MovingEndInverse.Patch
+public import JainFirst.Unconditional.MovingEndInverse.Member
+import all JainFirst.Unconditional.MovingEndInverse.Member
+public import JainFirst.Unconditional.MovingEndInverse.Distances
+import all JainFirst.Unconditional.MovingEndInverse.Distances
+public import JainFirst.Unconditional.MovingEndInverse.Components
+import all JainFirst.Unconditional.MovingEndInverse.Components
+public import JainFirst.Unconditional.MovingEndInverse.PullColumn
+import all JainFirst.Unconditional.MovingEndInverse.PullColumn
+public import JainFirst.Unconditional.MovingEndInverse.Test
+import all JainFirst.Unconditional.MovingEndInverse.Test
+public import JainFirst.Unconditional.MovingEndInverse.TestInsert
+import all JainFirst.Unconditional.MovingEndInverse.TestInsert
+public import JainFirst.Unconditional.MovingEndInverse.FrameTest
+import all JainFirst.Unconditional.MovingEndInverse.FrameTest
+public import JainFirst.Unconditional.MovingEndInverse.Triplet
+import all JainFirst.Unconditional.MovingEndInverse.Triplet
+public import JainFirst.Unconditional.MovingEndInverse.Orbit
+import all JainFirst.Unconditional.MovingEndInverse.Orbit
+public import JainFirst.Unconditional.MovingEndInverse.OrbitPhysical
+import all JainFirst.Unconditional.MovingEndInverse.OrbitPhysical
+public import JainFirst.Unconditional.MovingEndInverse.Located
+import all JainFirst.Unconditional.MovingEndInverse.Located
+public import JainFirst.Unconditional.MovingEndInverse.OrbitJet
+import all JainFirst.Unconditional.MovingEndInverse.OrbitJet
+public import JainFirst.Unconditional.MovingEndInverse.OrbitImage
+import all JainFirst.Unconditional.MovingEndInverse.OrbitImage
+public import JainFirst.Unconditional.MovingEndInverse.OrbitLocation
+import all JainFirst.Unconditional.MovingEndInverse.OrbitLocation
+public import JainFirst.Unconditional.MovingEndInverse.OrbitPart
+import all JainFirst.Unconditional.MovingEndInverse.OrbitPart
+public import JainFirst.Unconditional.MovingEndInverse.MemberPart
+import all JainFirst.Unconditional.MovingEndInverse.MemberPart
+public import JainFirst.Unconditional.MovingEndInverse.NeckInverse
+import all JainFirst.Unconditional.MovingEndInverse.NeckInverse
+public import JainFirst.Unconditional.MovingEndInverse.Vertical
+import all JainFirst.Unconditional.MovingEndInverse.Vertical
+public import JainFirst.Unconditional.MovingEndInverse.NeckControl
+import all JainFirst.Unconditional.MovingEndInverse.NeckControl
+public import JainFirst.Unconditional.MovingEndInverse.NeckSlope
+import all JainFirst.Unconditional.MovingEndInverse.NeckSlope
+public import JainFirst.Unconditional.MovingEndInverse.NeckDefect
+import all JainFirst.Unconditional.MovingEndInverse.NeckDefect
+public import JainFirst.Unconditional.MovingEndInverse.NeckCompare
+import all JainFirst.Unconditional.MovingEndInverse.NeckCompare
+public import JainFirst.Unconditional.MovingEndInverse.NeckPatch
+import all JainFirst.Unconditional.MovingEndInverse.NeckPatch
+public import JainFirst.Unconditional.MovingEndInverse.Align
+import all JainFirst.Unconditional.MovingEndInverse.Align
+public import JainFirst.Unconditional.MovingEndInverse.Grow
+import all JainFirst.Unconditional.MovingEndInverse.Grow
+public import JainFirst.Unconditional.MovingEndInverse.Stable
+import all JainFirst.Unconditional.MovingEndInverse.Stable
+public import JainFirst.Unconditional.MovingEndInverse.Joint
+import all JainFirst.Unconditional.MovingEndInverse.Joint
+public import JainFirst.Unconditional.MovingEndInverse.ParameterFamily
+import all JainFirst.Unconditional.MovingEndInverse.ParameterFamily
+public import JainFirst.Unconditional.MovingEndInverse.PhysicalPhase
+import all JainFirst.Unconditional.MovingEndInverse.PhysicalPhase
+public import JainFirst.Unconditional.MovingEndInverse.PhysicalEstimate
+import all JainFirst.Unconditional.MovingEndInverse.PhysicalEstimate
+public import JainFirst.Unconditional.MovingEndInverse.StableAt
+import all JainFirst.Unconditional.MovingEndInverse.StableAt
+public import JainFirst.Unconditional.MovingEndInverse.Family
+import all JainFirst.Unconditional.MovingEndInverse.Family
+public import JainFirst.Unconditional.MovingEndInverse.Rate
+import all JainFirst.Unconditional.MovingEndInverse.Rate
+public import JainFirst.Unconditional.MovingEndInverse.Spectrum
+import all JainFirst.Unconditional.MovingEndInverse.Spectrum
+public import JainFirst.Unconditional.MovingEndInverse.OrbitUnit
+import all JainFirst.Unconditional.MovingEndInverse.OrbitUnit
+public import JainFirst.Unconditional.MovingEndInverse.OrbitModel
+import all JainFirst.Unconditional.MovingEndInverse.OrbitModel
+public import JainFirst.Unconditional.MovingEndInverse.Retained
+import all JainFirst.Unconditional.MovingEndInverse.Retained
+public import JainFirst.Unconditional.MovingEndInverse.Input
+import all JainFirst.Unconditional.MovingEndInverse.Input
+public import JainFirst.Unconditional.MovingEndInverse.Output
+import all JainFirst.Unconditional.MovingEndInverse.Output
+public import JainFirst.Unconditional.MovingEndInverse.LocalIsolation
+import all JainFirst.Unconditional.MovingEndInverse.LocalIsolation
+public import JainFirst.Unconditional.MovingEndInverse.AdoptEach
+import all JainFirst.Unconditional.MovingEndInverse.AdoptEach
+public import JainFirst.Unconditional.MovingEndInverse.RegularZero
+import all JainFirst.Unconditional.MovingEndInverse.RegularZero
+public import JainFirst.Unconditional.MovingEndInverse.RegularMember
+import all JainFirst.Unconditional.MovingEndInverse.RegularMember
+public import JainFirst.Unconditional.MovingEndInverse.Degree
+import all JainFirst.Unconditional.MovingEndInverse.Degree
+public import JainFirst.Unconditional.MovingEndInverse.EnergyBound
+import all JainFirst.Unconditional.MovingEndInverse.EnergyBound
+public import JainFirst.Unconditional.MovingEndInverse.FiniteFamily
+import all JainFirst.Unconditional.MovingEndInverse.FiniteFamily
+public import JainFirst.Unconditional.MovingEndInverse.MemberData
+import all JainFirst.Unconditional.MovingEndInverse.MemberData
+public import JainFirst.Unconditional.MovingEndInverse.OrbitData
+import all JainFirst.Unconditional.MovingEndInverse.OrbitData
+public import JainFirst.Unconditional.MovingEndInverse.OrbitFinite
+import all JainFirst.Unconditional.MovingEndInverse.OrbitFinite
+public import JainFirst.Unconditional.MovingEndInverse.Representative
+import all JainFirst.Unconditional.MovingEndInverse.Representative
+public import JainFirst.Unconditional.MovingEndInverse.MovingFatou
+import all JainFirst.Unconditional.MovingEndInverse.MovingFatou
+public import JainFirst.Unconditional.MovingEndInverse.Density
+import all JainFirst.Unconditional.MovingEndInverse.Density
+public import JainFirst.Unconditional.MovingEndInverse.Profile
+import all JainFirst.Unconditional.MovingEndInverse.Profile
+public import JainFirst.Unconditional.MovingEndInverse.Seen
+import all JainFirst.Unconditional.MovingEndInverse.Seen
+public import JainFirst.Unconditional.MovingEndInverse.Matched
+import all JainFirst.Unconditional.MovingEndInverse.Matched
+public import JainFirst.Unconditional.MovingEndInverse.Fill
+import all JainFirst.Unconditional.MovingEndInverse.Fill
+public import JainFirst.Unconditional.MovingEndInverse.FiniteCollars
+import all JainFirst.Unconditional.MovingEndInverse.FiniteCollars
+public import JainFirst.Unconditional.MovingEndInverse.Finish
+import all JainFirst.Unconditional.MovingEndInverse.Finish
+public import JainFirst.Unconditional.MovingEndInverse.Quiet
+import all JainFirst.Unconditional.MovingEndInverse.Quiet
+public import JainFirst.Unconditional.MovingEndInverse.Constant
+import all JainFirst.Unconditional.MovingEndInverse.Constant
+public import JainFirst.Unconditional.MovingEndInverse.Further
+import all JainFirst.Unconditional.MovingEndInverse.Further
+public import JainFirst.Unconditional.MovingEndInverse.Between
+import all JainFirst.Unconditional.MovingEndInverse.Between
+public import JainFirst.Unconditional.MovingEndInverse.Paths
+import all JainFirst.Unconditional.MovingEndInverse.Paths
+public import JainFirst.Unconditional.MovingEndInverse.ReadFar
+import all JainFirst.Unconditional.MovingEndInverse.ReadFar
+public import JainFirst.Unconditional.MovingEndInverse.Layer
+import all JainFirst.Unconditional.MovingEndInverse.Layer
+public import JainFirst.Unconditional.MovingEndInverse.Regions
+import all JainFirst.Unconditional.MovingEndInverse.Regions
+public import JainFirst.Unconditional.MovingEndInverse.Recorded
+import all JainFirst.Unconditional.MovingEndInverse.Recorded
+public import JainFirst.Unconditional.MovingEndInverse.ReadMain
+import all JainFirst.Unconditional.MovingEndInverse.ReadMain
+public import JainFirst.Unconditional.MovingEndInverse.ReadFixed
+import all JainFirst.Unconditional.MovingEndInverse.ReadFixed
+public import JainFirst.Unconditional.MovingEndInverse.ReadExtra
+import all JainFirst.Unconditional.MovingEndInverse.ReadExtra
+public import JainFirst.Unconditional.MovingEndInverse.Unpack
+import all JainFirst.Unconditional.MovingEndInverse.Unpack
+public import JainFirst.Unconditional.MovingEndInverse.Lists
+import all JainFirst.Unconditional.MovingEndInverse.Lists
+public import JainFirst.Unconditional.MovingEndInverse.Bounded
+import all JainFirst.Unconditional.MovingEndInverse.Bounded
+public import JainFirst.Unconditional.MovingEndInverse.Diverging
+import all JainFirst.Unconditional.MovingEndInverse.Diverging
+public import JainFirst.Unconditional.MovingEndInverse.Selection
+import all JainFirst.Unconditional.MovingEndInverse.Selection
+public import JainFirst.Unconditional.MovingEndInverse.Path
+import all JainFirst.Unconditional.MovingEndInverse.Path
+public import JainFirst.Unconditional.MovingEndInverse.Link
+import all JainFirst.Unconditional.MovingEndInverse.Link
+public import JainFirst.Unconditional.MovingEndInverse.Integral
+import all JainFirst.Unconditional.MovingEndInverse.Integral
+public import JainFirst.Unconditional.MovingEndInverse.AreaCorrection
+import all JainFirst.Unconditional.MovingEndInverse.AreaCorrection
+public import JainFirst.Unconditional.MovingEndInverse.AreaRound
+import all JainFirst.Unconditional.MovingEndInverse.AreaRound
+public import JainFirst.Unconditional.MovingEndInverse.AreaFixed
+import all JainFirst.Unconditional.MovingEndInverse.AreaFixed
+public import JainFirst.Unconditional.MovingEndInverse.AreaEnd
+import all JainFirst.Unconditional.MovingEndInverse.AreaEnd
+public import JainFirst.Unconditional.MovingEndInverse.AreaIndices
+import all JainFirst.Unconditional.MovingEndInverse.AreaIndices
+public import JainFirst.Unconditional.MovingEndInverse.LowerIndex
+import all JainFirst.Unconditional.MovingEndInverse.LowerIndex
+public import JainFirst.Unconditional.MovingEndInverse.Numeric
+import all JainFirst.Unconditional.MovingEndInverse.Numeric
+public import JainFirst.Unconditional.MovingEndInverse.RoundRead
+import all JainFirst.Unconditional.MovingEndInverse.RoundRead
+public import JainFirst.Unconditional.MovingEndInverse.FixedRead
+import all JainFirst.Unconditional.MovingEndInverse.FixedRead
+public import JainFirst.Unconditional.MovingEndInverse.FiniteRead
+import all JainFirst.Unconditional.MovingEndInverse.FiniteRead
+public import JainFirst.Unconditional.MovingEndInverse.SplitRead
+import all JainFirst.Unconditional.MovingEndInverse.SplitRead
+public import JainFirst.Unconditional.MovingEndInverse.AreaLimit
+import all JainFirst.Unconditional.MovingEndInverse.AreaLimit
+public import JainFirst.Unconditional.MovingEndInverse.Vanishing
+import all JainFirst.Unconditional.MovingEndInverse.Vanishing
+public import JainFirst.Unconditional.MovingEndInverse.NoSplit
+import all JainFirst.Unconditional.MovingEndInverse.NoSplit
+public import JainFirst.Unconditional.MovingEndInverse.Clear
+import all JainFirst.Unconditional.MovingEndInverse.Clear
+public import JainFirst.Unconditional.MovingEndInverse.Whole
+import all JainFirst.Unconditional.MovingEndInverse.Whole
+public import JainFirst.Unconditional.MovingEndInverse.Sole
+import all JainFirst.Unconditional.MovingEndInverse.Sole
+public import JainFirst.Unconditional.MovingEndInverse.Unbroken
+import all JainFirst.Unconditional.MovingEndInverse.Unbroken
+public import JainFirst.Unconditional.MovingEndInverse.Subsequence
+import all JainFirst.Unconditional.MovingEndInverse.Subsequence
+public import JainFirst.Unconditional.MovingEndInverse.MemberFinite
+import all JainFirst.Unconditional.MovingEndInverse.MemberFinite
+public import JainFirst.Unconditional.MovingEndInverse.Choices
+import all JainFirst.Unconditional.MovingEndInverse.Choices
+public import JainFirst.Unconditional.MovingEndInverse.Configs
+import all JainFirst.Unconditional.MovingEndInverse.Configs
+public import JainFirst.Unconditional.MovingEndInverse.Attached
+import all JainFirst.Unconditional.MovingEndInverse.Attached
+public import JainFirst.Unconditional.MovingEndInverse.UniformAt
+import all JainFirst.Unconditional.MovingEndInverse.UniformAt
+public import JainFirst.Unconditional.MovingEndInverse.ChosenMember
+import all JainFirst.Unconditional.MovingEndInverse.ChosenMember
+public import JainFirst.Unconditional.MovingEndInverse.InputAt
+import all JainFirst.Unconditional.MovingEndInverse.InputAt
+public import JainFirst.Unconditional.MovingEndInverse.OutputAt
+import all JainFirst.Unconditional.MovingEndInverse.OutputAt
+public import JainFirst.Unconditional.MovingEndInverse.Application
+import all JainFirst.Unconditional.MovingEndInverse.Application
+public import JainFirst.Unconditional.MovingEndInverse.RetainedInverse
+import all JainFirst.Unconditional.MovingEndInverse.RetainedInverse
+import Lean
+
+/-! Audit the entire selected moving end-breaking inverse, including finite parameter solutions, the same joint derivative and both physical attachments. -/
+
+set_option pp.proofs true
+set_option pp.maxSteps 500000
+set_option pp.deepTerms true
+set_option maxRecDepth 8192
+set_option maxHeartbeats 48000000
+
+#check @JainFirst.Unconditional.MovingEndInverse.sliceInclusion
+#check @JainFirst.Unconditional.MovingEndInverse.inverse_on_physical_slice
+#check @JainFirst.Unconditional.MovingEndInverse.splice_joint
+#check @JainFirst.Unconditional.MovingEndInverse.parameterCut
+#check @JainFirst.Unconditional.MovingEndInverse.parameterCut_apply
+#check @JainFirst.Unconditional.MovingEndInverse.joint_norm
+#check @JainFirst.Unconditional.MovingEndInverse.joint_partition
+#check @JainFirst.Unconditional.MovingEndInverse.joint_defect
+#check @JainFirst.Unconditional.MovingEndInverse.Components
+#check @JainFirst.Unconditional.MovingEndInverse.JointCuts
+#check @JainFirst.Unconditional.MovingEndInverse.Components.budget
+#check @JainFirst.Unconditional.MovingEndInverse.at_one_length
+#check @JainFirst.Unconditional.MovingEndInverse.uniform_joint
+#check @JainFirst.Unconditional.MovingEndInverse.pulledPhase
+#check @JainFirst.Unconditional.MovingEndInverse.kernelGauge
+#check @JainFirst.Unconditional.MovingEndInverse.gauge_joint
+#check @JainFirst.Native.StripAnalysis.nativeJointCuts
+#check @JainFirst.Native.StripAnalysis.HasPhysicalJointInverse
+#check @JainFirst.Native.StripAnalysis.nativeJointInverse
+#check @JainFirst.Unconditional.MovingEndInverse.ordinary_solution
+#check @JainFirst.Unconditional.MovingEndInverse.pullback_on_sole_patch
+#check @JainFirst.Native.StripAnalysis.signed_orbit
+#check @JainFirst.Native.StripAnalysis.inserted_phase_zero
+#check @JainFirst.Native.StripAnalysis.scaled_inserted_phase_bound
+#check @JainFirst.Native.StripAnalysis.breakingShift
+#check @JainFirst.Native.StripAnalysis.breakingSlope
+#check @JainFirst.Native.StripAnalysis.abs_breakingSlope
+#check @JainFirst.Native.StripAnalysis.signed_orbit_response
+#check @JainFirst.Unconditional.MovingEndInverse.LocalRecovery
+#check @JainFirst.Unconditional.MovingEndInverse.local_state
+#check @JainFirst.Unconditional.MovingEndInverse.local_stationary
+#check @JainFirst.Unconditional.MovingEndInverse.local_member
+#check @JainFirst.Native.StripAnalysis.signed_local_recovery
+#check @JainFirst.Native.StripAnalysis.splice_recoveries
+#check @JainFirst.Native.StripAnalysis.shift_fibre_jet
+#check @JainFirst.Native.StripAnalysis.recenter_fibre_bounds
+#check @JainFirst.Native.StripAnalysis.recenter_fibre
+#check @JainFirst.Native.StripAnalysis.smoothSplice_zero
+#check @JainFirst.Native.StripAnalysis.centeredSymbol
+#check @JainFirst.Native.StripAnalysis.centeredSymbol_ds
+#check @JainFirst.Native.StripAnalysis.centeredSymbol_back
+#check @JainFirst.Native.StripAnalysis.shift_twice
+#check @JainFirst.Native.StripAnalysis.shift_sum
+#check @JainFirst.Native.StripAnalysis.shifted_splice_cutoffs
+#check @JainFirst.Native.StripAnalysis.outerIndex
+#check @JainFirst.Native.StripAnalysis.breakingCenter
+#check @JainFirst.Native.StripAnalysis.breakingOffsets
+#check @JainFirst.Native.StripAnalysis.breakingOffsets_sum
+#check @JainFirst.Native.StripAnalysis.outer_plateau
+#check @JainFirst.Native.StripAnalysis.ordinary_window
+#check @JainFirst.Native.StripAnalysis.member_window
+#check @JainFirst.Unconditional.MovingEndInverse.merge_columns
+#check @JainFirst.Native.StripAnalysis.inactive_parameter
+#check @JainFirst.Native.StripAnalysis.active_parameter
+#check @JainFirst.Native.StripAnalysis.member_column
+#check @JainFirst.Native.StripAnalysis.SignedRecovery
+#check @JainFirst.Native.StripAnalysis.signed_recovery
+#check @JainFirst.Native.StripAnalysis.end_recoveries
+#check @JainFirst.Native.StripAnalysis.end_joint_inverse
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_end_coefficients
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.feature_mem
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.matches
+#check @JainFirst.Unconditional.MovingEndInverse.joint_derivative
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.reference_residual
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.original_joint
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.side_fibres
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.reference_end_support
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.background
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.smaller_ends
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.framed
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.derivative
+#check @JainFirst.Unconditional.MovingEndInverse.parameter_derivative_ae
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.tail_position
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue_tail
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.member_gauge_comp
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue_germ
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation.support
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation.transfer
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.observation
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.column_support
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.column_match
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.change
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits.shift
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_eq
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.uniform_change
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_vertical_smooth
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_vertical_injective
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restoredImage
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_represents
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.displaced_image
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.jet
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.current_derivative
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.current_symbol
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.adopt
+#check @JainFirst.Unconditional.MovingEndInverse.joint_at
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.memberPointModel
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.member_observation
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.adopt_symbol
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits.jet_bounds
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_apply
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.matchingTraces
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.fibre
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_inverse
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.state_index
+#check @JainFirst.Native.StripAnalysis.member_joint_index
+#check @JainFirst.Native.StripAnalysis.member_joint_model
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.same_index
+#check @JainFirst.Native.StripAnalysis.MatchesJet
+#check @JainFirst.Native.StripAnalysis.WeightComparison
+#check @JainFirst.Native.StripAnalysis.member_weight_comparison
+#check @JainFirst.Native.StripAnalysis.autonomous_weight_comparison
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.insert
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.extract
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.frame_pair
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.undo
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.uniform_frames
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.lower_pair
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.upper_pair
+#check @JainFirst.Unconditional.MovingEndInverse.slice_length_derivative
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.exterior_jet
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.exterior
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.model
+#check @JainFirst.Native.StripAnalysis.member_offset
+#check @JainFirst.Native.StripAnalysis.orbit_offset
+#check @JainFirst.Native.StripAnalysis.orbit_patch_side
+#check @JainFirst.Native.StripAnalysis.shifted_patch_far
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_patch
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_patch
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.pull_column
+#check @JainFirst.Native.StripAnalysis.PhaseFrame
+#check @JainFirst.Native.StripAnalysis.PhaseFrame.test
+#check @JainFirst.Native.StripAnalysis.PhaseFrame.test_apply
+#check @JainFirst.Native.StripAnalysis.exists_identity_strip
+#check @JainFirst.Native.StripAnalysis.PhaseFrame.insert
+#check @JainFirst.Native.StripAnalysis.PhaseFrame.off_support
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phaseFrame
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phase_frame_apply
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phase_identifies
+#check @JainFirst.Native.StripAnalysis.EndPatch
+#check @JainFirst.Native.StripAnalysis.choose_ends
+#check @JainFirst.Native.StripAnalysis.combine_end_patches
+#check @JainFirst.Pairwise.NativeCylindricalIndexTwoBoundary.selected_orbit_recovery
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_coefficients
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.located_joint
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_jet
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_frame
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbitImage
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_represents
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbitLocation
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_support
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_insertion
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_insertion
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_germ
+#check @JainFirst.Unconditional.MovingCompositionInverse.NeckChart.signed_stationary
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.actual_vertical
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.domain
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.domain_open
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.shift_mem
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.small
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.vertical
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.control
+#check @JainFirst.Native.StripAnalysis.neck_weight
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stationaryData
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.physical_defect
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.compare
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stationary_patch
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.spliced
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.spliced_of_held
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.aligned
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.aligned_of_spliced
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.small_of_spliced
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.far
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable.neck
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable.exterior
+#check @JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.joint
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.parameter_family
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.sliced
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.physical_phase
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.physical_estimate
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.gauge_image_tail
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.stable_at
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.estimate
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.estimate_mono
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.large
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_end_jets
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_lower
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_support
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_profile
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.breaking_spectrum
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.unit_response
+#check @JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.unit_response_of_frame
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_orbit_model
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_joint
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.positive_joint_inverse
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.negative_joint_inverse
+#check @JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.isolated_in_fibre
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.adopted_index
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.regular_zero_estimate
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.moving_regular_member
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.fixedHDegree
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_degree_comparison
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.AtMovingIndex
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_degree_fixed
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_energy_bound
+#check @JainFirst.Unconditional.MovingEndInverse.finite_from_limits
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.HasMovingModel
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.HasOrbitModel
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.FiniteRegularProfile
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.finite_regular_profile
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.IsRepresentative
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.representative_exists
+#check @JainFirst.Unconditional.MovingEndInverse.sum_moving_windows
+#check @JainFirst.Unconditional.MovingEndInverse.moving_window_fatou
+#check @JainFirst.Unconditional.MovingEndInverse.sum_moving_window_limits
+#check @JainFirst.Unconditional.MovingEndInverse.moving_energy_le
+#check @JainFirst.Unconditional.MovingEndInverse.moving_energy_off_finsets
+#check @JainFirst.Unconditional.MovingEndInverse.moving_density
+#check @JainFirst.Unconditional.MovingEndInverse.SameStructure
+#check @JainFirst.Unconditional.MovingEndInverse.profile_input
+#check @JainFirst.Unconditional.MovingEndInverse.Seen
+#check @JainFirst.Unconditional.MovingEndInverse.seen_of_filling
+#check @JainFirst.Unconditional.MovingEndInverse.Seen.values
+#check @JainFirst.Unconditional.MovingEndInverse.Seen.segment
+#check @JainFirst.Unconditional.MovingEndInverse.Seen.slices
+#check @JainFirst.Unconditional.MovingEndInverse.seen_energy_le
+#check @JainFirst.Unconditional.MovingEndInverse.NearBetween
+#check @JainFirst.Unconditional.MovingEndInverse.seen_matched
+#check @JainFirst.Unconditional.MovingEndInverse.CanFill
+#check @JainFirst.Unconditional.MovingEndInverse.finite_fill
+#check @JainFirst.Unconditional.MovingEndInverse.single_fill
+#check @JainFirst.Unconditional.MovingEndInverse.end_fill
+#check @JainFirst.Unconditional.MovingEndInverse.finite_collars
+#check @JainFirst.Unconditional.MovingEndInverse.finish_window
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet.keep
+#check @JainFirst.Unconditional.MovingEndInverse.density_positive
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet.small
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet.empty
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet.zero
+#check @JainFirst.Unconditional.MovingEndInverse.Quiet.constant
+#check @JainFirst.Unconditional.MovingEndInverse.further_profile
+#check @JainFirst.Unconditional.MovingEndInverse.quiet_of_far
+#check @JainFirst.Unconditional.MovingEndInverse.near_of_exhausts
+#check @JainFirst.Unconditional.MovingEndInverse.fullPaths
+#check @JainFirst.Unconditional.MovingEndInverse.mem_fullPaths
+#check @JainFirst.Unconditional.MovingEndInverse.finite_fullPaths
+#check @JainFirst.Unconditional.MovingEndInverse.full_paths_between
+#check @JainFirst.Unconditional.MovingEndInverse.Layer
+#check @JainFirst.Unconditional.MovingEndInverse.bundle
+#check @JainFirst.Unconditional.MovingEndInverse.LegAt
+#check @JainFirst.Unconditional.MovingEndInverse.EndAt
+#check @JainFirst.Unconditional.MovingEndInverse.EndAt.flat
+#check @JainFirst.Unconditional.MovingEndInverse.Observed
+#check @JainFirst.Unconditional.MovingEndInverse.Fits
+#check @JainFirst.Unconditional.MovingEndInverse.Linked
+#check @JainFirst.Unconditional.MovingEndInverse.fits_of_observed
+#check @JainFirst.Unconditional.MovingEndInverse.observed_energy_le
+#check @JainFirst.Unconditional.MovingEndInverse.middle
+#check @JainFirst.Unconditional.MovingEndInverse.label_middle
+#check @JainFirst.Unconditional.MovingEndInverse.finite_region
+#check @JainFirst.Unconditional.MovingEndInverse.split_order
+#check @JainFirst.Unconditional.MovingEndInverse.split_region
+#check @JainFirst.Unconditional.MovingEndInverse.Recorded
+#check @JainFirst.Unconditional.MovingEndInverse.Recorded.observed
+#check @JainFirst.Unconditional.MovingEndInverse.record_bundle
+#check @JainFirst.Unconditional.MovingEndInverse.record_finite
+#check @JainFirst.Unconditional.MovingEndInverse.record_first
+#check @JainFirst.Unconditional.MovingEndInverse.record_second
+#check @JainFirst.Unconditional.MovingEndInverse.record_extra
+#check @JainFirst.Unconditional.MovingEndInverse.ordered_nonempty
+#check @JainFirst.Unconditional.MovingEndInverse.FiniteList
+#check @JainFirst.Unconditional.MovingEndInverse.SplitList
+#check @JainFirst.Unconditional.MovingEndInverse.OriginalList
+#check @JainFirst.Unconditional.MovingEndInverse.HasList
+#check @JainFirst.Unconditional.MovingEndInverse.finite_list
+#check @JainFirst.Unconditional.MovingEndInverse.split_list
+#check @JainFirst.Unconditional.MovingEndInverse.length_subsequence
+#check @JainFirst.Unconditional.MovingEndInverse.selected_list
+#check @JainFirst.Unconditional.MovingEndInverse.Fits.path
+#check @JainFirst.Unconditional.MovingEndInverse.Layer.relabel
+#check @JainFirst.Unconditional.MovingEndInverse.Fits.strips
+#check @JainFirst.Unconditional.MovingEndInverse.LegAt.labels
+#check @JainFirst.Unconditional.MovingEndInverse.LegAt.coefficients
+#check @JainFirst.Unconditional.MovingEndInverse.EndAt.labels
+#check @JainFirst.Unconditional.MovingEndInverse.linked_from_labels
+#check @JainFirst.Unconditional.MovingEndInverse.linked_single
+#check @JainFirst.Unconditional.MovingEndInverse.linked_split
+#check @JainFirst.Unconditional.MovingEndInverse.linked_list
+#check @JainFirst.Unconditional.MovingEndInverse.integral_of_list
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.moving_leg_correction
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.moving_flat_correction
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_area
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.fixed_area
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_autonomous
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_area_from_indices
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.LowerIndexBound
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.lower_index
+#check @JainFirst.Unconditional.MovingEndInverse.limit_energy
+#check @JainFirst.Unconditional.MovingEndInverse.index_budget
+#check @JainFirst.Unconditional.MovingEndInverse.index_single
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_representation
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.NegativeLevel
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_round
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_fixed
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.read_finite_list
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.read_split_list
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.matched_energy_limit
+#check @JainFirst.Unconditional.MovingEndInverse.principal_density_ae
+#check @JainFirst.Unconditional.MovingEndInverse.principal_vanishing
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.energy_at_negative_member
+#check @JainFirst.Unconditional.MovingEndInverse.no_far_payment
+#check @JainFirst.Unconditional.MovingEndInverse.clear_principal
+#check @JainFirst.Unconditional.MovingEndInverse.on_principal_rectangle
+#check @JainFirst.Unconditional.MovingEndInverse.end_control
+#check @JainFirst.Unconditional.MovingEndInverse.whole_convergence
+#check @JainFirst.Unconditional.MovingEndInverse.sole_limit
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_unbroken
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_subsequence
+#check @JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_members_finite
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RepresentativeChoice
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.IsRepresentativeChoice
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.choose_representatives
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.chosen_orbit_model
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.OutputConfigurations
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.InputConfigurations
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.finite_end_configurations
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.OutputEndFrames
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.InputEndFrames
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.end_frames_exist
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.uniform
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.uniform_eventually
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.chosen_member_model
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.positive_pair_estimate
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.negative_pair_estimate
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_end_configurations_finite
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.common_end_bound
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_moving_end_inverse
+#check @JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_moving_end_inverse
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let full := env.setExporting false
+  let exported := env.setExporting true
+  let owners : Array Name := #[
+    `JainFirst.Unconditional.MovingEndInverse.Slice,
+    `JainFirst.Unconditional.MovingEndInverse.Splice,
+    `JainFirst.Unconditional.MovingEndInverse.Column,
+    `JainFirst.Unconditional.MovingEndInverse.Models,
+    `JainFirst.Unconditional.MovingEndInverse.Uniform,
+    `JainFirst.Unconditional.MovingEndInverse.Gauge,
+    `JainFirst.Unconditional.MovingEndInverse.Native,
+    `JainFirst.Unconditional.MovingEndInverse.Weighted,
+    `JainFirst.Unconditional.MovingEndInverse.Ordinary,
+    `JainFirst.Unconditional.MovingEndInverse.Support,
+    `JainFirst.Unconditional.MovingEndInverse.Response,
+    `JainFirst.Unconditional.MovingEndInverse.Local,
+    `JainFirst.Unconditional.MovingEndInverse.Observation,
+    `JainFirst.Unconditional.MovingEndInverse.Recoveries,
+    `JainFirst.Unconditional.MovingEndInverse.Recenter,
+    `JainFirst.Unconditional.MovingEndInverse.Center,
+    `JainFirst.Unconditional.MovingEndInverse.Cutoffs,
+    `JainFirst.Unconditional.MovingEndInverse.Plateau,
+    `JainFirst.Unconditional.MovingEndInverse.Merge,
+    `JainFirst.Unconditional.MovingEndInverse.Parameter,
+    `JainFirst.Unconditional.MovingEndInverse.Signed,
+    `JainFirst.Unconditional.MovingEndInverse.Three,
+    `JainFirst.Unconditional.MovingEndInverse.EndInverse,
+    `JainFirst.Unconditional.MovingEndInverse.Fixed,
+    `JainFirst.Unconditional.MovingEndInverse.Matches,
+    `JainFirst.Unconditional.MovingEndInverse.Separate,
+    `JainFirst.Unconditional.MovingEndInverse.State,
+    `JainFirst.Unconditional.MovingEndInverse.Fibres,
+    `JainFirst.Unconditional.MovingEndInverse.Fields,
+    `JainFirst.Unconditional.MovingEndInverse.Framed,
+    `JainFirst.Unconditional.MovingEndInverse.Attach,
+    `JainFirst.Unconditional.MovingEndInverse.ParameterAE,
+    `JainFirst.Unconditional.MovingEndInverse.Tail,
+    `JainFirst.Unconditional.MovingEndInverse.Motion,
+    `JainFirst.Unconditional.MovingEndInverse.ObservationSupport,
+    `JainFirst.Unconditional.MovingEndInverse.Columns,
+    `JainFirst.Unconditional.MovingEndInverse.Image,
+    `JainFirst.Unconditional.MovingEndInverse.Physical,
+    `JainFirst.Unconditional.MovingEndInverse.Transport,
+    `JainFirst.Unconditional.MovingEndInverse.Offset,
+    `JainFirst.Unconditional.MovingEndInverse.Symbol,
+    `JainFirst.Unconditional.MovingEndInverse.Adopt,
+    `JainFirst.Unconditional.MovingEndInverse.Displaced,
+    `JainFirst.Unconditional.MovingEndInverse.PointModel,
+    `JainFirst.Unconditional.MovingEndInverse.Variation,
+    `JainFirst.Unconditional.MovingEndInverse.ReadSymbol,
+    `JainFirst.Unconditional.MovingEndInverse.Fibre,
+    `JainFirst.Unconditional.MovingEndInverse.Index,
+    `JainFirst.Unconditional.MovingEndInverse.JointGauge,
+    `JainFirst.Unconditional.MovingEndInverse.IndexAt,
+    `JainFirst.Unconditional.MovingEndInverse.Slope,
+    `JainFirst.Unconditional.MovingEndInverse.Location,
+    `JainFirst.Unconditional.MovingEndInverse.Changes,
+    `JainFirst.Unconditional.MovingEndInverse.Traces,
+    `JainFirst.Unconditional.MovingEndInverse.Length,
+    `JainFirst.Unconditional.MovingEndInverse.Agreement,
+    `JainFirst.Unconditional.MovingEndInverse.Patch,
+    `JainFirst.Unconditional.MovingEndInverse.Member,
+    `JainFirst.Unconditional.MovingEndInverse.Distances,
+    `JainFirst.Unconditional.MovingEndInverse.Components,
+    `JainFirst.Unconditional.MovingEndInverse.PullColumn,
+    `JainFirst.Unconditional.MovingEndInverse.Test,
+    `JainFirst.Unconditional.MovingEndInverse.TestInsert,
+    `JainFirst.Unconditional.MovingEndInverse.FrameTest,
+    `JainFirst.Unconditional.MovingEndInverse.Triplet,
+    `JainFirst.Unconditional.MovingEndInverse.Orbit,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitPhysical,
+    `JainFirst.Unconditional.MovingEndInverse.Located,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitJet,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitImage,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitLocation,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitPart,
+    `JainFirst.Unconditional.MovingEndInverse.MemberPart,
+    `JainFirst.Unconditional.MovingEndInverse.NeckInverse,
+    `JainFirst.Unconditional.MovingEndInverse.Vertical,
+    `JainFirst.Unconditional.MovingEndInverse.NeckControl,
+    `JainFirst.Unconditional.MovingEndInverse.NeckSlope,
+    `JainFirst.Unconditional.MovingEndInverse.NeckDefect,
+    `JainFirst.Unconditional.MovingEndInverse.NeckCompare,
+    `JainFirst.Unconditional.MovingEndInverse.NeckPatch,
+    `JainFirst.Unconditional.MovingEndInverse.Align,
+    `JainFirst.Unconditional.MovingEndInverse.Grow,
+    `JainFirst.Unconditional.MovingEndInverse.Stable,
+    `JainFirst.Unconditional.MovingEndInverse.Joint,
+    `JainFirst.Unconditional.MovingEndInverse.ParameterFamily,
+    `JainFirst.Unconditional.MovingEndInverse.PhysicalPhase,
+    `JainFirst.Unconditional.MovingEndInverse.PhysicalEstimate,
+    `JainFirst.Unconditional.MovingEndInverse.StableAt,
+    `JainFirst.Unconditional.MovingEndInverse.Family,
+    `JainFirst.Unconditional.MovingEndInverse.Rate,
+    `JainFirst.Unconditional.MovingEndInverse.Spectrum,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitUnit,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitModel,
+    `JainFirst.Unconditional.MovingEndInverse.Retained,
+    `JainFirst.Unconditional.MovingEndInverse.Input,
+    `JainFirst.Unconditional.MovingEndInverse.Output,
+    `JainFirst.Unconditional.MovingEndInverse.LocalIsolation,
+    `JainFirst.Unconditional.MovingEndInverse.AdoptEach,
+    `JainFirst.Unconditional.MovingEndInverse.RegularZero,
+    `JainFirst.Unconditional.MovingEndInverse.RegularMember,
+    `JainFirst.Unconditional.MovingEndInverse.Degree,
+    `JainFirst.Unconditional.MovingEndInverse.EnergyBound,
+    `JainFirst.Unconditional.MovingEndInverse.FiniteFamily,
+    `JainFirst.Unconditional.MovingEndInverse.MemberData,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitData,
+    `JainFirst.Unconditional.MovingEndInverse.OrbitFinite,
+    `JainFirst.Unconditional.MovingEndInverse.Representative,
+    `JainFirst.Unconditional.MovingEndInverse.MovingFatou,
+    `JainFirst.Unconditional.MovingEndInverse.Density,
+    `JainFirst.Unconditional.MovingEndInverse.Profile,
+    `JainFirst.Unconditional.MovingEndInverse.Seen,
+    `JainFirst.Unconditional.MovingEndInverse.Matched,
+    `JainFirst.Unconditional.MovingEndInverse.Fill,
+    `JainFirst.Unconditional.MovingEndInverse.FiniteCollars,
+    `JainFirst.Unconditional.MovingEndInverse.Finish,
+    `JainFirst.Unconditional.MovingEndInverse.Quiet,
+    `JainFirst.Unconditional.MovingEndInverse.Constant,
+    `JainFirst.Unconditional.MovingEndInverse.Further,
+    `JainFirst.Unconditional.MovingEndInverse.Between,
+    `JainFirst.Unconditional.MovingEndInverse.Paths,
+    `JainFirst.Unconditional.MovingEndInverse.ReadFar,
+    `JainFirst.Unconditional.MovingEndInverse.Layer,
+    `JainFirst.Unconditional.MovingEndInverse.Regions,
+    `JainFirst.Unconditional.MovingEndInverse.Recorded,
+    `JainFirst.Unconditional.MovingEndInverse.ReadMain,
+    `JainFirst.Unconditional.MovingEndInverse.ReadFixed,
+    `JainFirst.Unconditional.MovingEndInverse.ReadExtra,
+    `JainFirst.Unconditional.MovingEndInverse.Unpack,
+    `JainFirst.Unconditional.MovingEndInverse.Lists,
+    `JainFirst.Unconditional.MovingEndInverse.Bounded,
+    `JainFirst.Unconditional.MovingEndInverse.Diverging,
+    `JainFirst.Unconditional.MovingEndInverse.Selection,
+    `JainFirst.Unconditional.MovingEndInverse.Path,
+    `JainFirst.Unconditional.MovingEndInverse.Link,
+    `JainFirst.Unconditional.MovingEndInverse.Integral,
+    `JainFirst.Unconditional.MovingEndInverse.AreaCorrection,
+    `JainFirst.Unconditional.MovingEndInverse.AreaRound,
+    `JainFirst.Unconditional.MovingEndInverse.AreaFixed,
+    `JainFirst.Unconditional.MovingEndInverse.AreaEnd,
+    `JainFirst.Unconditional.MovingEndInverse.AreaIndices,
+    `JainFirst.Unconditional.MovingEndInverse.LowerIndex,
+    `JainFirst.Unconditional.MovingEndInverse.Numeric,
+    `JainFirst.Unconditional.MovingEndInverse.RoundRead,
+    `JainFirst.Unconditional.MovingEndInverse.FixedRead,
+    `JainFirst.Unconditional.MovingEndInverse.FiniteRead,
+    `JainFirst.Unconditional.MovingEndInverse.SplitRead,
+    `JainFirst.Unconditional.MovingEndInverse.AreaLimit,
+    `JainFirst.Unconditional.MovingEndInverse.Vanishing,
+    `JainFirst.Unconditional.MovingEndInverse.NoSplit,
+    `JainFirst.Unconditional.MovingEndInverse.Clear,
+    `JainFirst.Unconditional.MovingEndInverse.Whole,
+    `JainFirst.Unconditional.MovingEndInverse.Sole,
+    `JainFirst.Unconditional.MovingEndInverse.Unbroken,
+    `JainFirst.Unconditional.MovingEndInverse.Subsequence,
+    `JainFirst.Unconditional.MovingEndInverse.MemberFinite,
+    `JainFirst.Unconditional.MovingEndInverse.Choices,
+    `JainFirst.Unconditional.MovingEndInverse.Configs,
+    `JainFirst.Unconditional.MovingEndInverse.Attached,
+    `JainFirst.Unconditional.MovingEndInverse.UniformAt,
+    `JainFirst.Unconditional.MovingEndInverse.ChosenMember,
+    `JainFirst.Unconditional.MovingEndInverse.InputAt,
+    `JainFirst.Unconditional.MovingEndInverse.OutputAt,
+    `JainFirst.Unconditional.MovingEndInverse.Application,
+    `JainFirst.Unconditional.MovingEndInverse.RetainedInverse]
+  let contracts : Array (Name × Name × String) := #[
+    (`JainFirst.Unconditional.MovingEndInverse.sliceInclusion,
+      `JainFirst.Unconditional.MovingEndInverse.Slice, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.inverse_on_physical_slice,
+      `JainFirst.Unconditional.MovingEndInverse.Slice, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.splice_joint,
+      `JainFirst.Unconditional.MovingEndInverse.Splice, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.parameterCut,
+      `JainFirst.Unconditional.MovingEndInverse.Column, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.parameterCut_apply,
+      `JainFirst.Unconditional.MovingEndInverse.Column, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.joint_norm,
+      `JainFirst.Unconditional.MovingEndInverse.Column, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.joint_partition,
+      `JainFirst.Unconditional.MovingEndInverse.Column, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.joint_defect,
+      `JainFirst.Unconditional.MovingEndInverse.Column, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Components,
+      `JainFirst.Unconditional.MovingEndInverse.Models, "inductive"),
+    (`JainFirst.Unconditional.MovingEndInverse.JointCuts,
+      `JainFirst.Unconditional.MovingEndInverse.Models, "inductive"),
+    (`JainFirst.Unconditional.MovingEndInverse.Components.budget,
+      `JainFirst.Unconditional.MovingEndInverse.Models, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.at_one_length,
+      `JainFirst.Unconditional.MovingEndInverse.Models, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.uniform_joint,
+      `JainFirst.Unconditional.MovingEndInverse.Uniform, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.pulledPhase,
+      `JainFirst.Unconditional.MovingEndInverse.Gauge, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.kernelGauge,
+      `JainFirst.Unconditional.MovingEndInverse.Gauge, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.gauge_joint,
+      `JainFirst.Unconditional.MovingEndInverse.Gauge, "theorem"),
+    (`JainFirst.Native.StripAnalysis.nativeJointCuts,
+      `JainFirst.Unconditional.MovingEndInverse.Native, "theorem"),
+    (`JainFirst.Native.StripAnalysis.HasPhysicalJointInverse,
+      `JainFirst.Unconditional.MovingEndInverse.Weighted, "definition"),
+    (`JainFirst.Native.StripAnalysis.nativeJointInverse,
+      `JainFirst.Unconditional.MovingEndInverse.Weighted, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.ordinary_solution,
+      `JainFirst.Unconditional.MovingEndInverse.Ordinary, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.pullback_on_sole_patch,
+      `JainFirst.Unconditional.MovingEndInverse.Ordinary, "theorem"),
+    (`JainFirst.Native.StripAnalysis.signed_orbit,
+      `JainFirst.Unconditional.MovingEndInverse.Support, "theorem"),
+    (`JainFirst.Native.StripAnalysis.inserted_phase_zero,
+      `JainFirst.Unconditional.MovingEndInverse.Support, "theorem"),
+    (`JainFirst.Native.StripAnalysis.scaled_inserted_phase_bound,
+      `JainFirst.Unconditional.MovingEndInverse.Support, "theorem"),
+    (`JainFirst.Native.StripAnalysis.breakingShift,
+      `JainFirst.Unconditional.MovingEndInverse.Response, "definition"),
+    (`JainFirst.Native.StripAnalysis.breakingSlope,
+      `JainFirst.Unconditional.MovingEndInverse.Response, "definition"),
+    (`JainFirst.Native.StripAnalysis.abs_breakingSlope,
+      `JainFirst.Unconditional.MovingEndInverse.Response, "theorem"),
+    (`JainFirst.Native.StripAnalysis.signed_orbit_response,
+      `JainFirst.Unconditional.MovingEndInverse.Response, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.LocalRecovery,
+      `JainFirst.Unconditional.MovingEndInverse.Local, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.local_state,
+      `JainFirst.Unconditional.MovingEndInverse.Local, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.local_stationary,
+      `JainFirst.Unconditional.MovingEndInverse.Local, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.local_member,
+      `JainFirst.Unconditional.MovingEndInverse.Local, "theorem"),
+    (`JainFirst.Native.StripAnalysis.signed_local_recovery,
+      `JainFirst.Unconditional.MovingEndInverse.Observation, "theorem"),
+    (`JainFirst.Native.StripAnalysis.splice_recoveries,
+      `JainFirst.Unconditional.MovingEndInverse.Recoveries, "theorem"),
+    (`JainFirst.Native.StripAnalysis.shift_fibre_jet,
+      `JainFirst.Unconditional.MovingEndInverse.Recenter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.recenter_fibre_bounds,
+      `JainFirst.Unconditional.MovingEndInverse.Recenter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.recenter_fibre,
+      `JainFirst.Unconditional.MovingEndInverse.Recenter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.smoothSplice_zero,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "theorem"),
+    (`JainFirst.Native.StripAnalysis.centeredSymbol,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "definition"),
+    (`JainFirst.Native.StripAnalysis.centeredSymbol_ds,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "theorem"),
+    (`JainFirst.Native.StripAnalysis.centeredSymbol_back,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "theorem"),
+    (`JainFirst.Native.StripAnalysis.shift_twice,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "theorem"),
+    (`JainFirst.Native.StripAnalysis.shift_sum,
+      `JainFirst.Unconditional.MovingEndInverse.Center, "theorem"),
+    (`JainFirst.Native.StripAnalysis.shifted_splice_cutoffs,
+      `JainFirst.Unconditional.MovingEndInverse.Cutoffs, "theorem"),
+    (`JainFirst.Native.StripAnalysis.outerIndex,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "definition"),
+    (`JainFirst.Native.StripAnalysis.breakingCenter,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "definition"),
+    (`JainFirst.Native.StripAnalysis.breakingOffsets,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "definition"),
+    (`JainFirst.Native.StripAnalysis.breakingOffsets_sum,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "theorem"),
+    (`JainFirst.Native.StripAnalysis.outer_plateau,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "theorem"),
+    (`JainFirst.Native.StripAnalysis.ordinary_window,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "theorem"),
+    (`JainFirst.Native.StripAnalysis.member_window,
+      `JainFirst.Unconditional.MovingEndInverse.Plateau, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.merge_columns,
+      `JainFirst.Unconditional.MovingEndInverse.Merge, "theorem"),
+    (`JainFirst.Native.StripAnalysis.inactive_parameter,
+      `JainFirst.Unconditional.MovingEndInverse.Parameter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.active_parameter,
+      `JainFirst.Unconditional.MovingEndInverse.Parameter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.member_column,
+      `JainFirst.Unconditional.MovingEndInverse.Parameter, "theorem"),
+    (`JainFirst.Native.StripAnalysis.SignedRecovery,
+      `JainFirst.Unconditional.MovingEndInverse.Signed, "definition"),
+    (`JainFirst.Native.StripAnalysis.signed_recovery,
+      `JainFirst.Unconditional.MovingEndInverse.Signed, "theorem"),
+    (`JainFirst.Native.StripAnalysis.end_recoveries,
+      `JainFirst.Unconditional.MovingEndInverse.Three, "theorem"),
+    (`JainFirst.Native.StripAnalysis.end_joint_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.EndInverse, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients,
+      `JainFirst.Unconditional.MovingEndInverse.Fixed, "inductive"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.exists_end_coefficients,
+      `JainFirst.Unconditional.MovingEndInverse.Fixed, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.feature_mem,
+      `JainFirst.Unconditional.MovingEndInverse.Matches, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.matches,
+      `JainFirst.Unconditional.MovingEndInverse.Matches, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.joint_derivative,
+      `JainFirst.Unconditional.MovingEndInverse.Separate, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.reference_residual,
+      `JainFirst.Unconditional.MovingEndInverse.State, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.original_joint,
+      `JainFirst.Unconditional.MovingEndInverse.State, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.side_fibres,
+      `JainFirst.Unconditional.MovingEndInverse.Fibres, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.reference_end_support,
+      `JainFirst.Unconditional.MovingEndInverse.Fields, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.background,
+      `JainFirst.Unconditional.MovingEndInverse.Fields, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.smaller_ends,
+      `JainFirst.Unconditional.MovingEndInverse.Fields, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.framed,
+      `JainFirst.Unconditional.MovingEndInverse.Framed, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.derivative,
+      `JainFirst.Unconditional.MovingEndInverse.Attach, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.parameter_derivative_ae,
+      `JainFirst.Unconditional.MovingEndInverse.ParameterAE, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue,
+      `JainFirst.Unconditional.MovingEndInverse.Tail, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.tail_position,
+      `JainFirst.Unconditional.MovingEndInverse.Tail, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue_tail,
+      `JainFirst.Unconditional.MovingEndInverse.Tail, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.member_gauge_comp,
+      `JainFirst.Unconditional.MovingEndInverse.Motion, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.physicalMemberValue_germ,
+      `JainFirst.Unconditional.MovingEndInverse.Motion, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation,
+      `JainFirst.Unconditional.MovingEndInverse.ObservationSupport, "inductive"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation.support,
+      `JainFirst.Unconditional.MovingEndInverse.ObservationSupport, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.ParameterObservation.transfer,
+      `JainFirst.Unconditional.MovingEndInverse.ObservationSupport, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.observation,
+      `JainFirst.Unconditional.MovingEndInverse.Columns, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.column_support,
+      `JainFirst.Unconditional.MovingEndInverse.Columns, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.column_match,
+      `JainFirst.Unconditional.MovingEndInverse.Columns, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "inductive"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.change,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits.shift,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_eq,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.uniform_change,
+      `JainFirst.Unconditional.MovingEndInverse.Image, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_vertical_smooth,
+      `JainFirst.Unconditional.MovingEndInverse.Physical, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_vertical_injective,
+      `JainFirst.Unconditional.MovingEndInverse.Physical, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restoredImage,
+      `JainFirst.Unconditional.MovingEndInverse.Physical, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.restored_represents,
+      `JainFirst.Unconditional.MovingEndInverse.Physical, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.displaced_image,
+      `JainFirst.Unconditional.MovingEndInverse.Physical, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.jet,
+      `JainFirst.Unconditional.MovingEndInverse.Transport, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.current_derivative,
+      `JainFirst.Unconditional.MovingEndInverse.Offset, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.current_symbol,
+      `JainFirst.Unconditional.MovingEndInverse.Symbol, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.adopt,
+      `JainFirst.Unconditional.MovingEndInverse.Adopt, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.joint_at,
+      `JainFirst.Unconditional.MovingEndInverse.Displaced, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.memberPointModel,
+      `JainFirst.Unconditional.MovingEndInverse.PointModel, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.member_observation,
+      `JainFirst.Unconditional.MovingEndInverse.Variation, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.adopt_symbol,
+      `JainFirst.Unconditional.MovingEndInverse.ReadSymbol, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Admits.jet_bounds,
+      `JainFirst.Unconditional.MovingEndInverse.Fibre, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_apply,
+      `JainFirst.Unconditional.MovingEndInverse.Fibre, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.matchingTraces,
+      `JainFirst.Unconditional.MovingEndInverse.Fibre, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.fibre,
+      `JainFirst.Unconditional.MovingEndInverse.Fibre, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.change_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.Fibre, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.FrameImage.Represents.state_index,
+      `JainFirst.Unconditional.MovingEndInverse.Index, "theorem"),
+    (`JainFirst.Native.StripAnalysis.member_joint_index,
+      `JainFirst.Unconditional.MovingEndInverse.JointGauge, "theorem"),
+    (`JainFirst.Native.StripAnalysis.member_joint_model,
+      `JainFirst.Unconditional.MovingEndInverse.JointGauge, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.same_index,
+      `JainFirst.Unconditional.MovingEndInverse.IndexAt, "theorem"),
+    (`JainFirst.Native.StripAnalysis.MatchesJet,
+      `JainFirst.Unconditional.MovingEndInverse.Slope, "definition"),
+    (`JainFirst.Native.StripAnalysis.WeightComparison,
+      `JainFirst.Unconditional.MovingEndInverse.Slope, "definition"),
+    (`JainFirst.Native.StripAnalysis.member_weight_comparison,
+      `JainFirst.Unconditional.MovingEndInverse.Slope, "theorem"),
+    (`JainFirst.Native.StripAnalysis.autonomous_weight_comparison,
+      `JainFirst.Unconditional.MovingEndInverse.Slope, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation,
+      `JainFirst.Unconditional.MovingEndInverse.Location, "inductive"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.insert,
+      `JainFirst.Unconditional.MovingEndInverse.Location, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.extract,
+      `JainFirst.Unconditional.MovingEndInverse.Location, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.frame_pair,
+      `JainFirst.Unconditional.MovingEndInverse.Location, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.undo,
+      `JainFirst.Unconditional.MovingEndInverse.Location, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.uniform_frames,
+      `JainFirst.Unconditional.MovingEndInverse.Changes, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.lower_pair,
+      `JainFirst.Unconditional.MovingEndInverse.Traces, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.upper_pair,
+      `JainFirst.Unconditional.MovingEndInverse.Traces, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.slice_length_derivative,
+      `JainFirst.Unconditional.MovingEndInverse.Length, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.exterior_jet,
+      `JainFirst.Unconditional.MovingEndInverse.Agreement, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.exterior,
+      `JainFirst.Unconditional.MovingEndInverse.Patch, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.model,
+      `JainFirst.Unconditional.MovingEndInverse.Member, "theorem"),
+    (`JainFirst.Native.StripAnalysis.member_offset,
+      `JainFirst.Unconditional.MovingEndInverse.Distances, "theorem"),
+    (`JainFirst.Native.StripAnalysis.orbit_offset,
+      `JainFirst.Unconditional.MovingEndInverse.Distances, "theorem"),
+    (`JainFirst.Native.StripAnalysis.orbit_patch_side,
+      `JainFirst.Unconditional.MovingEndInverse.Distances, "theorem"),
+    (`JainFirst.Native.StripAnalysis.shifted_patch_far,
+      `JainFirst.Unconditional.MovingEndInverse.Distances, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_patch,
+      `JainFirst.Unconditional.MovingEndInverse.Components, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_patch,
+      `JainFirst.Unconditional.MovingEndInverse.Components, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.pull_column,
+      `JainFirst.Unconditional.MovingEndInverse.PullColumn, "theorem"),
+    (`JainFirst.Native.StripAnalysis.PhaseFrame,
+      `JainFirst.Unconditional.MovingEndInverse.Test, "inductive"),
+    (`JainFirst.Native.StripAnalysis.PhaseFrame.test,
+      `JainFirst.Unconditional.MovingEndInverse.Test, "definition"),
+    (`JainFirst.Native.StripAnalysis.PhaseFrame.test_apply,
+      `JainFirst.Unconditional.MovingEndInverse.Test, "theorem"),
+    (`JainFirst.Native.StripAnalysis.exists_identity_strip,
+      `JainFirst.Unconditional.MovingEndInverse.Test, "theorem"),
+    (`JainFirst.Native.StripAnalysis.PhaseFrame.insert,
+      `JainFirst.Unconditional.MovingEndInverse.TestInsert, "theorem"),
+    (`JainFirst.Native.StripAnalysis.PhaseFrame.off_support,
+      `JainFirst.Unconditional.MovingEndInverse.TestInsert, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phaseFrame,
+      `JainFirst.Unconditional.MovingEndInverse.FrameTest, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phase_frame_apply,
+      `JainFirst.Unconditional.MovingEndInverse.FrameTest, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.phase_identifies,
+      `JainFirst.Unconditional.MovingEndInverse.FrameTest, "theorem"),
+    (`JainFirst.Native.StripAnalysis.EndPatch,
+      `JainFirst.Unconditional.MovingEndInverse.Triplet, "inductive"),
+    (`JainFirst.Native.StripAnalysis.choose_ends,
+      `JainFirst.Unconditional.MovingEndInverse.Triplet, "theorem"),
+    (`JainFirst.Native.StripAnalysis.combine_end_patches,
+      `JainFirst.Unconditional.MovingEndInverse.Triplet, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalIndexTwoBoundary.selected_orbit_recovery,
+      `JainFirst.Unconditional.MovingEndInverse.Orbit, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_coefficients,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitPhysical, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.MovingReferenceReadout.located_joint,
+      `JainFirst.Unconditional.MovingEndInverse.Located, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_jet,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitJet, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_frame,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitImage, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbitImage,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitImage, "definition"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbit_represents,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitImage, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.orbitLocation,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitLocation, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_support,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitPart, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.orbit_insertion,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitPart, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_insertion,
+      `JainFirst.Unconditional.MovingEndInverse.MemberPart, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.StripLocation.member_germ,
+      `JainFirst.Unconditional.MovingEndInverse.MemberPart, "theorem"),
+    (`JainFirst.Unconditional.MovingCompositionInverse.NeckChart.signed_stationary,
+      `JainFirst.Unconditional.MovingEndInverse.NeckInverse, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.actual_vertical,
+      `JainFirst.Unconditional.MovingEndInverse.Vertical, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.domain,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.domain_open,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.shift_mem,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.small,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.vertical,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.control,
+      `JainFirst.Unconditional.MovingEndInverse.NeckControl, "theorem"),
+    (`JainFirst.Native.StripAnalysis.neck_weight,
+      `JainFirst.Unconditional.MovingEndInverse.NeckSlope, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stationaryData,
+      `JainFirst.Unconditional.MovingEndInverse.NeckDefect, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.physical_defect,
+      `JainFirst.Unconditional.MovingEndInverse.NeckDefect, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.compare,
+      `JainFirst.Unconditional.MovingEndInverse.NeckCompare, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stationary_patch,
+      `JainFirst.Unconditional.MovingEndInverse.NeckPatch, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.spliced,
+      `JainFirst.Unconditional.MovingEndInverse.Align, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.spliced_of_held,
+      `JainFirst.Unconditional.MovingEndInverse.Align, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.aligned,
+      `JainFirst.Unconditional.MovingEndInverse.Align, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.aligned_of_spliced,
+      `JainFirst.Unconditional.MovingEndInverse.Align, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.small_of_spliced,
+      `JainFirst.Unconditional.MovingEndInverse.Grow, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable,
+      `JainFirst.Unconditional.MovingEndInverse.Stable, "definition"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.far,
+      `JainFirst.Unconditional.MovingEndInverse.Stable, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable.neck,
+      `JainFirst.Unconditional.MovingEndInverse.Stable, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.stable.exterior,
+      `JainFirst.Unconditional.MovingEndInverse.Stable, "theorem"),
+    (`JainFirst.Pairwise.NativeSelectedContinuationReadoutDraft.BreakingNeck.joint,
+      `JainFirst.Unconditional.MovingEndInverse.Joint, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.parameter_family,
+      `JainFirst.Unconditional.MovingEndInverse.ParameterFamily, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndEquation.sliced,
+      `JainFirst.Unconditional.MovingEndInverse.PhysicalPhase, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.physical_phase,
+      `JainFirst.Unconditional.MovingEndInverse.PhysicalPhase, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndCoefficients.physical_estimate,
+      `JainFirst.Unconditional.MovingEndInverse.PhysicalEstimate, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.gauge_image_tail,
+      `JainFirst.Unconditional.MovingEndInverse.StableAt, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.stable_at,
+      `JainFirst.Unconditional.MovingEndInverse.StableAt, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.estimate,
+      `JainFirst.Unconditional.MovingEndInverse.Family, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.estimate_mono,
+      `JainFirst.Unconditional.MovingEndInverse.Family, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.large,
+      `JainFirst.Unconditional.MovingEndInverse.Family, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_end_jets,
+      `JainFirst.Unconditional.MovingEndInverse.Rate, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_lower,
+      `JainFirst.Unconditional.MovingEndInverse.Rate, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_support,
+      `JainFirst.Unconditional.MovingEndInverse.Rate, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.actual_profile,
+      `JainFirst.Unconditional.MovingEndInverse.Spectrum, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.breaking_spectrum,
+      `JainFirst.Unconditional.MovingEndInverse.Spectrum, "theorem"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.unit_response,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitUnit, "definition"),
+    (`JainFirst.Pairwise.CobordismFixedBoundarySpatialSectionData.unit_response_of_frame,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitUnit, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_orbit_model,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitModel, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_joint,
+      `JainFirst.Unconditional.MovingEndInverse.Retained, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.positive_joint_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.Input, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.negative_joint_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.Output, "theorem"),
+    (`JainFirst.Unconditional.RelativeHomotopyChartCover.OriginalZeroChart.isolated_in_fibre,
+      `JainFirst.Unconditional.MovingEndInverse.LocalIsolation, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.adopted_index,
+      `JainFirst.Unconditional.MovingEndInverse.AdoptEach, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.regular_zero_estimate,
+      `JainFirst.Unconditional.MovingEndInverse.RegularZero, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.moving_regular_member,
+      `JainFirst.Unconditional.MovingEndInverse.RegularMember, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.fixedHDegree,
+      `JainFirst.Unconditional.MovingEndInverse.Degree, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_degree_comparison,
+      `JainFirst.Unconditional.MovingEndInverse.Degree, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.AtMovingIndex,
+      `JainFirst.Unconditional.MovingEndInverse.EnergyBound, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_degree_fixed,
+      `JainFirst.Unconditional.MovingEndInverse.EnergyBound, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.finite_h_energy_bound,
+      `JainFirst.Unconditional.MovingEndInverse.EnergyBound, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_from_limits,
+      `JainFirst.Unconditional.MovingEndInverse.FiniteFamily, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.HasMovingModel,
+      `JainFirst.Unconditional.MovingEndInverse.MemberData, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.HasOrbitModel,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitData, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.FiniteRegularProfile,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitFinite, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.finite_regular_profile,
+      `JainFirst.Unconditional.MovingEndInverse.OrbitFinite, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.IsRepresentative,
+      `JainFirst.Unconditional.MovingEndInverse.Representative, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.representative_exists,
+      `JainFirst.Unconditional.MovingEndInverse.Representative, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.sum_moving_windows,
+      `JainFirst.Unconditional.MovingEndInverse.MovingFatou, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.moving_window_fatou,
+      `JainFirst.Unconditional.MovingEndInverse.MovingFatou, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.sum_moving_window_limits,
+      `JainFirst.Unconditional.MovingEndInverse.MovingFatou, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.moving_energy_le,
+      `JainFirst.Unconditional.MovingEndInverse.MovingFatou, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.moving_energy_off_finsets,
+      `JainFirst.Unconditional.MovingEndInverse.MovingFatou, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.moving_density,
+      `JainFirst.Unconditional.MovingEndInverse.Density, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.SameStructure,
+      `JainFirst.Unconditional.MovingEndInverse.Profile, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.profile_input,
+      `JainFirst.Unconditional.MovingEndInverse.Profile, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Seen,
+      `JainFirst.Unconditional.MovingEndInverse.Profile, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.seen_of_filling,
+      `JainFirst.Unconditional.MovingEndInverse.Profile, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Seen.values,
+      `JainFirst.Unconditional.MovingEndInverse.Seen, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Seen.segment,
+      `JainFirst.Unconditional.MovingEndInverse.Seen, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Seen.slices,
+      `JainFirst.Unconditional.MovingEndInverse.Seen, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.seen_energy_le,
+      `JainFirst.Unconditional.MovingEndInverse.Seen, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.NearBetween,
+      `JainFirst.Unconditional.MovingEndInverse.Matched, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.seen_matched,
+      `JainFirst.Unconditional.MovingEndInverse.Matched, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.CanFill,
+      `JainFirst.Unconditional.MovingEndInverse.Fill, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_fill,
+      `JainFirst.Unconditional.MovingEndInverse.Fill, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.single_fill,
+      `JainFirst.Unconditional.MovingEndInverse.Fill, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.end_fill,
+      `JainFirst.Unconditional.MovingEndInverse.Fill, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_collars,
+      `JainFirst.Unconditional.MovingEndInverse.FiniteCollars, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.finish_window,
+      `JainFirst.Unconditional.MovingEndInverse.Finish, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet,
+      `JainFirst.Unconditional.MovingEndInverse.Quiet, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet.keep,
+      `JainFirst.Unconditional.MovingEndInverse.Quiet, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.density_positive,
+      `JainFirst.Unconditional.MovingEndInverse.Quiet, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet.small,
+      `JainFirst.Unconditional.MovingEndInverse.Quiet, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet.empty,
+      `JainFirst.Unconditional.MovingEndInverse.Quiet, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet.zero,
+      `JainFirst.Unconditional.MovingEndInverse.Constant, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Quiet.constant,
+      `JainFirst.Unconditional.MovingEndInverse.Constant, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.further_profile,
+      `JainFirst.Unconditional.MovingEndInverse.Further, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.quiet_of_far,
+      `JainFirst.Unconditional.MovingEndInverse.Between, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.near_of_exhausts,
+      `JainFirst.Unconditional.MovingEndInverse.Between, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.fullPaths,
+      `JainFirst.Unconditional.MovingEndInverse.Paths, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.mem_fullPaths,
+      `JainFirst.Unconditional.MovingEndInverse.Paths, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_fullPaths,
+      `JainFirst.Unconditional.MovingEndInverse.Paths, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.full_paths_between,
+      `JainFirst.Unconditional.MovingEndInverse.ReadFar, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Layer,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "inductive"),
+    (`JainFirst.Unconditional.MovingEndInverse.bundle,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.LegAt,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.EndAt,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.EndAt.flat,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Observed,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.Fits,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.Linked,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.fits_of_observed,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.observed_energy_le,
+      `JainFirst.Unconditional.MovingEndInverse.Layer, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.middle,
+      `JainFirst.Unconditional.MovingEndInverse.Regions, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.label_middle,
+      `JainFirst.Unconditional.MovingEndInverse.Regions, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_region,
+      `JainFirst.Unconditional.MovingEndInverse.Regions, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.split_order,
+      `JainFirst.Unconditional.MovingEndInverse.Regions, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.split_region,
+      `JainFirst.Unconditional.MovingEndInverse.Regions, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Recorded,
+      `JainFirst.Unconditional.MovingEndInverse.Recorded, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.Recorded.observed,
+      `JainFirst.Unconditional.MovingEndInverse.Recorded, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.record_bundle,
+      `JainFirst.Unconditional.MovingEndInverse.Recorded, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.record_finite,
+      `JainFirst.Unconditional.MovingEndInverse.ReadMain, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.record_first,
+      `JainFirst.Unconditional.MovingEndInverse.ReadFixed, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.record_second,
+      `JainFirst.Unconditional.MovingEndInverse.ReadFixed, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.record_extra,
+      `JainFirst.Unconditional.MovingEndInverse.ReadExtra, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.ordered_nonempty,
+      `JainFirst.Unconditional.MovingEndInverse.Unpack, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.FiniteList,
+      `JainFirst.Unconditional.MovingEndInverse.Lists, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.SplitList,
+      `JainFirst.Unconditional.MovingEndInverse.Lists, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.OriginalList,
+      `JainFirst.Unconditional.MovingEndInverse.Lists, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.HasList,
+      `JainFirst.Unconditional.MovingEndInverse.Lists, "definition"),
+    (`JainFirst.Unconditional.MovingEndInverse.finite_list,
+      `JainFirst.Unconditional.MovingEndInverse.Bounded, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.split_list,
+      `JainFirst.Unconditional.MovingEndInverse.Diverging, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.length_subsequence,
+      `JainFirst.Unconditional.MovingEndInverse.Selection, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.selected_list,
+      `JainFirst.Unconditional.MovingEndInverse.Selection, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Fits.path,
+      `JainFirst.Unconditional.MovingEndInverse.Path, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Layer.relabel,
+      `JainFirst.Unconditional.MovingEndInverse.Path, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.Fits.strips,
+      `JainFirst.Unconditional.MovingEndInverse.Path, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.LegAt.labels,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.LegAt.coefficients,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.EndAt.labels,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.linked_from_labels,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.linked_single,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.linked_split,
+      `JainFirst.Unconditional.MovingEndInverse.Link, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.linked_list,
+      `JainFirst.Unconditional.MovingEndInverse.Integral, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.integral_of_list,
+      `JainFirst.Unconditional.MovingEndInverse.Integral, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.moving_leg_correction,
+      `JainFirst.Unconditional.MovingEndInverse.AreaCorrection, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.moving_flat_correction,
+      `JainFirst.Unconditional.MovingEndInverse.AreaCorrection, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_area,
+      `JainFirst.Unconditional.MovingEndInverse.AreaRound, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.fixed_area,
+      `JainFirst.Unconditional.MovingEndInverse.AreaFixed, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_autonomous,
+      `JainFirst.Unconditional.MovingEndInverse.AreaEnd, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_area_from_indices,
+      `JainFirst.Unconditional.MovingEndInverse.AreaIndices, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.LowerIndexBound,
+      `JainFirst.Unconditional.MovingEndInverse.LowerIndex, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.lower_index,
+      `JainFirst.Unconditional.MovingEndInverse.LowerIndex, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.limit_energy,
+      `JainFirst.Unconditional.MovingEndInverse.Numeric, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.index_budget,
+      `JainFirst.Unconditional.MovingEndInverse.Numeric, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.index_single,
+      `JainFirst.Unconditional.MovingEndInverse.Numeric, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.round_representation,
+      `JainFirst.Unconditional.MovingEndInverse.RoundRead, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.NegativeLevel,
+      `JainFirst.Unconditional.MovingEndInverse.RoundRead, "definition"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_round,
+      `JainFirst.Unconditional.MovingEndInverse.RoundRead, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.area_of_fixed,
+      `JainFirst.Unconditional.MovingEndInverse.FixedRead, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.read_finite_list,
+      `JainFirst.Unconditional.MovingEndInverse.FiniteRead, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.read_split_list,
+      `JainFirst.Unconditional.MovingEndInverse.SplitRead, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.matched_energy_limit,
+      `JainFirst.Unconditional.MovingEndInverse.AreaLimit, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.principal_density_ae,
+      `JainFirst.Unconditional.MovingEndInverse.Vanishing, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.principal_vanishing,
+      `JainFirst.Unconditional.MovingEndInverse.Vanishing, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.energy_at_negative_member,
+      `JainFirst.Unconditional.MovingEndInverse.NoSplit, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.no_far_payment,
+      `JainFirst.Unconditional.MovingEndInverse.Clear, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.clear_principal,
+      `JainFirst.Unconditional.MovingEndInverse.Clear, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.on_principal_rectangle,
+      `JainFirst.Unconditional.MovingEndInverse.Whole, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.end_control,
+      `JainFirst.Unconditional.MovingEndInverse.Whole, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.whole_convergence,
+      `JainFirst.Unconditional.MovingEndInverse.Whole, "theorem"),
+    (`JainFirst.Unconditional.MovingEndInverse.sole_limit,
+      `JainFirst.Unconditional.MovingEndInverse.Sole, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_unbroken,
+      `JainFirst.Unconditional.MovingEndInverse.Unbroken, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_subsequence,
+      `JainFirst.Unconditional.MovingEndInverse.Subsequence, "theorem"),
+    (`JainFirst.Pairwise.NativeCylindricalSelectedComparison.negative_members_finite,
+      `JainFirst.Unconditional.MovingEndInverse.MemberFinite, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.RepresentativeChoice,
+      `JainFirst.Unconditional.MovingEndInverse.Choices, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.IsRepresentativeChoice,
+      `JainFirst.Unconditional.MovingEndInverse.Choices, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.choose_representatives,
+      `JainFirst.Unconditional.MovingEndInverse.Choices, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.chosen_orbit_model,
+      `JainFirst.Unconditional.MovingEndInverse.Choices, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.OutputConfigurations,
+      `JainFirst.Unconditional.MovingEndInverse.Configs, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.InputConfigurations,
+      `JainFirst.Unconditional.MovingEndInverse.Configs, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.finite_end_configurations,
+      `JainFirst.Unconditional.MovingEndInverse.Configs, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.OutputEndFrames,
+      `JainFirst.Unconditional.MovingEndInverse.Attached, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.InputEndFrames,
+      `JainFirst.Unconditional.MovingEndInverse.Attached, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.end_frames_exist,
+      `JainFirst.Unconditional.MovingEndInverse.Attached, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.uniform,
+      `JainFirst.Unconditional.MovingEndInverse.UniformAt, "definition"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndFamilyAt.uniform_eventually,
+      `JainFirst.Unconditional.MovingEndInverse.UniformAt, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.chosen_member_model,
+      `JainFirst.Unconditional.MovingEndInverse.ChosenMember, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.positive_pair_estimate,
+      `JainFirst.Unconditional.MovingEndInverse.InputAt, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.negative_pair_estimate,
+      `JainFirst.Unconditional.MovingEndInverse.OutputAt, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_end_configurations_finite,
+      `JainFirst.Unconditional.MovingEndInverse.Application, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.common_end_bound,
+      `JainFirst.Unconditional.MovingEndInverse.Application, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.selected_moving_end_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.Application, "theorem"),
+    (`JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.retained_moving_end_inverse,
+      `JainFirst.Unconditional.MovingEndInverse.RetainedInverse, "theorem")]
+  for owner in owners do
+    unless env.imports.any (fun i ↦ i.module == owner && i.importAll) &&
+        env.imports.any (fun i ↦ i.module == owner && i.isExported) do
+      throwError m!"missing a direct public import or full import of {owner}"
+  let names := (full.constants.fold (init := #[]) fun acc name _ ↦
+    match full.getModuleIdxFor? name with
+    | some idx => if owners.contains full.header.moduleNames[idx.toNat]! then acc.push name else acc
+    | none => acc).qsort Name.quickLt
+  let required := contracts.map Prod.fst
+  for (head, origin, declKind) in contracts do
+    unless names.contains head && exported.contains head && !isPrivateName head do
+      throwError m!"missing public contract: {head}"
+    let some idx := full.getModuleIdxFor? head
+      | throwError m!"missing implementation origin: {head}"
+    unless full.header.moduleNames[idx.toNat]! == origin do
+      throwError m!"wrong owner of {head}"
+    let some info := full.find? head
+      | throwError m!"missing contract: {head}"
+    match info, declKind with
+    | .thmInfo _, "theorem" => pure ()
+    | .defnInfo _, "definition" => pure ()
+    | .inductInfo _, "inductive" => pure ()
+    | _, _ => throwError m!"incorrect declaration kind for {head}"
+    if info.type.hasMVar || info.type.hasFVar || info.type.hasLooseBVars then
+      throwError m!"open theorem type: {head}"
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for name in names do
+    let some info := full.find? name
+      | throwError m!"missing declaration: {name}"
+    if let .axiomInfo _ := info then throwError m!"new axiom: {name}"
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless allowed.contains ax do
+        throwError m!"unexpected axiom in {name}: {ax}"
+    let some idx := full.getModuleIdxFor? name
+      | throwError m!"missing declaration origin: {name}"
+    let owner := full.header.moduleNames[idx.toNat]!
+    let row := Json.mkObj [
+      ("name", toJson name.toString), ("module", toJson owner.toString),
+      ("required", toJson (required.contains name)), ("private", toJson (isPrivateName name)),
+      ("axioms", toJson (axioms.map Name.toString))]
+    logInfo m!"MOVING_END_INVERSE_AXIOMS {row.compress}"
+  logInfo m!"MOVING_END_INVERSE_CHECKED {names.size} declarations, {(names.filter isPrivateName).size} private"
