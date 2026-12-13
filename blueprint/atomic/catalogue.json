@@ -2,21 +2,23 @@
   "nodes": [
     {
       "id": "reduction",
-      "title": "Reduce to loopless cubic graphs",
-      "statement": "Unit-flow existence for every finite loopless cubic bridgeless multigraph implies unit-flow existence for every finite bridgeless multigraph.",
+      "title": "Reduce to nonempty cubic graphs",
+      "statement": "If every nonempty finite loopless bridgeless cubic multigraph admits an S²-flow, so does every finite bridgeless multigraph.",
       "status": "proved",
       "needs": [
         "reduction--finite-labels"
       ],
       "files": [
-        "JainFirst/CubicReduction.lean"
+        "JainFirst/CubicReduction.lean",
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean"
       ],
-      "assumptions": "The quantifier includes loops, parallel edges, isolated vertices and the empty graph.",
-      "evidence": "exists_unitFlow_of_cubic.",
+      "assumptions": "For a cubic graph with no edges use the empty flow. The reduction allows arbitrary finite labels, loops, parallel edges and isolated vertices in the original graph.",
+      "evidence": "exists_unitFlow_of_cubic. The empty-edge branch of jainFirstConjecture_of_retractedGenericFiniteCountWitnesses supplies the empty flow before invoking the nonempty case of exists_unitFlow_of_cubic.",
       "legacyId": "reduction",
       "group": "Graph and coefficients",
       "paper": "s2",
-      "paperLabel": "§2"
+      "paperLabel": "Lemma 2.1",
+      "paperResult": "lem:cubic-reduction"
     },
     {
       "id": "reduction--finite-labels",
@@ -339,7 +341,9 @@
       "title": "Prove the edge brane Lagrangian",
       "statement": "The actual decorated edge parametrization is a Lagrangian embedding.",
       "status": "proved",
-      "needs": [],
+      "needs": [
+        "antidiagonal-topology--lagrangian"
+      ],
       "files": [
         "JainFirst/Floer/V4/PairExistence/GraphLagrangians.lean"
       ],
@@ -8354,8 +8358,8 @@
     },
     {
       "id": "vanishing-end-caps",
-      "title": "Make both end-cap areas vanish",
-      "statement": "Both actual cap-area integrals tend to zero along the exhausting cuts.",
+      "title": "Shrink the two end caps",
+      "statement": "For a finite-energy strip with two constant ends and a centred Darboux chart at each end, choose cuts tending to the two ends so that both radial cap areas tend to zero.",
       "status": "proved",
       "needs": [
         "vanishing-end-caps--radius-zero",
@@ -8369,8 +8373,9 @@
       "legacyId": "vanishing-end-caps",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
-      "paperLabel": "§3",
-      "assumptions": "Actual finite-energy strip with nondegenerate form. Both original chord paths are constant, and each end has a supplied centred symplectic chart. Use the same exhausting cuts and caps from the radius, taming, Hamiltonian and slice-energy estimates."
+      "paperLabel": "Lemma 3.1",
+      "assumptions": "Actual finite-energy strip with nondegenerate form. Both original chord paths are constant, and each end has a supplied centred symplectic chart. Use the same exhausting cuts and caps from the radius, taming, Hamiltonian and slice-energy estimates.",
+      "paperResult": "lem:vanishing-end-caps"
     },
     {
       "id": "native-labelled-square",
@@ -8858,7 +8863,8 @@
         "mixed-regularity",
         "mixed-regularity--selected-fredholm",
         "mixed-regularity--selected-represented-quotient",
-        "mixed-regularity--base-stage"
+        "mixed-regularity--base-stage",
+        "isolated-orbit-index"
       ],
       "files": [
         "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotient.lean",
@@ -10229,7 +10235,8 @@
       "needs": [
         "height-orientation-grading",
         "height-mixed-decay",
-        "spatial-sections"
+        "spatial-sections",
+        "isolated-orbit-index"
       ],
       "files": [
         "JainFirst/Pairwise/TrineSpatialIsolatedIndex.lean",
@@ -11790,7 +11797,7 @@
     },
     {
       "id": "doubled-trine-character",
-      "title": "Extend the prescribed sphere character",
+      "title": "Extend the sphere character",
       "statement": "The product ∏ᵢ λᵢ^dᵢ(B) defines the relative trine character with the prescribed restriction on absolute classes.",
       "status": "proved",
       "needs": [
@@ -11804,7 +11811,8 @@
       "legacyId": "doubled-trine-character",
       "group": "Trine discs and local coefficients",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.2",
+      "paperResult": "lem:triangle-lift"
     },
     {
       "id": "doubled-trine-character--inverse-exponents",
@@ -11826,7 +11834,7 @@
     },
     {
       "id": "trine-antipodal",
-      "title": "Invert the trine character",
+      "title": "Invert the character under ρ",
       "statement": "The antipodal relative pair map sends the trine character of B to its inverse.",
       "status": "proved",
       "needs": [
@@ -11841,7 +11849,8 @@
       "legacyId": "trine-antipodal",
       "group": "Trine discs and local coefficients",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.2",
+      "paperResult": "lem:triangle-lift"
     },
     {
       "id": "trine-antipodal--negated-degrees",
@@ -11971,7 +11980,7 @@
     },
     {
       "id": "trine-maslov",
-      "title": "Evaluate the trine Maslov homomorphism",
+      "title": "Compute μ = 2(I₁ + I₂ + I₃)",
       "statement": "The integral trine Maslov homomorphism equals twice the sum of the three diagonal intersection homomorphisms.",
       "status": "proved",
       "needs": [
@@ -11986,7 +11995,8 @@
       "legacyId": "trine-maslov",
       "group": "Trine discs and local coefficients",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.1",
+      "paperResult": "lem:triangle-classes"
     },
     {
       "id": "trine-maslov--even",
@@ -12008,7 +12018,7 @@
     },
     {
       "id": "trine-periods",
-      "title": "Relate trine area to Maslov index",
+      "title": "Compute triangle area as πμ",
       "statement": "Every integral trine relative class has actual area π times its Maslov index.",
       "status": "proved",
       "needs": [
@@ -12023,7 +12033,8 @@
       "legacyId": "trine-periods",
       "group": "Trine discs and local coefficients",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.1",
+      "paperResult": "lem:triangle-classes"
     },
     {
       "id": "trine-periods--degree-index",
@@ -12046,7 +12057,7 @@
     },
     {
       "id": "trine-minimal-types",
-      "title": "Classify a minimal trine disc class",
+      "title": "Classify Maslov-two triangle discs",
       "statement": "Every product-holomorphic Maslov-two trine disc represents one of the three diagonal basis classes.",
       "status": "proved",
       "needs": [
@@ -12061,7 +12072,8 @@
       "legacyId": "trine-minimal-types",
       "group": "Trine discs and local coefficients",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.1",
+      "paperResult": "lem:triangle-classes"
     },
     {
       "id": "trine-minimal-types--simple-collision",
@@ -12179,19 +12191,20 @@
     },
     {
       "id": "antidiagonal-topology--lagrangian",
-      "title": "Prove the antidiagonal is Lagrangian",
-      "statement": "The actual antidiagonal inclusion is a Lagrangian embedding for the product sphere form.",
+      "title": "Embed the antidiagonal sphere",
+      "statement": "The map a ↦ (a, −a) embeds S² as a Lagrangian sphere in the product of two equal-area spheres.",
       "status": "proved",
       "needs": [],
       "files": [
         "JainFirst/Antidiagonal.lean"
       ],
       "assumptions": "",
-      "evidence": "isLagrangianEmbedding_antidiagonal.",
+      "evidence": "isLagrangianEmbedding_antidiagonal applies to the graph of the antipodal map.",
       "legacyId": "antidiagonal-topology",
-      "group": "Antidiagonal Hamiltonian strips",
+      "group": "Graph geometry",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.2",
+      "paperResult": "lem:edge"
     },
     {
       "id": "antidiagonal-area",
@@ -12231,22 +12244,20 @@
     },
     {
       "id": "antidiagonal-maslov--monotonicity",
-      "title": "Relate antidiagonal area to index",
-      "statement": "Every antidiagonal relative class has actual area π times its Maslov index.",
+      "title": "Prove antidiagonal monotonicity",
+      "statement": "Every relative class of the antidiagonal in the product of two unit spheres has area π times its Maslov index.",
       "status": "proved",
-      "needs": [
-        "antidiagonal-area",
-        "antidiagonal-maslov"
-      ],
+      "needs": [],
       "files": [
         "JainFirst/RelativeMonotonicity.lean"
       ],
       "assumptions": "",
-      "evidence": "antidiagonalRelativeArea_eq_pi_mul_maslov.",
+      "evidence": "antidiagonalRelativeArea_eq_pi_mul_maslov compares both characters on the same relative class.",
       "legacyId": "antidiagonal-maslov",
-      "group": "Antidiagonal Hamiltonian strips",
+      "group": "Disc weights",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.2",
+      "paperResult": "lem:edge"
     },
     {
       "id": "edge-curvature",
@@ -12762,7 +12773,7 @@
     },
     {
       "id": "integral-stage-degrees",
-      "title": "Match all label degrees on ambient classes",
+      "title": "Match the ambient degrees",
       "statement": "The vertex and every stage edge-degree vector restrict to the same vector of twice the paired ambient sphere degrees.",
       "status": "proved",
       "needs": [
@@ -12777,11 +12788,12 @@
       "legacyId": "integral-stage-degrees",
       "group": "Disc weights",
       "paper": "s6",
-      "paperLabel": "§6"
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
     },
     {
       "id": "integral-stage-degrees--vertex-degrees",
-      "title": "Construct the integral vertex degree vector",
+      "title": "Construct the vertex degrees",
       "statement": "The actual doubled trine degrees assemble into one integer degree per graph edge at the vertex label.",
       "status": "proved",
       "needs": [
@@ -12796,11 +12808,12 @@
       "legacyId": "integral-stage-degrees",
       "group": "Disc weights",
       "paper": "s6",
-      "paperLabel": "§6"
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
     },
     {
       "id": "integral-stage-degrees--stage-degrees",
-      "title": "Construct the integral stage degree vector",
+      "title": "Construct the stage degrees",
       "statement": "Actual antidiagonal diagonal degrees and equator pole degrees assemble into one integer degree per graph edge at every stage.",
       "status": "proved",
       "needs": [
@@ -12816,7 +12829,8 @@
       "legacyId": "integral-stage-degrees",
       "group": "Disc weights",
       "paper": "s6",
-      "paperLabel": "§6"
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
     },
     {
       "id": "graph-relative-lifts",
@@ -12840,7 +12854,7 @@
     },
     {
       "id": "labelled-evaluation",
-      "title": "Descend the native labelled evaluation",
+      "title": "Descend one labelled evaluation",
       "statement": "One ambient cocycle with the compatible label primitives defines an evaluation on the integral labelled-class quotient.",
       "status": "proved",
       "needs": [
@@ -12856,7 +12870,8 @@
       "legacyId": "labelled-evaluation",
       "group": "Disc weights",
       "paper": "s6",
-      "paperLabel": "§6"
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
     },
     {
       "id": "labelled-evaluation--disc-restriction",
@@ -12879,21 +12894,23 @@
     },
     {
       "id": "actual-strip-exponents",
-      "title": "Assign the native strip exponent",
-      "statement": "The negative native labelled evaluation of the actual compactified strip square defines its integral edge-exponent vector.",
+      "title": "Fix ν before choosing f",
+      "statement": "For a fixed labelled evaluation ℰ and strip u the vector ν(u) = −ℰ([u]) ∈ ℤᴱ is independent of the assignment f of nonzero edge values.",
       "status": "proved",
       "needs": [
         "labelled-evaluation"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeGraphStrips.lean"
+        "JainFirst/Pairwise/NativeGraphStrips.lean",
+        "JainFirst/Pairwise/NativeGraphBackground.lean"
       ],
       "assumptions": "",
       "evidence": "stageStripExponent; the native square and sign convention are retained.",
       "legacyId": "actual-strip-exponents",
       "group": "Disc weights",
       "paper": "s6",
-      "paperLabel": "§6"
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
     },
     {
       "id": "actual-strip-exponents--rectangle-cut",
@@ -13125,8 +13142,8 @@
     },
     {
       "id": "trine-potential--disc-character",
-      "title": "Evaluate the canonical diagonal-disc character",
-      "statement": "The canonical character of the ith diagonal basis class is λⱼλₖ/λᵢ for complementary i,j,k.",
+      "title": "Evaluate a triangle disc weight",
+      "statement": "On the triangle class with intersection vector eᵢ, the relative weight is bᵢ = λⱼλₖ/λᵢ.",
       "status": "proved",
       "needs": [
         "trine-potential--basis-degrees",
@@ -13135,12 +13152,13 @@
       "files": [
         "JainFirst/Pairwise/TrineRoundPotential.lean"
       ],
-      "assumptions": "",
-      "evidence": "nativeTrineCharacter_diagonalBasis.",
+      "assumptions": "Keep the same three units λ₁, λ₂, λ₃ and {i,j,k} = {1,2,3}.",
+      "evidence": "nativeTrineCharacter_diagonalBasis evaluates the doubled degree vector of this basis class.",
       "legacyId": "trine-potential",
       "group": "Disc weights",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.2",
+      "paperResult": "lem:triangle-lift"
     },
     {
       "id": "trine-potential--common-parity",
@@ -13207,44 +13225,46 @@
     },
     {
       "id": "edge-disc-character",
-      "title": "Match the antidiagonal character to sphere weights",
-      "statement": "The edge character defined by twice the antidiagonal relative degree restricts to the prescribed ambient sphere weights.",
+      "title": "Evaluate the antidiagonal weight",
+      "statement": "The incoming antidiagonal character takes the value (λ²)^deg(B) on each class B for the common sphere value λ².",
       "status": "proved",
       "needs": [
-        "antidiagonal-area",
-        "edge-curvature",
-        "weights",
-        "integral-stage-degrees"
+        "antidiagonal-generator"
       ],
       "files": [
-        "JainFirst/Pairwise/NativeGraphDegrees.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean",
+        "JainFirst/AntidiagonalRelative.lean"
       ],
-      "assumptions": "",
-      "evidence": "stageDiagonalDegree and stageDiagonalDegree_absolute; the inverse-circulation monomial convention is retained.",
+      "assumptions": "Use the same trace of radius 0 < R < 1/8 and parameter λ on its two incoming ends. The normalized generator is the class of a factor sphere.",
+      "evidence": "cylindricalTraceWeight_incomingSphere computes the restriction on the full relative group.",
       "legacyId": "edge-disc-character",
       "group": "Disc weights",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.2",
+      "paperResult": "lem:edge"
     },
     {
       "id": "torus-character",
-      "title": "Lift the native equator character",
-      "statement": "The actual native three-factor equator character lifts the common trine/torus sphere background over the original coefficient field.",
+      "title": "Lift the three sphere weights",
+      "statement": "For the three equators at a vertex the character δ(B) = ∏ᵢ λᵢ^(μᵢ(B)/2) restricts to the sphere weights λᵢ².",
       "status": "proved",
       "needs": [
         "diagonal-relative-degree",
-        "doubled-trine-character"
+        "doubled-trine-character",
+        "torus-coordinate-even"
       ],
       "files": [
         "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
-        "JainFirst/Pairwise/NativeCoefficientAssembly.lean"
+        "JainFirst/Pairwise/NativeCoefficientAssembly.lean",
+        "JainFirst/Pairwise/NativeTorusHemisphereWeights.lean"
       ],
       "assumptions": "K is the original coefficient field and λ is the same three-component unit vector; sphere restriction is λᵢ² in factor i.",
-      "evidence": "nativeTorusCharacter, nativeTorusCharacter_absolute, nativeCharacters_agree_absolute, nativeBranes true and nativeBranes_evaluate. The lift uses relative H₁ vanishing and needs no algebraic closure.",
+      "evidence": "nativeTorusCharacter, nativeTorusCharacter_absolute, nativeCharacters_agree_absolute, nativeBranes true and nativeBranes_evaluate. The lift uses relative H₁ vanishing and needs no algebraic closure. nativeTorusPoleDegree_roundClass identifies the round coordinates. nativeTorusCharacter_absolute computes the restriction.",
       "legacyId": "torus-character",
       "group": "Disc weights",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.1",
+      "paperResult": "lem:torus-potential"
     },
     {
       "id": "hemisphere-weights",
@@ -13501,7 +13521,8 @@
       "statement": "Native reversal restricts to a homeomorphism of each entire isolated native translation-quotient fibre with its reversed-end fibre.",
       "status": "proved",
       "needs": [
-        "native-reversal-quotient--quotient"
+        "native-reversal-quotient--quotient",
+        "height-antipode"
       ],
       "files": [
         "JainFirst/Native/StripReversalIsolated.lean"
@@ -13589,16 +13610,15 @@
     },
     {
       "id": "vertex-zero",
-      "title": "Cancel the four-chord count",
+      "title": "Apply cancellation at every vertex",
       "statement": "The complete height matrix at each vertex of the fixed cubic graph is zero over its generic circulation field.",
       "status": "conditional",
       "needs": [
-        "vertex-shape",
-        "vertex-factor-swap-transport",
-        "vertex-zero--reversed-product",
+        "vertex-zero-if",
         "vertex-zero--dual-numbers",
         "weights--characteristic-two",
-        "semilinear-vertex-cancellation--scalar-pair"
+        "weights--fixed-first",
+        "weights--swap-other-two"
       ],
       "files": [
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
@@ -13612,10 +13632,6 @@
       "paper": "s5",
       "paperLabel": "§5",
       "conditionalOn": [
-        {
-          "node": "vertex-zero--reversed-product",
-          "hypothesis": "The two products of opposite crossing entries satisfy s₂s₄ = s₁s₃."
-        },
         {
           "node": "vertex-zero--dual-numbers",
           "hypothesis": "The diagonal q at M₊ of the selected height matrix vanishes."
@@ -14873,7 +14889,8 @@
       "status": "proved",
       "needs": [
         "round-height-data",
-        "native-reversal-equation"
+        "native-reversal-equation",
+        "height-swap"
       ],
       "files": [
         "JainFirst/Pairwise/NativeHeightCompletedSwap.lean"
@@ -14987,8 +15004,8 @@
     },
     {
       "id": "height-chords",
-      "title": "Classify the four actual height chords",
-      "statement": "For every 0 < ε < π, Bool × Bool parametrizes the entire native height-chord carrier by the four constant endpoints.",
+      "title": "Find the four constant chords",
+      "statement": "For the first-sphere height with 0 < ε < π, the chords from the triangle to the product equator are exactly the four constant chords M₊, M₋, m₊ and m₋.",
       "status": "proved",
       "needs": [
         "vertex-brane",
@@ -15003,11 +15020,12 @@
       "legacyId": "height-chords",
       "group": "The four vertex generators",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.3",
+      "paperResult": "lem:local-clean-circle"
     },
     {
       "id": "height-chords--nondegenerate",
-      "title": "Prove all four height chords nondegenerate",
+      "title": "Prove all four chords nondegenerate",
       "statement": "Every native chord of the prescribed first-sphere height is nondegenerate for 0 < ε < π.",
       "status": "proved",
       "needs": [
@@ -15021,7 +15039,8 @@
       "legacyId": "height-chords",
       "group": "The four vertex generators",
       "paper": "s5",
-      "paperLabel": "§5"
+      "paperLabel": "Lemma 5.3",
+      "paperResult": "lem:local-clean-circle"
     },
     {
       "id": "height-chords--flow",
@@ -18928,8 +18947,8 @@
     },
     {
       "id": "planar-image-barrier",
-      "title": "Exclude an unbounded region from a strip image",
-      "statement": "A compactified native strip projection avoids an unbounded connected open planar region when all four faces avoid it and the projection is holomorphic above it.",
+      "title": "Exclude an unbounded region",
+      "statement": "A continuous map of the compactified strip to ℂ misses an open connected unbounded set U if its boundary misses U and the map is holomorphic at interior points over U.",
       "status": "proved",
       "needs": [],
       "files": [
@@ -18938,11 +18957,12 @@
         "JainFirst/Pairwise/StripProjection.lean"
       ],
       "assumptions": "The actual native boundary supports and asymptotic chords supply the four face conditions.",
-      "evidence": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarBarrier.lean:101 unbounded_region_avoided. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+      "evidence": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarBarrier.lean:101 unbounded_region_avoided. Exact hypothesis and consumer review: evidence/complete-source-audit.json. The continuous compactification and the four faces are precisely the inputs of unbounded_region_avoided.",
       "legacyId": "planar-image-barrier",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "Lemma 3.2",
+      "paperResult": "lem:planar-image-barrier"
     },
     {
       "id": "projected-floer-equation",
@@ -19056,7 +19076,7 @@
       "statement": "All points of each ordinary strip’s compactified projection lie in the rectangle fixed before the strip.",
       "status": "proved",
       "needs": [
-        "horizontal-end-barrier",
+        "horizontal-window",
         "projected-floer-equation"
       ],
       "files": [
@@ -19335,7 +19355,7 @@
       "assumptions": "Retain the selected A and the same coefficient units and common ambient labelled evaluation used by end-blocks. Regard the autonomous strip as a continuation strip through Strip.toContinuation, and transport its lower-side class into the common coefficient label through the exact inclusion supplied by capped-weights--continuation-moving-track-labels. This is an equality of evaluations on the same map and transported class; it does not depend on constructing a finite continuation count or independently normalizing either end evaluation."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "cylindrical-comparison",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -19363,9 +19383,59 @@
         "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientRetracts.lean",
         "JainFirst/Unconditional/ContinuationCoherentCorrections/FramedFinite.lean",
         "JainFirst/Unconditional/ContinuationCoherentCorrections/OriginalContinuity.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Unconditional/FixedContinuationInverse/Paper.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Paper.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Paper.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/MovingChainMaps/Algebra.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Budget.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Parity.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Orbit.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Levels.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Energy.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Charge.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Read.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Shift.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Two.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Unbroken.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Visits.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Alternatives.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Chart.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Fibre.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Weight.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Identify.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Cut.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Index.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Paired.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Installed.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Product.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Coherent.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Recenter.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Supply.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Matrix.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Continuity.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Slice.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Traces.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Profile.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Rays.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Reindex.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Pull.lean",
+        "JainFirst/Unconditional/MovingChainMaps/RayInput.lean",
+        "JainFirst/Unconditional/MovingChainMaps/RayOutput.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Edges.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Together.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Change.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Direct.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Coordinates.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Paper.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Audit.lean",
+        "docs/validation/moving-chain-maps-ea58/README.md",
+        "docs/validation/moving-chain-maps-ea58/checked.json",
+        "docs/validation/moving-chain-maps-ea58/audit.txt"
       ],
-      "evidence": "Open on the original endpoints. Apply the weighted cut using the two-profile estimate with signed-square sewing and the uniqueness of the ordered limit. The regular charts and coverage results must hold for the same selected maps. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. For any proper stage, moving_chain_maps proves both intertwining identities for the selected finite weighted continuation counts. It uses the two original profile differentials at the same regular parameter and identifies them with the incoming triangular and outgoing block operators over the chosen characteristic-two field. PR #500 at 93a61a7c1. Fresh Lean checks cover 6910 declarations, including 6103 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/moving-chain-maps-ea58/README.md.",
       "assumptions": "Fix the original graph and proper stage (including the base), the chosen A and the two selected K members, complete chords, caps, δ and original weights. Apply the weighted cut to the index-one fibres using local class constancy, autonomous weights and class addition on the two breaking tails. Use the original triangular and outgoing operators throughout."
     },
     {
@@ -19414,29 +19484,52 @@
     },
     {
       "id": "edge-replacement",
-      "title": "Replace one equator pair by a sphere",
-      "statement": "Acyclicity of the stage with an antidiagonal factor implies acyclicity of its preceding torus stage.",
+      "title": "Replace one torus factor",
+      "statement": "For e ∉ S, the inclusion ker d_{S∪{e}} ⊆ im d_{S∪{e}} implies ker d_S ⊆ im d_S.",
       "status": "conditional",
       "needs": [
-        "cylindrical-comparison",
-        "triangular-algebra",
-        "primitive-retract"
+        "cobordism-transfer",
+        "cylindrical-comparison--identify-end-complexes",
+        "compact-comparisons--chain-map-identities",
+        "compact-comparisons--based-homotopy-identities",
+        "torus-monotonicity",
+        "antidiagonal-maslov--monotonicity",
+        "antidiagonal-minimal-index",
+        "stage-vertex-weight",
+        "stage-torus-weight",
+        "stage-antidiagonal-weight"
       ],
       "files": [
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
         "JainFirst/Pairwise/EdgeReplacement.lean",
-        "JainFirst/Pairwise/GraphEndpoint.lean"
+        "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean"
       ],
-      "assumptions": "The cylindrical comparison maps and the two endpoint squares are geometric inputs to the checked implication.",
-      "evidence": "The checked implication in EdgeReplacement and GraphEndpoint; it does not construct its geometric inputs.",
+      "assumptions": "Fix the chosen regular stage data for the same graph and circulation. Use L_V as the lower Lagrangian. In the upper product replace Aₑ × R by Tₑ × R, keeping all other factors R fixed. Use the transported outgoing sphere with the same degree character and the original ordinary stage counts.",
+      "evidence": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers.",
       "legacyId": "edge-replacement",
       "group": "Replacing one edge",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.4",
+      "conditionalOn": [
+        {
+          "node": "cobordism-transfer",
+          "hypothesis": "Transfer the inclusion from the outgoing and incoming sphere ends to the incoming torus of this same auxiliary triangle."
+        },
+        {
+          "node": "compact-comparisons--chain-map-identities",
+          "hypothesis": "The six directed compact maps intertwine their actual weighted operators."
+        },
+        {
+          "node": "compact-comparisons--based-homotopy-identities",
+          "hypothesis": "Use the three based identities on the incoming sphere, outgoing sphere and ordinary torus, with those very maps."
+        }
+      ],
+      "paperResult": "lem:edge-triangle"
     },
     {
       "id": "plane-handle",
-      "title": "The global planar trace is Lagrangian",
-      "statement": "The actual reduced-annulus global planar surgery trace has a smooth Lagrangian embedded inclusion.",
+      "title": "Embed the annular surgery trace",
+      "statement": "For the arc and the equatorial circle in the reduced annulus, the trace of their smoothing is an embedded Lagrangian cobordism.",
       "status": "proved",
       "needs": [
         "plane-handle--smooth-atlas",
@@ -19452,12 +19545,13 @@
       "legacyId": "plane-handle",
       "group": "Replacing one edge",
       "paper": "s4",
-      "paperLabel": "§4",
-      "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces."
+      "paperLabel": "Lemma 4.3",
+      "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces.",
+      "paperResult": "lem:elementary-curve-trace"
     },
     {
       "id": "plane-handle--overlap-agreement",
-      "title": "The local trace matches both exterior products",
+      "title": "Match both exterior products",
       "statement": "On the full gluing overlaps, the completed local plane handle equals both exterior products with the same planar parameter.",
       "status": "proved",
       "needs": [
@@ -19471,8 +19565,9 @@
       "legacyId": "plane-handle",
       "group": "Replacing one edge",
       "paper": "s4",
-      "paperLabel": "§4",
-      "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces."
+      "paperLabel": "Lemma 4.3",
+      "assumptions": "0 < R and 4R < 1/2; use the same actual planeHandle hR, completed local trace and exterior annular pieces.",
+      "paperResult": "lem:elementary-curve-trace"
     },
     {
       "id": "plane-handle--smooth-atlas",
@@ -20755,7 +20850,7 @@
     },
     {
       "id": "planar-fibre-rigidity",
-      "title": "A constant lower boundary forces a constant projection",
+      "title": "Force a constant projection",
       "statement": "For an ordinary or moving-boundary native strip, constancy on the entire compactified lower boundary and analyticity near that fibre force the compactified planar projection to be constant.",
       "status": "proved",
       "needs": [
@@ -20770,7 +20865,8 @@
       "legacyId": "planar-fibre-rigidity",
       "group": "Replacing one edge",
       "paper": "s31",
-      "paperLabel": "§3.1"
+      "paperLabel": "Lemma 3.4",
+      "paperResult": "lem:planar-fibre-rigidity"
     },
     {
       "id": "cross-block-bubbles",
@@ -20953,7 +21049,7 @@
       "id": "continuation-homotopies",
       "title": "Prove the required total-complex homotopy",
       "statement": "On the actual triangular total complex, Id equals p ∘ i plus d h + h d for the chosen continuation maps.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "transverse-test-image--continuation-sewing-weight",
         "continuation-homotopies--end-breaking-coverage",
@@ -20969,9 +21065,133 @@
         "JainFirst/Unconditional/ContinuationLevelClass/ContinuousSquareClassSewing.lean",
         "JainFirst/Unconditional/ContinuationLevelClass/FinitePhysicalSewing.lean",
         "JainFirst/Unconditional/ContinuationLevelClass/MovingCoefficientRetracts.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+        "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/Matrix.lean",
+        "JainFirst/Unconditional/MovingCompositionCoverage/Application.lean",
+        "JainFirst/Unconditional/MovingEndCoverage/Application.lean",
+        "JainFirst/Unconditional/MovingEndCoverage/NativeRecovery.lean",
+        "JainFirst/Unconditional/MovingEndWeights/CarrierLocalConstancy.lean",
+        "JainFirst/Pairwise/NativeCylindricalCommonWeightPicker.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Ends.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Budget.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Parity.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Energy.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Charge.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Punctures.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Paths.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Members.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Loop.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Reads.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Orbit.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Finite.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Split.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Limit.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Infinity.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Interior.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Extraction.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Restrict.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Real.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Near.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Fibre.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Adopt.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Centred.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Interval.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Augmented.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Germ.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Time.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Face.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Rays.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Cut.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Small.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Weight.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Identity.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Carrier.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Labels.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Composite.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Outer.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Gap.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Reading.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Away.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Local.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Narrow.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Index.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Paired.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Transport.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Tracks.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Clocks.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Oscillation.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Sew.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Inspect.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Locate.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Follows.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Shape.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Coincide.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Identify.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Separate.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Visits.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Options.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Evaluate.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/MovingCut.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Smooth.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Splice.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/EvalWeight.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Uniform.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Value.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Continuous.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PairTracks.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PairDistance.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Installed.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PairNative.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/ChosenPair.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/MatchedPair.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/SupplyPair.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/EndClose.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/TwoSides.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Recentre.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/TwoMass.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Visible.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/NegativeVisible.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PositiveVisible.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Screen.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/ScreenEnds.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Cluster.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PhaseLimit.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Detector.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/ClosedReturn.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Prepared.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/NegativePrepared.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PositivePrepared.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Ready.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/NegativeReady.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/PositiveReady.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Arrives.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/SameWeight.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/FlowWeight.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Coefficients.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/GoodEnd.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/GivenProfile.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/TrackInput.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/TrackOutput.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/SupplyInput.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/SupplyOutput.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/CutAll.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/EndCount.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Conjugate.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/ChordMatch.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Relabel.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/FiniteData.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/MatrixIdentity.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/AtProfile.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Paper.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Audit.lean",
+        "docs/validation/moving-total-homotopy-ea58/README.md",
+        "docs/validation/moving-total-homotopy-ea58/checked.json",
+        "docs/validation/moving-total-homotopy-ea58/audit.txt"
       ],
-      "evidence": "Open on the original endpoints. Apply the weighted cut using the two-profile estimate with signed-square sewing and the uniqueness of the ordered limit. The regular charts and coverage results must hold for the same selected maps. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. The theorem moving_total_homotopy proves Id = p ∘ i + d h + h d on the incoming triangular complex. The comparison counts use the two fixed selected members. The homotopy counts the index −1 members of the single selected relative fibre. PR #486 at 0f3edea64. Fresh Lean checks cover 16413 declarations, including 14803 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/moving-total-homotopy-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -23620,7 +23840,7 @@
     },
     {
       "id": "intersection",
-      "title": "Disjoint supports have no zero-H chords",
+      "title": "Exclude chords for disjoint supports at H = 0",
       "statement": "If the two graph supports are disjoint and the Hamiltonian is zero, their native chord carrier is empty.",
       "status": "proved",
       "needs": [
@@ -23660,7 +23880,7 @@
     },
     {
       "id": "stage-induction",
-      "title": "Propagate failure of ker d ⊆ range d",
+      "title": "Induct on edge subsets for given counts",
       "statement": "For any RetractedFiniteCountWitness W, the original strip-count operator of W.stage s fails ker d ⊆ range d for every finite edge subset s.",
       "status": "proved",
       "needs": [
@@ -23777,25 +23997,12 @@
     {
       "id": "target",
       "title": "Jain’s first conjecture",
-      "statement": "Every finite bridgeless multigraph has a unit-vector flow.",
+      "statement": "Every finite bridgeless multigraph admits an S²-flow.",
       "status": "open",
       "needs": [
-        "final-route",
-        "joint--base-nonempty",
-        "product-model--local-zero-transfer",
-        "weights--fixed-first",
-        "weights--swap-other-two",
-        "joint--base-complex-structure",
-        "joint--final-hamiltonian",
-        "vertex-zero",
-        "cylindrical-comparison--identify-end-complexes",
-        "end-blocks--triangular-order",
-        "cylindrical-comparison--comparison-chain-maps",
-        "canonical-stage-count",
-        "cross-block-equation",
-        "continuation-homotopies",
-        "compact-comparisons--chain-map-identities",
-        "compact-comparisons--based-homotopy-identities"
+        "reduction",
+        "sphere",
+        "graph-intersection"
       ],
       "files": [
         "JainFirst/Graph.lean",
@@ -23811,11 +24018,12 @@
         "blueprint/evidence/support-20261212/README.md"
       ],
       "assumptions": "",
-      "evidence": "Open. The retracted finite-count endpoint gives the last implication. Its geometric inputs include the vertex count for the selected order, the compact comparisons, the moving comparison, the triangular end identifications and the original weights. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Use Theorem 6.4 for each nonempty cubic graph, convert the intersection to a unit flow by sphereIntersection_iff, and apply Lemma 2.1. The selected comparisons needed for the intersection remain open. The generic endpoint theorem takes the count witnesses as a hypothesis.",
       "legacyId": "target",
       "group": "The graph theorem",
       "paper": "s1",
-      "paperLabel": "§1"
+      "paperLabel": "Theorem 1.1",
+      "paperResult": "thm:main"
     },
     {
       "id": "joint--base-datum-identification",
@@ -27049,8 +27257,8 @@
     },
     {
       "id": "native-hemisphere-weight-calibration",
-      "title": "Calibrate the native hemisphere coefficients",
-      "statement": "For every required round native torus factor, identify its actual relative-character value on each coordinate hemisphere with the prescribed inverse circulation unit.",
+      "title": "Weigh either hemisphere by λᵢ",
+      "statement": "At the chosen vertex, either hemisphere in coordinate i has weight λᵢ = fᵢ⁻¹ under the same equator character.",
       "status": "proved",
       "needs": [
         "torus-character",
@@ -27078,7 +27286,8 @@
       "legacyId": "hemisphere-weights",
       "group": "Disc weights",
       "paper": "s4",
-      "paperLabel": "§4"
+      "paperLabel": "Lemma 4.1",
+      "paperResult": "lem:torus-potential"
     },
     {
       "id": "cylindrical-continuation-energy--analytic-correction-bound",
@@ -28982,7 +29191,7 @@
       ]
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -29003,9 +29212,106 @@
       "files": [
         "JainFirst/Pairwise/NativeSelectedContinuationRegularityData.lean",
         "JainFirst/Pairwise/NativeOrdinaryStagePhaseSliceInverseAllStages.lean",
-        "blueprint/evidence/energy-and-ends-20261211/README.md"
+        "blueprint/evidence/energy-and-ends-20261211/README.md",
+        "JainFirst/Unconditional/ContinuationEquationContinuity/Retained.lean",
+        "JainFirst/Unconditional/MovingEndInverse/Triplet.lean",
+        "JainFirst/Unconditional/MovingEndInverse/NeckPatch.lean",
+        "JainFirst/Unconditional/CompactCompositionInverse/Selection.lean",
+        "JainFirst/Unconditional/CompactEndInverse/Named.lean",
+        "JainFirst/Unconditional/CompactEndInverse/Measured.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Slice.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Gauge.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Native.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Local.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Recovery.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Three.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Uniform.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Combine.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Member.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Insertion.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Estimate.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Alignment.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Frame.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Transfer.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Bound.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Attachment.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Application.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Chart.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Rigid.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/CompactSlice.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingSlice.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Vertical.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Stable.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingStationary.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Moving.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/FlowControl.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/FlowDefect.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/FlowCompare.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/FlowStationary.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/FlowSmall.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Compact.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingOrbit.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/CompactOrbit.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/CompactMember.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingMember.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingAt.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingSpectrum.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingCollar.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Common.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/CompactGauges.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingGauges.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Phase.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/BoundarySet.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Level.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/NegativeMoving.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/PositiveMoving.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Regular.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Patches.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/CompactEstimate.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Both.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Ready.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/MovingEstimate.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Paper.lean",
+        "JainFirst/Unconditional/FixedContinuationInverse/Audit.lean",
+        "docs/validation/fixed-continuation-inverse-ea58/README.md",
+        "docs/validation/fixed-continuation-inverse-ea58/checked.json",
+        "docs/validation/fixed-continuation-inverse-ea58/audit.txt",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Raw.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Joint.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Exterior.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Window.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Signs.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Sides.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Jets.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Both.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Control.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Collar.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Gauges.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Shift.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Negative.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Positive.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/OfSets.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Branes.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Family.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Audit.lean",
+        "docs/validation/compact-physical-collar-ea58/README.md",
+        "docs/validation/compact-physical-collar-ea58/checked.json",
+        "docs/validation/compact-physical-collar-ea58/audit.txt",
+        "JainFirst/Unconditional/CompactCompositionFrames/Outgoing.lean",
+        "JainFirst/Unconditional/CompactCompositionInverse/Weights.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Reference.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Slice.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Tube.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Aligned.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Inverse.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Estimate.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Residual.lean",
+        "JainFirst/Unconditional/CompactPhysicalInverse/Audit.lean",
+        "docs/validation/compact-physical-inverse-ea58/README.md",
+        "docs/validation/compact-physical-inverse-ea58/checked.json",
+        "docs/validation/compact-physical-inverse-ea58/audit.txt"
       ],
-      "evidence": "Open on the original selected families. The finite breaking set uses the index budget and regular quotient isolation. All original phase and uniform inverse requirements remain. See blueprint/evidence/energy-and-ends-20261211/README.md.",
+      "evidence": "Formalized. The theorem paper_fixed_inverse treats the nine retained continuation problems. The theorem residual_physical_inverse also handles both signs in the comparisons with the outgoing Hamiltonian image, using the full coupled flow. The common_inverse_bound theorem gives one bound and one length for every finite family on the actual physical slices. PR #503 at dcf0780fc. Fresh Lean checks cover 363 declarations, including 304 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-physical-inverse-ea58/README.md.",
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Use the original endpoint operator at the same δ and prove its compatibility with the spliced operator. The K-component is regular of index zero; the endpoint component is regular of index one with geometric translation kernel. mixed-regularity--hamiltonian-chart-transfer proves onto-ness only, and cylindrical-test-curves--selection-conjugacy is directional; neither supplies an unproved index or arbitrary inverse conjugacy."
     },
     {
@@ -29635,7 +29941,7 @@
       "assumptions": "Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. Assemble the same phase-normalized necks, whole-strip closeness, weighted coordinate readback and reverse equation supplied by the named inputs; no new tube or correction is selected."
     },
     {
-      "status": "open",
+      "status": "proved",
       "legacyId": "continuation-regularity",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -29658,9 +29964,59 @@
         "blueprint/evidence/energy-and-ends-20261211/README.md",
         "JainFirst/Unconditional/ContinuationCoherentCorrections/FramedFinite.lean",
         "JainFirst/Unconditional/ContinuationCoherentCorrections/OriginalContinuity.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Unconditional/ContinuationPhysicalPhase/PaperPhaseContract.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Paper.lean",
+        "JainFirst/Unconditional/ContinuationBreakingZeroReadback/Generic.lean",
+        "JainFirst/Unconditional/ContinuationBreakingValueUniqueness/Family.lean",
+        "JainFirst/Unconditional/ContinuationCoherentCorrections/PhaseFinite.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Capture.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Return.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Visit.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Signed.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Supplied.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Compact.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Moving.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Paper.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Choose.lean",
+        "JainFirst/Unconditional/FixedContinuationCoverage/Audit.lean",
+        "docs/validation/fixed-continuation-coverage-ea58/README.md",
+        "docs/validation/fixed-continuation-coverage-ea58/checked.json",
+        "docs/validation/fixed-continuation-coverage-ea58/audit.txt",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Raw.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Joint.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Exterior.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Window.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Signs.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Sides.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Jets.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Both.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Control.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Collar.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Gauges.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Shift.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Negative.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Positive.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/OfSets.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Branes.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Family.lean",
+        "JainFirst/Unconditional/CompactPhysicalCollar/Audit.lean",
+        "docs/validation/compact-physical-collar-ea58/README.md",
+        "docs/validation/compact-physical-collar-ea58/checked.json",
+        "docs/validation/compact-physical-collar-ea58/audit.txt",
+        "JainFirst/Unconditional/CompactCompositionFrames/Outgoing.lean",
+        "JainFirst/Unconditional/ContinuationPreglueCloseness/CompactControl.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/Main.lean",
+        "JainFirst/Unconditional/ContinuationNearbyCoordinates/JetEndpointContract.lean",
+        "JainFirst/Unconditional/CompactPhysicalCoverage/Control.lean",
+        "JainFirst/Unconditional/CompactPhysicalCoverage/Near.lean",
+        "JainFirst/Unconditional/CompactPhysicalCoverage/Cover.lean",
+        "JainFirst/Unconditional/CompactPhysicalCoverage/Audit.lean",
+        "docs/validation/compact-physical-coverage-ea58/README.md",
+        "docs/validation/compact-physical-coverage-ea58/checked.json",
+        "docs/validation/compact-physical-coverage-ea58/audit.txt"
       ],
-      "evidence": "Open. Use the same physical family obtained by contraction on the stated frames and inverse. The residual, full endpoint comparison, original coordinate membership and value uniqueness hypotheses remain in force. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. For the nine retained continuation cases paper_coverage gives eventual equality with the chosen correction beyond every prescribed length. For compact comparisons including the outgoing Hamiltonian image, negative_physical_coverage and positive_physical_coverage give the same conclusion on either side using the actual coupled collar. PR #504 at c8f7cf9df. Fresh Lean checks cover 208 declarations, including 180 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-physical-coverage-ea58/README.md.",
       "assumptions": "Use the same selected ordinary or cylindrical comparison, the same operator, positive weight δ, parametrized chords, caps and original boundary conditions. Retain the selected problem and allowed breaking b specified in continuation-maps--breaking-preglue, the original δ, and the same preglue, frames, phase and correction family; only thresholds may increase. The sequence converges to the designated component maps on compact subsets in all chart derivatives in the indicated frames, and its energy tends to the sum of their energies. The central frame stays fixed. The autonomous frame escapes at the designated end, with only its translation normalized by the chosen phase. Use the original recovery data. Convergence of integral sequence classes is not a premise."
     },
     {
@@ -29702,7 +30058,8 @@
         "cross-block-bubbles--relative-chain-energy-index",
         "degree-energy-bound--compact-stage-class-area",
         "trace-maslov--image-even-integers",
-        "cylindrical-test-curves--member-chords-finite"
+        "cylindrical-test-curves--member-chords-finite",
+        "isolated-orbit-index"
       ],
       "files": [
         "JainFirst/Unconditional/CrossBlock/Interface.lean",
@@ -31748,12 +32105,13 @@
         "ordinary-low-dimensional-compactification--boundary-interior-charts",
         "generic-topology--escape-from-unique-limits",
         "trine-minimal-types",
-        "trine-potential--basis-degrees",
+        "trine-potential--disc-character",
         "round-disc-counts--native-height-torus-transport",
         "native-hemisphere-weight-calibration",
         "weights--characteristic-two",
         "strip-limits--interior-fullConverges-unique",
-        "strip-limits--positive-fullConverges-unique"
+        "strip-limits--positive-fullConverges-unique",
+        "torus-minimal-types"
       ],
       "files": [
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
@@ -31808,8 +32166,7 @@
       "statement": "For each of these orders the complete ordinary base matrix squared is (Σᵥ qᵥ) times the identity, where qᵥ is the diagonal at M₊ with the incident weights in that order.",
       "status": "proved",
       "needs": [
-        "vertex-zero--reversed-product",
-        "vertex-shape",
+        "vertex-scalar-square",
         "closed-product-evaluation",
         "mixed-regularity--stationary-index-zero",
         "mixed-regularity--base-stage",
@@ -31942,8 +32299,8 @@
     },
     {
       "id": "vertex-zero--incidence-order",
-      "title": "Prove invariance under a transposition",
-      "statement": "The value q at the changed vertex is unchanged by the indicated transposition.",
+      "title": "Keep q fixed under a transposition",
+      "statement": "Interchanging positions (12) or (23) at one vertex leaves its scalar q unchanged when the other vertices retain their order.",
       "status": "conditional",
       "needs": [
         "vertex-zero--split-square",
@@ -31970,8 +32327,7 @@
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
-      "paperLabel": "§6",
-      "label": "Prove invariance under a transposition",
+      "paperLabel": "Lemma 6.2",
       "conditionalOn": [
         {
           "node": "vertex-zero--split-square",
@@ -31985,7 +32341,8 @@
           "node": "vertex-zero--common-torus-end",
           "hypothesis": "Both forward maps intertwine their ordinary operator with the identical auxiliary operator on at most 4^|V| chords."
         }
-      ]
+      ],
+      "paperResult": "lem:order"
     },
     {
       "status": "proved",
@@ -32195,8 +32552,8 @@
     },
     {
       "id": "vertex-zero--dual-numbers",
-      "title": "Rule out the nonzero numerator",
-      "statement": "The diagonal q at M₊ of the selected height matrix vanishes.",
+      "title": "Prove q = 0 at each vertex",
+      "statement": "At every vertex of the fixed cubic graph, the (M₊,M₊) entry q of D² is zero.",
       "status": "conditional",
       "needs": [
         "vertex-zero--invariant-quadratic",
@@ -32226,14 +32583,14 @@
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
-      "paperLabel": "§6",
-      "label": "Rule out the nonzero numerator",
+      "paperLabel": "Lemma 6.3",
       "conditionalOn": [
         {
           "node": "vertex-zero--invariant-quadratic",
           "hypothesis": "For these two complete crossing entries in the original order, xyz times their product is either zero or x² + xy + y²."
         }
-      ]
+      ],
+      "paperResult": "lem:quadratic"
     },
     {
       "id": "vertex-zero--small-round-trip",
@@ -32266,6 +32623,433 @@
       "paper": "s6",
       "paperLabel": "§6",
       "label": "Bound the torus homotopy curvature"
+    },
+    {
+      "id": "horizontal-window",
+      "title": "Confine the strip to a fixed rectangle",
+      "statement": "The entire compactified strip maps into Q = {z ∈ ℂ | |Re z| ≤ R, |Im z| ≤ B}.",
+      "status": "proved",
+      "needs": [
+        "horizontal-end-barrier",
+        "planar-image-barrier"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeFloerConfinement.lean"
+      ],
+      "assumptions": "Let v be a continuous map from the compactified strip to ℂ. Both ends lie in Q. On both horizontal sides |Im v| ≤ B and Im v belongs to a fixed finite set whenever |Re v| > R. The map is holomorphic at interior points over ℂ ∖ Q.",
+      "evidence": "compactified_mem_window bounds both real directions by the horizontal end barrier and excludes both imaginary half-planes. The bounds depend only on R and B.",
+      "legacyId": "uniform-strip-window",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "Lemma 3.3",
+      "paperResult": "lem:horizontal-window"
+    },
+    {
+      "id": "cobordism-transfer",
+      "title": "Transfer the kernel inclusion to the other end",
+      "statement": "If ker d₀ ⊆ im d₀ and ker dⱼ ⊆ im dⱼ, then ker dₖ ⊆ im dₖ for the other incoming end k.",
+      "status": "proved",
+      "needs": [
+        "triangular-algebra",
+        "end-blocks",
+        "end-blocks--triangular-order",
+        "cross-block-equation",
+        "cylindrical-comparison--comparison-chain-maps",
+        "continuation-homotopies"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RawStripExactness.lean",
+        "JainFirst/Pairwise/EdgeReplacement.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+        "JainFirst/Unconditional/MovingChainMaps/Paper.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Paper.lean",
+        "JainFirst/Pairwise/NativeCylindricalWeightedOffDiagonalIdentity.lean",
+        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundarySelectedGraphCompact.lean",
+        "JainFirst/Unconditional/CylindricalEndBlocks/Main.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/CobordismTransfer/Blocks.lean",
+        "JainFirst/Unconditional/CobordismTransfer/Retract.lean",
+        "JainFirst/Unconditional/CobordismTransfer/Cylinder.lean",
+        "JainFirst/Unconditional/CobordismTransfer/Cross.lean",
+        "JainFirst/Unconditional/CobordismTransfer/Paper.lean",
+        "JainFirst/Unconditional/CobordismTransfer/Audit.lean",
+        "docs/validation/cobordism-transfer-ea58/README.md",
+        "docs/validation/cobordism-transfer-ea58/checked.json",
+        "docs/validation/cobordism-transfer-ea58/audit.txt"
+      ],
+      "assumptions": "At a fixed edge replacement use the selected two-input cylindrical cobordism, its regular auxiliary end data and the same labelled weights. Write d₀ for the outgoing count, d₁ and d₂ for the incoming counts and {j,k} = {1,2}. No square-zero hypothesis is needed.",
+      "evidence": "Formalized. For the selected cylinder, cobordism_transfer proves that the outgoing kernel inclusion implies the equivalence of the two incoming kernel inclusions. The maps, homotopy and off-diagonal equation use the same end selections and coefficient character. PR #509 at 3709d620a. Fresh Lean checks cover 1058 declarations, including 984 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/cobordism-transfer-ea58/README.md.",
+      "legacyId": "cylindrical-comparison",
+      "group": "Replacing one edge",
+      "paper": "s31",
+      "paperLabel": "Proposition 3.5",
+      "paperResult": "prop:cone"
+    },
+    {
+      "id": "torus-coordinate-even",
+      "title": "Compute the even coordinate indices",
+      "statement": "For a relative class B on the N-fold equator, μᵢ(B) is twice the sum of its two integral hemisphere degrees in coordinate i. In particular μᵢ(B) is even.",
+      "status": "proved",
+      "needs": [
+        "torus-hemisphere-basis"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusDisc.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorRelativeMaslov_eq_hemisphereDegrees on the ith projection gives the coordinate formula.",
+      "legacyId": "torus-hemisphere-basis",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "Lemma 4.1",
+      "paperResult": "lem:torus-potential"
+    },
+    {
+      "id": "torus-monotonicity",
+      "title": "Relate torus area to Maslov index",
+      "statement": "The area of every relative class on the product equator in N unit spheres is π times its Maslov index.",
+      "status": "proved",
+      "needs": [
+        "torus-coordinate-even"
+      ],
+      "files": [
+        "JainFirst/StripPrismPeriods.lean",
+        "JainFirst/EquatorTorusDisc.lean"
+      ],
+      "assumptions": "",
+      "evidence": "equatorTorusRelativeArea_eq_pi_mul_maslov uses the product Maslov sum on the same integral relative group.",
+      "legacyId": "torus-hemisphere-basis",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "Lemma 4.1",
+      "paperResult": "lem:torus-potential"
+    },
+    {
+      "id": "torus-minimal-types",
+      "title": "Classify Maslov-two torus discs",
+      "statement": "For a round holomorphic disc of total Maslov index two on the N-fold equator, the vector (μᵢ/2)ᵢ is a coordinate vector.",
+      "status": "proved",
+      "needs": [
+        "torus-coordinate-even"
+      ],
+      "files": [
+        "JainFirst/EquatorTorusDisc.lean",
+        "JainFirst/EquatorTorusMaslovGenerators.lean"
+      ],
+      "assumptions": "",
+      "evidence": "maslov_eq_two_iff and exists_relClass_eq_hemisphereClass give one coordinate hemisphere. equatorTorusRelativeMaslov_hemisphereClass and the projected hemisphere degrees compute its index vector.",
+      "legacyId": "torus-hemisphere-basis",
+      "group": "Disc weights",
+      "paper": "s4",
+      "paperLabel": "Lemma 4.1",
+      "paperResult": "lem:torus-potential"
+    },
+    {
+      "id": "antidiagonal-minimal-index",
+      "title": "Show the minimum Maslov index is four",
+      "statement": "The smallest positive Maslov index of a relative disc class on the antidiagonal sphere is four.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/J0TriangleIntersections.lean",
+        "JainFirst/RelativeMonotonicity.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonal_minimalMaslov_four gives both divisibility and attainment on the generator at each basepoint.",
+      "legacyId": "edge-brane",
+      "group": "Graph geometry",
+      "paper": "s4",
+      "paperLabel": "Lemma 4.2",
+      "paperResult": "lem:edge"
+    },
+    {
+      "id": "antidiagonal-generator",
+      "title": "Determine the weight from one sphere",
+      "statement": "Every integral relative class B on the antidiagonal is deg(B) times the first factor sphere, with both factor spheres of degree one.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/AntidiagonalRelative.lean",
+        "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean"
+      ],
+      "assumptions": "",
+      "evidence": "antidiagonalSecondHomologyIso, antidiagonalSecondHomologyIso_sphereFactor and antidiagonal_class_eq_degree_smul give the normalized generator. Thus the value on that generator determines the weight.",
+      "legacyId": "edge-brane",
+      "group": "Graph geometry",
+      "paper": "s4",
+      "paperLabel": "Lemma 4.2",
+      "paperResult": "lem:edge"
+    },
+    {
+      "id": "height-swap",
+      "title": "Check Hε ∘ P = Hε",
+      "statement": "Swapping the last two sphere factors by P preserves the first-sphere height Hamiltonian Hε, so Hε ∘ P = Hε.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightData.lean"
+      ],
+      "assumptions": "",
+      "evidence": "firstSphereHeightHamiltonian_swapLast computes the equality on the entire product.",
+      "legacyId": "height-chords",
+      "group": "The four vertex generators",
+      "paper": "s5",
+      "paperLabel": "Lemma 5.3",
+      "paperResult": "lem:local-clean-circle"
+    },
+    {
+      "id": "height-antipode",
+      "title": "Check Hε ∘ ρ = −Hε",
+      "statement": "The simultaneous antipodal map ρ negates the first-sphere height Hamiltonian, so Hε ∘ ρ = −Hε.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Pairwise/TrineHeightData.lean"
+      ],
+      "assumptions": "",
+      "evidence": "firstSphereHeightHamiltonian_antipode computes the value after the simultaneous antipode.",
+      "legacyId": "height-chords",
+      "group": "The four vertex generators",
+      "paper": "s5",
+      "paperLabel": "Lemma 5.3",
+      "paperResult": "lem:local-clean-circle"
+    },
+    {
+      "id": "isolated-orbit-index",
+      "title": "Deduce index one from an isolated orbit",
+      "statement": "The derivative D at zero has Fredholm index one.",
+      "status": "proved",
+      "needs": [],
+      "files": [
+        "JainFirst/Native/StripForwardPhaseSlice.lean"
+      ],
+      "assumptions": "Let F be C¹ near zero between real Banach spaces with F(0) = 0 and D = dF(0) surjective and Fredholm. Let ℓ be a continuous linear functional with ℓ(v) = 1 for some v ∈ ker D. Suppose the local zero set in ker ℓ admits a continuous injection into a topological space carrying zero to an isolated point.",
+      "evidence": "stripIndex_eq_one_of_forward_slice uses only a continuous injection from the sliced zero set and isolation of the image of the origin.",
+      "legacyId": "native-isolated-index-one",
+      "group": "Ordinary strips and minimal discs",
+      "paper": "s5",
+      "paperLabel": "Lemma 5.4",
+      "paperResult": "lem:isolated-forward-slice"
+    },
+    {
+      "id": "vertex-scalar-square",
+      "title": "Prove D² = q id",
+      "statement": "The four-generator operator satisfies D² = q id.",
+      "status": "proved",
+      "needs": [
+        "vertex-shape",
+        "vertex-zero--reversed-product"
+      ],
+      "files": [
+        "JainFirst/Pairwise/SplitSquareVertex.lean",
+        "JainFirst/Pairwise/OrdinarySplitSquareAudit.lean"
+      ],
+      "assumptions": "Use the selected symmetric first-sphere height datum with 0 < ε < π, a characteristic-two coefficient field and the three fixed units. Its entire isolated fibres are finite and each isolated strip has opposite endpoint parity. Write D for this four-chord matrix and q = (D²) at (M₊,M₊).",
+      "evidence": "selectedHeight_scalar_square computes every matrix entry from the support and equality of the two opposite products. OrdinarySplitSquareAudit records the head for the selected datum.",
+      "legacyId": "vertex-zero",
+      "group": "The four vertex generators",
+      "paper": "s5",
+      "paperLabel": "Lemma 5.5",
+      "paperResult": "lem:vertex"
+    },
+    {
+      "id": "vertex-zero-if",
+      "title": "Deduce D = 0 when q = 0",
+      "statement": "If q = 0, the entire four-generator matrix D is zero.",
+      "status": "proved",
+      "needs": [
+        "vertex-scalar-square",
+        "vertex-factor-swap-transport",
+        "semilinear-vertex-cancellation--scalar-pair"
+      ],
+      "files": [
+        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
+        "JainFirst/Pairwise/SplitSquareVertex.lean"
+      ],
+      "assumptions": "Use the selected symmetric first-sphere height datum with 0 < ε < π, a characteristic-two coefficient field and the three fixed units. Its entire isolated fibres are finite and each isolated strip has opposite endpoint parity. Write D for this four-chord matrix and q = (D²) at (M₊,M₊). Assume that a field automorphism fixes the first unit and exchanges the other two, as required by the factor swap.",
+      "evidence": "selectedHeight_scalar_square supplies the square-zero premise when q = 0. nativeHeightFiniteMatrix_eq_zero then uses the swap on the complete native fibres.",
+      "legacyId": "vertex-zero",
+      "group": "The four vertex generators",
+      "paper": "s5",
+      "paperLabel": "Lemma 5.5",
+      "paperResult": "lem:vertex"
+    },
+    {
+      "id": "stage-vertex-weight",
+      "title": "Recover the vertex weights",
+      "statement": "On the vertex label the graph weight is the product over vertices of the triangle characters with incident units λᵢ = fₑᵢ⁻¹.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation",
+        "doubled-trine-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphVertexRoundWeights.lean"
+      ],
+      "assumptions": "Fix the same loopless cubic graph, order of incident half-edges, labelled evaluation ℰ and stage S. For edge units f use w_f(u) = ∏ₑ fₑ^(−ℰ([u])ₑ).",
+      "evidence": "stageVertexDiscUnitWeight_eq_product computes the full relative character by projection to the vertex factors.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
+    },
+    {
+      "id": "stage-torus-weight",
+      "title": "Recover the torus weights",
+      "statement": "For an edge e ∉ S the equator pair contributes fₑ raised to minus the sum of its four hemisphere degrees.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation",
+        "torus-coordinate-even"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeStageDegreeArea.lean"
+      ],
+      "assumptions": "Fix the same loopless cubic graph, order of incident half-edges, labelled evaluation ℰ and stage S. For edge units f use w_f(u) = ∏ₑ fₑ^(−ℰ([u])ₑ).",
+      "evidence": "stageUpperDiscUnitWeight_eq_stageDegrees gives the negative sign. The inactive branch of stageDegrees is the sum of the four pole degrees, identified by stageEquatorDegree_eq_stagePoleDegree.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
+    },
+    {
+      "id": "stage-antidiagonal-weight",
+      "title": "Recover the antidiagonal weights",
+      "statement": "For an edge e ∈ S the antidiagonal factor contributes (fₑ⁻²)^deg(Bₑ), using the normalized degree of the projected class.",
+      "status": "proved",
+      "needs": [
+        "labelled-evaluation",
+        "edge-disc-character"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+        "JainFirst/Pairwise/NativeGraphDegrees.lean",
+        "JainFirst/Pairwise/NativeStageDegreeArea.lean"
+      ],
+      "assumptions": "Fix the same loopless cubic graph, order of incident half-edges, labelled evaluation ℰ and stage S. For edge units f use w_f(u) = ∏ₑ fₑ^(−ℰ([u])ₑ).",
+      "evidence": "stageUpperDiscUnitWeight_eq_stageDegrees and the active branch of stageDegrees give the exponent −2 deg(Bₑ). stageAntidiagonalDegree_eq_stageDiagonalDegree identifies this same generator.",
+      "legacyId": "integral-stage-degrees",
+      "group": "Disc weights",
+      "paper": "s6",
+      "paperLabel": "Lemma 6.1",
+      "paperResult": "lem:graph-integral-weights"
+    },
+    {
+      "id": "base-operator-zero",
+      "title": "Show the split torus operator is zero",
+      "statement": "The ordinary split torus operator d∅ is zero.",
+      "status": "conditional",
+      "needs": [
+        "vertex-zero",
+        "joint--base-hamiltonian",
+        "joint--base-complex-structure",
+        "product-model--local-zero-transfer",
+        "canonical-stage-count"
+      ],
+      "files": [
+        "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean"
+      ],
+      "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. At the empty stage take the product of the selected vertex Hamiltonians and complex structures.",
+      "evidence": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+      "legacyId": "stage-induction",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6",
+      "conditionalOn": [
+        {
+          "node": "vertex-zero",
+          "hypothesis": "The complete weighted count matrix vanishes for each vertex of this same split product."
+        }
+      ]
+    },
+    {
+      "id": "base-kernel-witness",
+      "title": "Find a base kernel vector outside the image",
+      "statement": "The kernel of d∅ contains a vector outside its image.",
+      "status": "conditional",
+      "needs": [
+        "base-operator-zero",
+        "joint--base-nonempty"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean"
+      ],
+      "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage.",
+      "evidence": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}.",
+      "legacyId": "stage-induction",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6",
+      "conditionalOn": [
+        {
+          "node": "base-operator-zero",
+          "hypothesis": "The matrix of the ordinary empty stage is zero on this nonempty generator set."
+        }
+      ]
+    },
+    {
+      "id": "terminal-kernel-witness",
+      "title": "Find a terminal kernel vector outside the image",
+      "statement": "At the full edge stage, ker d_E is not contained in im d_E.",
+      "status": "conditional",
+      "needs": [
+        "base-kernel-witness",
+        "edge-replacement",
+        "stage-induction"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean"
+      ],
+      "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. Keep the four oriented comparisons at each replacement, with the original upper and lower order and the actual auxiliary operators.",
+      "evidence": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4.",
+      "legacyId": "stage-induction",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "§6",
+      "conditionalOn": [
+        {
+          "node": "base-kernel-witness",
+          "hypothesis": "The kernel inclusion fails at the empty stage of this family."
+        },
+        {
+          "node": "edge-replacement",
+          "hypothesis": "For every e ∉ S, the inclusion at S ∪ {e} implies it at S for these same ordinary operators."
+        }
+      ]
+    },
+    {
+      "id": "graph-intersection",
+      "title": "Show the vertex and edge constraints meet",
+      "statement": "For every finite loopless bridgeless cubic graph the vertex and edge constraints intersect, L_V ∩ L_E ≠ ∅.",
+      "status": "conditional",
+      "needs": [
+        "terminal-kernel-witness",
+        "joint--final-hamiltonian",
+        "intersection"
+      ],
+      "files": [
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Floer/UnperturbedChords.lean"
+      ],
+      "assumptions": "In the nonempty case use one finite family of stage counts throughout. In the disjoint case select its terminal Hamiltonian to be zero from the outset.",
+      "evidence": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints.",
+      "legacyId": "intersection",
+      "group": "The graph theorem",
+      "paper": "s6",
+      "paperLabel": "Theorem 6.4",
+      "conditionalOn": [
+        {
+          "node": "terminal-kernel-witness",
+          "hypothesis": "For the same family with the prescribed terminal Hamiltonian, the kernel of d_E contains a vector outside its image."
+        }
+      ],
+      "paperResult": "thm:intersection"
     }
   ],
   "sourceEvidence": {
@@ -35153,7 +35937,6 @@
           "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
           "sourceSha256": "698aeb25c92743afadfe4ec987ad35eeb25d629fb59b797b99bb6ee29d961031",
           "activeSupport": [
-            "final-route",
             "stage-induction",
             "joint--base-nonempty",
             "joint--final-hamiltonian",
@@ -35177,7 +35960,6 @@
           "path": "JainFirst/Pairwise/GenericFiniteEndpoint.lean",
           "sourceSha256": "357f9d9d9f9a492d03e2c76def406c5a2e3ef36038e76a1a22bf99884b281b46",
           "activeSupport": [
-            "final-route",
             "target"
           ],
           "role": "Source support at the exact recorded per-action scope; Open applications remain unproved."
