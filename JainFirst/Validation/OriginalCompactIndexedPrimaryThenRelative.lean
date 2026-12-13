@@ -225,7 +225,7 @@ theorem exists_indexed_primary_and_paper_relative :
     have h := hb k i
     rw [Metric.mem_ball,dist_zero_right] at h
     unfold rad at h
-    rw [if_pos (And.intro hk hi)] at h
+    rw [ite_eq_left (And.intro hk hi)] at h
     exact (lt_min_iff.mp h).2
   rw [Metric.mem_ball,dist_zero_right] at hc
   have hq : ‖c.2.2‖ < r i :=
