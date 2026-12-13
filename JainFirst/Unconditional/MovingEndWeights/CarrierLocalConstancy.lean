@@ -107,6 +107,7 @@ local notation "Common" =>
   commonLabels G edge (movingCoefficientHeightImage hRef upper hUpper a) hR s
 local notation "Weight" => installedClassWeight G φ edge hRef upper hUpper hR s a f
 
+set_option Elab.async false in
 /-- Read only the complete paths and labelled sides from the carrier's
 stored existence proof. The square itself is the native map projection. -/
 private theorem carrier_full_paths_and_coefficient_sides (q : N) :
@@ -130,6 +131,7 @@ private theorem carrier_full_paths_and_coefficient_sides (q : N) :
     rw [← hv]
     exact v.atUpper t
 
+set_option Elab.async false in
 /-- On the full original native fixed-c subtype the literal installed
 class and its field-valued character are locally constant, with exact
 readback on every actual native point. The same result restricts to any
