@@ -52,9 +52,11 @@ open JainFirst.Unconditional.ContinuationData
 open scoped TauCeti.ComplexManifold
 
 set_option autoImplicit false
+set_option Elab.async false
+set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 8000000
-set_option synthInstance.maxHeartbeats 320000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 128000
 set_option maxRecDepth 4096
 
 local notation "Point" => (ℝ × ℝ)
@@ -87,7 +89,7 @@ private theorem prism_at (F : C(Square,M)) (t : ChordInterval)
   have hp : F.comp (squareEndParameterHomotopy widthHomotopy t) = x.comp widthHomotopy :=
     ContinuousMap.ext fun z ↦ he (widthHomotopy z)
   unfold prism
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact signedClass_congr L false true hp hf hg
     (fun s ↦ by simpa only [ContinuousMap.comp_apply, widthHomotopy_lower] using hx.1)
     (fun s ↦ by simpa only [ContinuousMap.comp_apply, widthHomotopy_upper] using hx.2)
@@ -165,7 +167,8 @@ private theorem autonomous_balance {L : Bool → Set Target}
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [ProperSpace Z]
-  (low high : BraneData Model Target) {Pm Pp : StripData Form}
+  (low high : BraneData (sphereProductModel (Dart E)) (Dart E → UnitSphere))
+  {Pm Pp : StripData (sphereProductForm (Dart E))}
   (F : CompactContinuationFamily (E := E) Pm Pp) (p : HilbertParameters) (δ : ℝ)
 
 local notation "Labels" => stripLabels low.support high.support
@@ -234,7 +237,7 @@ theorem compact_fixed_matched_energy [Nonempty (Dart E)] [SimplyConnectedSpace T
   · intro i
     by_cases hi : i = S.zeroIndex
     · subst i
-      rw [left_center, right_center, levelEnergy, dite_eq_left rfl, ite_eq_left rfl]
+      rw [left_center, right_center, levelEnergy, dite_eq_left rfl, ite_eq_left (show S.zeroIndex = S.zeroIndex from rfl)]
       simp only [blocks, dite_eq_left rfl]
       exact fixed (i := C.central.inChord) (o := C.central.outChord) C.central.strip
     · rw [left_end C tag i hi, right_end C tag i hi, levelEnergy, dite_eq_right hi,
@@ -274,7 +277,9 @@ theorem compact_fixed_matched_energy [Nonempty (Dart E)] [SimplyConnectedSpace T
     obtain ⟨z,hz,_,hidx⟩ := compact_fixed_chain (Z := Z) low high hl hh F.family p δ
       (L₀ := low.support) (L₁ := high.support) rfl rfl S.zeroIndex
       (left_out C edgeKey hm) (right_in C edgeKey hm) (adjacent C edgeKey hm) hu hw hv
-    rw [← hz, hCal, ← hidx, zero_sub, Int.cast_neg, mul_neg, ← neg_mul]
+    rw [← hz]
+    change A z.val = _
+    rw [hCal z, ← hidx, zero_sub, Int.cast_neg, mul_neg, ← neg_mul]
 
 end JainFirst.Unconditional.FixedContinuationFiniteness.CompactDebit
 
