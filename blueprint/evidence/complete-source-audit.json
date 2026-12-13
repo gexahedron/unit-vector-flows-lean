@@ -592,9 +592,11 @@
       ]
     },
     "actual-strip-exponents": {
-      "nodeSha256": "ed7a4f21895e1a13c56e0b52cccb13473bdadb1db14966a21501ffa455108381",
+      "nodeSha256": "7e81860f2faf87bf688ba3eacbc4dc9534a1b8cdf30f4db1719c8fb952db065e",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -609,7 +611,15 @@
           "line": 74,
           "materialHypotheses": "Negative, not positive, polygonDegrees."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "stageStripExponent; the native square and sign convention are retained.",
+        "consumers": [
+          "quotient-exponents--reparametrization",
+          "assembled-strip-square"
+        ]
+      }
     },
     "actual-trace-incoming-area": {
       "nodeSha256": "5b4e9453d10b6a8df1cdd30db99222901e99d28f8f5b826a77c84baa163d9809",
@@ -4019,7 +4029,7 @@
       ]
     },
     "cross-block-equation--rigid-finiteness": {
-      "nodeSha256": "d1b97e34894b5905af469ee73f2148955b9147211673cc3a87721ac63edec994",
+      "nodeSha256": "af901ec8345ea4880d94192a04bca37034d1c232be266bf230d2420b5f9e08e1",
       "reviewBasis": [
         "integration-overrides/70-rigid-cross-block.json",
         "cylindricalRetyping",
@@ -4028,7 +4038,9 @@
         "evidence/cylindrical-rigid-recovery.md",
         "cylindricalChainEnergyIndex",
         "evidence/cylindrical-isolated-index.json",
-        "evidence/cylindrical-isolated-index-referee.md"
+        "evidence/cylindrical-isolated-index-referee.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -4168,8 +4180,31 @@
           "sourceSha256": "12c76c07591a86d3fb37dccf22461c78ee1e429d8cd60b24c91abd4954fb89ed",
           "materialHypotheses": "Same literal retained incoming member, section selection and original regularity/selector witnesses, distinct complete chords, plus exactly edge notin s, including the empty stage. RelativeChainEnergyIndex is derived for this exact selection.",
           "reading": "Finiteness of the entire original incoming isolated fibre with energy-index and local recovery derived from the original data."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidIsolationAudit.lean",
+          "scope": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window, with the literal first-bubble cost frozenBubbleCost_literal, is applied by retainedData_outgoing_indexOneQuotient_finite (the packaged variant indexOneQuotient_finite_literal_of_window is not on this path) at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. Until 6 Dec the only unfinished incoming analytic actions were the same-selection relative energy-index identity and all-strip regularity (see the update below). Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced. Update, 6 Dec (unconditional assembly at the selected members): both analytic inputs named above are now Formalized for the same selections — cross-block-bubbles--relative-chain-energy-index on every retained member and for every selection (retainedData_outgoing_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:88), retainedData_incoming_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:116)), and cylindrical-test-curves--all-strip-regularity at the selected members. selectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:124) applies retainedData_outgoing_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:169) and retainedData_incoming_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:215) to the selections S.outSelect s b and S.inSelect s hs b of a RetainedSelectionWindows S, with that identity, the two components of SelectedStageParameterRegular at the weight δ of S, and the margins S.outLimit_le, S.inLimit_le of the same windows; its only hypothesis is SelectedStageParameterRegular. select_originalPacket_regularCylindricalMembers_rigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:144) is the closing theorem of the all-strip regularity selection with the energy–index identity and this finiteness (SelectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:99)) added for the same selection windows S and the same selected parameters b*_s, by one call of select_originalPacket_regularCylindricalMembers_energyIndex, itself one call of the all-strip regularity closing theorem: at every stage, for distinct complete chords, the set indexOneQuotient of translation classes with a nonstationary full-index-one representative is finite, on the outgoing profile and, when edge ∉ s, on the incoming profile. No energy cutoff, class restriction or new selection enters. On 6 Dec every module of the closure of NativeCylindricalRigidAligned that had no local artifact was compiled by strict leanq builds (agent cbei-deps, 13:02–13:26), among them the seven NativeCylindricalRigid modules on the proof path (Necks, Convergence, Isolation, Concentration, Profiles, Finiteness, Aligned), with source hashes equal to the reviewed snapshot; the rest of the closure used existing local artifacts. ProfilesLiteral, FinitenessLiteral, IsolationAudit and NativeCylindricalRigidAudit are not on this path; after the referee's review they too were compiled by strict leanq builds (agent cbei-deps, 13:50–13:52, exit 0), which the referee did not see. The enforced audit (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean) shows only the three standard axioms for the closing theorem, which covers the whole chain. Independent statement referee with its own compiled check: blueprint/evidence/cylindrical-chain-energy-index-referee.md. Not part of this action, as before: the converse from isolated orbits to index one and the identification of the isolated carriers used by the count adapters.\n\nLater cylindrical recovery attachment: NativeCylindricalZero.selectedLocalRecovery recovers every zero in a genuine open neighbourhood of each nonstationary centre's same certified weighted section as a smooth finite-energy original native strip, with literal map C.S.map b. selected_index_one_of_isolated supplies the converse to the earlier index-one isolation theorem. NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient identifies the whole original isolated and full-index-one carriers under the retained regularity and selector margin. Consequently retainedData_outgoing_isolatedStrip_finite and retainedData_incoming_isolatedStrip_finite prove finiteness of the entire IsolatedStrip input output for distinct full original chords of the same retained member, with the original all-strip regularity input and eta <= r. Both final theorems derive RelativeChainEnergyIndex from the upstream theorem for that exact retained member and original section selection; no energy-index premise is supplied. Incoming retains exactly edge notin s, including the empty stage. The actual original lower/upper Lagrangian embeddings discharge recovery geometrically. No local recovery, energy cutoff, finite realized-class set or separately supplied isolated-fibre finiteness hypothesis remains. This is a downstream carrier attachment to the unchanged full-index-one action, already Formalized by the separate upstream same-selected-member rigid-finiteness assembly. Its current status, statement, prerequisites and evidence are preserved. The separate upstream common-cap, diagonal-regularity and all-strip member-selection contributions are now Formalized. The two final arbitrary-member theorems still state their original regularity and selector-margin hypotheses explicitly; intermediate recovery-based APIs retain their original explicit energy-index premise. The finiteness corollaries cover distinct chords within a diagonal block; finiteness for an identical full-chord self-pair, full weighted matrix assembly and the index-two boundary are not asserted. Exact accepted source, strict receipts, exhaustive origin/export/kind/recursive-axiom audit and independent review: evidence/cylindrical-isolated-index.json and evidence/cylindrical-isolated-index-referee.md."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalRigidAudit.lean",
+          "scope": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window, with the literal first-bubble cost frozenBubbleCost_literal, is applied by retainedData_outgoing_indexOneQuotient_finite (the packaged variant indexOneQuotient_finite_literal_of_window is not on this path) at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. Until 6 Dec the only unfinished incoming analytic actions were the same-selection relative energy-index identity and all-strip regularity (see the update below). Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced. Update, 6 Dec (unconditional assembly at the selected members): both analytic inputs named above are now Formalized for the same selections — cross-block-bubbles--relative-chain-energy-index on every retained member and for every selection (retainedData_outgoing_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:88), retainedData_incoming_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:116)), and cylindrical-test-curves--all-strip-regularity at the selected members. selectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:124) applies retainedData_outgoing_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:169) and retainedData_incoming_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:215) to the selections S.outSelect s b and S.inSelect s hs b of a RetainedSelectionWindows S, with that identity, the two components of SelectedStageParameterRegular at the weight δ of S, and the margins S.outLimit_le, S.inLimit_le of the same windows; its only hypothesis is SelectedStageParameterRegular. select_originalPacket_regularCylindricalMembers_rigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:144) is the closing theorem of the all-strip regularity selection with the energy–index identity and this finiteness (SelectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:99)) added for the same selection windows S and the same selected parameters b*_s, by one call of select_originalPacket_regularCylindricalMembers_energyIndex, itself one call of the all-strip regularity closing theorem: at every stage, for distinct complete chords, the set indexOneQuotient of translation classes with a nonstationary full-index-one representative is finite, on the outgoing profile and, when edge ∉ s, on the incoming profile. No energy cutoff, class restriction or new selection enters. On 6 Dec every module of the closure of NativeCylindricalRigidAligned that had no local artifact was compiled by strict leanq builds (agent cbei-deps, 13:02–13:26), among them the seven NativeCylindricalRigid modules on the proof path (Necks, Convergence, Isolation, Concentration, Profiles, Finiteness, Aligned), with source hashes equal to the reviewed snapshot; the rest of the closure used existing local artifacts. ProfilesLiteral, FinitenessLiteral, IsolationAudit and NativeCylindricalRigidAudit are not on this path; after the referee's review they too were compiled by strict leanq builds (agent cbei-deps, 13:50–13:52, exit 0), which the referee did not see. The enforced audit (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean) shows only the three standard axioms for the closing theorem, which covers the whole chain. Independent statement referee with its own compiled check: blueprint/evidence/cylindrical-chain-energy-index-referee.md. Not part of this action, as before: the converse from isolated orbits to index one and the identification of the isolated carriers used by the count adapters.\n\nLater cylindrical recovery attachment: NativeCylindricalZero.selectedLocalRecovery recovers every zero in a genuine open neighbourhood of each nonstationary centre's same certified weighted section as a smooth finite-energy original native strip, with literal map C.S.map b. selected_index_one_of_isolated supplies the converse to the earlier index-one isolation theorem. NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient identifies the whole original isolated and full-index-one carriers under the retained regularity and selector margin. Consequently retainedData_outgoing_isolatedStrip_finite and retainedData_incoming_isolatedStrip_finite prove finiteness of the entire IsolatedStrip input output for distinct full original chords of the same retained member, with the original all-strip regularity input and eta <= r. Both final theorems derive RelativeChainEnergyIndex from the upstream theorem for that exact retained member and original section selection; no energy-index premise is supplied. Incoming retains exactly edge notin s, including the empty stage. The actual original lower/upper Lagrangian embeddings discharge recovery geometrically. No local recovery, energy cutoff, finite realized-class set or separately supplied isolated-fibre finiteness hypothesis remains. This is a downstream carrier attachment to the unchanged full-index-one action, already Formalized by the separate upstream same-selected-member rigid-finiteness assembly. Its current status, statement, prerequisites and evidence are preserved. The separate upstream common-cap, diagonal-regularity and all-strip member-selection contributions are now Formalized. The two final arbitrary-member theorems still state their original regularity and selector-margin hypotheses explicitly; intermediate recovery-based APIs retain their original explicit energy-index premise. The finiteness corollaries cover distinct chords within a diagonal block; finiteness for an identical full-chord self-pair, full weighted matrix assembly and the index-two boundary are not asserted. Exact accepted source, strict receipts, exhaustive origin/export/kind/recursive-axiom audit and independent review: evidence/cylindrical-isolated-index.json and evidence/cylindrical-isolated-index-referee.md."
+        },
+        {
+          "path": "JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean",
+          "scope": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window, with the literal first-bubble cost frozenBubbleCost_literal, is applied by retainedData_outgoing_indexOneQuotient_finite (the packaged variant indexOneQuotient_finite_literal_of_window is not on this path) at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. Until 6 Dec the only unfinished incoming analytic actions were the same-selection relative energy-index identity and all-strip regularity (see the update below). Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced. Update, 6 Dec (unconditional assembly at the selected members): both analytic inputs named above are now Formalized for the same selections — cross-block-bubbles--relative-chain-energy-index on every retained member and for every selection (retainedData_outgoing_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:88), retainedData_incoming_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:116)), and cylindrical-test-curves--all-strip-regularity at the selected members. selectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:124) applies retainedData_outgoing_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:169) and retainedData_incoming_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:215) to the selections S.outSelect s b and S.inSelect s hs b of a RetainedSelectionWindows S, with that identity, the two components of SelectedStageParameterRegular at the weight δ of S, and the margins S.outLimit_le, S.inLimit_le of the same windows; its only hypothesis is SelectedStageParameterRegular. select_originalPacket_regularCylindricalMembers_rigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:144) is the closing theorem of the all-strip regularity selection with the energy–index identity and this finiteness (SelectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:99)) added for the same selection windows S and the same selected parameters b*_s, by one call of select_originalPacket_regularCylindricalMembers_energyIndex, itself one call of the all-strip regularity closing theorem: at every stage, for distinct complete chords, the set indexOneQuotient of translation classes with a nonstationary full-index-one representative is finite, on the outgoing profile and, when edge ∉ s, on the incoming profile. No energy cutoff, class restriction or new selection enters. On 6 Dec every module of the closure of NativeCylindricalRigidAligned that had no local artifact was compiled by strict leanq builds (agent cbei-deps, 13:02–13:26), among them the seven NativeCylindricalRigid modules on the proof path (Necks, Convergence, Isolation, Concentration, Profiles, Finiteness, Aligned), with source hashes equal to the reviewed snapshot; the rest of the closure used existing local artifacts. ProfilesLiteral, FinitenessLiteral, IsolationAudit and NativeCylindricalRigidAudit are not on this path; after the referee's review they too were compiled by strict leanq builds (agent cbei-deps, 13:50–13:52, exit 0), which the referee did not see. The enforced audit (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean) shows only the three standard axioms for the closing theorem, which covers the whole chain. Independent statement referee with its own compiled check: blueprint/evidence/cylindrical-chain-energy-index-referee.md. Not part of this action, as before: the converse from isolated orbits to index one and the identification of the isolated carriers used by the count adapters.\n\nLater cylindrical recovery attachment: NativeCylindricalZero.selectedLocalRecovery recovers every zero in a genuine open neighbourhood of each nonstationary centre's same certified weighted section as a smooth finite-energy original native strip, with literal map C.S.map b. selected_index_one_of_isolated supplies the converse to the earlier index-one isolation theorem. NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient identifies the whole original isolated and full-index-one carriers under the retained regularity and selector margin. Consequently retainedData_outgoing_isolatedStrip_finite and retainedData_incoming_isolatedStrip_finite prove finiteness of the entire IsolatedStrip input output for distinct full original chords of the same retained member, with the original all-strip regularity input and eta <= r. Both final theorems derive RelativeChainEnergyIndex from the upstream theorem for that exact retained member and original section selection; no energy-index premise is supplied. Incoming retains exactly edge notin s, including the empty stage. The actual original lower/upper Lagrangian embeddings discharge recovery geometrically. No local recovery, energy cutoff, finite realized-class set or separately supplied isolated-fibre finiteness hypothesis remains. This is a downstream carrier attachment to the unchanged full-index-one action, already Formalized by the separate upstream same-selected-member rigid-finiteness assembly. Its current status, statement, prerequisites and evidence are preserved. The separate upstream common-cap, diagonal-regularity and all-strip member-selection contributions are now Formalized. The two final arbitrary-member theorems still state their original regularity and selector-margin hypotheses explicitly; intermediate recovery-based APIs retain their original explicit energy-index premise. The finiteness corollaries cover distinct chords within a diagonal block; finiteness for an identical full-chord self-pair, full weighted matrix assembly and the index-two boundary are not asserted. Exact accepted source, strict receipts, exhaustive origin/export/kind/recursive-axiom audit and independent review: evidence/cylindrical-isolated-index.json and evidence/cylindrical-isolated-index-referee.md."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIsolatedIndexAudit.lean",
+          "scope": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window, with the literal first-bubble cost frozenBubbleCost_literal, is applied by retainedData_outgoing_indexOneQuotient_finite (the packaged variant indexOneQuotient_finite_literal_of_window is not on this path) at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. Until 6 Dec the only unfinished incoming analytic actions were the same-selection relative energy-index identity and all-strip regularity (see the update below). Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced. Update, 6 Dec (unconditional assembly at the selected members): both analytic inputs named above are now Formalized for the same selections — cross-block-bubbles--relative-chain-energy-index on every retained member and for every selection (retainedData_outgoing_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:88), retainedData_incoming_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:116)), and cylindrical-test-curves--all-strip-regularity at the selected members. selectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:124) applies retainedData_outgoing_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:169) and retainedData_incoming_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:215) to the selections S.outSelect s b and S.inSelect s hs b of a RetainedSelectionWindows S, with that identity, the two components of SelectedStageParameterRegular at the weight δ of S, and the margins S.outLimit_le, S.inLimit_le of the same windows; its only hypothesis is SelectedStageParameterRegular. select_originalPacket_regularCylindricalMembers_rigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:144) is the closing theorem of the all-strip regularity selection with the energy–index identity and this finiteness (SelectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:99)) added for the same selection windows S and the same selected parameters b*_s, by one call of select_originalPacket_regularCylindricalMembers_energyIndex, itself one call of the all-strip regularity closing theorem: at every stage, for distinct complete chords, the set indexOneQuotient of translation classes with a nonstationary full-index-one representative is finite, on the outgoing profile and, when edge ∉ s, on the incoming profile. No energy cutoff, class restriction or new selection enters. On 6 Dec every module of the closure of NativeCylindricalRigidAligned that had no local artifact was compiled by strict leanq builds (agent cbei-deps, 13:02–13:26), among them the seven NativeCylindricalRigid modules on the proof path (Necks, Convergence, Isolation, Concentration, Profiles, Finiteness, Aligned), with source hashes equal to the reviewed snapshot; the rest of the closure used existing local artifacts. ProfilesLiteral, FinitenessLiteral, IsolationAudit and NativeCylindricalRigidAudit are not on this path; after the referee's review they too were compiled by strict leanq builds (agent cbei-deps, 13:50–13:52, exit 0), which the referee did not see. The enforced audit (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean) shows only the three standard axioms for the closing theorem, which covers the whole chain. Independent statement referee with its own compiled check: blueprint/evidence/cylindrical-chain-energy-index-referee.md. Not part of this action, as before: the converse from isolated orbits to index one and the identification of the isolated carriers used by the count adapters.\n\nLater cylindrical recovery attachment: NativeCylindricalZero.selectedLocalRecovery recovers every zero in a genuine open neighbourhood of each nonstationary centre's same certified weighted section as a smooth finite-energy original native strip, with literal map C.S.map b. selected_index_one_of_isolated supplies the converse to the earlier index-one isolation theorem. NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient identifies the whole original isolated and full-index-one carriers under the retained regularity and selector margin. Consequently retainedData_outgoing_isolatedStrip_finite and retainedData_incoming_isolatedStrip_finite prove finiteness of the entire IsolatedStrip input output for distinct full original chords of the same retained member, with the original all-strip regularity input and eta <= r. Both final theorems derive RelativeChainEnergyIndex from the upstream theorem for that exact retained member and original section selection; no energy-index premise is supplied. Incoming retains exactly edge notin s, including the empty stage. The actual original lower/upper Lagrangian embeddings discharge recovery geometrically. No local recovery, energy cutoff, finite realized-class set or separately supplied isolated-fibre finiteness hypothesis remains. This is a downstream carrier attachment to the unchanged full-index-one action, already Formalized by the separate upstream same-selected-member rigid-finiteness assembly. Its current status, statement, prerequisites and evidence are preserved. The separate upstream common-cap, diagonal-regularity and all-strip member-selection contributions are now Formalized. The two final arbitrary-member theorems still state their original regularity and selector-margin hypotheses explicitly; intermediate recovery-based APIs retain their original explicit energy-index premise. The finiteness corollaries cover distinct chords within a diagonal block; finiteness for an identical full-chord self-pair, full weighted matrix assembly and the index-two boundary are not asserted. Exact accepted source, strict receipts, exhaustive origin/export/kind/recursive-axiom audit and independent review: evidence/cylindrical-isolated-index.json and evidence/cylindrical-isolated-index-referee.md."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "The NativeCylindricalRigid chain constructs the index-one no-concentration argument, one complete original same-ended profile, convergence on the entire compactified strip, actual quotient isolation, and finiteness of the entire full-index-one translation quotient across all realized classes. indexOneQuotient_finite_of_window, with the literal first-bubble cost frozenBubbleCost_literal, is applied by retainedData_outgoing_indexOneQuotient_finite (the packaged variant indexOneQuotient_finite_literal_of_window is not on this path) at every stage and retainedData_incoming_indexOneQuotient_finite under exactly edge notin s, including the empty stage. The same datum, full chords, embeddings, physical selection and original positive weight are retained; all geometric/window/factor-cost inputs are supplied by the literal retained-member construction. Until 6 Dec the only unfinished incoming analytic actions were the same-selection relative energy-index identity and all-strip regularity (see the update below). Strict acceptance of all eleven roots and four auxiliary roots is preserved in exact historical receipts/logs. The recovery certificate separates those compiler results from fresh source/config/pin and integration checks; the lost full transitive artifact manifest is not claimed recovered. See evidence/cylindrical-rigid.json, cylindrical-rigid.md, cylindrical-rigid-referee.md and cylindrical-rigid-recovery.md. No finite-realized-class premise, energy cutoff, all-isolated-orbit finiteness or unconditional geometric count is introduced. Update, 6 Dec (unconditional assembly at the selected members): both analytic inputs named above are now Formalized for the same selections — cross-block-bubbles--relative-chain-energy-index on every retained member and for every selection (retainedData_outgoing_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:88), retainedData_incoming_relativeChainEnergyIndex (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberEnergyIndex.lean:116)), and cylindrical-test-curves--all-strip-regularity at the selected members. selectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:124) applies retainedData_outgoing_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:169) and retainedData_incoming_indexOneQuotient_finite (JainFirst/Pairwise/NativeCylindricalRigidAligned.lean:215) to the selections S.outSelect s b and S.inSelect s hs b of a RetainedSelectionWindows S, with that identity, the two components of SelectedStageParameterRegular at the weight δ of S, and the margins S.outLimit_le, S.inLimit_le of the same windows; its only hypothesis is SelectedStageParameterRegular. select_originalPacket_regularCylindricalMembers_rigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:144) is the closing theorem of the all-strip regularity selection with the energy–index identity and this finiteness (SelectedStageRigidFinite (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFiniteness.lean:99)) added for the same selection windows S and the same selected parameters b*_s, by one call of select_originalPacket_regularCylindricalMembers_energyIndex, itself one call of the all-strip regularity closing theorem: at every stage, for distinct complete chords, the set indexOneQuotient of translation classes with a nonstationary full-index-one representative is finite, on the outgoing profile and, when edge ∉ s, on the incoming profile. No energy cutoff, class restriction or new selection enters. On 6 Dec every module of the closure of NativeCylindricalRigidAligned that had no local artifact was compiled by strict leanq builds (agent cbei-deps, 13:02–13:26), among them the seven NativeCylindricalRigid modules on the proof path (Necks, Convergence, Isolation, Concentration, Profiles, Finiteness, Aligned), with source hashes equal to the reviewed snapshot; the rest of the closure used existing local artifacts. ProfilesLiteral, FinitenessLiteral, IsolationAudit and NativeCylindricalRigidAudit are not on this path; after the referee's review they too were compiled by strict leanq builds (agent cbei-deps, 13:50–13:52, exit 0), which the referee did not see. The enforced audit (JainFirst/Unconditional/CrossBlock/Energy/RetainedMemberSelectedRigidFinitenessAudit.lean) shows only the three standard axioms for the closing theorem, which covers the whole chain. Independent statement referee with its own compiled check: blueprint/evidence/cylindrical-chain-energy-index-referee.md. Not part of this action, as before: the converse from isolated orbits to index one and the identification of the isolated carriers used by the count adapters.\n\nLater cylindrical recovery attachment: NativeCylindricalZero.selectedLocalRecovery recovers every zero in a genuine open neighbourhood of each nonstationary centre's same certified weighted section as a smooth finite-energy original native strip, with literal map C.S.map b. selected_index_one_of_isolated supplies the converse to the earlier index-one isolation theorem. NativeCylindricalIsolated.isolated_set_eq_indexOneQuotient identifies the whole original isolated and full-index-one carriers under the retained regularity and selector margin. Consequently retainedData_outgoing_isolatedStrip_finite and retainedData_incoming_isolatedStrip_finite prove finiteness of the entire IsolatedStrip input output for distinct full original chords of the same retained member, with the original all-strip regularity input and eta <= r. Both final theorems derive RelativeChainEnergyIndex from the upstream theorem for that exact retained member and original section selection; no energy-index premise is supplied. Incoming retains exactly edge notin s, including the empty stage. The actual original lower/upper Lagrangian embeddings discharge recovery geometrically. No local recovery, energy cutoff, finite realized-class set or separately supplied isolated-fibre finiteness hypothesis remains. This is a downstream carrier attachment to the unchanged full-index-one action, already Formalized by the separate upstream same-selected-member rigid-finiteness assembly. Its current status, statement, prerequisites and evidence are preserved. The separate upstream common-cap, diagonal-regularity and all-strip member-selection contributions are now Formalized. The two final arbitrary-member theorems still state their original regularity and selector-margin hypotheses explicitly; intermediate recovery-based APIs retain their original explicit energy-index premise. The finiteness corollaries cover distinct chords within a diagonal block; finiteness for an identical full-chord self-pair, full weighted matrix assembly and the index-two boundary are not asserted. Exact accepted source, strict receipts, exhaustive origin/export/kind/recursive-axiom audit and independent review: evidence/cylindrical-isolated-index.json and evidence/cylindrical-isolated-index-referee.md.",
+        "consumers": [
+          "cross-block-equation"
+        ]
+      }
     },
     "cylindrical-comparison--actual-index-attachment": {
       "nodeSha256": "54bb21c538e3926cc40f4cafa1411e3cd17b2fef7a262f74bc7c688438e29534",
@@ -6925,9 +6960,11 @@
       ]
     },
     "doubled-trine-character": {
-      "nodeSha256": "fd772d323dd8286570ed443bbeb9b85d7e47a8e22c0681714b2033e87e3e14d2",
+      "nodeSha256": "d51ebca88783e5b139ddb840d604f36fb74d08c791224720f133f4dac1b44841",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -6942,12 +6979,25 @@
           "line": 100,
           "materialHypotheses": "Same field units; ambient restriction has lambda squared. Character uniqueness additionally requires CharP K2 and is not asserted by this node."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:triangle-lift",
+        "scope": "nativeTrineCharacter and nativeTrineCharacter_sphere; uniqueness is not part of this node.",
+        "consumers": [
+          "trine-antipodal",
+          "torus-character",
+          "vertex-factor-swap-transport--closed-degrees",
+          "trine-potential--disc-character",
+          "stage-vertex-weight"
+        ]
+      }
     },
     "edge-brane": {
-      "nodeSha256": "46131ba0869aa54011e64e89fdbc7a38a0130892991dc98ab5f3d81bbab7e18e",
+      "nodeSha256": "ae3bc5777dd3a934135acb09b3bc325c104ccad32ee9c18eac88b99d14af1a85",
       "reviewBasis": [
-        "foundations"
+        "foundations",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -6964,7 +7014,14 @@
           "materialHypotheses": "Same G, phi and decoration.",
           "conclusion": "Same graph brane is valid, including compact geometry."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "graphLagrangianObligation and graphBranes_valid at the corresponding decoration; NativePairsAudit.",
+        "consumers": [
+          "pairs"
+        ]
+      }
     },
     "edge-lift-area": {
       "nodeSha256": "794ec4b1f275f9700ad69126208aa32754cddcc723168251caed0febef44f655",
@@ -7494,22 +7551,6 @@
           "declaration": "stageModuliWeight_insert_sum_zero",
           "line": 154,
           "materialHypotheses": "One split P with hH,hJ, fixed full global ends, active vertex and inactive chord equalities; complete active local fibre finite; local native count zero; same inverse incident coefficients in the SAME Field K."
-        }
-      ]
-    },
-    "final-route": {
-      "nodeSha256": "714f69b6d2857403d8d0934fdaa87cf48ce693ea2ec564c3e7803b39ba7f3ec4",
-      "reviewBasis": [
-        "blueprint/evidence/finish-reconciliation-20261211/README.md"
-      ],
-      "sourceChecks": [
-        {
-          "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
-        },
-        {
-          "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
         }
       ]
     },
@@ -8623,9 +8664,11 @@
       ]
     },
     "height-chords": {
-      "nodeSha256": "ce8de30957659d7aa399b43330f8b1eaf0847e8f16d1a4a7066e1f170875fdb3",
+      "nodeSha256": "2d05d6ac6cf4940401fb03c72e4caa4c141b0e18e4a02ef51c821f5a0dca0e14",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8634,7 +8677,22 @@
           "line": 305,
           "materialHypotheses": "Any compatible D with literal first-height H and 0<ε<π; no roundness or confinement needed for chord classification."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:local-clean-circle",
+        "scope": "prescribedHeightChordEquiv, firstSphereHeight_fourChord_classification and natCard_prescribedHeightNativeChords.",
+        "consumers": [
+          "varying-vertex-data",
+          "ordinary-stage-data--chord-finiteness",
+          "split-chords",
+          "vertex-shape",
+          "height-chords--nondegenerate",
+          "height-mixed-decay",
+          "height-orientation-grading--uniform-interval",
+          "height-orientation-grading--physical-parity",
+          "joint--base-nonempty"
+        ]
+      }
     },
     "height-chords--flow": {
       "nodeSha256": "5700880bf7e441919299b0d93993a4ecc48e02d166969b2d7479ee9b567f3e0e",
@@ -8651,9 +8709,11 @@
       ]
     },
     "height-chords--nondegenerate": {
-      "nodeSha256": "b3b70b14c1d301007d1daeadcb77e1d91095fff187de25debaaa625fb39d8674",
+      "nodeSha256": "3bae0ec551f02297af576442ce762d2323a0720d495739994ad5bed094028920",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8662,7 +8722,17 @@
           "line": 325,
           "materialHypotheses": "Same prescribed H and 0<ε<π; actual lower tangent transported by original time-one flow into upper tangent implies zero."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:local-clean-circle",
+        "scope": "prescribedHeightChord_nondegenerate.",
+        "consumers": [
+          "ordinary-low-dimensional-compactification--boundary-interior-identity",
+          "height-stationary-regularity--zero",
+          "height-stationary-regularity--operator",
+          "height-stationary-regularity--uniform-weight"
+        ]
+      }
     },
     "height-mixed-decay": {
       "nodeSha256": "fac0cbb12868988497b8b5ded0318af3533c4a32144dd39428f5dc01f65e5802",
@@ -8871,9 +8941,11 @@
       ]
     },
     "integral-stage-degrees": {
-      "nodeSha256": "11927bd34f13a4a09713ea9156922fd5dc84fd48ea11aae721c87eb717aea9a5",
+      "nodeSha256": "35c8d23a2bcc97ae0742534847b651572d8c1500668472e16338edd81d89322b",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8888,12 +8960,27 @@
           "line": 232,
           "materialHypotheses": "Any literal stage s; integer paired projection degrees."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "vertexDegrees_absolute and stageDegrees_absolute.",
+        "consumers": [
+          "degree-energy-bound--compact-stage-class-area",
+          "degree-energy-bound--vertex-maslov-degree",
+          "degree-energy-bound--stage-maslov-degree",
+          "graph-relative-lifts",
+          "closed-product-evaluation",
+          "closed-product-evaluation--disc-restrictions",
+          "native-hemisphere-weight-calibration"
+        ]
+      }
     },
     "integral-stage-degrees--stage-degrees": {
-      "nodeSha256": "14f16d3423a327f7d43c89889eb80d776353b49224cf9361fa33b6b375161fd7",
+      "nodeSha256": "8a88d49d7861370f739532cd052e828ae286573eba40c995e5572617df8be5c5",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8907,13 +8994,26 @@
           "declaration": "stagePoleDegree",
           "line": 144,
           "materialHypotheses": "At a coordinate not in s, native pole avoids actual equator; integral diagonal-relative-degree."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
+          "scope": "stageDegrees and its actual stageDiagonalDegree/stagePoleDegree components."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "stageDegrees and its actual stageDiagonalDegree/stagePoleDegree components.",
+        "consumers": [
+          "integral-stage-degrees"
+        ]
+      }
     },
     "integral-stage-degrees--vertex-degrees": {
-      "nodeSha256": "d1bdaf02c0fdd085c6fdd9a0673576977118cf248f25ca9f4ada92e21fbdfe12",
+      "nodeSha256": "81d1b18a635497aeca4a064705470ed960dabed4fb719fd58351d3f9801b9503",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8922,7 +9022,14 @@
           "line": 56,
           "materialHypotheses": "Finite edge type and incidence equivalences Fin3 ≃ incident(v); original dart projections, no coefficient field."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "vertexDartDegree and vertexDegrees.",
+        "consumers": [
+          "integral-stage-degrees"
+        ]
+      }
     },
     "interior-small-energy": {
       "nodeSha256": "0f9891d0b87afbe57a193789e676473482780c1fe1e7d63c412c66749d200bd4",
@@ -8940,9 +9047,11 @@
       ]
     },
     "intersection": {
-      "nodeSha256": "cbb2918816528e3adae2aa1c32e0bb2fd03db58db99d0b7a0a1b1e87b090dc03",
+      "nodeSha256": "35a3b9fcfd15f3d3de79e748fc2310faa8f0a3cfa56e190d17b55d217f4dc448",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -8951,7 +9060,15 @@
           "line": 26,
           "materialHypotheses": "Any same smooth compatible datum with H identically0; whole HamiltonianChord is nonempty iff actual supports intersect. Graph endpoint specializes exact final supports."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "nonempty_chord_iff_of_zero_hamiltonian; the contradiction step in FiniteCountWitness.intersection.",
+        "consumers": [
+          "ordinary-stage-data--chord-finiteness",
+          "graph-intersection"
+        ]
+      }
     },
     "involutive-scalar-counts": {
       "nodeSha256": "574ec8e6c50697be5f1789a5a2169ee9336c71ee2f027b60a9178cedd5b10440",
@@ -9080,9 +9197,11 @@
       ]
     },
     "labelled-evaluation": {
-      "nodeSha256": "e6fb8a07d430d05716cdf5ad0005c8a4bbd29ea0681449f5fdf67ee017c0c7e8",
+      "nodeSha256": "d63b1078dc92dbe3ee98ee7bafc2ec4fd2dc6556a896eae48b8001b5eb65f247",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -9097,7 +9216,27 @@
           "line": 153,
           "materialHypotheses": "Local trine/torus analogue over the original Field K, no algebraic closure."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "polygonDegrees and nativePolygonEvaluation.",
+        "consumers": [
+          "degree-energy-bound--compact-stage-class-area",
+          "actual-strip-exponents",
+          "reference-gauge",
+          "reference-gauge--coefficient-naturality",
+          "strip-reversal--signed-class",
+          "closed-product-evaluation",
+          "closed-product-evaluation--disc-restrictions",
+          "vertex-factor-swap-transport--class-action",
+          "vertex-factor-swap-transport--closed-degrees",
+          "transverse-test-image--continuation-weight",
+          "native-hemisphere-weight-calibration",
+          "stage-vertex-weight",
+          "stage-torus-weight",
+          "stage-antidiagonal-weight"
+        ]
+      }
     },
     "local-factor-presentation": {
       "nodeSha256": "79213786d4e7465156da85ea0c4d44658e41e55cab3f814604037705c3a16f6e",
@@ -12503,12 +12642,14 @@
       ]
     },
     "native-hemisphere-weight-calibration": {
-      "nodeSha256": "a76ddc14fb38d0f213d99e8c045065377cc40c4db693a54dbbf8618c31d4bd55",
+      "nodeSha256": "a5e5456ae94ee5ecb6e9099f13c0744e9ebbbd3759d5e1d0eb98aa67a73fb9fe",
       "reviewBasis": [
         "discs",
         "integration-overrides/40-disc-referee.json",
         "integration-overrides/90-final-disc-pruning.json",
-        "evidence/paper-novel-formalization.json"
+        "evidence/paper-novel-formalization.json",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -12546,13 +12687,58 @@
           "declaration": "unitBranes_stage_weight",
           "line": 44,
           "materialHypotheses": "On every full original stage class, the literal coefficient image of the original integral graph brane equals the actual native upper-boundary weight."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTorusPoleDegrees.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTorusDegreeArea.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphDegrees.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageDegreeArea.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphBackground.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/EquatorTorusHomology.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTorusHemisphereWeightsAudit.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageDiscDegreesAudit.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphStageRoundPotentialAudit.lean",
+          "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:torus-potential",
+        "scope": "The literal native round-pair reassociation sends the existing Slice torus hemisphere to nativeTorusHemisphereClass. nativeBranes_inverse_circulation_hemisphere and nativePolygonEvaluation_hemisphere compute the same original lift and labelled coefficient as the prescribed inverse circulation unit. For every original graph stage, graphStageDiscClass_stageDegrees, stageUpperDiscUnitWeight_hemisphere and unitBranes_stage_weight compute the original coefficient image on every full inserted dart hemisphere as (f e)^(-1), uniformly in the evaluation point and both hemisphere choices. These statements specialize to the same original field, incidence enumeration and already selected circulation, with no alternative lift. Native determinant-Maslov calibration and transport of complete selected-family fibres remain separate actions. See evidence/graph-stage-round-potential.json and evidence/paper-novel-formalization.json.",
+        "consumers": [
+          "pair-square--degree-support"
+        ]
+      }
     },
     "native-isolated-index-one": {
-      "nodeSha256": "d27a914ee075725d0f909aa8374a2d9d41ecb5605673b51771357dee8bf6f3d3",
+      "nodeSha256": "585a0c9a014cc483c05e31053cbc670aa2b3cb5db345d6da6ac0231718887b3c",
       "reviewBasis": [
-        "ordinary_b"
+        "ordinary_b",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -12560,8 +12746,21 @@
           "declaration": "exists_prescribedHeight_family_uniform_spatialIndex_one_of_isolated",
           "line": 51,
           "materialHypotheses": "0<ε<π; exact firstSphereHeightHamiltonian; J agrees with round J on open neighbourhoods of all four end points for every t; κ selected before D; 0<δ<κ; certified tails for the same transport. Same actual section has index n and is onto; its native orbit is isolated."
+        },
+        {
+          "path": "JainFirst/Pairwise/TrineHeightFamilyIsolatedEnergy.lean",
+          "scope": "Exact restricted claim recorded in the verified legacy sources; no wider datum, target structure, weight interval or carrier is inferred."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "Exact restricted claim recorded in the verified legacy sources; no wider datum, target structure, weight interval or carrier is inferred.",
+        "consumers": [
+          "uniform-right-inverse--trine-phase-slice",
+          "strip-compactness--whole-height-finiteness",
+          "vertex-shape--opposite-parity"
+        ]
+      }
     },
     "native-isolated-index-one--index-one-isolation": {
       "nodeSha256": "ebaeab543be12c0107f9c2ab020980fe645bcd13f652f5ee1a97d29a1870733c",
@@ -12709,9 +12908,11 @@
       ]
     },
     "native-reversal-quotient": {
-      "nodeSha256": "beea16e97f188308f2d12553fa379eb238d470a55ee6dc01b9fc69d92d6de7f0",
+      "nodeSha256": "4de2e99b47556920c7455a41b4794afa0b2797b5abf0cb86eff2200c6d838ad8",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -12720,7 +12921,16 @@
           "line": 40,
           "materialHypotheses": "Metric smooth target; supplied same-datum StripAntiSymmetry. Full isolated native quotient subtype, no index or regularity restriction."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "isolatedStripHomeomorph; the carrier is exactly the original isolated StageCounts carrier.",
+        "consumers": [
+          "strip-reversal--free-involution",
+          "vertex-factor-swap-transport--carrier",
+          "vertex-zero--reversed-product"
+        ]
+      }
     },
     "native-reversal-quotient--quotient": {
       "nodeSha256": "c7b6085a746ba43e45205b3813a0c4cc378ae875418823f23317cbfecc246540",
@@ -13704,9 +13914,11 @@
       ]
     },
     "planar-fibre-rigidity": {
-      "nodeSha256": "4089e3e6dc2492bd56d16134b4745e9f068aea832fbf6cb88a022d27a551552b",
+      "nodeSha256": "f28c8bbb10d4be1f87476581d4c5a8deb7c80ad77ee19eebd27b1f072d2644c6",
       "reviewBasis": [
-        "edge_b"
+        "edge_b",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -13721,12 +13933,21 @@
           "line": 133,
           "materialHypotheses": "Same hb for all a; smooth π; J projection and Hamiltonian projection conditions near fibre; moving-boundary datum."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:planar-fibre-rigidity",
+        "scope": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarRigidity.lean:136 compactified_eq_of_constant_boundary; JainFirst/Pairwise/NativeContinuationConfinement.lean:133 native_continuation_constant_projection. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+        "consumers": [
+          "end-blocks--constant-projection"
+        ]
+      }
     },
     "planar-image-barrier": {
-      "nodeSha256": "412fbb7bbb7f5b24b0c81779f61ca837014a3ce0d28967cdb17368485fa15556",
+      "nodeSha256": "77ad9bd82ba4be2b8f0d10ce9488e879c77d88acf3f144280699ac8ac9d41cfb",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -13736,13 +13957,32 @@
           "materialHypotheses": "Compactified continuous square; unbounded connected open target region; four faces avoid region; analyticity on its preimage",
           "reading": "Actual boundary/chord face hypotheses remain explicit; no arbitrary projection is declared holomorphic.",
           "scope": "source theorem/definition and proof body inspected"
+        },
+        {
+          "path": "JainFirst/Pairwise/PlanarOpenMappingBarrier.lean",
+          "scope": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarBarrier.lean:101 unbounded_region_avoided. Exact hypothesis and consumer review: evidence/complete-source-audit.json. The continuous compactification and the four faces are precisely the inputs of unbounded_region_avoided."
+        },
+        {
+          "path": "JainFirst/Pairwise/StripProjection.lean",
+          "scope": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarBarrier.lean:101 unbounded_region_avoided. Exact hypothesis and consumer review: evidence/complete-source-audit.json. The continuous compactification and the four faces are precisely the inputs of unbounded_region_avoided."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:planar-image-barrier",
+        "scope": "Source-reviewed declarations: JainFirst/Pairwise/NativePlanarBarrier.lean:101 unbounded_region_avoided. Exact hypothesis and consumer review: evidence/complete-source-audit.json. The continuous compactification and the four faces are precisely the inputs of unbounded_region_avoided.",
+        "consumers": [
+          "exterior-ray",
+          "horizontal-end-barrier",
+          "horizontal-window"
+        ]
+      }
     },
     "plane-handle": {
-      "nodeSha256": "2aa7c4fec1dfc4ecb48cbd9155598092ba4b7cb41551fc524f885912c08981a7",
+      "nodeSha256": "77d945aa9541a02bc91226fa93e9fb7645c75abf0045d19b06fe167ffc31f8bb",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -13752,13 +13992,31 @@
           "materialHypotheses": "0<R; 4R<1/2; actual reduced annulus planeHandle hR",
           "reading": "One smooth atlas gives actual embedded Lagrangian inclusion (and properness); no unrestricted radius theorem.",
           "scope": "source theorem/definition and proof body inspected"
+        },
+        {
+          "path": "JainFirst/Pairwise/PlaneHandleSmoothing.lean",
+          "scope": "Source-reviewed declarations: JainFirst/Pairwise/PlaneHandle.lean:360 planeHandle_isProperLagrangian. Exact hypothesis and consumer review: evidence/complete-source-audit.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/PlaneHandleAnnulus.lean",
+          "scope": "Source-reviewed declarations: JainFirst/Pairwise/PlaneHandle.lean:360 planeHandle_isProperLagrangian. Exact hypothesis and consumer review: evidence/complete-source-audit.json."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:elementary-curve-trace",
+        "scope": "Source-reviewed declarations: JainFirst/Pairwise/PlaneHandle.lean:360 planeHandle_isProperLagrangian. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+        "consumers": [
+          "trace--smooth-atlas",
+          "trace-local-contractible-patch--open"
+        ]
+      }
     },
     "plane-handle--overlap-agreement": {
-      "nodeSha256": "a1855ffb83653a1afa9f3cf438ff13492da8c67f9cc7aa44b49a8621c0ccb327",
+      "nodeSha256": "7e7d6d9d3b9642d878122e3de94c0a8d3a234e698fb7fb56f87a852a71e81f70",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -13768,8 +14026,20 @@
           "materialHypotheses": "0<R; 4R<1/2; annulus chart point outside planeHandleCore",
           "reading": "Exact union equality on the whole exterior overlap, with unchanged planar parameter.",
           "scope": "source theorem/definition and proof body inspected"
+        },
+        {
+          "path": "JainFirst/Pairwise/PlaneHandleCylinders.lean",
+          "scope": "Source-reviewed declarations: JainFirst/Pairwise/PlaneHandle.lean:189 planeHandle_exterior_overlap. Exact hypothesis and consumer review: evidence/complete-source-audit.json."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:elementary-curve-trace",
+        "scope": "Source-reviewed declarations: JainFirst/Pairwise/PlaneHandle.lean:189 planeHandle_exterior_overlap. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+        "consumers": [
+          "plane-handle",
+          "plane-handle--smooth-atlas"
+        ]
+      }
     },
     "plane-handle--smooth-atlas": {
       "nodeSha256": "a94c629523106e57b3d5b9cb8341afa68018198936e934e0e355efea851fb90f",
@@ -14050,9 +14320,11 @@
       ]
     },
     "reduction": {
-      "nodeSha256": "d1d5b5867c635249e5898ff4b7bdca3e0fda1487240c0e6fb96775a41914e53a",
+      "nodeSha256": "67aac54325fcef088c0ed5810807c9d7774e0cfc2c0248dcd24631ea428c9ed0",
       "reviewBasis": [
-        "foundations"
+        "foundations",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -14061,8 +14333,19 @@
           "line": 290,
           "materialHypotheses": "Finite edge type, G.Bridgeless; unit-flow existence supplied for every finite loopless cubic bridgeless H.",
           "conclusion": "Removes loops and uses cubic cycle expansion, then transfers a unit flow to G."
+        },
+        {
+          "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+          "scope": "exists_unitFlow_of_cubic. The empty-edge branch of jainFirstConjecture_of_retractedGenericFiniteCountWitnesses supplies the empty flow before invoking the nonempty case of exists_unitFlow_of_cubic."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:cubic-reduction",
+        "scope": "exists_unitFlow_of_cubic. The empty-edge branch of jainFirstConjecture_of_retractedGenericFiniteCountWitnesses supplies the empty flow before invoking the nonempty case of exists_unitFlow_of_cubic.",
+        "consumers": [
+          "target"
+        ]
+      }
     },
     "reduction--finite-labels": {
       "nodeSha256": "7d41f5ded243df710750a7804bff665c7cfc079f8316c218fd467fc26e3374dc",
@@ -14740,9 +15023,11 @@
       ]
     },
     "stage-induction": {
-      "nodeSha256": "95b3769524e71fd46fdfb6a85b99ab17c0a09ee5657dc59bf67175199577f9a0",
+      "nodeSha256": "f06f2d6b7f52a9d0207afddd89bb04c3187306febf4bdd1407d858306220207a",
       "reviewBasis": [
-        "blueprint/evidence/finish-reconciliation-20261211/README.md"
+        "blueprint/evidence/finish-reconciliation-20261211/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -14753,7 +15038,14 @@
           "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
           "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "Existing checked RetractedFiniteCountWitness.stage_nonacyclic applies to the same ordinary stage operators. Its torus_acyclic edge step uses the actual auxiliary triangle and four retractions; it constructs no geometric suppliers and assumes no operator-square identities. See blueprint/evidence/finish-reconciliation-20261211/README.md",
+        "consumers": [
+          "terminal-kernel-witness"
+        ]
+      }
     },
     "straight-handle-tails": {
       "nodeSha256": "c62ba44c9ebd5494abe6ac9ad71a65ad441e31791c2cce1f5eab364b74d9865a",
@@ -15176,9 +15468,11 @@
       ]
     },
     "strip-compactness--isolated-index-one": {
-      "nodeSha256": "7968004c634809d3a7a2321e69014bdaff4f131e56a9fe054021d0f591c9cbe2",
+      "nodeSha256": "e71968802a56b8441d0473f66542b6c8b0d77b51938535f6265fa8d7fd524a83",
       "reviewBasis": [
-        "ordinaryIsolatedIndexOneAllStages"
+        "ordinaryIsolatedIndexOneAllStages",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -15201,8 +15495,46 @@
           "line": 66,
           "sourceSha256": "880f445f22674920ee0792e5c13e39ca6ea5bfa7ff6b62633761c09a32d3f83d",
           "materialHypotheses": "Previously checked proper-stage theorem for the exact retained section and original native quotient."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeSelectedStageRepresentedQuotient.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedSection/ConsumerFit.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageSectionRealized.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePacketLocalIsolation.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Unconditional/PSS/NaryIsolatedActiveFactor.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStageIsolatedFactors.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeBaseStagePacketIsolatedProductIndex.lean",
+          "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "The exact retained derivative has full index one at every isolated native nonstationary orbit. On the base product the actual native topology detects exactly one moving local factor with isolated orbit; its original-weight derivative has index one and the other original accepted factors have index zero. Additivity is proved for the same literal product chart and centre used by the regularity and relative-index laws. At every nonempty stage use the original retained section and represented native quotient. No new weight or factor/chart is chosen. See evidence/ordinary-isolated-index-one-all-stages.json.",
+        "consumers": [
+          "uniform-right-inverse--stage-phase-slice",
+          "gluing-uniqueness--local-fullness",
+          "vertex-zero--crossing-energy",
+          "continuation-maps--breaking-sliced-inverse"
+        ]
+      }
     },
     "strip-compactness--regular-quotient-isolation": {
       "nodeSha256": "d3820c950470add8b95814c3f7e9d82f18eb91cbfa5436c01992dd8f3eabcaea",
@@ -16451,10 +16783,12 @@
       ]
     },
     "target": {
-      "nodeSha256": "b7dc8c903a425a9a5d08b492d8c8ebfd6696b2f3b44bdb3cde17d6b4703e5390",
+      "nodeSha256": "4593f38cbf770064151ef4590dddbde0184e0023c3ebbb12c5205ebe36ea563e",
       "reviewBasis": [
         "blueprint/evidence/finish-reconciliation-20261211/README.md",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -16501,7 +16835,12 @@
           "path": "blueprint/evidence/support-20261212/README.md",
           "scope": "Mathematical argument, remaining inputs and selected-data scope for Jain’s first conjecture. No Lean acceptance."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "thm:main",
+        "scope": "Use Theorem 6.4 for each nonempty cubic graph, convert the intersection to a unit flow by sphereIntersection_iff, and apply Lemma 2.1. The selected comparisons needed for the intersection remain open. The generic endpoint theorem takes the count witnesses as a hypothesis.",
+        "consumers": []
+      }
     },
     "topology": {
       "nodeSha256": "d4ad843fd3427929a0635f6065e02e8d57701c28efc4831020ce330be4eb868a",
@@ -16546,9 +16885,11 @@
       ]
     },
     "torus-character": {
-      "nodeSha256": "b8f894967ef7691bac65e53e7c7aa4772e1899ec90e68f4eb73dde1a862a103f",
+      "nodeSha256": "3ae683238421eb43dc6482f2bd6ca02736e9625153397b1a9d6f0ae8704a6af6",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -16574,8 +16915,21 @@
           "declaration": "nativeBranes",
           "line": 142,
           "materialHypotheses": "Replacement evidence: native trine/torus actual cohomology lifts over original Field K via H1 vanishing."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeTorusHemisphereWeights.lean",
+          "scope": "nativeTorusCharacter, nativeTorusCharacter_absolute, nativeCharacters_agree_absolute, nativeBranes true and nativeBranes_evaluate. The lift uses relative H₁ vanishing and needs no algebraic closure. nativeTorusPoleDegree_roundClass identifies the round coordinates. nativeTorusCharacter_absolute computes the restriction."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:torus-potential",
+        "scope": "nativeTorusCharacter, nativeTorusCharacter_absolute, nativeCharacters_agree_absolute, nativeBranes true and nativeBranes_evaluate. The lift uses relative H₁ vanishing and needs no algebraic closure. nativeTorusPoleDegree_roundClass identifies the round coordinates. nativeTorusCharacter_absolute computes the restriction.",
+        "consumers": [
+          "strip-reversal--torus-degrees",
+          "vertex-factor-swap-transport--closed-degrees",
+          "native-hemisphere-weight-calibration"
+        ]
+      }
     },
     "torus-hemisphere-basis": {
       "nodeSha256": "20dc67b3cbf3903fc5ea69dcba9f326643619fe390cd845f5778e39d7346b72c",
@@ -17033,9 +17387,11 @@
       ]
     },
     "trine-antipodal": {
-      "nodeSha256": "f1c28f6f27df436e71a8a01ec6b3212d125b3e103a7a3786eedac1a9c0a1ac86",
+      "nodeSha256": "71d983e3b8c471ffbf13cff0d426c719153959230a7bf336f9e6b58dfb1e113f",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17044,7 +17400,14 @@
           "line": 100,
           "materialHypotheses": "Field K, lambda units; native antipodal pair map, same relative class."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:triangle-lift",
+        "scope": "nativeTrineCharacter_antipode.",
+        "consumers": [
+          "strip-reversal--weight-scalar"
+        ]
+      }
     },
     "trine-antipodal--negated-degrees": {
       "nodeSha256": "ba025978f3e276067f82da753502db52cc5952c37de56457722d5c0eea5e2a6d",
@@ -17137,9 +17500,11 @@
       ]
     },
     "trine-maslov": {
-      "nodeSha256": "409365fe0c4219815530a51f4c1670734e429f673343a0b15da857cbd2194098",
+      "nodeSha256": "81c71fdb6a7358ce7c21a198833bea09e5938ab167969719ccbebb86afc79e24",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17154,12 +17519,21 @@
           "line": 223,
           "materialHypotheses": "Native relative Maslov is calibrated on the actual diagonal discs."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:triangle-classes",
+        "scope": "trineRelativeMaslov_eq_intersection_sum, calibrated by trineRelativeMaslov_diagonalBasis.",
+        "consumers": [
+          "trine-periods"
+        ]
+      }
     },
     "trine-minimal-types": {
-      "nodeSha256": "9a15540d82880758a4de2e39793eb71ab6e890274ecb98eb0193679519fc9bf4",
+      "nodeSha256": "cb1cae64bb427674608f8af2ece0111f58eeae123b24ba01d61be06e4c7166b9",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17168,12 +17542,21 @@
           "line": 87,
           "materialHypotheses": "Actual TrineHolomorphicDisc for fixed product J0, native Maslov=2; not arbitrary or transported J."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:triangle-classes",
+        "scope": "maslovTwo_unique_simple_collision.",
+        "consumers": [
+          "pair-square--degree-support"
+        ]
+      }
     },
     "trine-periods": {
-      "nodeSha256": "081bca86f9fe22ac2027e11f26a99a76f9c97e62776b173f9f14284452b58cba",
+      "nodeSha256": "cba0d0753c2d73fb1604ea616a8cbc3258dd59378b44d26a5f61ff3336ed59aa",
       "reviewBasis": [
-        "discs"
+        "discs",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17182,7 +17565,14 @@
           "line": 62,
           "materialHypotheses": "No additional mathematical premise beyond the explicit native objects in the statement."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:triangle-classes",
+        "scope": "trineRelativeArea_eq_pi_mul_maslov.",
+        "consumers": [
+          "trine-minimal-types"
+        ]
+      }
     },
     "trine-potential--basis-degrees": {
       "nodeSha256": "20605480ce7ffa7c591d86b1687e78e53a9ce35aca1e6d50aa7eacff1f67c638",
@@ -17512,9 +17902,11 @@
       ]
     },
     "uniform-strip-window": {
-      "nodeSha256": "7b9619127f3049fd6d2e1ca4888372a048277133b3c3bb5a8683712bbc94b9bc",
+      "nodeSha256": "685cd470276080c582a19f52fdb9364f054a127f6fbd6b21ef5d038a212c8c87",
       "reviewBasis": [
-        "edge_a"
+        "edge_a",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17525,12 +17917,22 @@
           "reading": "Rectangle bounds both absolute real and imaginary parts; fixed-family quantification uses common supplied constants.",
           "scope": "source theorem/definition and proof body inspected"
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "Source-reviewed declarations: JainFirst/Pairwise/NativeFloerConfinement.lean:135 native_strip_mem_window. Exact hypothesis and consumer review: evidence/complete-source-audit.json.",
+        "consumers": [
+          "cylindrical-window",
+          "moving-strip-window"
+        ]
+      }
     },
     "vanishing-end-caps": {
-      "nodeSha256": "18765b54bd5990d0fb9f14aa29a13ca3fe08b41ec9ba364c793490219a60a068",
+      "nodeSha256": "7c3fe086c3a13a9907ecfed140a6656736782a6720b336570e7df1ff7ad50219",
       "reviewBasis": [
-        "ordinary_a"
+        "ordinary_a",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17540,7 +17942,14 @@
           "materialHypotheses": "Nondegenerate form; original input/output chords CONSTANT; supplied centered symplectic charts at both ends. Actual cut construction combines energy cuts, coordinate speed and radius estimates.",
           "role": "proof"
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "lem:vanishing-end-caps",
+        "scope": "Strip.exists_vanishing_end_chartCaps proves decay for these actual constant-end chart caps; applying this to nonconstant original chords requires an additional exact coordinate/transport argument.",
+        "consumers": [
+          "native-capped-windows"
+        ]
+      }
     },
     "vanishing-end-caps--radius-zero": {
       "nodeSha256": "efb424fee773f10f91cfb916b8ea8ad8e45dcdca85f00b32c4c2b3b7bb3a8194",
@@ -17779,9 +18188,11 @@
       ]
     },
     "vertex-factor-swap-transport--physical-map": {
-      "nodeSha256": "7c05155a58f4955072d6606f161960ec3839963a3b2fd425b7752b5176aa8ce6",
+      "nodeSha256": "34f7fdbb8644ee5402cd190d13e09e77fc089b6f039beb0fbc7dfa3c8ed62974",
       "reviewBasis": [
-        "vertex_endpoint"
+        "vertex_endpoint",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -17790,7 +18201,15 @@
           "line": 81,
           "materialHypotheses": "Prescribed H on SAME D; J antipodally anti-invariant AND swap-invariant (section variables:45–56); two literal reversals cancel longitudinal reflection."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "nativeHeightSwapStripHomeomorph; the two longitudinal reversals cancel.",
+        "consumers": [
+          "vertex-factor-swap-transport--carrier",
+          "vertex-factor-swap-transport--class-action"
+        ]
+      }
     },
     "vertex-factor-swap-transport--weight-gauge": {
       "nodeSha256": "f77e3df6f463434385d4616f066813bf9e732b680ea3e7f512c0810ed94093bc",
@@ -27721,7 +28140,7 @@
       "scope": "Complete original-contract compiler and independent mathematical/evidence acceptance; no extra hypothesis."
     },
     "vertex-zero": {
-      "nodeSha256": "900ac4fe77084ef4729f57b27f67cf541b45861256291219d9134983985881ca",
+      "nodeSha256": "1c380940dd5a943463a2fedb3650191a79b059cb249a0b77b36e79a3497da188",
       "reviewBasis": [
         "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
         "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
@@ -27729,7 +28148,9 @@
         "docs/research/native-proof-simplification-20261210/agents/algebra-referee/report.md",
         "singleStatementRestoration20261211",
         "blueprint/evidence/energy-and-ends-20261211/README.md",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -27766,7 +28187,14 @@
           "path": "blueprint/evidence/support-20261212/README.md",
           "scope": "Mathematical argument, remaining inputs and selected-data scope for Cancel the four-chord count. No Lean acceptance."
         }
-      ]
+      ],
+      "proofStep": {
+        "statement": "",
+        "scope": "Conditional. nativeHeightFiniteMatrix_eq_zero takes the square-zero hypothesis. The closed pair identity and the vanishing diagonal supply it with nativeHeightFiniteMatrix_support. See blueprint/evidence/support-20261212/README.md.",
+        "consumers": [
+          "base-operator-zero"
+        ]
+      }
     },
     "continuation-maps--breaking-coverage": {
       "nodeSha256": "478ac18ac8740828ae3b5d779b4b2045d3bf6ae1cca9024e0265c49ea2b0b636",
@@ -33361,7 +33789,9 @@
     "pair-square--degree-support": {
       "reviewBasis": [
         "blueprint/evidence/support-20261212/README.md",
-        "docs/validation/pair-square-support-ea58/README.md"
+        "docs/validation/pair-square-support-ea58/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -33513,7 +33943,14 @@
           "scope": "The original class fibre is cut at the broken ends with constant weight one in characteristic two."
         }
       ],
-      "nodeSha256": "4ddd52046d3720008d777bee3bc0ce26035065db78b21d932d7265dc158bd492"
+      "nodeSha256": "0ab6bdafc1feec4bdb803d0755198f7f6c2fb8aac7784c3990052e00c79cd7fb",
+      "proofStep": {
+        "statement": "",
+        "scope": "JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support restricts the Laurent diagonal to the six stated exponents. The companion pairSquare_six_terms reads its fixed binary coefficients in the full native weighted square. PR #343 source 8d4ecc1a6 passed a fresh 77-declaration audit including 28 private, using only propext, Classical.choice and Quot.sound. See docs/validation/pair-square-support-ea58/README.md.",
+        "consumers": [
+          "vertex-zero--invariant-quadratic"
+        ]
+      }
     },
     "strip-limits--interior-fullConverges-unique": {
       "reviewBasis": [
@@ -33735,7 +34172,9 @@
     "vertex-zero--dual-numbers": {
       "reviewBasis": [
         "blueprint/evidence/support-20261212/README.md",
-        "docs/validation/vertex-dual-numbers-ea58/README.md"
+        "docs/validation/vertex-dual-numbers-ea58/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -33803,12 +34242,21 @@
           "scope": "The third incident coefficient vector is the sum of the first two. Each is nonzero for the original graph."
         }
       ],
-      "nodeSha256": "87bd0c57a3f248e218d161c1f4ab48ce43cbbde78426650cdb6c56383c044644"
+      "nodeSha256": "5da24282908abb513c1d97b6c18529d687d808578d06a2839941701909b81d74",
+      "proofStep": {
+        "statement": "lem:quadratic",
+        "scope": "Conditional. JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero gives the vanishing product of the actual two crossing entries from the invariant numerator alternative. The order comparison underlying that alternative is still needed. The fresh PR #344 audit of ba707b38d checks 43 declarations including 35 private with only propext, Classical.choice and Quot.sound. See docs/validation/vertex-dual-numbers-ea58/README.md.",
+        "consumers": [
+          "vertex-zero"
+        ]
+      }
     },
     "vertex-zero--incidence-order": {
       "reviewBasis": [
         "blueprint/evidence/support-20261212/README.md",
-        "docs/validation/vertex-order-invariance-ea58/README.md"
+        "docs/validation/vertex-order-invariance-ea58/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -33860,7 +34308,14 @@
           "scope": "Each ordinary carrier and the full finite sum defining its entries come from nativeBaseCounts with that incidence order."
         }
       ],
-      "nodeSha256": "affb7257bdd3c56e8ec9b16a3761b89adda926d8ac04cce67a4ec25d43756914"
+      "nodeSha256": "c6988255bf95f8c6814a96e3f6d5165693b294febba84037b7c46445838dbc5e",
+      "proofStep": {
+        "statement": "lem:order",
+        "scope": "JainFirst.Pairwise.VertexOrder.incidence_order proves the cancellation of all unaffected summands after transferring both scalar squares to the same auxiliary operator. The applied comparison identities, the common end and the split square remain premises. Source 86d618919 in PR #350 passed fresh checks of all four declarations, including one private declaration. See docs/validation/vertex-order-invariance-ea58/README.md.",
+        "consumers": [
+          "vertex-zero--invariant-quadratic"
+        ]
+      }
     },
     "vertex-zero--invariant-quadratic": {
       "reviewBasis": [
@@ -34182,7 +34637,9 @@
     "vertex-zero--split-square": {
       "reviewBasis": [
         "blueprint/evidence/support-20261212/README.md",
-        "docs/validation/ordinary-split-square-ea58/README.md"
+        "docs/validation/ordinary-split-square-ea58/README.md",
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
       "sourceChecks": [
         {
@@ -34266,7 +34723,14 @@
           "scope": "Turns agreement on closed classes into one endpoint ratio for all insertions."
         }
       ],
-      "nodeSha256": "8fc1ae79993d7dd626d1c59cd54c57b429f76dd0e8aa92279b605acd6269b49a"
+      "nodeSha256": "8563227ba510d13a11ae43ac373e094f1584deebbca9222ca16cfd1a50119e6d",
+      "proofStep": {
+        "statement": "",
+        "scope": "JainFirst.Pairwise.GraphCoefficients.nativeBaseCounts_split_square proves that the complete split operator squared equals the sum of the actual local M₊ diagonals times the identity, for arbitrary incidence order and the same selected symmetric height. PR #348 at e0d747d77 passed fresh checks of 56 declarations, 46 private, with only the three standard axioms. See docs/validation/ordinary-split-square-ea58/README.md.",
+        "consumers": [
+          "vertex-zero--incidence-order"
+        ]
+      }
     },
     "vertex-zero--torus-chord-bound": {
       "reviewBasis": [
@@ -34324,10 +34788,568 @@
         }
       ],
       "nodeSha256": "10621294cfa78f41e367556ddfbc5108e7656be63c7dfc83b5d8bd757b94f032"
+    },
+    "horizontal-window": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeFloerConfinement.lean",
+          "scope": "compactified_mem_window bounds both real directions by the horizontal end barrier and excludes both imaginary half-planes. The bounds depend only on R and B."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "7087cd8b6dd81a48b2d195e43315b018fc9e4725470d5bbeb5421719b736f11a",
+      "proofStep": {
+        "statement": "lem:horizontal-window",
+        "scope": "compactified_mem_window bounds both real directions by the horizontal end barrier and excludes both imaginary half-planes. The bounds depend only on R and B.",
+        "consumers": [
+          "uniform-strip-window"
+        ]
+      }
+    },
+    "cobordism-transfer": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/RawStripExactness.lean",
+          "scope": "ChainRetract.acyclic transfers the inclusion from the outgoing count to the triangular operator. Apply lower_of_total_and_upper_of_cross or upper_of_total_and_lower_of_cross in the actual block order. The moving maps still have to intertwine the operators."
+        },
+        {
+          "path": "JainFirst/Pairwise/EdgeReplacement.lean",
+          "scope": "ChainRetract.acyclic transfers the inclusion from the outgoing count to the triangular operator. Apply lower_of_total_and_upper_of_cross or upper_of_total_and_lower_of_cross in the actual block order. The moving maps still have to intertwine the operators."
+        },
+        {
+          "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+          "scope": "ChainRetract.acyclic transfers the inclusion from the outgoing count to the triangular operator. Apply lower_of_total_and_upper_of_cross or upper_of_total_and_lower_of_cross in the actual block order. The moving maps still have to intertwine the operators."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "c95c5ab71b4cfa65e258af47394f82316563e48a8cdffe91882c45ea958912c3",
+      "proofStep": {
+        "statement": "prop:cone",
+        "scope": "ChainRetract.acyclic transfers the inclusion from the outgoing count to the triangular operator. Apply lower_of_total_and_upper_of_cross or upper_of_total_and_lower_of_cross in the actual block order. The moving maps still have to intertwine the operators.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "torus-coordinate-even": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/EquatorTorusDisc.lean",
+          "scope": "equatorRelativeMaslov_eq_hemisphereDegrees on the ith projection gives the coordinate formula."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "817e90816cbc07a96ff94bb857055db4fd39dfda148a27991e025cbab1bd69b6",
+      "proofStep": {
+        "statement": "lem:torus-potential",
+        "scope": "equatorRelativeMaslov_eq_hemisphereDegrees on the ith projection gives the coordinate formula.",
+        "consumers": [
+          "torus-character",
+          "torus-monotonicity",
+          "torus-minimal-types",
+          "stage-torus-weight"
+        ]
+      }
+    },
+    "torus-monotonicity": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/StripPrismPeriods.lean",
+          "scope": "equatorTorusRelativeArea_eq_pi_mul_maslov uses the product Maslov sum on the same integral relative group."
+        },
+        {
+          "path": "JainFirst/EquatorTorusDisc.lean",
+          "scope": "equatorTorusRelativeArea_eq_pi_mul_maslov uses the product Maslov sum on the same integral relative group."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "a294df0fc2db5793105821521175d2645546fbb4543abdaa457605fae237e7fc",
+      "proofStep": {
+        "statement": "lem:torus-potential",
+        "scope": "equatorTorusRelativeArea_eq_pi_mul_maslov uses the product Maslov sum on the same integral relative group.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "torus-minimal-types": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/EquatorTorusDisc.lean",
+          "scope": "maslov_eq_two_iff and exists_relClass_eq_hemisphereClass give one coordinate hemisphere. equatorTorusRelativeMaslov_hemisphereClass and the projected hemisphere degrees compute its index vector."
+        },
+        {
+          "path": "JainFirst/EquatorTorusMaslovGenerators.lean",
+          "scope": "maslov_eq_two_iff and exists_relClass_eq_hemisphereClass give one coordinate hemisphere. equatorTorusRelativeMaslov_hemisphereClass and the projected hemisphere degrees compute its index vector."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "9ccafd34a0d55d21e1d0f86ddeb80cf0a506b19f6ad27d5bdb18467a0565de6a",
+      "proofStep": {
+        "statement": "lem:torus-potential",
+        "scope": "maslov_eq_two_iff and exists_relClass_eq_hemisphereClass give one coordinate hemisphere. equatorTorusRelativeMaslov_hemisphereClass and the projected hemisphere degrees compute its index vector.",
+        "consumers": [
+          "pair-square--degree-support"
+        ]
+      }
+    },
+    "antidiagonal-topology--lagrangian": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Antidiagonal.lean",
+          "scope": "isLagrangianEmbedding_antidiagonal applies to the graph of the antipodal map."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "5eb2ec3a0cd1cda928a542946f954144cc31e3cef633a925692f02fb9ce8c642",
+      "proofStep": {
+        "statement": "lem:edge",
+        "scope": "isLagrangianEmbedding_antidiagonal applies to the graph of the antipodal map.",
+        "consumers": [
+          "edge-brane"
+        ]
+      }
+    },
+    "antidiagonal-maslov--monotonicity": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/RelativeMonotonicity.lean",
+          "scope": "antidiagonalRelativeArea_eq_pi_mul_maslov compares both characters on the same relative class."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "d0ccee807a72dee38a2aef3266806cf4d8858c764e9055c9e68c001ab1317ad5",
+      "proofStep": {
+        "statement": "lem:edge",
+        "scope": "antidiagonalRelativeArea_eq_pi_mul_maslov compares both characters on the same relative class.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "antidiagonal-minimal-index": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/J0TriangleIntersections.lean",
+          "scope": "antidiagonal_minimalMaslov_four gives both divisibility and attainment on the generator at each basepoint."
+        },
+        {
+          "path": "JainFirst/RelativeMonotonicity.lean",
+          "scope": "antidiagonal_minimalMaslov_four gives both divisibility and attainment on the generator at each basepoint."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "f2dc29fbdef63fb25e93857428e410f6547024ac863e84650d1f59e4f9e85cbe",
+      "proofStep": {
+        "statement": "lem:edge",
+        "scope": "antidiagonal_minimalMaslov_four gives both divisibility and attainment on the generator at each basepoint.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "antidiagonal-generator": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/AntidiagonalRelative.lean",
+          "scope": "antidiagonalSecondHomologyIso, antidiagonalSecondHomologyIso_sphereFactor and antidiagonal_class_eq_degree_smul give the normalized generator. Thus the value on that generator determines the weight."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean",
+          "scope": "antidiagonalSecondHomologyIso, antidiagonalSecondHomologyIso_sphereFactor and antidiagonal_class_eq_degree_smul give the normalized generator. Thus the value on that generator determines the weight."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "72905b1dbba0c5665e77eb855aa8602f314659126d78b39cc4169c0e6c2441da",
+      "proofStep": {
+        "statement": "lem:edge",
+        "scope": "antidiagonalSecondHomologyIso, antidiagonalSecondHomologyIso_sphereFactor and antidiagonal_class_eq_degree_smul give the normalized generator. Thus the value on that generator determines the weight.",
+        "consumers": [
+          "edge-disc-character"
+        ]
+      }
+    },
+    "edge-disc-character": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean",
+          "scope": "cylindricalTraceWeight_incomingSphere computes the restriction on the full relative group."
+        },
+        {
+          "path": "JainFirst/AntidiagonalRelative.lean",
+          "scope": "cylindricalTraceWeight_incomingSphere computes the restriction on the full relative group."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "394d772a99ede7be929be882c4608936c759b6a5c6c175748846c648619d51b1",
+      "proofStep": {
+        "statement": "lem:edge",
+        "scope": "cylindricalTraceWeight_incomingSphere computes the restriction on the full relative group.",
+        "consumers": [
+          "stage-antidiagonal-weight"
+        ]
+      }
+    },
+    "edge-replacement": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+          "scope": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers."
+        },
+        {
+          "path": "JainFirst/Pairwise/EdgeReplacement.lean",
+          "scope": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean",
+          "scope": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "599727d0598af3f19bd8c82287d925e84c7759f5d85d5b75116d69be49783cce",
+      "proofStep": {
+        "statement": "lem:edge-triangle",
+        "scope": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers.",
+        "consumers": [
+          "terminal-kernel-witness"
+        ]
+      }
+    },
+    "trine-potential--disc-character": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineRoundPotential.lean",
+          "scope": "nativeTrineCharacter_diagonalBasis evaluates the doubled degree vector of this basis class."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "c8cbe2c73a2093e3d4896615aa1590bde9b828b28b6d9b5d45d83a87ab5a7f91",
+      "proofStep": {
+        "statement": "lem:triangle-lift",
+        "scope": "nativeTrineCharacter_diagonalBasis evaluates the doubled degree vector of this basis class.",
+        "consumers": [
+          "pair-square--degree-support"
+        ]
+      }
+    },
+    "height-swap": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightData.lean",
+          "scope": "firstSphereHeightHamiltonian_swapLast computes the equality on the entire product."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "4640e49709cf11e16b01b9274d38a87dfafe485e06c00a4164da4f87e6ba7816",
+      "proofStep": {
+        "statement": "lem:local-clean-circle",
+        "scope": "firstSphereHeightHamiltonian_swapLast computes the equality on the entire product.",
+        "consumers": [
+          "vertex-factor-swap-transport--physical-map"
+        ]
+      }
+    },
+    "height-antipode": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/TrineHeightData.lean",
+          "scope": "firstSphereHeightHamiltonian_antipode computes the value after the simultaneous antipode."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "ce6a903af1d613e1db650fe0f1e2be8a67c52dc5049f35fc813b37eb3a637e3c",
+      "proofStep": {
+        "statement": "lem:local-clean-circle",
+        "scope": "firstSphereHeightHamiltonian_antipode computes the value after the simultaneous antipode.",
+        "consumers": [
+          "native-reversal-quotient"
+        ]
+      }
+    },
+    "isolated-orbit-index": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Native/StripForwardPhaseSlice.lean",
+          "scope": "stripIndex_eq_one_of_forward_slice uses only a continuous injection from the sliced zero set and isolation of the image of the origin."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "5206e3a906fe82afde8b1451ea531b43c66b63acfd5d89e2dea5b491e3b1d7dc",
+      "proofStep": {
+        "statement": "lem:isolated-forward-slice",
+        "scope": "stripIndex_eq_one_of_forward_slice uses only a continuous injection from the sliced zero set and isolation of the image of the origin.",
+        "consumers": [
+          "strip-compactness--isolated-index-one",
+          "native-isolated-index-one",
+          "cross-block-equation--rigid-finiteness"
+        ]
+      }
+    },
+    "vertex-scalar-square": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/SplitSquareVertex.lean",
+          "scope": "selectedHeight_scalar_square computes every matrix entry from the support and equality of the two opposite products. OrdinarySplitSquareAudit records the head for the selected datum."
+        },
+        {
+          "path": "JainFirst/Pairwise/OrdinarySplitSquareAudit.lean",
+          "scope": "selectedHeight_scalar_square computes every matrix entry from the support and equality of the two opposite products. OrdinarySplitSquareAudit records the head for the selected datum."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "cbd255dfbb1a657ece8330014bdb212d4c4106e749322d077688908d16ae9668",
+      "proofStep": {
+        "statement": "lem:vertex",
+        "scope": "selectedHeight_scalar_square computes every matrix entry from the support and equality of the two opposite products. OrdinarySplitSquareAudit records the head for the selected datum.",
+        "consumers": [
+          "vertex-zero--split-square",
+          "vertex-zero-if"
+        ]
+      }
+    },
+    "vertex-zero-if": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
+          "scope": "selectedHeight_scalar_square supplies the square-zero premise when q = 0. nativeHeightFiniteMatrix_eq_zero then uses the swap on the complete native fibres."
+        },
+        {
+          "path": "JainFirst/Pairwise/SplitSquareVertex.lean",
+          "scope": "selectedHeight_scalar_square supplies the square-zero premise when q = 0. nativeHeightFiniteMatrix_eq_zero then uses the swap on the complete native fibres."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "e10563f35300271fbce0fd72170c0a021f66f65c439556473d687ddea5169988",
+      "proofStep": {
+        "statement": "lem:vertex",
+        "scope": "selectedHeight_scalar_square supplies the square-zero premise when q = 0. nativeHeightFiniteMatrix_eq_zero then uses the swap on the complete native fibres.",
+        "consumers": [
+          "vertex-zero"
+        ]
+      }
+    },
+    "stage-vertex-weight": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphVertexRoundWeights.lean",
+          "scope": "stageVertexDiscUnitWeight_eq_product computes the full relative character by projection to the vertex factors."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "4b0db249ec3142f649731bac164a313dc405a755b8d721ac9e88275aa5ac2ffb",
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "stageVertexDiscUnitWeight_eq_product computes the full relative character by projection to the vertex factors.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "stage-torus-weight": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees gives the negative sign. The inactive branch of stageDegrees is the sum of the four pole degrees, identified by stageEquatorDegree_eq_stagePoleDegree."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphDegrees.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees gives the negative sign. The inactive branch of stageDegrees is the sum of the four pole degrees, identified by stageEquatorDegree_eq_stagePoleDegree."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageDegreeArea.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees gives the negative sign. The inactive branch of stageDegrees is the sum of the four pole degrees, identified by stageEquatorDegree_eq_stagePoleDegree."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "8ed2e77ef7655cf9e2d2e03b36802822219437a6ffad0cef63af07d56cddad67",
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "stageUpperDiscUnitWeight_eq_stageDegrees gives the negative sign. The inactive branch of stageDegrees is the sum of the four pole degrees, identified by stageEquatorDegree_eq_stagePoleDegree.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "stage-antidiagonal-weight": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphStageDiscDegrees.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees and the active branch of stageDegrees give the exponent −2 deg(Bₑ). stageAntidiagonalDegree_eq_stageDiagonalDegree identifies this same generator."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeGraphDegrees.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees and the active branch of stageDegrees give the exponent −2 deg(Bₑ). stageAntidiagonalDegree_eq_stageDiagonalDegree identifies this same generator."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeStageDegreeArea.lean",
+          "scope": "stageUpperDiscUnitWeight_eq_stageDegrees and the active branch of stageDegrees give the exponent −2 deg(Bₑ). stageAntidiagonalDegree_eq_stageDiagonalDegree identifies this same generator."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "36d71e345d96f8b123d0ff13d9231e4c500ef293f37fd2858584177b0c6b3a55",
+      "proofStep": {
+        "statement": "lem:graph-integral-weights",
+        "scope": "stageUpperDiscUnitWeight_eq_stageDegrees and the active branch of stageDegrees give the exponent −2 deg(Bₑ). stageAntidiagonalDegree_eq_stageDiagonalDegree identifies this same generator.",
+        "consumers": [
+          "edge-replacement"
+        ]
+      }
+    },
+    "base-operator-zero": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
+          "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
+          "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "d4c1d4b9b8106a898b42287d1a3fad2d426f05c727cdb92148ce55a3aef6b935",
+      "proofStep": {
+        "statement": "",
+        "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+        "consumers": [
+          "base-kernel-witness"
+        ]
+      }
+    },
+    "base-kernel-witness": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+          "scope": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "ad9020f109cfb5d1eff2be713074b25b76b4d0dd9d278733390599c16fe57015",
+      "proofStep": {
+        "statement": "",
+        "scope": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}.",
+        "consumers": [
+          "terminal-kernel-witness"
+        ]
+      }
+    },
+    "terminal-kernel-witness": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+          "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4."
+        },
+        {
+          "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+          "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "3376eed211babaed0948cf1c844f01ba02afe226cb7713ab594ff54fe463e13c",
+      "proofStep": {
+        "statement": "",
+        "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4.",
+        "consumers": [
+          "graph-intersection"
+        ]
+      }
+    },
+    "graph-intersection": {
+      "sourceChecks": [
+        {
+          "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+          "scope": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints."
+        },
+        {
+          "path": "JainFirst/Floer/UnperturbedChords.lean",
+          "scope": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints."
+        }
+      ],
+      "reviewBasis": [
+        "blueprint/math-references.json",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+      ],
+      "nodeSha256": "95f26bbca89f599e35a8ef742534686ce47738d3df08475e69f47228fa095873",
+      "proofStep": {
+        "statement": "thm:intersection",
+        "scope": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints.",
+        "consumers": [
+          "target"
+        ]
+      }
     }
   },
-  "activeEdgeCount": 1516,
-  "activeNodeCount": 599,
+  "activeEdgeCount": 1553,
+  "activeNodeCount": 622,
   "actualContinuationEndpointAttachments19401": {
     "date": "2026-12-07",
     "actions": [
@@ -68239,7 +69261,12 @@
     "JainFirst/Unconditional/CompactPhysicalCoverage/Audit.lean": "bda41e1a293f0b885aa5721fe78095b53a0ca1061fc1ebcfdecb7fed636ab68c",
     "docs/validation/compact-physical-coverage-ea58/README.md": "6b36d5cfd918e5d7f9631676b6ff7f23b2e7ee01ac556d5e5d90d79f4d94e1e8",
     "docs/validation/compact-physical-coverage-ea58/checked.json": "ee08b874b36eeafc4a3ec36084085df92b94f0d8ddf4dcaffbcaa783ba3e14bc",
-    "docs/validation/compact-physical-coverage-ea58/audit.txt": "a37d4e5b372c14d5c992164600ca5c006c8ea54e00b579500de6f9d86009376a"
+    "docs/validation/compact-physical-coverage-ea58/audit.txt": "a37d4e5b372c14d5c992164600ca5c006c8ea54e00b579500de6f9d86009376a",
+    "JainFirst/StripPrismPeriods.lean": "8bce6529f20baaaf6942e89b0d42720e75e51288f6eb220006cec6367a0b6d0e",
+    "JainFirst/Antidiagonal.lean": "f362733e5942df04b8a1c1fa435d0a04d8a353ca5548afc3c305f1f01e27108a",
+    "JainFirst/AntidiagonalRelative.lean": "4ecfb20df4787bb112a6642f2f5d811541cfb0f384e7176345ad1a06aafdbd4f",
+    "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean": "8b020c64c5af29a5a918aff013b7b8bf099a09395eb709dbe894a78e9ad7a877",
+    "JainFirst/Native/StripForwardPhaseSlice.lean": "58b1565c234b7eb36c2668d81359f56d401e98d4ea606db5e88f0a51d9e6ba95"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -68456,9 +69483,9 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 590,
+    "proved": 607,
     "open": 4,
-    "conditional": 5
+    "conditional": 11
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
@@ -74216,6 +75243,83 @@
     },
     "beforeEdges": 1689,
     "afterEdges": 1516,
+    "newLeanAcceptance": false
+  },
+  "v2ProofSteps": {
+    "baseline": "4c99f96f2dad55d15e0df234e91c62ba4972c1f3",
+    "history": "blueprint/atomic/history/v2-proof-steps.json",
+    "added": [
+      "horizontal-window",
+      "cobordism-transfer",
+      "torus-coordinate-even",
+      "torus-monotonicity",
+      "torus-minimal-types",
+      "antidiagonal-topology--lagrangian",
+      "antidiagonal-maslov--monotonicity",
+      "antidiagonal-minimal-index",
+      "antidiagonal-generator",
+      "edge-disc-character",
+      "edge-replacement",
+      "trine-potential--disc-character",
+      "height-swap",
+      "height-antipode",
+      "isolated-orbit-index",
+      "vertex-scalar-square",
+      "vertex-zero-if",
+      "stage-vertex-weight",
+      "stage-torus-weight",
+      "stage-antidiagonal-weight",
+      "base-operator-zero",
+      "base-kernel-witness",
+      "terminal-kernel-witness",
+      "graph-intersection"
+    ],
+    "preservedOutside": [
+      "final-route"
+    ],
+    "changed": [
+      "reduction",
+      "edge-brane",
+      "vanishing-end-caps",
+      "strip-compactness--isolated-index-one",
+      "native-isolated-index-one",
+      "doubled-trine-character",
+      "trine-antipodal",
+      "trine-maslov",
+      "trine-periods",
+      "trine-minimal-types",
+      "integral-stage-degrees",
+      "integral-stage-degrees--vertex-degrees",
+      "integral-stage-degrees--stage-degrees",
+      "labelled-evaluation",
+      "actual-strip-exponents",
+      "torus-character",
+      "native-reversal-quotient",
+      "vertex-factor-swap-transport--physical-map",
+      "height-chords",
+      "height-chords--nondegenerate",
+      "planar-image-barrier",
+      "uniform-strip-window",
+      "plane-handle",
+      "plane-handle--overlap-agreement",
+      "planar-fibre-rigidity",
+      "intersection",
+      "stage-induction",
+      "target",
+      "pair-square--degree-support",
+      "vertex-zero--split-square",
+      "native-hemisphere-weight-calibration",
+      "vertex-zero",
+      "vertex-zero--incidence-order",
+      "cross-block-equation--rigid-finiteness",
+      "vertex-zero--dual-numbers"
+    ],
+    "counts": {
+      "proved": 607,
+      "open": 4,
+      "conditional": 11
+    },
+    "edges": 1553,
     "newLeanAcceptance": false
   }
 }

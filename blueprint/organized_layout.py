@@ -42,7 +42,10 @@ def pale_color(value):
 
 
 def label(node):
-    return "\n".join(textwrap.wrap(node.get("label", node["title"]), 27))
+    lines = textwrap.wrap(node.get("label", node["title"]), 27)
+    if node.get("paperResult"):
+        lines.insert(0, node["paperLabel"])
+    return "\n".join(lines)
 
 
 def ancestor_sets(nodes):
