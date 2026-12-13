@@ -1,5 +1,7 @@
 # Version 2 and the comparison identities
 
+See the [compact base audit](compact-bases-20261213.md) for the exact order of the six fixed members and the evidence for all five graph applications rechecked on 13 December.
+
 The [revised manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed proof of [Theorem 1.1](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex#L465-L477) for every finite bridgeless graph. The [previous audit](strategy-audit-20261212.md) concerned a version that assumed the comparison identities. This revision supplies arguments for those identities. It needs independent mathematical review. In particular, the Lean proof of the graph theorem is still open.
 
 ## Where the assumptions were used
