@@ -125,7 +125,7 @@ theorem selected_moving_composition_sameFrame_offset
         (u j).start ≤ T ∧ ∀ h : (u j).start ≤ T,
           ‖((u j).equation T h).sectionMap 0‖ ≤ C * Real.exp (-(κ * T)) := by
   classical
-  letI : Finite (Pairs d) :=
+  let : Finite (Pairs d) :=
     finite_rigidPairs hQ W s p b K a δ ordinaryAxes H aL hPacket hδ he d windows hStage hreg
   have hEach (j : Pairs d) :=
     JainFirst.Validation.CompositionSameFrameOffset.exists_sameFrame_offset_le_weightedPhysical
