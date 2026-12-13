@@ -1,0 +1,345 @@
+@JainFirst.Unconditional.CompactRelativeEnergy.Measured : {Edge : Type} →
+  [inst : Fintype Edge] →
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+        (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+      JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+          (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+        {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))} →
+          (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B) →
+            (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A) →
+              (bf br c : ↥JainFirst.Analysis.HilbertParameters) →
+                ℝ →
+                  {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)} →
+                    (i o : JainFirst.Floer.HamiltonianChord A L₀ L₁) →
+                      (τ : ℝ) →
+                        JainFirst.Floer.ContinuationStrip
+                            ((fun b =>
+                                JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br
+                                  b.1 b.2)
+                              (τ, c))
+                            ((fun x x_1 => L₀) (τ, c)) ((fun x x_1 => L₁) (τ, c)) ↑i ↑o →
+                          ℤ → Prop
+@JainFirst.Unconditional.CompactRelativeEnergy.measured_index : ∀ {Edge : Type} [inst : Fintype Edge]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) (δ : ℝ) {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)},
+  JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular low high Qf Qr bf br δ L₀ L₁ c →
+    ∀ (i o : JainFirst.Floer.HamiltonianChord A L₀ L₁) (τ : ℝ),
+      0 ≤ τ →
+        ∀
+          (w :
+            JainFirst.Floer.ContinuationStrip
+              ((fun b => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br b.1 b.2)
+                (τ, c))
+              ((fun x x_1 => L₀) (τ, c)) ((fun x x_1 => L₁) (τ, c)) ↑i ↑o),
+          ∃ k, JainFirst.Unconditional.CompactRelativeEnergy.Measured low high Qf Qr bf br c δ i o τ w k
+@JainFirst.Unconditional.CompactRelativeEnergy.measured_level : ∀ {Edge : Type} [inst : Fintype Edge]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) (δ : ℝ) {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  (hl : low.support = L₀) (hh : high.support = L₁) (i o : JainFirst.Floer.HamiltonianChord A L₀ L₁) (τ : ℝ)
+  (w :
+    JainFirst.Floer.ContinuationStrip
+      ((fun b => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br b.1 b.2) (τ, c))
+      ((fun x x_1 => L₀) (τ, c)) ((fun x x_1 => L₁) (τ, c)) ↑i ↑o)
+  (k : ℤ),
+  JainFirst.Unconditional.CompactRelativeEnergy.Measured low high Qf Qr bf br c δ i o τ w k →
+    JainFirst.Unconditional.RelativeParameterRegularity.BasedFiniteLevel low high Qf Qr bf br c δ hl hh
+      (JainFirst.Unconditional.FixedContinuationChain.Compact.endKey A ↑o)
+      (JainFirst.Unconditional.FixedContinuationChain.Compact.endKey A ↑i)
+      (JainFirst.Floer.signedSquareClass (JainFirst.Floer.stripLabels low.support high.support) false true w.map
+        (fun t =>
+          have this := Eq.subset (Eq.symm hl) (w.atLower t);
+          this)
+        fun t =>
+        have this := Eq.subset (Eq.symm hh) (w.atUpper t);
+        this)
+      k
+@JainFirst.Unconditional.CompactRelativeEnergy.equal_index_area : ∀ {Edge : Type} [inst : Fintype Edge]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) (δ : ℝ) {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)}
+  (hl : low.support = L₀) (hh : high.support = L₁) [Nonempty (JainFirst.Dart Edge)] [low.model.Boundaryless]
+  [high.model.Boundaryless]
+  (h₀ :
+    JainFirst.NativeInterface.V2.BraneData.Valid
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate low)
+  (h₁ :
+    JainFirst.NativeInterface.V2.BraneData.Valid
+      (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate high),
+  JainFirst.Unconditional.CompactCompositionInverse.Weights A low high L₀ L₁ δ →
+    ∀
+      {area :
+        ↑(JainFirst.PolygonClass (↧(JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+              (JainFirst.Floer.stripLabels low.support high.support)) →ₗ[ℤ]
+          ℝ},
+      (∀ (z : ↥(JainFirst.PolygonClass.boundary (JainFirst.Floer.stripLabels low.support high.support)).ker),
+          area ↑z =
+            Real.pi *
+              ↑((JainFirst.Unconditional.ContinuationActualIndex.CompactEndGauge.compactMaslov low high h₀ h₁) z)) →
+        ∀
+          {i o :
+            (↑unitInterval → JainFirst.Dart Edge → ↑JainFirst.UnitSphere) ×
+              (ℝ → (JainFirst.Dart Edge → EuclideanSpace ℝ (Fin 2)) → JainFirst.Dart Edge → EuclideanSpace ℝ (Fin 2))}
+          {X Y :
+            ↑(JainFirst.PolygonClass (↧(JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+                (JainFirst.Floer.stripLabels low.support high.support))}
+          {k : ℤ},
+          JainFirst.Unconditional.RelativeParameterRegularity.BasedFiniteLevel low high Qf Qr bf br c δ hl hh o i X k →
+            JainFirst.Unconditional.RelativeParameterRegularity.BasedFiniteLevel low high Qf Qr bf br c δ hl hh o i Y
+                k →
+              area (X - Y) = 0
+@JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound : {Edge : Type} →
+  [inst : Fintype Edge] →
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+        (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+      JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+          (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+        {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))} →
+          JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+              ↥JainFirst.Analysis.HilbertParameters →
+                ↥JainFirst.Analysis.HilbertParameters →
+                  ↥JainFirst.Analysis.HilbertParameters →
+                    ℝ →
+                      Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) →
+                        Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere) → Prop
+@JainFirst.Unconditional.CompactRelativeEnergy.all_necks_energy : ∀ {Edge : Type} [inst : Fintype Edge]
+  (low high :
+    JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart Edge))
+      (JainFirst.Dart Edge → ↑JainFirst.UnitSphere))
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart Edge))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) (δ : ℝ) {L₀ L₁ : Set (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)},
+  low.support = L₀ →
+    high.support = L₁ →
+      ∀ [Nonempty (JainFirst.Dart Edge)] [SimplyConnectedSpace (JainFirst.Dart Edge → ↑JainFirst.UnitSphere)]
+        [low.model.Boundaryless] [high.model.Boundaryless],
+        JainFirst.NativeInterface.V2.BraneData.Valid
+            (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate low →
+          JainFirst.NativeInterface.V2.BraneData.Valid
+              (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart Edge)).isNondegenerate high →
+            JainFirst.Unconditional.FixedContinuationEnergy.Calibrated low →
+              JainFirst.Unconditional.FixedContinuationEnergy.Calibrated high →
+                JainFirst.Unconditional.CompactCompositionInverse.Weights A low high L₀ L₁ δ →
+                  JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular low high Qf Qr bf br δ L₀ L₁
+                      c →
+                    ∀ {ρ : ℝ},
+                      c ∈ Metric.closedBall 0 ρ →
+                        JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound low high Qf Qr bf br c δ L₀ L₁
+@JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U},
+  JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q →
+    ∀ {δ : ℝ},
+      JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.CompactMemberSpectralWeight Q δ →
+        JainFirst.Pairwise.NativeCylindricalMemberCapAssembly.CompactMemberRateWeight Q δ →
+          ∀ (p : ↥JainFirst.Analysis.HilbertParameters) {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+            {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε}
+            {aL : ↥JainFirst.Analysis.HilbertParameters}
+            (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL),
+            JainFirst.Unconditional.ContinuationWeight.OrdinaryStageAllStagesAdmissible G φ P₀ δ →
+              ∀ (stage : { s // edge ∉ s })
+                (RU :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1))
+                    (P₀.data ↑stage))
+                (IU :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data ↑stage)
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)))
+                (RO :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0))
+                    (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage))
+                (IO :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+                    (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage)
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)))
+                (IW :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data (insert edge ↑stage))
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)))
+                (RW :
+                  JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+                    (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+                    (P₀.data (insert edge ↑stage)))
+                (bu bu' bo bo' bt bt' : ↥JainFirst.Analysis.HilbertParameters)
+                (c :
+                  ↥JainFirst.Analysis.HilbertParameters ×
+                    ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+                {ρ : ℝ},
+                c ∈ Metric.ball 0 ρ →
+                  (have s := ↑stage;
+                    have U₀ :=
+                      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 2);
+                    have O₀ :=
+                      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0);
+                    JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                        (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex) U₀ RW IW bt' bt δ
+                        G.vertexConstraint U₀.support c.1 ∧
+                      JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                          (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex) O₀ RO IO bo bo'
+                          δ G.vertexConstraint O₀.support c.2.1 ∧
+                        JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                          (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+                          (JainFirst.Pairwise.nativeStageBrane s) IU RU bu' bu δ G.vertexConstraint
+                          (JainFirst.Pairwise.edgeStage s) c.2.2) →
+                    have s := ↑stage;
+                    have U₀ :=
+                      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 2);
+                    have O₀ :=
+                      JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                        (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0);
+                    JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound
+                        (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex) U₀ RW IW bt' bt
+                        c.1 δ G.vertexConstraint U₀.support ∧
+                      JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound
+                          (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex) O₀ RO IO bo bo'
+                          c.2.1 δ G.vertexConstraint O₀.support ∧
+                        JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound
+                          (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+                          (JainFirst.Pairwise.nativeStageBrane s) IU RU bu' bu c.2.2 δ G.vertexConstraint
+                          (JainFirst.Pairwise.edgeStage s)
+@JainFirst.Unconditional.CompactRelativeEnergy.varying_difference : ∀ {E H M V : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_4 : MetricSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D D' : JainFirst.Floer.ContinuationData form} {O : Type} {L : O → Set M} {a b : O}
+  {input output : C(JainFirst.Floer.ChordInterval, M)} [inst_7 : NormedAddCommGroup V] [inst_8 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {A : ↑(JainFirst.PolygonClass (↧M) L) →ₗ[ℤ] ℝ}
+  (ι : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ V) (↑⊤) M V),
+  form.IsNondegenerate →
+    JainFirst.Unconditional.FixedContinuationEnergy.ReadsArea L form A →
+      ∀ (u : JainFirst.Floer.ContinuationStrip D (fun x => L a) (fun x => L b) input output)
+        (v : JainFirst.Floer.ContinuationStrip D' (fun x => L a) (fun x => L b) input output),
+        ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (⇑input ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+          ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (⇑output ∘ JainFirst.Floer.chordParameter) (Set.Icc 0 1) →
+            ∀ {δ : ℝ},
+              JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets u δ →
+                JainFirst.Unconditional.ContinuationEndJets.ContinuationStripFullEndJets v δ →
+                  ∀ {R R' : ℝ} {Hm Hp : ℝ → M → ℝ},
+                    D.CylindricalEnds R Hm Hp →
+                      D'.CylindricalEnds R' Hm Hp →
+                        Continuous (Function.uncurry Hm) →
+                          Continuous (Function.uncurry Hp) →
+                            A
+                                (JainFirst.Floer.signedSquareClass L a b u.map u.atLower u.atUpper -
+                                  JainFirst.Floer.signedSquareClass L a b v.map v.atLower v.atUpper) =
+                              u.energy + JainFirst.Unconditional.FixedContinuationEnergy.curvatureTerm D u.map -
+                                (v.energy + JainFirst.Unconditional.FixedContinuationEnergy.curvatureTerm D' v.map)
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyLpFour","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termKey_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termHi","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termFibre","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.EnergyBound","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_13","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termFam_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy._proof_1_3","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_4","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy.termPoint","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termIncl","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"JainFirst.Unconditional.CompactRelativeEnergy.instSimplyConnectedSpaceForallDartElemVec3UnitSphere","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_3","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy._proof_1_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termTarget_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termModel","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termHi_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_6","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Difference_0_JainFirst_Unconditional_CompactRelativeEnergy_termS_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.«_aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termR²_1»","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Paper_0_JainFirst_Unconditional_CompactRelativeEnergy_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy.termWidth","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.termVertexModel","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_9","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termKey","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termHω_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termLo","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy._proof_1_4","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termFam","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termTarget","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_7","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy._proof_1_2","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"JainFirst.Unconditional.CompactRelativeEnergy.varying_difference","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy.termS","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.equal_index_area","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termLabels","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termLo_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_11","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.measured_index","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Difference_0_JainFirst_Unconditional_CompactRelativeEnergy_termWidth_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Paper_0_JainFirst_Unconditional_CompactRelativeEnergy_termTriple_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termParameter_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_10","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_JainFirst_Floer_stripLabels_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_12","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Paper_0_JainFirst_Unconditional_CompactRelativeEnergy_termD_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___unexpand_Set_Icc_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termParameter","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___unexpand_JainFirst_Floer_closedStrip_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.termTriple","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_3","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.«termR²»","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.all_necks_energy._simp_1_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_JainFirst_PolygonClass_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_7","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"JainFirst.Unconditional.CompactRelativeEnergy.paper_compact_relative_energy","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___unexpand_EuclideanSpace_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termCl_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.termD","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_6","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_5","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy.termSquare","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_4","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Paper_0_JainFirst_Unconditional_CompactRelativeEnergy_termVertex_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.all_necks_energy","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.measured_level","private":false,"required":true}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termIncl_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.compactRelativeEnergyStateNormedSpace._proof_5","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy.termVertex","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Difference_0_JainFirst_Unconditional_CompactRelativeEnergy_termPoint_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"JainFirst.Unconditional.CompactRelativeEnergy.Measured._proof_8","private":false,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termModel_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termCl","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Paper_0_JainFirst_Unconditional_CompactRelativeEnergy_termVertexModel_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Paper.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Paper___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termFibre_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Difference","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Difference.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Difference___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Difference_0_JainFirst_Unconditional_CompactRelativeEnergy_termSquare_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy._aux_JainFirst_Unconditional_CompactRelativeEnergy_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeEnergy_Energy_0_JainFirst_Unconditional_CompactRelativeEnergy_termLabels_1","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeEnergy.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeEnergy.Energy.0.JainFirst.Unconditional.CompactRelativeEnergy.termHω","private":true,"required":false}
+COMPACT_RELATIVE_ENERGY_CHECKED 92 declarations, 61 private

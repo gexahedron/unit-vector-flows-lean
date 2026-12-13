@@ -1,0 +1,683 @@
+@JainFirst.Unconditional.CompactRelativeLevels.familyJet : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace H] →
+        {I : ModelWithCorners ℝ E H} →
+          [inst_3 : MetricSpace M] →
+            [inst_4 : ChartedSpace H M] →
+              [inst_5 : IsManifold I (↑⊤) M] →
+                {form : TauCeti.SmoothTwoForm I M} →
+                  JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form →
+                    M → ((ℝ × ℝ × ℝ) × E) × (ℝ × ℝ →L[ℝ] E) → ℝ
+@JainFirst.Unconditional.CompactRelativeLevels.familyJet_agrees : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) (a : M)
+  {D : JainFirst.Floer.ContinuationData form} {b : ℝ} {w : ℝ × ℝ → M} {q z : ℝ × ℝ},
+  JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt D (F.data b) q z →
+    MDiffAt w q →
+      w q ∈ (extChartAt I a).source →
+        JainFirst.Unconditional.CompactRelativeLevels.familyJet F a
+            (((b, z), ↑(extChartAt I a) (w q)), fderiv ℝ (↑(extChartAt I a) ∘ w) q) =
+          JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity D w q
+@JainFirst.Unconditional.CompactRelativeLevels.familyJet_continuous : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} [FiniteDimensional ℝ E]
+  (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form),
+  form.IsNondegenerate →
+    ∀ (a : M),
+      ContinuousOn (JainFirst.Unconditional.CompactRelativeLevels.familyJet F a)
+        ((Set.univ ×ˢ (extChartAt I a).target) ×ˢ Set.univ)
+@JainFirst.Unconditional.CompactRelativeLevels.family_density_joint : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M} [FiniteDimensional ℝ E]
+  [I.Boundaryless] (F : JainFirst.Pairwise.NativeRelativeContinuation.SmoothFamily form) {a b : ℕ → ℝ} {α β : ℝ},
+  Filter.Tendsto a Filter.atTop (nhds α) →
+    Filter.Tendsto b Filter.atTop (nhds β) →
+      ∀ {D : JainFirst.Floer.ContinuationData form},
+        (∀ (z : ℝ × ℝ), JainFirst.Pairwise.NativeRelativeContinuation.AgreesAt D (F.data α) z (z + (β, 0))) →
+          form.IsNondegenerate →
+            ∀ {f : ℕ → ℝ × ℝ → M} {v : ℝ × ℝ → M} {V : Set (ℝ × ℝ)},
+              IsOpen V →
+                (∀ (n : ℕ), ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I 1 (f n) JainFirst.Floer.closedStrip) →
+                  ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I 1 v (JainFirst.Floer.closedStrip ∩ V) →
+                    TendstoLocallyUniformlyOn f v Filter.atTop (JainFirst.Floer.closedStrip ∩ V) →
+                      (∀ (p : M),
+                          TendstoLocallyUniformlyOn
+                            (fun n => fderivWithin ℝ (↑(extChartAt I p) ∘ f n) JainFirst.Floer.closedStrip)
+                            (fderivWithin ℝ (↑(extChartAt I p) ∘ v) JainFirst.Floer.closedStrip) Filter.atTop
+                            (JainFirst.Floer.closedStrip ∩ V ∩ v ⁻¹' (extChartAt I p).source)) →
+                        ∀ {x : ℝ × ℝ},
+                          x ∈ JainFirst.Floer.closedStrip ∩ V →
+                            ∃ B,
+                              Filter.Tendsto
+                                  (fun q =>
+                                    JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity
+                                      (JainFirst.Unconditional.CompactHomotopyEquationPassage.translated
+                                        (F.data (a q.1)) (b q.1))
+                                      (f q.1) q.2)
+                                  (Filter.atTop ×ˢ
+                                    nhdsWithin x (JainFirst.Floer.closedStrip ∩ V ∩ JainFirst.Floer.openStrip))
+                                  (nhds B) ∧
+                                (x ∈ JainFirst.Floer.openStrip →
+                                  B =
+                                    JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity
+                                      D v x)
+@JainFirst.Unconditional.CompactRelativeLevels.varying_mass : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : ℕ → JainFirst.Floer.ContinuationData form} {low : ℕ → JainFirst.Floer.ChordInterval → Set M} {U : Set M}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} [FiniteDimensional ℝ E] [I.Boundaryless],
+  form.IsNondegenerate →
+    ∀ (u : (n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (low n) (fun x => U) (x n) (y n)) (a : ℕ → ℝ)
+      (D' : JainFirst.Floer.ContinuationData form) {v : ℝ × ℝ → M} {V : Set (ℝ × ℝ)},
+      IsOpen V →
+        ContMDiffOn (modelWithCornersSelf ℝ (ℝ × ℝ)) I 1 v (JainFirst.Floer.closedStrip ∩ V) →
+          TendstoLocallyUniformlyOn
+              (fun n => JainFirst.Floer.stripMap (JainFirst.Floer.compactStripShift (a n) (u n).map)) v Filter.atTop
+              (JainFirst.Floer.closedStrip ∩ V) →
+            (∀ (p : M),
+                TendstoLocallyUniformlyOn
+                  (fun n =>
+                    fderivWithin ℝ
+                      (↑(extChartAt I p) ∘ JainFirst.Floer.stripMap (JainFirst.Floer.compactStripShift (a n) (u n).map))
+                      JainFirst.Floer.closedStrip)
+                  (fderivWithin ℝ (↑(extChartAt I p) ∘ v) JainFirst.Floer.closedStrip) Filter.atTop
+                  (JainFirst.Floer.closedStrip ∩ V ∩ v ⁻¹' (extChartAt I p).source)) →
+              ∀ {W : Set (ℝ × ℝ)},
+                IsCompact W →
+                  W ⊆ JainFirst.Floer.closedStrip ∩ V →
+                    JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D a D' →
+                      Filter.Tendsto
+                        (fun n =>
+                          ∫ (q : ℝ × ℝ) in W, JainFirst.Floer.continuationDensity (D n) (u n).map (q + (a n, 0)))
+                        Filter.atTop
+                        (nhds
+                          (∫ (q : ℝ × ℝ) in W,
+                            JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity D' v q))
+@JainFirst.Unconditional.CompactRelativeLevels.varying_energy : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : ℕ → JainFirst.Floer.ContinuationData form} {low : ℕ → JainFirst.Floer.ChordInterval → Set M} {U : Set M}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} [FiniteDimensional ℝ E] [I.Boundaryless],
+  form.IsNondegenerate →
+    ∀ (u : (n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (low n) (fun x => U) (x n) (y n)) (a : ℕ → ℝ)
+      {D' : JainFirst.Floer.ContinuationData form},
+      JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D a D' →
+        ∀ {δ B : ℝ},
+          (∀ (n : ℕ), (u n).energy ≤ B) →
+            ∀ {K : Set M} {L' : ℝ → Set M} {v : ℝ × ℝ → M},
+              JainFirst.Unconditional.MovingHomotopyLevels.Profile u K δ B id a D' L' ∅ v →
+                ∀ {d : ℝ},
+                  0 < d →
+                    (∀ᶠ (n : ℕ) in Filter.atTop, d ≤ JainFirst.Unconditional.MovingHomotopyLevels.mass u n (a n)) →
+                      MeasureTheory.IntegrableOn
+                          (JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity D' v)
+                          JainFirst.Floer.closedStrip MeasureTheory.volume ∧
+                        0 <
+                            ∫ (q : ℝ × ℝ) in JainFirst.Floer.closedStrip,
+                              JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity D' v
+                                q ∧
+                          ∀ (A : Set (ℝ × ℝ)),
+                            IsCompact A →
+                              A ⊆ JainFirst.Floer.closedStrip →
+                                Filter.Tendsto
+                                  (fun n =>
+                                    ∫ (q : ℝ × ℝ) in A,
+                                      JainFirst.Floer.continuationDensity (D n) (u n).map (q + (a n, 0)))
+                                  Filter.atTop
+                                  (nhds
+                                    (∫ (q : ℝ × ℝ) in A,
+                                      JainFirst.Unconditional.ContinuationCentralEquationPassage.continuationLimitDensity
+                                        D' v q))
+@JainFirst.Unconditional.CompactRelativeLevels.varying_pay : ∀ {E H M : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : MetricSpace M]
+  [inst_4 : ChartedSpace H M] [inst_5 : IsManifold I (↑⊤) M] {form : TauCeti.SmoothTwoForm I M}
+  {D : ℕ → JainFirst.Floer.ContinuationData form} {low : ℕ → JainFirst.Floer.ChordInterval → Set M} {U : Set M}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, M)} [FiniteDimensional ℝ E] [I.Boundaryless] {Y : Type}
+  [inst_8 : NormedAddCommGroup Y] [inst_9 : NormedSpace ℝ Y],
+  form.IsNondegenerate →
+    ∀ {i : M → Y},
+      Isometry i →
+        ContMDiff I (modelWithCornersSelf ℝ Y) 1 i →
+          ∀ (u : (n : ℕ) → JainFirst.Floer.ContinuationStrip (D n) (low n) (fun x => U) (x n) (y n)) (a : ℕ → ℝ)
+            {P : JainFirst.Floer.StripData form},
+            JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit D a
+                (JainFirst.Floer.ContinuationData.ofStripData P) →
+              ∀ {δ C χ B : ℝ},
+                0 < δ →
+                  0 ≤ C →
+                    (∀ (n : ℕ), (u n).energy ≤ B) →
+                      (∀ (n : ℕ) {z : ℝ × ℝ} {r : ℝ},
+                          z ∈ JainFirst.Floer.closedStrip →
+                            0 < r →
+                              r ≤ 1 / 4 →
+                                r ^ 2 +
+                                      ∫ (q : ℝ × ℝ) in
+                                        JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                        JainFirst.Floer.continuationDensity (D n) (u n).map q <
+                                    δ →
+                                  r ^ 2 *
+                                      ‖fderivWithin ℝ (i ∘ JainFirst.Floer.stripMap (u n).map)
+                                            JainFirst.Floer.closedStrip z‖ ^
+                                        2 ≤
+                                    C *
+                                      (r ^ 2 +
+                                        ∫ (q : ℝ × ℝ) in
+                                          JainFirst.Unconditional.ContinuationEndWindowPassage.relativeBall z r,
+                                          JainFirst.Floer.continuationDensity (D n) (u n).map q)) →
+                        ∀ {K L₀ : Set M} {Z : Finset (ℝ × ℝ)} {v : ℝ × ℝ → M},
+                          JainFirst.Unconditional.MovingHomotopyLevels.Profile u K (δ / 2) B id a
+                              (JainFirst.Floer.ContinuationData.ofStripData P) (fun x => L₀) Z v →
+                            χ ≤ δ / 2 →
+                              JainFirst.Unconditional.MovingHomotopyLevels.LimitGap P L₀ U K χ →
+                                ∀ {d : ℝ},
+                                  0 < d →
+                                    (∀ᶠ (n : ℕ) in Filter.atTop,
+                                        d ≤ JainFirst.Unconditional.MovingHomotopyLevels.mass u n (a n)) →
+                                      JainFirst.Unconditional.MovingHomotopyLevels.Pays u χ id a
+@JainFirst.Unconditional.CompactRelativeLevels.EndCost : {E : Type} →
+  [inst : Fintype E] →
+    JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+      Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → Prop
+@JainFirst.Unconditional.CompactRelativeLevels.limit_cost : ∀ {E : Type} [inst : Fintype E]
+  {P : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)},
+  IsCompact L →
+    IsClosed U →
+      JainFirst.Unconditional.CompactRelativeLevels.EndCost P L U →
+        ∃ η > 0, ∀ χ < η, JainFirst.Unconditional.MovingHomotopyLevels.LimitGap P L U Set.univ χ
+@JainFirst.Unconditional.CompactRelativeLevels.autonomous_region : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ} {i : Bool},
+  JainFirst.Unconditional.MovingHomotopyLevels.Region T s i →
+    JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c T s
+      (JainFirst.Floer.ContinuationData.ofStripData (if i = true then B else A))
+@JainFirst.Unconditional.CompactRelativeLevels.keep_region : ∀ {T s : ℕ → ℝ} {i : Bool},
+  JainFirst.Unconditional.MovingHomotopyLevels.Region T s i →
+    ∀ {σ : ℕ → ℕ}, StrictMono σ → JainFirst.Unconditional.MovingHomotopyLevels.Region (T ∘ σ) (s ∘ σ) i
+@JainFirst.Unconditional.CompactRelativeLevels.keep_canonical : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T s : ℕ → ℝ}
+  {D' : JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+  JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c T s D' →
+    ∀ {σ : ℕ → ℕ},
+      StrictMono σ → JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c (T ∘ σ) (s ∘ σ) D'
+@JainFirst.Unconditional.CompactRelativeLevels.subprofile : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℕ → ℝ} {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)} {d K : ℝ},
+  JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages Qf Qr bf br c L U d →
+    (∀ (n : ℕ), 0 ≤ T n) →
+      ∀
+        (u :
+          (n : ℕ) →
+            JainFirst.Floer.ContinuationStrip
+              (((fun t => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t c) ∘
+                  T)
+                n)
+              (fun x => L) (fun x => U) (x n) (y n)),
+        (∀ (n : ℕ), (u n).energy ≤ K) →
+          ∀ (σ : ℕ → ℕ) (s : ℕ → ℝ)
+            {D' : JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+            JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c (T ∘ σ) s D' →
+              ∃ τ Z v,
+                StrictMono τ ∧
+                  JainFirst.Unconditional.CompactHomotopyEquationPassage.CoefficientLimit
+                      (((fun t =>
+                            JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t c) ∘
+                          T) ∘
+                        σ ∘ τ)
+                      (s ∘ τ) D' ∧
+                    JainFirst.Unconditional.MovingHomotopyLevels.Profile u Set.univ d K (σ ∘ τ) (s ∘ τ) D' (fun x => L)
+                      Z v
+@JainFirst.Unconditional.CompactRelativeLevels.AtCentre : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B) →
+        (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A) →
+          (bf br c : ↥JainFirst.Analysis.HilbertParameters) →
+            {T : ℕ → ℝ} →
+              {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                  ((n : ℕ) →
+                      JainFirst.Floer.ContinuationStrip
+                        (((fun t =>
+                              JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t
+                                c) ∘
+                            T)
+                          n)
+                        (fun x => L) (fun x => U) (x n) (y n)) →
+                    ℝ →
+                      ℝ →
+                        (ℕ → ℕ) →
+                          (ℕ → ℝ) →
+                            JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) →
+                              Prop
+@JainFirst.Unconditional.CompactRelativeLevels.keep_centre : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℕ → ℝ} {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {u :
+    (n : ℕ) →
+      JainFirst.Floer.ContinuationStrip
+        (((fun t => JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t c) ∘ T) n)
+        (fun x => L) (fun x => U) (x n) (y n)}
+  {d K : ℝ} {σ τ : ℕ → ℕ} {s : ℕ → ℝ}
+  {D' : JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+  JainFirst.Unconditional.CompactRelativeLevels.AtCentre Qf Qr bf br c u d K σ s D' →
+    StrictMono τ → JainFirst.Unconditional.CompactRelativeLevels.AtCentre Qf Qr bf br c u d K (σ ∘ τ) (s ∘ τ) D'
+@JainFirst.Unconditional.CompactRelativeLevels.Additional : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B) →
+        (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A) →
+          (bf br c : ↥JainFirst.Analysis.HilbertParameters) →
+            {T : ℕ → ℝ} →
+              {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                  ((n : ℕ) →
+                      JainFirst.Floer.ContinuationStrip
+                        (((fun t =>
+                              JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t
+                                c) ∘
+                            T)
+                          n)
+                        (fun x => L) (fun x => U) (x n) (y n)) →
+                    ℝ → ℝ → ℝ → (ℕ → ℕ) → (ℕ → ℝ) → Prop
+@JainFirst.Unconditional.CompactRelativeLevels.CompactLevels : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B) →
+        (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A) →
+          (bf br c : ↥JainFirst.Analysis.HilbertParameters) →
+            {T : ℕ → ℝ} →
+              {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                  {J : Type} →
+                    [Fintype J] →
+                      ((n : ℕ) →
+                          JainFirst.Floer.ContinuationStrip
+                            (((fun t =>
+                                  JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br
+                                    t c) ∘
+                                T)
+                              n)
+                            (fun x => L) (fun x => U) (x n) (y n)) →
+                        ℝ →
+                          ℝ →
+                            ℝ →
+                              (J → ℕ → ℝ) →
+                                (J →
+                                    JainFirst.Floer.ContinuationData
+                                      (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))) →
+                                  Prop
+@JainFirst.Unconditional.CompactRelativeLevels.compact_levels : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {T : ℕ → ℝ} {L U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {x y : ℕ → C(JainFirst.Floer.ChordInterval, JainFirst.Dart E → ↑JainFirst.UnitSphere)} {J : Type} [inst_1 : Fintype J]
+  {d K C χ : ℝ},
+  0 < d →
+    0 ≤ C →
+      JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks Qf Qr bf br c L U d C →
+        JainFirst.Unconditional.CompactHomotopyEquationPassage.AllPassages Qf Qr bf br c L U (d / 2) →
+          0 < χ →
+            χ ≤ d / 2 →
+              (∀ (i : Bool),
+                  JainFirst.Unconditional.MovingHomotopyLevels.LimitGap (if i = true then B else A) L U Set.univ χ) →
+                (∀ (n : ℕ), 0 ≤ T n) →
+                  ∀
+                    (u :
+                      (n : ℕ) →
+                        JainFirst.Floer.ContinuationStrip
+                          (((fun t =>
+                                JainFirst.Pairwise.NativeRelativeContinuation.selectedCompactRelativeData Qf Qr bf br t
+                                  c) ∘
+                              T)
+                            n)
+                          (fun x => L) (fun x => U) (x n) (y n)),
+                    (∀ (n : ℕ), (u n).energy ≤ K) →
+                      ∀ {a : J → ℕ → ℝ}
+                        {H :
+                          J → JainFirst.Floer.ContinuationData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))},
+                        (∀ (i j : J), i ≠ j → Filter.Tendsto (fun n => |a i n - a j n|) Filter.atTop Filter.atTop) →
+                          (∀ (i : J),
+                              JainFirst.Unconditional.CompactHomotopyEquationPassage.Canonical Qf Qr bf br c T (a i)
+                                (H i)) →
+                            JainFirst.Unconditional.MovingHomotopyLevels.Selects T a →
+                              JainFirst.Unconditional.CompactRelativeLevels.CompactLevels Qf Qr bf br c u (d / 2) K χ a
+                                H
+@JainFirst.Unconditional.CompactRelativeLevels.AllLevels : {E : Type} →
+  [inst : Fintype E] →
+    {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))} →
+      JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B →
+        JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A →
+          ↥JainFirst.Analysis.HilbertParameters →
+            ↥JainFirst.Analysis.HilbertParameters →
+              ↥JainFirst.Analysis.HilbertParameters →
+                Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) →
+                  Set (JainFirst.Dart E → ↑JainFirst.UnitSphere) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.CompactRelativeLevels.all_levels : ∀ {E : Type} [inst : Fintype E]
+  {A B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))}
+  (Qf : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily A B)
+  (Qr : JainFirst.Unconditional.ContinuationData.CompactContinuationFamily B A)
+  (bf br c : ↥JainFirst.Analysis.HilbertParameters) {d C : ℝ},
+  0 < d →
+    0 ≤ C →
+      ∀
+        (low high :
+          JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel (JainFirst.Dart E))
+            (JainFirst.Dart E → ↑JainFirst.UnitSphere))
+        [low.model.Boundaryless] [high.model.Boundaryless],
+        JainFirst.NativeInterface.V2.BraneData.Valid
+            (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate low →
+          JainFirst.NativeInterface.V2.BraneData.Valid
+              (JainFirst.Floer.sphereProductForm_isSymplectic (JainFirst.Dart E)).isNondegenerate high →
+            JainFirst.Unconditional.CompactHomotopySmallEnergy.AllNecks Qf Qr bf br c low.support high.support d C →
+              JainFirst.Unconditional.CompactRelativeLevels.EndCost A low.support high.support →
+                JainFirst.Unconditional.CompactRelativeLevels.EndCost B low.support high.support →
+                  ∃ χ > 0,
+                    JainFirst.Unconditional.CompactRelativeLevels.AllLevels Qf Qr bf br c low.support high.support
+                      (d / 2) χ
+@JainFirst.Unconditional.CompactRelativeLevels.cost_image : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  (hR : 0 < R) [inst_3 : Fact (R < 1 / 8)] {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL) {δ : ℝ},
+  JainFirst.Unconditional.ContinuationWeight.OrdinaryStageAllStagesAdmissible G φ P₀ δ →
+    ∀ (s : Finset E),
+      JainFirst.Unconditional.CompactRelativeLevels.EndCost
+        (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ s) G.vertexConstraint
+        (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge (insert edge s, true)).support
+@JainFirst.Unconditional.CompactRelativeLevels.cost_ordinary : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL) (s : Finset E),
+  JainFirst.Unconditional.CompactRelativeLevels.EndCost (P₀.data s) G.vertexConstraint (JainFirst.Pairwise.edgeStage s)
+@JainFirst.Unconditional.CompactRelativeLevels.cost_auxiliary : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U},
+  JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q →
+    ∀ (p : ↥JainFirst.Analysis.HilbertParameters) (i : Finset E × Bool),
+      JainFirst.Unconditional.CompactRelativeLevels.EndCost (Q.data p i) G.vertexConstraint
+        (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge i).support
+@JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U},
+  JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q →
+    ∀ {δ : ℝ} (p : ↥JainFirst.Analysis.HilbertParameters) {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+      {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+      (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL),
+      JainFirst.Unconditional.ContinuationWeight.OrdinaryStageAllStagesAdmissible G φ P₀ δ →
+        ∀ (stage : { s // edge ∉ s })
+          (RU :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)) (P₀.data ↑stage))
+          (IU :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data ↑stage)
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)))
+          (RO :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0))
+              (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage))
+          (IO :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+              (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage)
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)))
+          (IW :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data (insert edge ↑stage))
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)))
+          (RW :
+            JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+              (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+              (P₀.data (insert edge ↑stage)))
+          (bu bu' bo bo' bt bt' : ↥JainFirst.Analysis.HilbertParameters)
+          (c :
+            ↥JainFirst.Analysis.HilbertParameters ×
+              ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters),
+          ∃ d > 0,
+            have s := ↑stage;
+            have U₀ :=
+              JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 2);
+            have O₀ :=
+              JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge s 0);
+            (∃ χ > 0,
+                JainFirst.Unconditional.CompactRelativeLevels.AllLevels RW IW bt' bt c.1 G.vertexConstraint U₀.support d
+                  χ) ∧
+              (∃ χ > 0,
+                  JainFirst.Unconditional.CompactRelativeLevels.AllLevels RO IO bo bo' c.2.1 G.vertexConstraint
+                    O₀.support d χ) ∧
+                ∃ χ > 0,
+                  JainFirst.Unconditional.CompactRelativeLevels.AllLevels IU RU bu' bu c.2.2 G.vertexConstraint
+                    (JainFirst.Pairwise.edgeStage s) d χ
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.family_density_joint._simp_1_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels.termL","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termS_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Gap___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Energy_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Chart___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Chart_0_JainFirst_Unconditional_CompactRelativeLevels_termJet_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"JainFirst.Unconditional.CompactRelativeLevels.AllLevels","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels.termL","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels.termPar","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Chart___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Chart_0_JainFirst_Unconditional_CompactRelativeLevels_termIR_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet.eq_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.termVertexModel","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Mass___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termI","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termS","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"JainFirst.Unconditional.CompactRelativeLevels.AllLevels._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.termJet","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termDatum_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Gap___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Gap_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Joint___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Joint_0_JainFirst_Unconditional_CompactRelativeLevels_termPar_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels.termIR","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termDatum","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Energy_0_JainFirst_Unconditional_CompactRelativeLevels_termL_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.ContinuationCentralEquationPassage.centralChartJetDensity.eq_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Joint___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Joint_0_JainFirst_Unconditional_CompactRelativeLevels_termJet_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels._proof_1_4","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termForm","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_13","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels.termIC","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.cost_image._proof_1_2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termS","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Paper_0_JainFirst_Unconditional_CompactRelativeLevels_termVertexModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termData_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termM","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termData","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"JainFirst.Unconditional.CompactRelativeLevels.AllLevels._proof_3","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels.varying_mass._simp_1_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Energy___unexpand_Complex_equivRealProdCLM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.keep_centre","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Joint___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Joint_0_JainFirst_Unconditional_CompactRelativeLevels_termIR_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_6","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_5","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.termIR","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"JainFirst.Unconditional.CompactRelativeLevels.autonomous_region","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termM","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.termD","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termForm_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels.termL","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels.termIR","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Paper_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.AtCentre","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___unexpand_JainFirst_Dart_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Costs_0_JainFirst_Unconditional_CompactRelativeLevels_termVertex_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termM","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termData_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termS","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Joint___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Joint_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"JainFirst.Unconditional.MovingHomotopyLevels.Region.eq_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels._proof_1_3","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_8","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"JainFirst.Unconditional.CompactRelativeLevels.varying_mass","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Energy_0_JainFirst_Unconditional_CompactRelativeLevels_termIR_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"JainFirst.Unconditional.CompactRelativeLevels.all_levels","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels._proof_1_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"JainFirst.Unconditional.CompactRelativeLevels.subprofile","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"JainFirst.Unconditional.CompactRelativeLevels.keep_canonical","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_3","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.compact_levels","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.Additional","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels.termIR","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termDatum","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"JainFirst.Unconditional.CompactRelativeLevels.cost_image","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet_agrees","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.cost_image._proof_1_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Chart___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Chart_0_JainFirst_Unconditional_CompactRelativeLevels_termIP_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_11","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termI","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Costs_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termS_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termForm","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels._proof_1_2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_14","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Paper_0_JainFirst_Unconditional_CompactRelativeLevels_termVertex_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Chart___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Chart_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.termVertex","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Gap___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Gap_0_JainFirst_Unconditional_CompactRelativeLevels_termL_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels.termForm","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termForm","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Gap___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Gap_0_JainFirst_Unconditional_CompactRelativeLevels_termIC_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_7","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termData","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.termVertexModel","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termI_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Costs_0_JainFirst_Unconditional_CompactRelativeLevels_termVertexModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termI_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels.termJet","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.termTriple","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termData","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_4","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels.termIC","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"JainFirst.Unconditional.CompactRelativeLevels.EndCost._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Mass___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Mass_0_JainFirst_Unconditional_CompactRelativeLevels_termIR_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termS","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels.termIC","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_10","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termForm_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"JainFirst.Unconditional.CompactRelativeLevels.limit_cost","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"JainFirst.Unconditional.CompactRelativeLevels.EndCost._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels.termDatum","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Costs_0_JainFirst_Unconditional_CompactRelativeLevels_termD_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet_continuous","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels.termI","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termΛ_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.termPar","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"JainFirst.Unconditional.CompactRelativeLevels.varying_pay","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.CompactLevels","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Costs_0_JainFirst_Unconditional_CompactRelativeLevels_termTriple_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Mass___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Mass_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.termTriple","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"JainFirst.Unconditional.CompactRelativeLevels.family_density_joint","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Mass___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Mass_0_JainFirst_Unconditional_CompactRelativeLevels_termL_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termR2_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_9","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Chart___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Chart_0_JainFirst_Unconditional_CompactRelativeLevels_termPar_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"JainFirst.Unconditional.CompactRelativeLevels.varying_energy","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Paper_0_JainFirst_Unconditional_CompactRelativeLevels_termTriple_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termI_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"JainFirst.Unconditional.CompactRelativeLevels.familyJet._proof_12","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Chart","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Chart.0.JainFirst.Unconditional.CompactRelativeLevels.termIP","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termI","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termS_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels.termIR","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termForm_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termDatum_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Tail.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Tail___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Tail_0_JainFirst_Unconditional_CompactRelativeLevels_termM_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Tail","name":"JainFirst.Unconditional.CompactRelativeLevels.EndCost","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels.termR2","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"JainFirst.Unconditional.CompactRelativeLevels.cost_auxiliary","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Read.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Read___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Read_0_JainFirst_Unconditional_CompactRelativeLevels_termS_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"JainFirst.Unconditional.CompactRelativeLevels.paper_compact_relative_levels","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.AtCentre._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Mass","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Mass.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Mass___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Mass_0_JainFirst_Unconditional_CompactRelativeLevels_termIC_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termDatum_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.termD","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"JainFirst.Unconditional.CompactRelativeLevels.AtCentre._proof_1","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Gap","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Gap.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Gap___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Gap_0_JainFirst_Unconditional_CompactRelativeLevels_termIR_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels.termM","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Energy","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Energy.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Energy___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Energy_0_JainFirst_Unconditional_CompactRelativeLevels_termIC_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels.termVertex","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Joint___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Joint_0_JainFirst_Unconditional_CompactRelativeLevels_termIP_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels.termΛ","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"JainFirst.Unconditional.CompactRelativeLevels.AllLevels._proof_2","private":false,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"JainFirst.Unconditional.CompactRelativeLevels.cost_ordinary","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Costs","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Costs.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Costs___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.CompactRelativeLevels.Read","name":"JainFirst.Unconditional.CompactRelativeLevels.keep_region","private":false,"required":true}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Paper","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Paper.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Paper___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Paper_0_JainFirst_Unconditional_CompactRelativeLevels_termD_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termI_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Uniform","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Uniform.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Uniform___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Uniform_0_JainFirst_Unconditional_CompactRelativeLevels_termData_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Ordered","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Ordered.0.JainFirst.Unconditional.CompactRelativeLevels._aux_JainFirst_Unconditional_CompactRelativeLevels_Ordered___macroRules__private_JainFirst_Unconditional_CompactRelativeLevels_Ordered_0_JainFirst_Unconditional_CompactRelativeLevels_termForm_1","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.CompactRelativeLevels.Joint","name":"_private.JainFirst.Unconditional.CompactRelativeLevels.Joint.0.JainFirst.Unconditional.CompactRelativeLevels.termIP","private":true,"required":false}
+COMPACT_RELATIVE_LEVELS_CHECKED 199 declarations, 152 private
