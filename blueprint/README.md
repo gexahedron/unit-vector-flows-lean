@@ -4,6 +4,8 @@
 
 The [version 2 reading guide](../docs/v2-comparisons-20261212.md) links the new comparison arguments to their uses in the proposed proof. A node’s status describes its Lean evidence. Revising the manuscript alone leaves that status unchanged.
 
+The numbered actions in both diagrams follow the proof of Jain’s conjecture in version 2. A number appears above each conclusion used in the proof. For example, [Lemma 5.5](index.html#vertex-scalar-square) first computes the scalar square, then [deduces cancellation when the scalar vanishes](index.html#vertex-zero-if). Each status applies to the stated hypotheses. The [Graph theorem panel](index.html#area=theorem) shows how the edge replacements lead to Theorem 6.4 and then Theorem 1.1.
+
 ## Views and builds
 
 The first-line header switch opens either the **Grouped** view (`index.html`,
@@ -42,7 +44,7 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **599 actions and 1,516 arrows**, with **590 Formalized, 4 Open and 5 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
+Both views contain **622 actions and 1,553 arrows**, with **607 Formalized, 4 Open and 11 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
 
 ## Previous reconciliation
 
