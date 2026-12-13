@@ -4,6 +4,9 @@ public import JainFirst.Unconditional.CylindricalAutonomousContinuationWeights.E
 public import JainFirst.Unconditional.ContinuationMovingCoefficientLabels.NativeView
 public import JainFirst.Unconditional.RelativeHomotopyChartCover.NativeCarrier
 public import JainFirst.Pairwise.NativeRelativeContinuationMovingTracks
+public import JainFirst.Unconditional.CylindricalAlignedMembers.Construction
+public import JainFirst.Pairwise.NativeCylindricalSelectedComparisonInterfaces
+public import JainFirst.Pairwise.NativeRelativeContinuationMovingRelative
 import JainFirst.Unconditional.ContinuationLevelClass.MovingCoefficientRetracts
 import JainFirst.Unconditional.ContinuationLevelClass.CompactReferenceSquareHomotopy
 import JainFirst.Unconditional.ContinuationLevelClass.FinitePhysicalSewing
@@ -37,7 +40,7 @@ open JainFirst.Pairwise.NativeCylindricalSelectedComparison
 open JainFirst.Unconditional.ContinuationData
 open JainFirst.Unconditional.ContinuationMovingCoefficientLabels
 open JainFirst.Unconditional.CylindricalAutonomousContinuationWeights
-open JainFirst.Unconditional.CylindricalEndBlocks
+open JainFirst.Unconditional.CylindricalEndData
 open JainFirst.Unconditional.CylindricalAlignedMembers
 open JainFirst.Unconditional.ContinuationLevelClass
 open JainFirst.Unconditional.RelativeHomotopyChartCover
@@ -54,7 +57,7 @@ local instance fixedCWeightDimension : Fact (Module.finrank ℝ Vec3 = 2 + 1) :=
 local instance fixedCWeightSphereAnalytic : IsManifold (𝓡 2) ω UnitSphere :=
   EuclideanSpace.instIsManifoldSphere (n := 2) (E := Vec3)
 local instance fixedCWeightSphereSmooth : IsManifold (𝓡 2) ∞ UnitSphere :=
-  IsManifold.of_le (I := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
+  IsManifold.of_le («I» := 𝓡 2) (M := UnitSphere) (m := ∞) (n := ω) le_top
 
 variable {V E K : Type} [Fintype V] [Fintype E] [DecidableEq E] [Field K]
   {G : Graph V E} {φ : ∀ v, Fin 3 ≃ G.Incident v} {edge : E}
@@ -68,7 +71,7 @@ variable {V E K : Type} [Fintype V] [Fintype E] [DecidableEq E] [Field K]
 
 local notation "Target" => CylindricalTarget edge
 local notation "Low" => movingCoefficientLower G edge hRef upper hUpper a
-local notation "High" => (upperBrane edge hR s).support
+local notation "High" => NativeInterface.V2.BraneData.support (upperBrane edge hR s)
 
 local notation "iw" => installedContinuationWeight G φ edge hRef upper hUpper hR s a f
 
@@ -98,7 +101,7 @@ local notation "N" => NativeCarrier Fam Lo Hi input output
 local notation "nm" => nativeMap Fam Lo Hi input output
 local notation "FixedC" => {q : N // nativeParameter Fam Lo Hi input output q = c}
 local notation "PointAt" t:max u:max =>
-  (⟨nativePoint Fam Lo Hi input output (t,c) u, rfl⟩ : FixedC)
+  (Subtype.mk (nativePoint Fam Lo Hi input output (Prod.mk t c) u) (Eq.refl c) : FixedC)
 local notation "Labels" => stripLabels Low High
 local notation "Common" =>
   commonLabels G edge (movingCoefficientHeightImage hRef upper hUpper a) hR s
