@@ -95,7 +95,7 @@ private theorem diagonal_signed_class
   subst U₁
   subst m
   change (chordStationaryStrip A x).polygonClass = 0
-  exact chordStationaryStrip_polygonClass_zero A x
+  exact chordStationaryStrip_polygonClass_zero x
 
 /-- Both copies have the same complete path and linearized flow at
 both faces. No vanishing of an analytic index is assumed. -/

@@ -198,9 +198,9 @@ private theorem enumerate_native_identity
       exact ⟨rfl,hMap,native_identity_class_zero i
         (selectedCompactRelativeData_identity Qf Qr bf br c) v hv,hWeight,hGauge⟩
     · rw [Finset.card_singleton,ite_eq_left rfl]
-    · rw [Finset.sum_singleton,hWeight,ite_eq_left rfl]
+    · rw [Finset.sum_singleton,hWeight,Units.val_one,ite_eq_left rfl]
     · intro g
-      rw [Finset.sum_singleton,hGauge g,ite_eq_left rfl]
+      rw [Finset.sum_singleton,hGauge g,Units.val_one,ite_eq_left rfl]
   · refine ⟨∅,?_,?_,?_,?_,?_,?_⟩
     · intro w
       exact iff_of_false (by simp) (fun hw ↦ e (fromCentre w hw).1)
