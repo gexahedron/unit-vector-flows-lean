@@ -1,0 +1,790 @@
+@JainFirst.Unconditional.FixedContinuationCoverage.SameSlice : {X H M Amb F : Type} →
+  [inst : NormedAddCommGroup X] →
+    [inst_1 : NormedSpace ℝ X] →
+      [inst_2 : FiniteDimensional ℝ X] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ X H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [inst_7 : NormedAddCommGroup Amb] →
+                    [inst_8 : NormedSpace ℝ Amb] →
+                      [inst_9 : NormedAddCommGroup F] →
+                        [inst_10 : NormedSpace ℝ F] →
+                          [inst_11 : FiniteDimensional ℝ F] →
+                            {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} →
+                              {form : TauCeti.SmoothTwoForm I M} →
+                                {K : JainFirst.Floer.ContinuationData form} →
+                                  {δ : ℝ} →
+                                    {lower upper : JainFirst.Floer.ChordInterval → Set M} →
+                                      {lowerBrane upperBrane :
+                                          JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} →
+                                        {input output : C(JainFirst.Floer.ChordInterval, M)} →
+                                          {preglue :
+                                              ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} →
+                                            {T :
+                                                JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily
+                                                  incl F K δ lower upper lowerBrane upperBrane input output preglue} →
+                                              {P : JainFirst.Floer.StripData form} →
+                                                {L₀ L₁ : Set M} →
+                                                  {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} →
+                                                    {u : JainFirst.Floer.Strip P x y} →
+                                                      {hδ : 0 ≤ δ} →
+                                                        {shift : ℝ → ℝ} →
+                                                          JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice
+                                                              u (fun R => (T.frames (↑R) R.property).tube) shift hδ →
+                                                            JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections
+                                                                T →
+                                                              Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.corrected : {X H M Amb F : Type} →
+  [inst : NormedAddCommGroup X] →
+    [inst_1 : NormedSpace ℝ X] →
+      [inst_2 : FiniteDimensional ℝ X] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ X H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [inst_7 : NormedAddCommGroup Amb] →
+                    [inst_8 : NormedSpace ℝ Amb] →
+                      [inst_9 : NormedAddCommGroup F] →
+                        [inst_10 : NormedSpace ℝ F] →
+                          [inst_11 : FiniteDimensional ℝ F] →
+                            {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} →
+                              {form : TauCeti.SmoothTwoForm I M} →
+                                {K : JainFirst.Floer.ContinuationData form} →
+                                  {δ : ℝ} →
+                                    {lower upper : JainFirst.Floer.ChordInterval → Set M} →
+                                      {lowerBrane upperBrane :
+                                          JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} →
+                                        {input output : C(JainFirst.Floer.ChordInterval, M)} →
+                                          {preglue :
+                                              ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} →
+                                            {T :
+                                                JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily
+                                                  incl F K δ lower upper lowerBrane upperBrane input output preglue} →
+                                              (S :
+                                                  JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections
+                                                    T) →
+                                                (R : ℝ) →
+                                                  S.threshold ≤ R →
+                                                    C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)
+@JainFirst.Unconditional.FixedContinuationCoverage.capture_nearby : ∀ {X H M Amb F : Type} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : FiniteDimensional ℝ X] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ X H}
+  [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : NormedAddCommGroup Amb] [inst_9 : NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb]
+  [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace ℝ F] [inst_13 : FiniteDimensional ℝ F]
+  {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} {form : TauCeti.SmoothTwoForm I M}
+  {K : JainFirst.Floer.ContinuationData form} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)}
+  {preglue : ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)}
+  {T :
+    JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily incl F K δ lower upper lowerBrane upperBrane
+      input output preglue}
+  {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁}
+  {u : JainFirst.Floer.Strip P x y} {hδ : 0 ≤ δ} {shift : ℝ → ℝ}
+  (p :
+    JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice u
+      (fun R => (T.frames (↑R) R.property).tube) shift hδ)
+  (S : JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections T),
+  JainFirst.Unconditional.FixedContinuationCoverage.SameSlice p S →
+    JainFirst.Unconditional.ContinuationNearbyCoordinates.NearbyCoordinates T →
+      ∃ ε > 0,
+        ∀ᶠ (R : ℝ) in Filter.atTop,
+          ∃ (hr : S.threshold ≤ R),
+            ∀ (v : JainFirst.Floer.ContinuationStrip K lower upper input output),
+              dist v.map (preglue R) < ε →
+                p.reference.phase
+                      (JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.shiftedPhysicalMap (shift R) v.map) =
+                    0 →
+                  JainFirst.Unconditional.FixedContinuationCoverage.corrected S R hr = v.map
+JainFirst.Unconditional.FixedContinuationCoverage.signedShift : Bool → ℝ → ℝ
+@JainFirst.Unconditional.FixedContinuationCoverage.normalized_necks : ∀ {X H M : Type} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [FiniteDimensional ℝ X] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ X H}
+  [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  {form : TauCeti.SmoothTwoForm I M} {δ : ℝ} {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M}
+  {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁} {u : JainFirst.Floer.Strip P x y} {planes : Bool → ℝ → Submodule ℝ X}
+  {tube : JainFirst.NativeInterface.V2.SpatialStripTube I δ planes} {a₀ : ℝ}
+  (p : JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalReferencePhase u tube a₀) (side : Bool)
+  (w : ℕ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)) (a : ℕ → ℝ),
+  Filter.Tendsto a Filter.atTop (if side = true then Filter.atTop else Filter.atBot) →
+    JainFirst.Unconditional.ContinuationLimitUniqueness.CompactReading w a u.map →
+      ∃ R,
+        Filter.Tendsto R Filter.atTop Filter.atTop ∧
+          Filter.Tendsto (fun n => R n - |a n|) Filter.atTop (nhds 0) ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              p.phase
+                  (JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices.shiftedPhysicalMap
+                    (JainFirst.Unconditional.FixedContinuationCoverage.signedShift side (R n)) (w n)) =
+                0
+@JainFirst.Unconditional.FixedContinuationCoverage.VisitsTail : {X H M Amb F : Type} →
+  [inst : NormedAddCommGroup X] →
+    [inst_1 : NormedSpace ℝ X] →
+      [inst_2 : FiniteDimensional ℝ X] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ X H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [inst_7 : NormedAddCommGroup Amb] →
+                    [inst_8 : NormedSpace ℝ Amb] →
+                      [inst_9 : NormedAddCommGroup F] →
+                        [inst_10 : NormedSpace ℝ F] →
+                          [inst_11 : FiniteDimensional ℝ F] →
+                            {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} →
+                              {form : TauCeti.SmoothTwoForm I M} →
+                                {K : JainFirst.Floer.ContinuationData form} →
+                                  {δ : ℝ} →
+                                    {lower upper : JainFirst.Floer.ChordInterval → Set M} →
+                                      {lowerBrane upperBrane :
+                                          JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} →
+                                        {input output : C(JainFirst.Floer.ChordInterval, M)} →
+                                          {preglue :
+                                              ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} →
+                                            {T :
+                                                JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily
+                                                  incl F K δ lower upper lowerBrane upperBrane input output preglue} →
+                                              JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections
+                                                  T →
+                                                (ℕ → JainFirst.Floer.ContinuationStrip K lower upper input output) →
+                                                  Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.visits_tail : ∀ {X H M Amb F : Type} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : FiniteDimensional ℝ X] [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ X H}
+  [I.Boundaryless] [inst_5 : MetricSpace M] [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M]
+  [inst_8 : NormedAddCommGroup Amb] [inst_9 : NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb]
+  [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace ℝ F] [inst_13 : FiniteDimensional ℝ F]
+  {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} {form : TauCeti.SmoothTwoForm I M}
+  {K : JainFirst.Floer.ContinuationData form} {δ : ℝ} {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M}
+  {input output : C(JainFirst.Floer.ChordInterval, M)}
+  {preglue : ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)}
+  {T :
+    JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily incl F K δ lower upper lowerBrane upperBrane
+      input output preglue}
+  {P : JainFirst.Floer.StripData form} {L₀ L₁ : Set M} {x y : JainFirst.Floer.HamiltonianChord P L₀ L₁}
+  {u : JainFirst.Floer.Strip P x y} {hδ : 0 ≤ δ} (side : Bool)
+  (p :
+    JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice u
+      (fun R => (T.frames (↑R) R.property).tube) (JainFirst.Unconditional.FixedContinuationCoverage.signedShift side)
+      hδ)
+  (S : JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections T),
+  JainFirst.Unconditional.FixedContinuationCoverage.SameSlice p S →
+    JainFirst.Unconditional.ContinuationNearbyCoordinates.NearbyCoordinates T →
+      ∀ (v : ℕ → JainFirst.Floer.ContinuationStrip K lower upper input output) (a : ℕ → ℝ),
+        Filter.Tendsto a Filter.atTop (if side = true then Filter.atTop else Filter.atBot) →
+          JainFirst.Unconditional.ContinuationLimitUniqueness.CompactReading (fun n => (v n).map) a u.map →
+            (∀ (R : ℕ → ℝ),
+                Filter.Tendsto R Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun n => R n - |a n|) Filter.atTop (nhds 0) →
+                    Filter.Tendsto (fun n => dist (v n).map (preglue (R n))) Filter.atTop (nhds 0)) →
+              JainFirst.Unconditional.FixedContinuationCoverage.VisitsTail S v
+@JainFirst.Unconditional.FixedContinuationCoverage.Covers : {X H M Amb F : Type} →
+  [inst : NormedAddCommGroup X] →
+    [inst_1 : NormedSpace ℝ X] →
+      [inst_2 : FiniteDimensional ℝ X] →
+        [inst_3 : TopologicalSpace H] →
+          {I : ModelWithCorners ℝ X H} →
+            [inst_4 : MetricSpace M] →
+              [inst_5 : ChartedSpace H M] →
+                [inst_6 : IsManifold I (↑⊤) M] →
+                  [inst_7 : NormedAddCommGroup Amb] →
+                    [inst_8 : NormedSpace ℝ Amb] →
+                      [inst_9 : NormedAddCommGroup F] →
+                        [inst_10 : NormedSpace ℝ F] →
+                          [inst_11 : FiniteDimensional ℝ F] →
+                            {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb} →
+                              {form : TauCeti.SmoothTwoForm I M} →
+                                {K : JainFirst.Floer.ContinuationData form} →
+                                  {δ : ℝ} →
+                                    {lower upper : JainFirst.Floer.ChordInterval → Set M} →
+                                      {lowerBrane upperBrane :
+                                          JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} →
+                                        {input output : C(JainFirst.Floer.ChordInterval, M)} →
+                                          {preglue :
+                                              ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M)} →
+                                            {T :
+                                                JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily
+                                                  incl F K δ lower upper lowerBrane upperBrane input output preglue} →
+                                              JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections
+                                                  T →
+                                                Bool →
+                                                  C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M) →
+                                                    C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,
+                                                        M) →
+                                                      ℝ → Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.negative_coverage : ∀ {X H M Amb F : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : FiniteDimensional ℝ X]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ X H} [I.Boundaryless] [inst_5 : MetricSpace M]
+  [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Amb]
+  [inst_9 : NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb] [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace ℝ F]
+  [inst_13 : FiniteDimensional ℝ F] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb}
+  {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {δ : ℝ}
+  {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {hδ : 0 ≤ δ}
+  {V : Type} [inst_14 : NormedAddCommGroup V] [inst_15 : NormedSpace ℝ V] [ProperSpace V]
+  {ends : Bool → JainFirst.Floer.StripData form} {lo hi : Bool → Set M}
+  {i : JainFirst.Floer.HamiltonianChord (ends true) (lo true) (hi true)}
+  {o : JainFirst.Floer.HamiltonianChord (ends false) (lo false) (hi false)},
+  JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness K lower upper ends lo hi →
+    ∀ {z : JainFirst.Floer.HamiltonianChord (ends false) (lo false) (hi false)}
+      {C :
+        JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates (ends false) (lo false) (hi false) (↑z)
+          V}
+      {w : JainFirst.Floer.ContinuationStrip K lower upper ↑i ↑z} {q : JainFirst.Floer.Strip (ends false) z o}
+      (A :
+        JainFirst.Unconditional.ContinuationBreakingFrames.NegativeBreakingFrames incl F lowerBrane upperBrane δ C w q)
+      (p :
+        JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice q
+          (fun R => (A.frames (↑R) R.property).tube) id hδ)
+      (S : JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections A.toBreakingFrameFamily),
+      JainFirst.Unconditional.FixedContinuationCoverage.SameSlice p S →
+        JainFirst.Unconditional.ContinuationNearbyCoordinates.NearbyCoordinates A.toBreakingFrameFamily →
+          JainFirst.Unconditional.FixedContinuationCoverage.Covers S false w.map q.map (w.energy + q.energy)
+@JainFirst.Unconditional.FixedContinuationCoverage.positive_coverage : ∀ {X H M Amb F : Type}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : FiniteDimensional ℝ X]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ X H} [I.Boundaryless] [inst_5 : MetricSpace M]
+  [inst_6 : ChartedSpace H M] [inst_7 : IsManifold I (↑⊤) M] [inst_8 : NormedAddCommGroup Amb]
+  [inst_9 : NormedSpace ℝ Amb] [FiniteDimensional ℝ Amb] [inst_11 : NormedAddCommGroup F] [inst_12 : NormedSpace ℝ F]
+  [inst_13 : FiniteDimensional ℝ F] {incl : TauCeti.SmoothEmbedding I (modelWithCornersSelf ℝ Amb) (↑⊤) M Amb}
+  {form : TauCeti.SmoothTwoForm I M} {K : JainFirst.Floer.ContinuationData form} {δ : ℝ}
+  {lower upper : JainFirst.Floer.ChordInterval → Set M}
+  {lowerBrane upperBrane : JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData I M} {hδ : 0 ≤ δ}
+  {V : Type} [inst_14 : NormedAddCommGroup V] [inst_15 : NormedSpace ℝ V] [ProperSpace V]
+  {ends : Bool → JainFirst.Floer.StripData form} {lo hi : Bool → Set M}
+  {i : JainFirst.Floer.HamiltonianChord (ends true) (lo true) (hi true)}
+  {o : JainFirst.Floer.HamiltonianChord (ends false) (lo false) (hi false)},
+  JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness K lower upper ends lo hi →
+    ∀ {z : JainFirst.Floer.HamiltonianChord (ends true) (lo true) (hi true)}
+      {C :
+        JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates (ends true) (lo true) (hi true) (↑z) V}
+      {w : JainFirst.Floer.ContinuationStrip K lower upper ↑z ↑o} {q : JainFirst.Floer.Strip (ends true) i z}
+      (A :
+        JainFirst.Unconditional.ContinuationBreakingFrames.PositiveBreakingFrames incl F lowerBrane upperBrane δ C w q)
+      (p :
+        JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice q
+          (fun R => (A.frames (↑R) R.property).tube) (fun R => -R) hδ)
+      (S : JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections A.toBreakingFrameFamily),
+      JainFirst.Unconditional.FixedContinuationCoverage.SameSlice p S →
+        JainFirst.Unconditional.ContinuationNearbyCoordinates.NearbyCoordinates A.toBreakingFrameFamily →
+          JainFirst.Unconditional.FixedContinuationCoverage.Covers S true w.map q.map (w.energy + q.energy)
+@JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt : {ι : Type} →
+  {X H M Amb Feature : ι → Type} →
+    [inst : (i : ι) → NormedAddCommGroup (X i)] →
+      [inst_1 : (i : ι) → NormedSpace ℝ (X i)] →
+        [inst_2 : ∀ (i : ι), FiniteDimensional ℝ (X i)] →
+          [inst_3 : (i : ι) → TopologicalSpace (H i)] →
+            {I : (i : ι) → ModelWithCorners ℝ (X i) (H i)} →
+              [inst_4 : (i : ι) → MetricSpace (M i)] →
+                [inst_5 : (i : ι) → ChartedSpace (H i) (M i)] →
+                  [inst_6 : ∀ (i : ι), IsManifold (I i) (↑⊤) (M i)] →
+                    [inst_7 : (i : ι) → NormedAddCommGroup (Amb i)] →
+                      [inst_8 : (i : ι) → NormedSpace ℝ (Amb i)] →
+                        [inst_9 : (i : ι) → NormedAddCommGroup (Feature i)] →
+                          [inst_10 : (i : ι) → NormedSpace ℝ (Feature i)] →
+                            [inst_11 : ∀ (i : ι), ProperSpace (Feature i × (ℝ × ℝ →L[ℝ] Feature i))] →
+                              {form : (i : ι) → TauCeti.SmoothTwoForm (I i) (M i)} →
+                                {K : (i : ι) → JainFirst.Floer.ContinuationData (form i)} →
+                                  {δ : ℝ} →
+                                    {lower upper : (i : ι) → JainFirst.Floer.ChordInterval → Set (M i)} →
+                                      {lowerBrane upperBrane :
+                                          (i : ι) →
+                                            JainFirst.Floer.ChordInterval →
+                                              JainFirst.NativeInterface.V2.BraneData (I i) (M i)} →
+                                        {incl :
+                                            (i : ι) →
+                                              TauCeti.SmoothEmbedding (I i) (modelWithCornersSelf ℝ (Amb i)) (↑⊤) (M i)
+                                                (Amb i)} →
+                                          {input output : (i : ι) → C(JainFirst.Floer.ChordInterval, M i)} →
+                                            {preglue :
+                                                (i : ι) →
+                                                  ℝ →
+                                                    C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval,
+                                                      M i)} →
+                                              {T :
+                                                  (i : ι) →
+                                                    JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily
+                                                      (incl i) (Feature i) (K i) δ (lower i) (upper i) (lowerBrane i)
+                                                      (upperBrane i) (input i) (output i) (preglue i)} →
+                                                {phase :
+                                                    (i : ι) →
+                                                      (R : ↑(Set.Ici (T i).start)) →
+                                                        ↥(JainFirst.Unconditional.ContinuationCoherentCorrections.framedSource
+                                                              (T i) R) →L[ℝ]
+                                                          ℝ} →
+                                                  {A :
+                                                      (i : ι) →
+                                                        JainFirst.Unconditional.ContinuationCoherentCorrections.FramedSliceInverse
+                                                          (T i) (phase i)} →
+                                                    {hδ : 0 ≤ δ} →
+                                                      JainFirst.Unconditional.ContinuationCoherentCorrections.FiniteFramedCorrections
+                                                          T phase A hδ →
+                                                        (i : ι) →
+                                                          JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections
+                                                            (T i)
+@JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt_phase : ∀ {ι : Type} {X H M Amb Feature : ι → Type}
+  [inst : (i : ι) → NormedAddCommGroup (X i)] [inst_1 : (i : ι) → NormedSpace ℝ (X i)]
+  [inst_2 : ∀ (i : ι), FiniteDimensional ℝ (X i)] [inst_3 : (i : ι) → TopologicalSpace (H i)]
+  {I : (i : ι) → ModelWithCorners ℝ (X i) (H i)} [inst_4 : (i : ι) → MetricSpace (M i)]
+  [inst_5 : (i : ι) → ChartedSpace (H i) (M i)] [inst_6 : ∀ (i : ι), IsManifold (I i) (↑⊤) (M i)]
+  [inst_7 : (i : ι) → NormedAddCommGroup (Amb i)] [inst_8 : (i : ι) → NormedSpace ℝ (Amb i)]
+  [inst_9 : (i : ι) → NormedAddCommGroup (Feature i)] [inst_10 : (i : ι) → NormedSpace ℝ (Feature i)]
+  [inst_11 : ∀ (i : ι), ProperSpace (Feature i × (ℝ × ℝ →L[ℝ] Feature i))]
+  {form : (i : ι) → TauCeti.SmoothTwoForm (I i) (M i)} {K : (i : ι) → JainFirst.Floer.ContinuationData (form i)} {δ : ℝ}
+  {lower upper : (i : ι) → JainFirst.Floer.ChordInterval → Set (M i)}
+  {lowerBrane upperBrane : (i : ι) → JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData (I i) (M i)}
+  {incl : (i : ι) → TauCeti.SmoothEmbedding (I i) (modelWithCornersSelf ℝ (Amb i)) (↑⊤) (M i) (Amb i)}
+  {input output : (i : ι) → C(JainFirst.Floer.ChordInterval, M i)}
+  {preglue : (i : ι) → ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M i)}
+  {T :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily (incl i) (Feature i) (K i) δ (lower i)
+        (upper i) (lowerBrane i) (upperBrane i) (input i) (output i) (preglue i)}
+  {hδ : 0 ≤ δ} [∀ (i : ι), (I i).Boundaryless] [∀ (i : ι), FiniteDimensional ℝ (Amb i)]
+  [inst_14 : ∀ (i : ι), FiniteDimensional ℝ (Feature i)] {ordinary : (i : ι) → JainFirst.Floer.StripData (form i)}
+  {L₀ L₁ : (i : ι) → Set (M i)} {x y : (i : ι) → JainFirst.Floer.HamiltonianChord (ordinary i) (L₀ i) (L₁ i)}
+  {u : (i : ι) → JainFirst.Floer.Strip (ordinary i) (x i) (y i)} {shift : ι → ℝ → ℝ}
+  (P :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice (u i)
+        (fun R => ((T i).frames (↑R) R.property).tube) (shift i) hδ)
+  {B :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationCoherentCorrections.FramedSliceInverse (T i)
+        (JainFirst.Unconditional.ContinuationCoherentCorrections.physicalPhaseExtension (P i))}
+  (S :
+    JainFirst.Unconditional.ContinuationCoherentCorrections.FiniteFramedCorrections T
+      (fun i => JainFirst.Unconditional.ContinuationCoherentCorrections.physicalPhaseExtension (P i)) B hδ)
+  (i : ι),
+  JainFirst.Unconditional.FixedContinuationCoverage.SameSlice (P i)
+    (JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt S i)
+@JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage : {D : Type} →
+  [inst : Fintype D] →
+    {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D → ↑JainFirst.UnitSphere)} →
+      {K : JainFirst.Floer.ContinuationData form} →
+        {lower upper : JainFirst.Floer.ChordInterval → Set (D → ↑JainFirst.UnitSphere)} →
+          {lowerBrane upperBrane :
+              JainFirst.Floer.ChordInterval →
+                JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D)
+                  (D → ↑JainFirst.UnitSphere)} →
+            {δ : ℝ} →
+              {Pm Pp : JainFirst.Floer.StripData form} →
+                {L₀m L₁m L₀p L₁p : Set (D → ↑JainFirst.UnitSphere)} →
+                  {Wm Wp : Type} →
+                    [inst_1 : NormedAddCommGroup Wm] →
+                      [inst_2 : NormedSpace ℝ Wm] →
+                        [inst_3 : NormedAddCommGroup Wp] →
+                          [inst_4 : NormedSpace ℝ Wp] →
+                            {Cm :
+                                (x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) →
+                                  JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L₀m L₁m
+                                    (↑x) Wm} →
+                              {Cp :
+                                  (x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) →
+                                    JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L₀p L₁p
+                                      (↑x) Wp} →
+                                JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower
+                                    upper lowerBrane upperBrane δ Pm Pp L₀m L₁m L₀p L₁p Cm Cp →
+                                  0 ≤ δ → Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.compact_coverage : ∀ {D : Type} [inst : Fintype D]
+  {form : TauCeti.SmoothTwoForm (JainFirst.Floer.sphereProductModel D) (D → ↑JainFirst.UnitSphere)}
+  {K : JainFirst.Floer.ContinuationData form}
+  {lower upper : JainFirst.Floer.ChordInterval → Set (D → ↑JainFirst.UnitSphere)}
+  {lowerBrane upperBrane :
+    JainFirst.Floer.ChordInterval →
+      JainFirst.NativeInterface.V2.BraneData (JainFirst.Floer.sphereProductModel D) (D → ↑JainFirst.UnitSphere)}
+  {δ : ℝ} {Pm Pp : JainFirst.Floer.StripData form} {L₀m L₁m L₀p L₁p : Set (D → ↑JainFirst.UnitSphere)} {Wm Wp : Type}
+  [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace ℝ Wm] [inst_3 : NormedAddCommGroup Wp]
+  [inst_4 : NormedSpace ℝ Wp]
+  {Cm :
+    (x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) →
+      JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L₀m L₁m (↑x) Wm}
+  {Cp :
+    (x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) →
+      JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L₀p L₁p (↑x) Wp}
+  [ProperSpace Wm] [ProperSpace Wp]
+  (T :
+    JainFirst.Unconditional.ContinuationBreakingFrames.RetainedCompactBreakingFrames K lower upper lowerBrane upperBrane
+      δ Pm Pp L₀m L₁m L₀p L₁p Cm Cp)
+  (hδ : 0 ≤ δ),
+  JainFirst.Unconditional.ContinuationNearbyCoordinates.CompactNearbyCoordinatesOf T →
+    (JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness K lower upper
+        (fun b => if b = true then Pp else Pm) (fun b => if b = true then L₀p else L₀m) fun b =>
+        if b = true then L₁p else L₁m) →
+      JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage T hδ
+@JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage : {D : Type} →
+  [inst : Fintype D] →
+    {rW : ℝ} →
+      {hrW : 0 < rW} →
+        {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} →
+          {forward : Bool} →
+            {form :
+                TauCeti.SmoothTwoForm
+                  (((modelWithCornersSelf ℝ ℂ).prod
+                        ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+                          (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+                    (JainFirst.Floer.sphereProductModel D))
+                  (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))} →
+              {K : JainFirst.Floer.ContinuationData form} →
+                {lower upper :
+                    JainFirst.Floer.ChordInterval →
+                      Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))} →
+                  {lowerBrane upperBrane :
+                      JainFirst.Floer.ChordInterval →
+                        JainFirst.NativeInterface.V2.BraneData
+                          (((modelWithCornersSelf ℝ ℂ).prod
+                                ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+                                  (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+                            (JainFirst.Floer.sphereProductModel D))
+                          (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))} →
+                    {δ : ℝ} →
+                      {Pm Pp : JainFirst.Floer.StripData form} →
+                        {L₀m L₁m L₀p L₁p :
+                            Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))} →
+                          {Wm Wp : Type} →
+                            [inst_1 : NormedAddCommGroup Wm] →
+                              [inst_2 : NormedSpace ℝ Wm] →
+                                [inst_3 : NormedAddCommGroup Wp] →
+                                  [inst_4 : NormedSpace ℝ Wp] →
+                                    {Cm :
+                                        (x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) →
+                                          JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm
+                                            L₀m L₁m (↑x) Wm} →
+                                      {Cp :
+                                          (x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) →
+                                            JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp
+                                              L₀p L₁p (↑x) Wp} →
+                                        JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames
+                                            W forward K lower upper lowerBrane upperBrane δ Pm Pp L₀m L₁m L₀p L₁p Cm
+                                            Cp →
+                                          0 ≤ δ → Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.moving_coverage : ∀ {D : Type} [inst : Fintype D] {rW : ℝ}
+  {hrW : 0 < rW} {W : JainFirst.Pairwise.NativeCylindricalTestWindow hrW} {forward : Bool}
+  {form :
+    TauCeti.SmoothTwoForm
+      (((modelWithCornersSelf ℝ ℂ).prod
+            ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+        (JainFirst.Floer.sphereProductModel D))
+      (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))}
+  {K : JainFirst.Floer.ContinuationData form}
+  {lower upper :
+    JainFirst.Floer.ChordInterval → Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))}
+  {lowerBrane upperBrane :
+    JainFirst.Floer.ChordInterval →
+      JainFirst.NativeInterface.V2.BraneData
+        (((modelWithCornersSelf ℝ ℂ).prod
+              ((modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))).prod
+                (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))))).prod
+          (JainFirst.Floer.sphereProductModel D))
+        (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))}
+  {δ : ℝ} {Pm Pp : JainFirst.Floer.StripData form}
+  {L₀m L₁m L₀p L₁p : Set (JainFirst.Pairwise.CobordismFixedBoundaryAmbient (D → ↑JainFirst.UnitSphere))} {Wm Wp : Type}
+  [inst_1 : NormedAddCommGroup Wm] [inst_2 : NormedSpace ℝ Wm] [inst_3 : NormedAddCommGroup Wp]
+  [inst_4 : NormedSpace ℝ Wp]
+  {Cm :
+    (x : JainFirst.Floer.HamiltonianChord Pm L₀m L₁m) →
+      JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pm L₀m L₁m (↑x) Wm}
+  {Cp :
+    (x : JainFirst.Floer.HamiltonianChord Pp L₀p L₁p) →
+      JainFirst.Unconditional.ContinuationBreakingPreglue.ChordFlowCoordinates Pp L₀p L₁p (↑x) Wp}
+  [ProperSpace Wm] [ProperSpace Wp]
+  (T :
+    JainFirst.Unconditional.ContinuationBreakingFrames.RetainedMovingBreakingFrames W forward K lower upper lowerBrane
+      upperBrane δ Pm Pp L₀m L₁m L₀p L₁p Cm Cp)
+  (hδ : 0 ≤ δ),
+  JainFirst.Unconditional.ContinuationNearbyCoordinates.MovingNearbyCoordinatesOf T →
+    (JainFirst.Unconditional.ContinuationPreglueCloseness.NativeBreakingPreglueCloseness K lower upper
+        (fun b => if b = true then Pp else Pm) (fun b => if b = true then L₀p else L₀m) fun b =>
+        if b = true then L₁p else L₁m) →
+      JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage T hδ
+@JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        {G : JainFirst.Graph V E} →
+          {φ : (v : V) → Fin 3 ≃ G.Incident v} →
+            {edge : E} →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          (hQ :
+                              JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+                                (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                                (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                                hR a U Q) →
+                            (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) →
+                              (ordinaryAxes : JainFirst.Dart E → JainFirst.Vec3) →
+                                {ε : ℝ} →
+                                  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+                                    (aL : ↥JainFirst.Analysis.HilbertParameters) →
+                                      (δ : ℝ) →
+                                        0 ≤ δ →
+                                          (problem :
+                                              JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation
+                                                hQ W ordinaryAxes F aL) →
+                                            JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W
+                                                ordinaryAxes F aL δ problem →
+                                              Prop
+@JainFirst.Unconditional.FixedContinuationCoverage.paper_coverage : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] {G : JainFirst.Graph V E} {φ : (v : V) → Fin 3 ≃ G.Incident v}
+  {edge : E} {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) (ordinaryAxes : JainFirst.Dart E → JainFirst.Vec3) {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (aL : ↥JainFirst.Analysis.HilbertParameters)
+  {δ : ℝ}
+  (hWeight :
+    JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight hQ W ordinaryAxes F aL δ)
+  (problem : JainFirst.Pairwise.NativeSelectedContinuationRegularity.PaperContinuation hQ W ordinaryAxes F aL)
+  (T : JainFirst.Unconditional.ContinuationBreakingFrames.RetainedPaperFrames hQ W ordinaryAxes F aL δ problem)
+  (B :
+    JainFirst.Unconditional.ContinuationBreakingTraces.RetainedPaperBoundaryTraces hQ W ordinaryAxes F aL δ problem T),
+  JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage hQ W ordinaryAxes F aL δ
+    (LT.lt.le
+      (JainFirst.Unconditional.ContinuationNearbyCoordinates.originalPacketWeight_pos hQ W ordinaryAxes F aL hWeight))
+    problem T
+@JainFirst.Unconditional.FixedContinuationCoverage.choose_covered : ∀ {ι : Type} {X H M Amb Feature : ι → Type}
+  [inst : (i : ι) → NormedAddCommGroup (X i)] [inst_1 : (i : ι) → NormedSpace ℝ (X i)]
+  [inst_2 : ∀ (i : ι), FiniteDimensional ℝ (X i)] [inst_3 : (i : ι) → TopologicalSpace (H i)]
+  {I : (i : ι) → ModelWithCorners ℝ (X i) (H i)} [inst_4 : (i : ι) → MetricSpace (M i)]
+  [inst_5 : (i : ι) → ChartedSpace (H i) (M i)] [inst_6 : ∀ (i : ι), IsManifold (I i) (↑⊤) (M i)]
+  [inst_7 : (i : ι) → NormedAddCommGroup (Amb i)] [inst_8 : (i : ι) → NormedSpace ℝ (Amb i)]
+  [inst_9 : (i : ι) → NormedAddCommGroup (Feature i)] [inst_10 : (i : ι) → NormedSpace ℝ (Feature i)]
+  [inst_11 : ∀ (i : ι), ProperSpace (Feature i × (ℝ × ℝ →L[ℝ] Feature i))]
+  {form : (i : ι) → TauCeti.SmoothTwoForm (I i) (M i)} {K : (i : ι) → JainFirst.Floer.ContinuationData (form i)} {δ : ℝ}
+  {lower upper : (i : ι) → JainFirst.Floer.ChordInterval → Set (M i)}
+  {lowerBrane upperBrane : (i : ι) → JainFirst.Floer.ChordInterval → JainFirst.NativeInterface.V2.BraneData (I i) (M i)}
+  {incl : (i : ι) → TauCeti.SmoothEmbedding (I i) (modelWithCornersSelf ℝ (Amb i)) (↑⊤) (M i) (Amb i)}
+  {input output : (i : ι) → C(JainFirst.Floer.ChordInterval, M i)}
+  {preglue : (i : ι) → ℝ → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M i)}
+  {T :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationBreakingFrames.BreakingFrameFamily (incl i) (Feature i) (K i) δ (lower i)
+        (upper i) (lowerBrane i) (upperBrane i) (input i) (output i) (preglue i)}
+  {hδ : 0 ≤ δ} [Finite ι] [∀ (i : ι), (I i).Boundaryless] [∀ (i : ι), FiniteDimensional ℝ (Amb i)]
+  [inst_15 : ∀ (i : ι), FiniteDimensional ℝ (Feature i)] {ordinary : (i : ι) → JainFirst.Floer.StripData (form i)}
+  {L₀ L₁ : (i : ι) → Set (M i)} {x y : (i : ι) → JainFirst.Floer.HamiltonianChord (ordinary i) (L₀ i) (L₁ i)}
+  {u : (i : ι) → JainFirst.Floer.Strip (ordinary i) (x i) (y i)} {shift : ι → ℝ → ℝ}
+  (P :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationPhysicalPhase.OriginalPhysicalPhaseSlice (u i)
+        (fun R => ((T i).frames (↑R) R.property).tube) (shift i) hδ)
+  (B :
+    (i : ι) →
+      JainFirst.Unconditional.ContinuationCoherentCorrections.FramedSliceInverse (T i)
+        (JainFirst.Unconditional.ContinuationCoherentCorrections.physicalPhaseExtension (P i))),
+  (∀ (i : ι), JainFirst.Unconditional.ContinuationPreglueResidual.ResidualDecay (T i)) →
+    ∀ (d : ι → Bool) (w : (i : ι) → C(JainFirst.Floer.ChordInterval × JainFirst.Floer.ChordInterval, M i))
+      (energy : ι → ℝ),
+      (∀ (i : ι) (S : JainFirst.Unconditional.ContinuationBreakingValueUniqueness.SuppliedCorrections (T i)),
+          JainFirst.Unconditional.FixedContinuationCoverage.SameSlice (P i) S →
+            JainFirst.Unconditional.FixedContinuationCoverage.Covers S (d i) (w i) (u i).map (energy i)) →
+        ∃ S,
+          ∀ (i : ι),
+            JainFirst.Unconditional.FixedContinuationCoverage.Covers
+              (JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt S i) (d i) (w i) (u i).map (energy i)
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage.termHRef","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_5","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.Covers._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Choose.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_9","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_5","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_38","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_8","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_18","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Visit___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Visit_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage.termIncl","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage.match_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_34","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_5","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"JainFirst.Unconditional.FixedContinuationCoverage.VisitsTail","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.instFactLeENNRealOfNat_jainFirst","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Supplied.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Supplied___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Supplied_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_7","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"JainFirst.Unconditional.FixedContinuationCoverage.VisitsTail._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Choose.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Choose___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Choose_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_7","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_9","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"JainFirst.Unconditional.FixedContinuationCoverage.signedShift","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_6","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_32","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage.termUp","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_58","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_5","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"JainFirst.Unconditional.FixedContinuationCoverage.VisitsTail._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Compact___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Compact_0_JainFirst_Unconditional_FixedContinuationCoverage_termIncl_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_23","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_28","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_14","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Moving_0_JainFirst_Unconditional_FixedContinuationCoverage_termIM_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.corrected","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_54","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"JainFirst.Unconditional.FixedContinuationCoverage.instFactLeENNRealOfNat_jainFirst_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceAt____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage.termWB","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Moving_0_JainFirst_Unconditional_FixedContinuationCoverage_termIncl_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Return___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Return_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceAt_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Compact___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Compact_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceFor_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage._proof_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Supplied.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Supplied___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Supplied_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_56","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_59","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_61","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_10","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage.termHUp","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Capture___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Capture_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceAt_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_9","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_27","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Signed___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Signed_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceFor____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Signed___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Signed_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceAt_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_11","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Moving_0_JainFirst_Unconditional_FixedContinuationCoverage_termTarget_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.negative_coverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_24","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_48","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_62","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Compact___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_16","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"JainFirst.Unconditional.FixedContinuationCoverage.instFactLeENNRealOfNat_jainFirst_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_55","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"JainFirst.Unconditional.FixedContinuationCoverage.visits_tail","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage.termTarget","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Visit___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Visit_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceAt_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_52","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_47","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Supplied.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Return___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Return_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.paper_coverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_41","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_12","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_8","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_44","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage.termIM","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt_phase","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.moving_coverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Capture___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Capture_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_19","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.Covers","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_60","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_20","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Signed___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Signed_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.positive_coverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_fullAmbientInclusion_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_46","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"JainFirst.Unconditional.FixedContinuationCoverage.normalized_necks","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___unexpand_JainFirst_Pairwise_NativeCylindricalAdmissible_bufferedWindow_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage._proof_1","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_31","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Choose.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Choose.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Choose___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Choose_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Supplied.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Paper_0_JainFirst_Unconditional_FixedContinuationCoverage_termWB_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage.termΛ","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage._proof_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceFor____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Moving_0_JainFirst_Unconditional_FixedContinuationCoverage_termSliceFor_____1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_43","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_6","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_6","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage.termPoint","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Moving___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryAmbient_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Return___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Return_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_49","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Paper_0_JainFirst_Unconditional_FixedContinuationCoverage_termHUp_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"JainFirst.Unconditional.FixedContinuationCoverage.PaperCoverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceAt____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_17","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Choose","name":"JainFirst.Unconditional.FixedContinuationCoverage.choose_covered","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Paper_0_JainFirst_Unconditional_FixedContinuationCoverage_termHRef_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.compact_coverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_26","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_39","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_53","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Moving.0.JainFirst.Unconditional.FixedContinuationCoverage.termTarget","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.capture_nearby","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_8","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_6","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_30","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_40","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_13","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_10","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage.termIncl","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Capture___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Capture_0_JainFirst_Unconditional_FixedContinuationCoverage_termSquare_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_42","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Visit.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Visit___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Visit_0_JainFirst_Unconditional_FixedContinuationCoverage_termPoint_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Capture.0.JainFirst.Unconditional.FixedContinuationCoverage.termSquare","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Compact.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Compact___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Compact_0_JainFirst_Unconditional_FixedContinuationCoverage_termTarget_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage._proof_4","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_29","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_57","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.instFactLeENNRealOfNat_jainFirst_3","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_7","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_51","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_37","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_15","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_45","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_25","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice._proof_7","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"JainFirst.Unconditional.FixedContinuationCoverage.Covers._proof_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_35","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Compact","name":"JainFirst.Unconditional.FixedContinuationCoverage.CompactCoverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Paper_0_JainFirst_Unconditional_FixedContinuationCoverage_termΛ_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___macroRules__private_JainFirst_Unconditional_FixedContinuationCoverage_Paper_0_JainFirst_Unconditional_FixedContinuationCoverage_termUp_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Paper","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Paper.0.JainFirst.Unconditional.FixedContinuationCoverage._aux_JainFirst_Unconditional_FixedContinuationCoverage_Paper___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Visit","name":"JainFirst.Unconditional.FixedContinuationCoverage.instFactLeENNRealOfNat_jainFirst_2","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Return","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Return.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceAt____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_21","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Moving","name":"JainFirst.Unconditional.FixedContinuationCoverage.MovingCoverage","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Signed","name":"_private.JainFirst.Unconditional.FixedContinuationCoverage.Signed.0.JainFirst.Unconditional.FixedContinuationCoverage.termSliceAt____","private":true,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_33","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Capture","name":"JainFirst.Unconditional.FixedContinuationCoverage.SameSlice","private":false,"required":true}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_36","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_22","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FixedContinuationCoverage.Supplied","name":"JainFirst.Unconditional.FixedContinuationCoverage.suppliedAt._proof_50","private":false,"required":false}
+FIXED_CONTINUATION_COVERAGE_CHECKED 185 declarations, 64 private
