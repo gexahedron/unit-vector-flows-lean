@@ -9,7 +9,7 @@ html, body { margin: 0; height: 100%; background: white; color: #111; }
 body { display: flex; flex-direction: column; font: 14px Georgia, serif; }
 header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 6px 10px; border-bottom: 1px solid #ddd; }
 h1 { font-size: 16px; margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 5px 12px; font: 12px Arial, sans-serif; }
+.legend { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; font: 12px Arial, sans-serif; }
 .legend span { white-space: nowrap; }
 .key { display: inline-block; width: 12px; height: 9px; border: 1px solid #888; border-radius: 50%; margin-right: 4px; }
 .proved { background: #c8e9ae; }.partial { background: #c4e2f3; }.conditional { background: #e5d9f2; }
@@ -85,12 +85,46 @@ dialog .math-references li { margin: 10px 0; }
 dialog .math-references p { margin: 2px 0; }
 dialog .reference-search { font-size: 12px; overflow-wrap: anywhere; }
 dialog .reference-note { color: #444; font-size: 12px; }
+#paper-count { color: #214766; background: #edf4fa; border: 1px solid #c8d9e7; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+#paper-count:hover { background: #deedfb; }
+dialog.paper { width: min(755px, calc(100vw - 24px)); max-height: 88vh; border: 1px solid #8997a4; border-radius: 8px; padding: 20px; }
+dialog.paper .close { position: sticky; float: right; top: 0; margin: -5px -5px 0 0; z-index: 1; }
+.paper h2 { margin-top: 6px; }
+.paper h2:focus, .paper article:focus { outline: none; }
+.paper a, .paper summary, .paper button { text-underline-offset: 3px; }
+.paper summary { cursor: pointer; color: #254f95; font: 13px/1.6 Arial, sans-serif; }
+.paper pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; background: #f5f7f9; font-size: 12px; }
+.paper-filters, .paper-links { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: 8px 0; font: 12px/1.5 Arial, sans-serif; }
+.paper-filters { margin: 14px 0 10px; gap: 5px; }
+.paper-filters button { border-radius: 5px; border-color: #ccd5de; padding: 4px 8px; }
+.paper-filters [aria-pressed=true] { background: #294b68; color: white; }
+.paper-row { display: grid; align-items: baseline; grid-template-columns: 102px 1fr auto; gap: 8px; text-decoration: none; padding: 8px 4px; border-top: 1px solid #e3e7ea; }
+.paper-row:hover { background: #f4f8fc; }
+.paper-row:hover .paper-title { text-decoration: underline; }
+.paper-tag { display: inline-block; font: 12px/1.5 Arial, sans-serif; color: #213826; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+.paper-tag.open { color: #4a4b50; background: #f1f1f1; }
+.paper-tag.conditional { color: #503370; }
+.paper-tag.partial { color: #144963; }
+.paper article { border-top: 1px solid #dfe4ea; padding: 12px 0; overflow-wrap: anywhere; }
+.paper article p { margin: 5px 0; }
+.paper .paper-note { color: #454d57; font: 13px/1.5 Arial, sans-serif; }
+.paper-action { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.paper .sources a { display: block; }
+.paper details { margin-top: 6px; }
+.paper .graph-links { margin: 5px 0; font: 13px/1.55 Arial, sans-serif; }
+@media (max-width: 550px) {
+  dialog.paper { padding: 14px; }
+  .paper-row { grid-template-columns: 1fr auto; gap: 3px; }
+  .paper-title { grid-area: 2 / 1 / 3 / 3; }
+  .paper-action .meta { font-size: 11px; }
+}
 @media print { header .controls, #area-nav { display: none; } }
 </style>
 <header>
   <h1>Jain’s first conjecture</h1>
   <div class="legend" aria-label="Node status">
 <!--BLUEPRINT_LEGEND-->
+    <button id="paper-count" type="button" aria-haspopup="dialog">Proof results · <!--PAPER_COUNT--> matched</button>
   </div>
   <div class="controls">
     <div class="view-switch" role="group" aria-label="Diagram view"><!--BLUEPRINT_VIEWS--></div>
@@ -404,13 +438,163 @@ function showMathReferences(n) {
   }
   section.append(list); body.append(section);
 }
+const paper = data.paper;
+const results = new Map(paper.results.map(r => [r.label,r]));
+let paperFilter = 'all';
+function resultName(r) { return r.kind[0].toUpperCase()+r.kind.slice(1)+' '+r.number; }
+function paperLink(id,title,cls) {
+  const a = element('a',title,cls);
+  a.href = '#'+id;
+  a.onclick = e => {
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); show(id);
+  };
+  return a;
+}
+function paperLinks(labels) {
+  const links = element('div',null,'paper-links');
+  for(const label of labels) {
+    const r = results.get(label);
+    const a = paperLink('v2/'+label,resultName(r));
+    a.title = r.title; links.append(a);
+  }
+  return links;
+}
+function paperTag(status) {
+  return element('span',paper.statuses[status],'paper-tag '+status);
+}
+function paperList() {
+  const done = data.nodes.filter(n => n.status === 'proved').length;
+  body.append(element('p',paper.matched+' of '+paper.total+' numbered results ('+paper.percent+') used in the proof of Theorem 1.1 have Lean matches for every conclusion. The graph counts smaller steps. It marks '+done+' of '+nodes.size+' steps ('+(100*done/nodes.size).toFixed(1)+'%) as Formalized.'));
+  body.append(element('p','Partial means some conclusions match. Conditional means an application still needs an input. Open means the full claim lacks a recorded match. Counting source matches does not certify the proof.','paper-note'));
+  const controls = element('div',null,'paper-filters');
+  controls.setAttribute('role','group'); controls.setAttribute('aria-label','Filter by coverage');
+  const rows = element('div');
+  function filter(status) {
+    paperFilter = status;
+    for(const button of controls.children) button.setAttribute('aria-pressed',String(button.value === status));
+    rows.replaceChildren();
+    for(const r of results.values()) {
+      if(status === 'all' || status === r.status) rows.append(row(r));
+    }
+  }
+  function row(r) {
+    const link = paperLink('v2/'+r.label,null,'paper-row');
+    link.append(element('span',resultName(r),'meta'),element('span',r.title,'paper-title'),paperTag(r.status));
+    return link;
+  }
+  for(const [status,label] of Object.entries({all:'All',...paper.statuses})) {
+    const count = status === 'all' ? paper.total : paper.counts[status] || 0;
+    if(!count) continue;
+    const button = element('button',label+' ('+count+')');
+    button.value = status; button.onclick = () => filter(status); controls.append(button);
+  }
+  body.append(controls,rows); filter(paperFilter);
+}
+function graphLinks(keys) {
+  const links = element('ul',null,'graph-links');
+  for(const key of keys) {
+    const n = nodes.get(key), li = element('li');
+    li.append(paperLink(key,n.title),element('span',' · '+statusNames[n.status],'meta'));
+    links.append(li);
+  }
+  return links;
+}
+function unfinishedInputs(keys) {
+  const seen = new Set(keys), unfinished = [];
+  for(const key of seen) {
+    for(const input of nodes.get(key).needs) {
+      if(seen.has(input)) continue;
+      seen.add(input);
+      if(nodes.get(input).status !== 'proved') unfinished.push(input);
+    }
+  }
+  return unfinished;
+}
+function paperAction(r,a,index) {
+  const card = element('article');
+  const head = element('div',null,'paper-action');
+  head.append(paperTag(a.status),paperLink('v2/'+r.label+'/'+a.id,'Action '+(index+1)+' of '+r.actions.length,'meta'));
+  card.append(head,element('p',a.statement));
+  const bound = a.mode === 'node' ? nodes.get(a.id) : null;
+  if(bound?.assumptions) card.append(element('p',bound.assumptions,'paper-note'));
+  if(a.note) card.append(element('p',a.note,'paper-note'));
+  if(bound) card.append(graphLinks([bound.id]));
+  const inputs = unfinishedInputs(bound ? [bound.id,...a.support] : a.support);
+  if(inputs.length) {
+    const details = element('details');
+    details.open = Boolean(bound);
+    details.append(element('summary','Unfinished graph prerequisites ('+inputs.length+')'),graphLinks(inputs));
+    card.append(details);
+  }
+  if(a.support.length) {
+    const details = element('details');
+    details.open = a.support.length <= 4 || a.status !== 'proved';
+    details.append(element('summary','Supporting graph actions ('+a.support.length+')'),graphLinks(a.support));
+    card.append(details);
+  }
+  if(a.sources.length) {
+    const details = element('details'), list = element('div',null,'sources');
+    details.append(element('summary',(a.status === 'proved' ? 'Lean declarations' : 'Supporting declarations')+' ('+a.sources.length+')'),list);
+    for(const source of a.sources) {
+      const link = element('a',source.name+' · '+source.path.split('/').pop()+' L'+source.line);
+      link.href = '../'+source.path+'#L'+source.line;
+      link.target = '_blank'; link.rel = 'noopener'; link.title = source.path;
+      list.append(link);
+    }
+    card.append(details);
+  }
+  return card;
+}
+function showPaper(id) {
+  const [,label,key] = id.split('/'), r = results.get(label);
+  if(!r) id = 'v2';
+  dialog.classList.add('paper'); body.replaceChildren();
+  const h = element('h2',r ? resultName(r)+' · '+r.title : 'Version 2 · Proof of Jain’s conjecture');
+  h.id = 'detail-title';
+  let focus = h;
+  if(r) {
+    body.append(paperLink('v2','← Proof results','meta'),h);
+    const citation = element('details');
+    citation.append(element('summary','Manuscript statement · TeX lines '+r.first+'–'+r.last),element('pre',r.tex));
+    body.append(citation);
+    const users = paper.results.filter(other => other.uses.includes(label)).map(other => other.label);
+    for(const [caption,labels] of [['Uses in the paper',r.uses],['Used in',users]]) {
+      if(!labels.length) continue;
+      const links = paperLinks(labels);
+      links.prepend(element('span',caption,'meta')); body.append(links);
+    }
+    if(r.actions.length > 1) {
+      const matched = r.actions.filter(a=>a.status === 'proved').length;
+      body.append(element('p',paper.statuses[r.status]+' · '+matched+' of '+r.actions.length+' actions matched','meta'));
+    }
+    r.actions.forEach((action,i) => {
+      const card = paperAction(r,action,i);
+      body.append(card);
+      if(key === action.id) focus = card;
+    });
+    if(r.actions.length > 1) body.append(paperLink('v2','← Proof results','meta'));
+  } else {
+    body.append(h); paperList();
+  }
+  history.replaceState(null,'','#'+id);
+  if(!dialog.open) dialog.showModal();
+  focus.tabIndex = -1; focus.focus({preventScroll:true});
+  dialog.scrollTop = focus === h ? 0 : focus.offsetTop-8;
+  pointer = null; updateHover(null);
+}
+document.getElementById('paper-count').onclick = () => { paperFilter = 'all'; showPaper('v2'); };
 function show(id) {
+  if(id === 'v2' || id.startsWith('v2/')) { showPaper(id); return; }
+  dialog.classList.remove('paper');
   const n = nodes.get(id); if(!n){showAlias(id);return;}
   body.replaceChildren();
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
   body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
   body.append(element('p',n.statement));
   if(n.assumptions) body.append(element('p',n.assumptions,'meta'));
+  const usage = data.paper.links[id];
+  body.append(element('h3',usage.direct ? 'Paper results' : 'Nearest downstream paper results'),paperLinks(usage.labels));
   showMathReferences(n);
   if(n.needs.length) {
     body.append(element('h3','Dependencies')); const list=element('ul');
@@ -431,6 +615,7 @@ function show(id) {
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
+  dialog.scrollTop = 0;
   pointer = null; updateHover(null);
 }
 function showAlias(id) {

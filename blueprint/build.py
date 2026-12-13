@@ -334,6 +334,7 @@ def write_page(template, data, svg, view='grouped'):
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
+    page = page.replace("<!--PAPER_COUNT-->", f"{data['paper']['matched']}/{data['paper']['total']}")
     page = page.replace('<!--BLUEPRINT_VIEWS-->', view_links(view))
     page_name, svg_name = (('index.html', 'dependency_graph.svg') if view == 'grouped'
                           else ('dependency-tree.html', 'dependency_tree.svg'))
@@ -598,6 +599,7 @@ def add_math_references(data, reference_dir=None):
     }
     data["mathReferences"] = references
     data["meta"]["math_reference_digest"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return sources['manuscript']
 
 
 def validate_action_inputs(data):
@@ -697,6 +699,8 @@ def validate_source_review(data):
 
 
 def main():
+    from paper_actions import add_paper_actions, write_paper_index
+
     parser = argparse.ArgumentParser(description=__doc__)
     revision = parser.add_mutually_exclusive_group()
     revision.add_argument('--freeze', metavar='USER_REQUEST',
@@ -757,11 +761,13 @@ def main():
         assert node.get("paper", "foundations") in section_ids
     data["meta"]["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     data["meta"]["source_digest"] = hashlib.sha256((HERE / "milestones.json").read_bytes()).hexdigest()
-    add_math_references(data, args.reference_dir.resolve() if args.reference_dir else None)
+    manuscript = add_math_references(data, args.reference_dir.resolve() if args.reference_dir else None)
+    report = add_paper_actions(data, manuscript)
     template = (HERE / "template.html").read_text()
     assert template.count("/*BLUEPRINT_DATA*/") == 1
     assert template.count("<!--BLUEPRINT_DAG-->") == 1
     assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
+    assert template.count("<!--PAPER_COUNT-->") == 1
     assert template.count('<!--BLUEPRINT_VIEWS-->') == 1
     if args.relayout is not None:
         assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
@@ -775,9 +781,11 @@ def main():
     tree_svg = fixed_graph(data, 'tree')
     write_page(template, data, svg)
     write_page(template, data, tree_svg, 'tree')
+    write_paper_index(report, manuscript, nodes)
     write_archive(data, archive)
     if data['meta'].get('atomicPlan'):
         write_bundled_history(data)
+    print(f"V2 proof results with Lean matches for all conclusions: {data['paper']['matched']}/{data['paper']['total']}.")
     print(f"Built the single frozen blueprint: {len(nodes)} nodes, "
           f"{sum(len(n['needs']) for n in nodes.values())} arrows; "
           f"{len(archive['nodes'])} preserved separately in the archive. "

@@ -1,0 +1,769 @@
+{
+  "results": [
+    {
+      "label": "thm:main",
+      "title": "An S²-flow on every finite bridgeless graph",
+      "texSha256": "88adf91aeb57670bd886faf121f85a2e64c6c13cbec2289c7da055a3f2505a69",
+      "uses": [
+        "lem:cubic-reduction",
+        "thm:intersection"
+      ],
+      "actions": [
+        {
+          "node": "target",
+          "support": [
+            "final-route",
+            "sphere"
+          ],
+          "lean": [
+            "JainFirst/Graph.lean#JainFirstConjecture",
+            "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#jainFirstConjecture_of_retractedGenericFiniteCountWitnesses"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:cubic-reduction",
+      "title": "Reduction to nonempty cubic graphs",
+      "texSha256": "b7922ffed29546e65c7517d2495dacc09d11e588f3312179735ec12c15ab9d24",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-cubic",
+          "statement": "If every nonempty finite loopless bridgeless cubic multigraph has a unit-vector flow, every finite bridgeless multigraph does.",
+          "match": "The cubic reduction allows empty edge sets. The endpoint supplies the empty flow directly before using the nonempty case. Relabelling handles arbitrary finite types.",
+          "support": [
+            "reduction",
+            "reduction--finite-labels"
+          ],
+          "lean": [
+            "JainFirst/CubicReduction.lean#exists_unitFlow_of_cubic",
+            "JainFirst/GraphRelabel.lean#jainFirst_of_small",
+            "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#jainFirstConjecture_of_retractedGenericFiniteCountWitnesses"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:vanishing-end-caps",
+      "title": "Vanishing radial caps at one end",
+      "texSha256": "146201bd1abf613ff3ae184806d17388dbe8a893980099fc48c45038b36eb352",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-one-end-caps",
+          "statement": "For a finite-energy strip converging uniformly to a constant chord at one end, with smooth Hₜ and smooth tame Jₜ, assume a centred Darboux chart linearizes both boundary Lagrangians there. Find cuts going to that end with radial cap areas tending to zero.",
+          "gap": "The paired theorem assumes two constant ends and two charts. Apply the separate cut and small-cap estimates with no chart or constancy assumption at the other end.",
+          "support": [
+            "vanishing-end-caps",
+            "bounded-energy-cuts",
+            "radial-cap-area"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/StripEndSmallCaps.lean#Strip.exists_vanishing_end_chartCaps",
+            "JainFirst/Pairwise/StripEndSmallCaps.lean#Strip.tendsto_chartCap_area_zero_of_small_values",
+            "JainFirst/Pairwise/StripEndSmallCaps.lean#Strip.eventually_chart_small_atInput",
+            "JainFirst/Pairwise/StripEndSmallCaps.lean#Strip.eventually_chart_small_atOutput"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:planar-image-barrier",
+      "title": "Planar image barrier",
+      "texSha256": "a9471e64f8a27ac11bf5fc6c9463d94a9e43b626bffe749bb8bea08b51ef2add",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-barrier",
+          "statement": "A continuous compactified strip map into ℂ avoids an open connected unbounded U if all four faces avoid U and the map is holomorphic at interior points over U.",
+          "match": "The Lean map is arbitrary and continuous on the compactified square. Preconnectedness suffices for the unbounded region.",
+          "support": [
+            "planar-image-barrier"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativePlanarBarrier.lean#unbounded_region_avoided"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:horizontal-window",
+      "title": "A fixed window from horizontal ends",
+      "texSha256": "60630bf501a4fe8d98f62309f554e5dfe547081897dd5736231581e23c6e5b0d",
+      "uses": [
+        "lem:planar-image-barrier"
+      ],
+      "actions": [
+        {
+          "id": "v2-window",
+          "statement": "Fix R, B and finite F ⊂ ℝ. A continuous compactified strip map with both ends in Q = {|Re z| ≤ R, |Im z| ≤ B}, horizontal sides of height bounded by B in absolute value and heights in F beyond |Re z| > R, and holomorphic interior over ℂ ∖ Q has image in Q.",
+          "match": "The rectangle uses the supplied R and B for every such map, so the bound is uniform across the family.",
+          "support": [
+            "cylindrical-window"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeFloerConfinement.lean#compactified_mem_window"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:planar-fibre-rigidity",
+      "title": "Rigidity near a planar fibre",
+      "texSha256": "3e64a0dc4d41b36ab1bc58216bf2b2f58cf9a5b4d818cd7a82a523db4144e7b5",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-rigidity",
+          "statement": "A continuous compactified strip map to ℂ equal to c on its lower side is constant if it is holomorphic at every interior point mapping into an open neighbourhood of c.",
+          "match": "The compactified theorem takes the continuous map, the open neighbourhood, constancy on the lower side and local analyticity directly.",
+          "support": [
+            "planar-fibre-rigidity"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativePlanarRigidity.lean#compactified_eq_of_constant_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:cone",
+      "title": "Transfer across a two-input cobordism",
+      "texSha256": "b5961ef28b585dd41da0897764481a40761dfb6de2086c11abbd2ea566c89121",
+      "uses": [
+        "lem:planar-image-barrier",
+        "lem:horizontal-window",
+        "lem:planar-fibre-rigidity"
+      ],
+      "actions": [
+        {
+          "id": "v2-cone",
+          "statement": "For the connected monotone cylindrical cobordism of §3.1 with positive even minimal Maslov number, compatible characters, prescribed product or transported ends and regular strip data, let k be the other input to j ∈ {1,2}. If ker d ⊆ im d holds at the output and j, prove it at k.",
+          "gap": "The triangular argument assumes the cross relation and the retractions. Construct the required comparisons for the given operators in both orders. The active geometric work concerns the selected graph family.",
+          "support": [
+            "triangular-algebra",
+            "end-blocks",
+            "cross-block-equation",
+            "cylindrical-comparison--comparison-chain-maps",
+            "continuation-homotopies",
+            "compact-comparisons--chain-map-identities",
+            "compact-comparisons--based-homotopy-identities"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/RawStripExactness.lean#lower_of_total_and_upper_of_cross",
+            "JainFirst/Pairwise/RawStripExactness.lean#upper_of_total_and_lower_of_cross"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:torus-potential",
+      "title": "Torus weights",
+      "texSha256": "de42518e82c07ba89f93a1e407eecb1ba6316a9b071c00ff7b1952f6a9b3e09e",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-torus-even",
+          "statement": "Every coordinate Maslov index of a relative disc on the N-fold equator is even.",
+          "match": "In each coordinate the index equals twice the sum of its two hemisphere degrees.",
+          "support": [
+            "torus-hemisphere-basis"
+          ],
+          "lean": [
+            "JainFirst/EquatorTorusDisc.lean#equatorRelativeMaslov_eq_hemisphereDegrees",
+            "JainFirst/EquatorTorusDisc.lean#equatorTorusRelativeMaslov_eq_sum"
+          ]
+        },
+        {
+          "id": "v2-torus-monotone",
+          "statement": "On the product of N equators in equal-area spheres, every relative class has area π times its Maslov index.",
+          "match": "The relative area identity holds for arbitrary N.",
+          "support": [
+            "torus-hemisphere-phase"
+          ],
+          "lean": [
+            "JainFirst/StripPrismPeriods.lean#equatorTorusRelativeArea_eq_pi_mul_maslov"
+          ]
+        },
+        {
+          "id": "v2-torus-weight",
+          "statement": "For arbitrary N and units λᵢ, show that δ(B) = ∏ᵢ λᵢ^(μᵢ(B)/2) is a character of the integral relative group of the product equator.",
+          "gap": "The native character is indexed by the three factors at a vertex. The general Maslov formula supplies the degrees for the arbitrary product.",
+          "support": [
+            "torus-character",
+            "torus-hemisphere-basis"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeTorusPoleDegrees.lean#nativeTorusCharacter",
+            "JainFirst/EquatorTorusDisc.lean#equatorRelativeMaslov_eq_hemisphereDegrees"
+          ]
+        },
+        {
+          "id": "v2-torus-spheres",
+          "statement": "For the same N-factor character δ(B) = ∏ᵢ λᵢ^(μᵢ(B)/2), prove that sphere i has value λᵢ².",
+          "gap": "The native restriction theorem uses three factors. Keep the same character for all N.",
+          "support": [
+            "torus-character"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeTorusPoleDegrees.lean#nativeTorusCharacter_absolute"
+          ]
+        },
+        {
+          "id": "v2-torus-hemispheres",
+          "statement": "For the same N-factor character δ(B) = ∏ᵢ λᵢ^(μᵢ(B)/2), prove that either hemisphere in coordinate i has value λᵢ.",
+          "gap": "The character calculation covers the three-factor model. The Maslov calculation is general.",
+          "support": [
+            "native-hemisphere-weight-calibration"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeTorusHemisphereWeights.lean#nativeTorusCharacter_hemisphere",
+            "JainFirst/EquatorTorusMaslovGenerators.lean#equatorTorusRelativeMaslov_hemisphereClass"
+          ]
+        },
+        {
+          "id": "v2-torus-minimal",
+          "statement": "For a round holomorphic disc of total Maslov index two on the N-fold equator, the coordinate half-indices form a coordinate vector.",
+          "match": "The relative class is a single coordinate hemisphere. Its two pole degrees determine its half-index.",
+          "support": [
+            "torus-hemisphere-basis"
+          ],
+          "lean": [
+            "JainFirst/EquatorTorusDisc.lean#exists_relClass_eq_hemisphereClass",
+            "JainFirst/EquatorTorusDisc.lean#maslov_eq_two_iff",
+            "JainFirst/EquatorTorusDisc.lean#equatorRelativeMaslov_eq_hemisphereDegrees"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:edge",
+      "title": "The antidiagonal sphere",
+      "texSha256": "69f52f07262afa0d6b2437a5c45012aa11189dc94cd51ced6d11f8b04d77567d",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-sphere-lagrangian",
+          "statement": "In two equal-area spheres the map a ↦ (a, −a) is a Lagrangian embedding of S².",
+          "match": "The graph criterion applies to the actual antipodal map.",
+          "lean": [
+            "JainFirst/Antidiagonal.lean#isLagrangianEmbedding_antidiagonal"
+          ]
+        },
+        {
+          "id": "v2-sphere-monotone",
+          "statement": "Every antidiagonal relative class in two equal-area spheres has area π times its Maslov index.",
+          "match": "The area and Maslov characters use the same generator.",
+          "lean": [
+            "JainFirst/RelativeMonotonicity.lean#antidiagonalRelativeArea_eq_pi_mul_maslov"
+          ]
+        },
+        {
+          "id": "v2-sphere-minimal",
+          "statement": "The minimal positive Maslov number of the antidiagonal sphere is four.",
+          "match": "The divisibility bound is attained by the relative homotopy generator at every basepoint.",
+          "lean": [
+            "JainFirst/J0TriangleIntersections.lean#antidiagonal_minimalMaslov_four"
+          ]
+        },
+        {
+          "id": "v2-sphere-character",
+          "statement": "For equal prescribed sphere values q = λ², the antidiagonal admits the disc character B ↦ q raised to the integral degree of B.",
+          "match": "The degree is the normalized homology isomorphism. Each factor sphere has degree one, and the incoming character has the stated power formula.",
+          "support": [
+            "trace-character"
+          ],
+          "lean": [
+            "JainFirst/AntidiagonalRelative.lean#antidiagonalSecondHomologyIso",
+            "JainFirst/AntidiagonalRelative.lean#antidiagonalSecondHomologyIso_sphereFactor",
+            "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean#cylindricalTraceWeight_incomingSphere"
+          ]
+        },
+        {
+          "id": "v2-sphere-unique",
+          "statement": "Any two antidiagonal disc characters with the same prescribed values q = λ² on both sphere factors coincide.",
+          "gap": "The generator and the degree isomorphism are available. An explicit uniqueness statement for arbitrary characters is still unrecorded.",
+          "lean": [
+            "JainFirst/AntidiagonalRelative.lean#antidiagonalSecondHomologyIso_sphereFactor",
+            "JainFirst/AntidiagonalRelativePiTwo.lean#existsUnique_zsmul_antidiagonalRelativePiTwoGenerator"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:elementary-curve-trace",
+      "title": "The Lagrangian trace of curve surgery",
+      "texSha256": "349d2fda22d34e70d37ac0cfa6e02de8c35942ccee40d901584c80db2596845d",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-surgery",
+          "statement": "For two properly embedded curves in a symplectic surface meeting once as coordinate axes in an explicit area chart, construct an embedded Lagrangian cobordism from these curves to their ordinary smoothing.",
+          "gap": "The completed local trace and its extension to the chosen annulus are available. Extend the construction to the given surface and both original curves.",
+          "support": [
+            "completed-local-trace",
+            "plane-handle",
+            "straight-handle-tails",
+            "outgoing-local-collars"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeSingleSourceTrace.lean#completedLocalTrace_isLagrangianEmbedding",
+            "JainFirst/Pairwise/PlaneHandle.lean#planeHandle_isProperLagrangian",
+            "JainFirst/Pairwise/PlaneHandleCylinders.lean#planeHandle_cylindrical_ends"
+          ]
+        },
+        {
+          "id": "v2-surgery-product",
+          "statement": "For the same embedded surgery trace of the two curves meeting as axes, prove that it agrees with the product on the exterior of the given area chart.",
+          "gap": "Use the same smoothing and both original exterior curves. The available overlap calculation uses the reduced annulus.",
+          "support": [
+            "plane-handle--overlap-agreement"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/PlaneHandle.lean#planeHandle_exterior_overlap",
+            "JainFirst/Pairwise/PlaneHandle.lean#mem_planeHandle_outside_core_iff"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:edge-triangle",
+      "title": "Replacing one torus factor",
+      "texSha256": "4576b7f5383b7f009dc67a5a3821ef207bdd9fb481ef5a12891d2c1a42855261",
+      "uses": [
+        "prop:cone",
+        "lem:torus-potential",
+        "lem:edge",
+        "lem:elementary-curve-trace"
+      ],
+      "actions": [
+        {
+          "id": "v2-edge-transfer",
+          "statement": "Let P be a product of triangle Lagrangians and R a product of equators and antidiagonals in the remaining equal-area spheres. With the prescribed round structures, compatible weights and regular data, transfer ker d ⊆ im d from (P,A × R) to (P,Tₑ(λ) × R).",
+          "gap": "The algebraic implication takes four retractions as inputs. Realize them on the given operators, retaining the outgoing transport, the unchanged R and the original characters.",
+          "support": [
+            "trace",
+            "sphere-isotopy",
+            "trace-character",
+            "trace-maslov",
+            "cylindrical-comparison--identify-end-complexes",
+            "end-blocks--triangular-order",
+            "cross-block-equation",
+            "cylindrical-comparison--comparison-chain-maps",
+            "continuation-homotopies",
+            "compact-comparisons--chain-map-identities",
+            "compact-comparisons--based-homotopy-identities"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/RetractedEdgeComparison.lean#RetractedEdgeComparison.torus_acyclic"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:triangle-classes",
+      "title": "Triangle classes and minimal discs",
+      "texSha256": "1caed7bc63beae58ff0bdf1d7f1afd14ca20dbe93eef542afa54131e7d2166ad",
+      "uses": [],
+      "actions": [
+        {
+          "node": "trine-maslov",
+          "lean": [
+            "JainFirst/RelativeMonotonicity.lean#trineRelativeMaslov_eq_intersection_sum"
+          ]
+        },
+        {
+          "node": "trine-periods",
+          "support": [
+            "trine-area"
+          ],
+          "lean": [
+            "JainFirst/RelativeMonotonicity.lean#trineRelativeArea_eq_pi_mul_maslov"
+          ]
+        },
+        {
+          "node": "trine-minimal-types",
+          "support": [
+            "coincidence-degree"
+          ],
+          "lean": [
+            "JainFirst/J0TriangleIntersections.lean#maslovTwo_unique_simple_collision"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:triangle-lift",
+      "title": "The relative triangle character",
+      "texSha256": "316ceb46e5dc66413c38784ee6ba86d48cec86dff64625c96402278a5a637d49",
+      "uses": [
+        "lem:triangle-classes"
+      ],
+      "actions": [
+        {
+          "node": "doubled-trine-character",
+          "lean": [
+            "JainFirst/Pairwise/NativeTrineCharacter.lean#nativeTrineCharacter_apply",
+            "JainFirst/Pairwise/NativeTrineCharacter.lean#nativeTrineCharacter_sphere"
+          ]
+        },
+        {
+          "id": "v2-triangle-value",
+          "statement": "For units f₁,f₂,f₃ over a field of characteristic two and λᵢ = fᵢ⁻¹, the triangle character on intersection type eᵢ is λⱼλₖ/λᵢ = fᵢ/(fⱼfₖ).",
+          "match": "The doubled degrees of this class are −1 at i and +1 in each complementary coordinate.",
+          "support": [
+            "trine-potential--basis-degrees",
+            "trine-degrees-from-intersections"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/TrineRoundPotential.lean#nativeTrineCharacter_diagonalBasis",
+            "JainFirst/Pairwise/TrineRoundPotential.lean#doubledTrineUnitWeight_inverse_diagonalBasis"
+          ]
+        },
+        {
+          "node": "trine-antipodal",
+          "lean": [
+            "JainFirst/Pairwise/NativeTrineSymmetry.lean#nativeTrineCharacter_antipode"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:local-clean-circle",
+      "title": "Four constant chords",
+      "texSha256": "d418671fc865e20828506b0ee5f7f5c8c6f31b40c0b0c673f5eb931439378db4",
+      "uses": [],
+      "actions": [
+        {
+          "node": "height-chords",
+          "lean": [
+            "JainFirst/Pairwise/TrineHeightChords.lean#firstSphereHeight_fourChord_classification",
+            "JainFirst/Pairwise/TrineHeightChords.lean#prescribedHeightChord_bijective",
+            "JainFirst/Pairwise/TrineHeightChords.lean#prescribedHeightChord_apply"
+          ]
+        },
+        {
+          "node": "height-chords--nondegenerate",
+          "lean": [
+            "JainFirst/Pairwise/TrineHeightChords.lean#prescribedHeightChord_nondegenerate"
+          ]
+        },
+        {
+          "id": "v2-height-swap",
+          "statement": "For 0 < ε < π, Hε(u) = ε(u₁)ₓ is invariant under the swap of the last two factors.",
+          "match": "The first coordinate is fixed.",
+          "support": [
+            "round-height-data"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/TrineHeightData.lean#firstSphereHeightHamiltonian_swapLast"
+          ]
+        },
+        {
+          "id": "v2-height-antipode",
+          "statement": "For 0 < ε < π, simultaneous antipodal reversal negates Hε(u) = ε(u₁)ₓ.",
+          "match": "The identity holds for all triples.",
+          "support": [
+            "round-height-data"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/TrineHeightData.lean#firstSphereHeightHamiltonian_antipode"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:isolated-forward-slice",
+      "title": "An isolated orbit criterion",
+      "texSha256": "0303596dbea92d481382a8440a00aa9090a5c6c3636fa9f085dbf96933a69a57",
+      "uses": [],
+      "actions": [
+        {
+          "id": "v2-isolated",
+          "statement": "Let F be C¹ near zero between real Banach spaces with F(0) = 0 and D = dF(0) surjective Fredholm. If ℓ(v) = 1 for a continuous linear functional ℓ and v ∈ ker D, and a continuous injection of the zero set in ker ℓ sends 0 to an isolated point, then ind D = 1.",
+          "match": "The general forward-slice theorem requires only a continuous injection on the slice. The height-strip action applies it to an actual orbit.",
+          "support": [
+            "native-isolated-index-one"
+          ],
+          "lean": [
+            "JainFirst/Native/StripForwardPhaseSlice.lean#stripIndex_eq_one_of_forward_slice"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:vertex",
+      "title": "The four-generator operator",
+      "texSha256": "eaa146d389478e8809b2e3c77ab9786306ea7aa0fcd6bbeb97cc4bcd112bfbee",
+      "uses": [
+        "lem:vanishing-end-caps",
+        "lem:local-clean-circle",
+        "lem:isolated-forward-slice",
+        "lem:triangle-lift",
+        "lem:torus-potential"
+      ],
+      "actions": [
+        {
+          "id": "v2-vertex-square",
+          "statement": "For regular symmetric height data of §5.3 with the stated characteristic-two weights and involution, prove D² = q id for q = (D²) at (M₊,M₊).",
+          "gap": "The calculation uses the selected Hilbert family, finite fibres and endpoint parity. To cover the printed quantifier, supply these hypotheses for every allowed regular symmetric datum or derive the formula directly.",
+          "support": [
+            "vertex-shape",
+            "vertex-zero--reversed-product",
+            "varying-vertex-data--selected-whole-fibres",
+            "vertex-shape--opposite-parity"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/SplitSquareVertex.lean#selectedHeight_scalar_square",
+            "JainFirst/Pairwise/NativeHeightReversedProduct.lean#nativeHeightFiniteMatrix_reversed_product"
+          ]
+        },
+        {
+          "id": "v2-vertex-zero-if",
+          "statement": "For the same regular symmetric data, field involution and operator D of §5.3, deduce D = 0 assuming only that (D²) at (M₊,M₊) vanishes.",
+          "gap": "Apply the scalar-square identity and semilinear cancellation to this datum. Proving that q vanishes for the graph is a different claim in Lemma 6.3.",
+          "support": [
+            "vertex-shape",
+            "vertex-factor-swap-transport",
+            "semilinear-vertex-cancellation--scalar-pair"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeHeightFiniteVertex.lean#nativeHeightFiniteMatrix_eq_zero"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:graph-integral-weights",
+      "title": "One integral evaluation for every graph stage",
+      "texSha256": "5f236802c061089c7a659865ec7079e537e925d51ebe41453e9f53fb10cdd148",
+      "uses": [
+        "lem:triangle-lift",
+        "lem:torus-potential",
+        "lem:edge"
+      ],
+      "actions": [
+        {
+          "id": "v2-vertex-extension",
+          "statement": "For the fixed cubic graph and incidence order, the integral vertex degree extends the ambient vector of twice the paired sphere degrees.",
+          "match": "The construction sums the doubled triangle degrees at the two ends of each edge.",
+          "support": [
+            "integral-stage-degrees--vertex-degrees",
+            "integral-stage-degrees"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeGraphDegrees.lean#vertexDegrees",
+            "JainFirst/Pairwise/NativeGraphDegrees.lean#vertexDegrees_absolute"
+          ]
+        },
+        {
+          "id": "v2-stage-extension",
+          "statement": "For every subset S of the same graph’s edges, the integral degree Dₛ on (M,Yₛ) extends the same ambient degree vector.",
+          "match": "The stage formula uses twice the diagonal degree on S and the four pole degrees off S.",
+          "support": [
+            "integral-stage-degrees--stage-degrees",
+            "integral-stage-degrees"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeGraphDegrees.lean#stageDegrees",
+            "JainFirst/Pairwise/NativeGraphDegrees.lean#stageDegrees_absolute"
+          ]
+        },
+        {
+          "id": "v2-common-evaluation",
+          "statement": "The fixed vertex and stage degrees for all S determine one labelled-chain evaluation with values in ℤᴱ.",
+          "match": "The same ambient background and all label primitives define a single evaluation. Its restrictions are the supplied degrees.",
+          "support": [
+            "graph-relative-lifts",
+            "labelled-evaluation"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeGraphBackground.lean#polygonDegrees",
+            "JainFirst/Pairwise/NativeGraphBackground.lean#polygonDegrees_disc",
+            "JainFirst/Pairwise/NativeGraphBackground.lean#polygonDegrees_absolute"
+          ]
+        },
+        {
+          "id": "v2-vertex-restriction",
+          "statement": "For any edge units f, the weight from the negative common evaluation restricts on each vertex factor to the triangle character with reciprocal incidence units.",
+          "match": "The inserted-disc calculation applies at every stage before any circulation relation.",
+          "support": [
+            "closed-product-evaluation--disc-restrictions"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/GraphVertexRoundWeights.lean#stageVertexDiscUnitWeight_eq_product",
+            "JainFirst/Pairwise/GraphVertexRoundWeights.lean#stageVertexDiscUnitWeight_inserted"
+          ]
+        },
+        {
+          "id": "v2-torus-restriction",
+          "statement": "For any edge units f, on a torus factor e outside S the same weight assigns the reciprocal of fₑ to either hemisphere of either dart.",
+          "match": "The stage exponent is the negative sum of the pole degrees. Coordinate hemispheres generate the relative group.",
+          "support": [
+            "integral-stage-degrees--stage-degrees",
+            "torus-hemisphere-basis"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/GraphStageDiscDegrees.lean#stageUpperDiscUnitWeight_eq_stageDegrees",
+            "JainFirst/Pairwise/GraphStageDiscDegrees.lean#stageUpperDiscUnitWeight_hemisphere",
+            "JainFirst/Pairwise/NativeStageDegreeArea.lean#stageEquatorDegree_eq_stagePoleDegree"
+          ]
+        },
+        {
+          "id": "v2-diagonal-restriction",
+          "statement": "For any edge units f, on an antidiagonal factor e in S the same weight uses fₑ to the power −2 times the normalized antidiagonal degree.",
+          "match": "The product formula uses the negative stage degree. Its active component is twice the diagonal degree, identified with the projected antidiagonal degree.",
+          "support": [
+            "integral-stage-degrees--stage-degrees"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/GraphStageDiscDegrees.lean#stageUpperDiscUnitWeight_eq_stageDegrees",
+            "JainFirst/Pairwise/NativeGraphDegrees.lean#stageDegrees",
+            "JainFirst/Pairwise/NativeStageDegreeArea.lean#stageAntidiagonalDegree_eq_stageDiagonalDegree"
+          ]
+        },
+        {
+          "id": "v2-exponent",
+          "statement": "For the fixed labelled evaluation and strip u the integer exponent ν(u) is independent of the assignment f of nonzero edge values.",
+          "match": "The exponent is defined before f enters the strip weight.",
+          "support": [
+            "actual-strip-exponents"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/NativeGraphStrips.lean#stageStripExponent",
+            "JainFirst/Pairwise/NativeGraphStrips.lean#stageStripWeight_eq_stripWeight",
+            "JainFirst/Pairwise/NativeGraphBackground.lean#polygonExponent",
+            "JainFirst/Pairwise/NativeGraphBackground.lean#polygonWeight_disc"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:order",
+      "title": "Changing the distinguished half-edge",
+      "texSha256": "0775fcce27d25a8f8fc1602e623a2e8c3434c2f535ffdc9e3bcd54552be95797",
+      "uses": [
+        "lem:vertex",
+        "lem:local-clean-circle",
+        "lem:graph-integral-weights"
+      ],
+      "actions": [
+        {
+          "node": "vertex-zero--incidence-order",
+          "support": [
+            "vertex-zero--nilpotent",
+            "vertex-zero--common-torus-end",
+            "vertex-zero--split-square"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/VertexOrderComparison.lean#incidence_order"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:quadratic",
+      "title": "Vanishing of the vertex scalar",
+      "texSha256": "1dc430b14296eecce696292cb99450a9260edfa00bb831d3df870d615455a581",
+      "uses": [
+        "lem:order",
+        "lem:vertex"
+      ],
+      "actions": [
+        {
+          "node": "vertex-zero--dual-numbers",
+          "support": [
+            "vertex-zero--invariant-quadratic",
+            "pair-square--degree-support"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/VertexDualNumbers.lean#native_diagonal_zero"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "thm:intersection",
+      "title": "Intersection for every bridgeless cubic graph",
+      "texSha256": "3a089bea5058dd708a1456887d7432ad398f929edc99856e2e09c459c29704b6",
+      "uses": [
+        "lem:graph-integral-weights",
+        "lem:triangle-classes",
+        "lem:edge",
+        "lem:torus-potential",
+        "lem:vertex",
+        "lem:quadratic",
+        "lem:edge-triangle"
+      ],
+      "actions": [
+        {
+          "id": "v2-intersection",
+          "statement": "For every finite loopless bridgeless cubic graph, prove that the vertex and edge constraints have a common point.",
+          "gap": "The Lean intersection theorem assumes the finite counts and retractions. Apply it to the selected stages after constructing the comparisons and proving the base operator zero. The diagram’s disjointness action only rules out zero-Hamiltonian chords.",
+          "support": [
+            "sphere",
+            "intersection",
+            "stage-induction",
+            "joint--base-nonempty",
+            "joint--final-hamiltonian",
+            "canonical-stage-count",
+            "product-model--local-zero-transfer",
+            "vertex-zero",
+            "cylindrical-comparison--comparison-chain-maps",
+            "continuation-homotopies",
+            "compact-comparisons--chain-map-identities",
+            "compact-comparisons--based-homotopy-identities"
+          ],
+          "lean": [
+            "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#intersection",
+            "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#stage_nonacyclic"
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "JainFirst/Antidiagonal.lean": "f362733e5942df04b8a1c1fa435d0a04d8a353ca5548afc3c305f1f01e27108a",
+    "JainFirst/AntidiagonalRelative.lean": "4ecfb20df4787bb112a6642f2f5d811541cfb0f384e7176345ad1a06aafdbd4f",
+    "JainFirst/AntidiagonalRelativePiTwo.lean": "046aeda28495b72a26b8eb38ddb506cf93301d42d919f432afa21f47642961d6",
+    "JainFirst/CubicReduction.lean": "15f47e1f37cb95d2a019c22d37ac8d4a0d1977d980c7de65d9f70a760b6b5884",
+    "JainFirst/EquatorTorusDisc.lean": "0d88b86866874811987557389d7fe3d571410035c57189548dd478cf53b94486",
+    "JainFirst/EquatorTorusMaslovGenerators.lean": "cf98090be6d276ec5a8392f902ee60cd1f2505c46268e8bf318f9d4c3807393f",
+    "JainFirst/Graph.lean": "ebee3103caace772ea63c275f27cb90b62145c560be9a8b789047a20e9ab2f0c",
+    "JainFirst/GraphRelabel.lean": "c8306275e6fe3e7fc74936aae66ec14fe0bb3b95ab58402f38bbd694f753e175",
+    "JainFirst/J0TriangleIntersections.lean": "7ac8c6e8a8213bbd7b0cb2d6fa93634e78579f099084dc18a393d97217cc8060",
+    "JainFirst/Native/StripForwardPhaseSlice.lean": "58b1565c234b7eb36c2668d81359f56d401e98d4ea606db5e88f0a51d9e6ba95",
+    "JainFirst/Pairwise/GraphStageDiscDegrees.lean": "fd9b29e9880d1f280310e41f12eb02e6707db39c280310c465ae0b53827d850b",
+    "JainFirst/Pairwise/GraphVertexRoundWeights.lean": "438afa2ce9345a6f4616b0d4452ee5d41151a6e497c74708bd0f754ba52c5e1a",
+    "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean": "8b020c64c5af29a5a918aff013b7b8bf099a09395eb709dbe894a78e9ad7a877",
+    "JainFirst/Pairwise/NativeFloerConfinement.lean": "4972cf927a72bb17fd7f6a24cece6cff3ec9e6685bfff7be2c1d43c5d710a5ee",
+    "JainFirst/Pairwise/NativeGraphBackground.lean": "425010f4d4a857e5c93fbfde73bb48e4762518f1436119e22ad14bb8a309b926",
+    "JainFirst/Pairwise/NativeGraphDegrees.lean": "ef5a1a4e6d9bcdd1aeeb0e25826e0eb73f64237873f17e0a0484c90c97824197",
+    "JainFirst/Pairwise/NativeGraphStrips.lean": "1273f8e1641f827d8d9aad6b990f8f08c00e567ae4e81682a234ee2e75a0bfb1",
+    "JainFirst/Pairwise/NativeHeightFiniteVertex.lean": "b25bddc62b8faf6bb7d9c89910e4028246c3d6626a745d59f21344b075d43359",
+    "JainFirst/Pairwise/NativeHeightReversedProduct.lean": "31cb43f0153c8244473c09067caa09348c905648b24f3b150130bd0d7739f96d",
+    "JainFirst/Pairwise/NativePlanarBarrier.lean": "9dec70cf72734e7cb8c34f99d63427881546ae9d5fb6515ab8d5bb65f3c48e35",
+    "JainFirst/Pairwise/NativePlanarRigidity.lean": "bbaf7dc9e983152c580de89f73844e4a1628b2226ae9ac9c967889229520664a",
+    "JainFirst/Pairwise/NativeSingleSourceTrace.lean": "34da015a750ad0980cf59f1461ff8af891aa17cdb0860a21cda1bbd2819db7db",
+    "JainFirst/Pairwise/NativeStageDegreeArea.lean": "bce66dd1f81e041d6cbcef4d2b89fb74e071aad1e6d18c304cf27b25186c1c34",
+    "JainFirst/Pairwise/NativeTorusHemisphereWeights.lean": "aaeed9e08952866ce6366e70fde1003e73f00da703d44ad61a104d71c9c80f9c",
+    "JainFirst/Pairwise/NativeTorusPoleDegrees.lean": "81171fa6009afbe0885d1b21ac2606677de17cce7e05d3070a8297aeea6c3c87",
+    "JainFirst/Pairwise/NativeTrineCharacter.lean": "5c0a6fba5b1714f640984fb738c78095158878eb9ab8f5bcdd8d217f3143d8d3",
+    "JainFirst/Pairwise/NativeTrineSymmetry.lean": "54aaa318b73e804df0c534017a2dae70c8412f52ffcca1f1ef029b1f3bd56a6b",
+    "JainFirst/Pairwise/PlaneHandle.lean": "591e8a62752b6371e3e67bdc3ad0d248138fdf91a7b2038e542248e82f362156",
+    "JainFirst/Pairwise/PlaneHandleCylinders.lean": "ec212103713923c15a283b6b0df524323c12d0422c70357478186aa960b4bfed",
+    "JainFirst/Pairwise/RawStripExactness.lean": "c7be99646baf624a155cdfe64d4bd95847db3167b16b80a671a8bc88091a9e51",
+    "JainFirst/Pairwise/RetractedEdgeComparison.lean": "a6267e24181cae9dde99a3d579d43afd6ec438a76a2522c0ad34dca8e1602c91",
+    "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean": "ae5becdf28e9aed6b4c85a442ea43da68e00004a7bf101b35dd75ecb6f0d9b3a",
+    "JainFirst/Pairwise/SplitSquareVertex.lean": "cb06073d736ee5fbde49b18998d5eafb482f84dcb62fa61a1b823b92709ea3ca",
+    "JainFirst/Pairwise/StripEndSmallCaps.lean": "8f00b7fd32f4583daf0b6f2d49f32977dc63437136974703171f5f141eeef445",
+    "JainFirst/Pairwise/TrineHeightChords.lean": "c83bd4a30d75a233d5389ca1965133866472948e739594ede6c0bad1dffe9d4f",
+    "JainFirst/Pairwise/TrineHeightData.lean": "43e3ace38a16b9dddb8804f2c589026942554738d6734f6ba8dc21c83c07c701",
+    "JainFirst/Pairwise/TrineRoundPotential.lean": "db04283fc9d1a794b507016ee363c3dc40b3cc5ab90ea539b348ea02b10571e8",
+    "JainFirst/Pairwise/VertexDualNumbers.lean": "a19b98bbef7d10c550b2858653e58883432ed411efe6ac15e5b45505d5ae3b2a",
+    "JainFirst/Pairwise/VertexOrderComparison.lean": "70c4fb47d225ba2d3afd257500ef06d8fdaedc76728f903643c035029523be0a",
+    "JainFirst/RelativeMonotonicity.lean": "09c9504bc0073f94282e5d26c7722c1c246544490646b116e5fb695726b704dd",
+    "JainFirst/StripPrismPeriods.lean": "8bce6529f20baaaf6942e89b0d42720e75e51288f6eb220006cec6367a0b6d0e"
+  }
+}

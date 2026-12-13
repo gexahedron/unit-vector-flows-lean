@@ -1,0 +1,67 @@
+[
+  {
+    "label": "cor:conditional-floer",
+    "title": "Cohomology of the terminal operator",
+    "texSha256": "f538d4566431794c2eb582db0d6c8e5fa6f62a7aefa5c020e3bd2b36a72fbbb3",
+    "uses": [
+      "thm:intersection"
+    ],
+    "actions": [
+      {
+        "id": "v2-terminal-cohomology",
+        "statement": "For compatible regular stage data in the intersection proof, assume the terminal operator satisfies dₘ² = 0. Prove that ker dₘ / im dₘ is nonzero.",
+        "gap": "The stage induction establishes a kernel element outside the image for a supplied witness. Use square-zero only at the terminal stage and pass to the actual quotient.",
+        "support": [
+          "stage-induction"
+        ],
+        "lean": [
+          "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#stage_nonacyclic"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "cor:gauge",
+    "title": "Prescribed edge rotations",
+    "texSha256": "adcd34e0738bb203a7c4fd2a202d29b549a9ae432d8b9858826a0afe4c3d2bd9",
+    "uses": [
+      "thm:intersection",
+      "lem:edge-triangle"
+    ],
+    "actions": [
+      {
+        "id": "v2-rotations",
+        "statement": "For an oriented loopless bridgeless cubic graph with hₑ ∈ SO(3), assume the regular finite counts and comparisons for all rotated stages with transported characters and the same split torus. Construct unit vectors whose outgoing sum equals the sum of hₑxₑ over incoming edges at every vertex.",
+        "gap": "Use the assumed comparisons on the rotated antidiagonals. The existing final intersection and flow conversion use the ordinary antidiagonal.",
+        "support": [
+          "sphere",
+          "stage-induction"
+        ],
+        "lean": [
+          "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean#intersection"
+        ]
+      }
+    ]
+  },
+  {
+    "label": "cor:algebraic",
+    "title": "Real algebraic coordinates",
+    "texSha256": "9011dafe44e5b7692221155ba0a7068b105fecc0d98ed51f23226781afdda6f7",
+    "uses": [
+      "thm:main"
+    ],
+    "actions": [
+      {
+        "id": "v2-algebraic",
+        "statement": "Every finite bridgeless graph has an S²-flow with real algebraic coordinates.",
+        "gap": "Transfer the finite polynomial unit-length and conservation equations from the real field to the real algebraic numbers. The main flow theorem itself remains a prerequisite.",
+        "support": [
+          "target"
+        ],
+        "lean": [
+          "JainFirst/Graph.lean#IsUnitFlow"
+        ]
+      }
+    ]
+  }
+]
