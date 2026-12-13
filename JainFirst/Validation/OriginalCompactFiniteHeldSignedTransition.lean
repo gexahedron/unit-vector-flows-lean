@@ -110,7 +110,7 @@ theorem finite_held_signed_transition_limit
     (fun n ↦ (u (F.seq n)).continuous_stripMap)
     isCompact_univ (fun _ _ _ ↦ mem_univ _) Z.finite_toSet ht
   simpa only [MovingTransitionIntegral.termAt, zc, deriv_const, zero_mul,
-    integral_zero, zero_sub] using hterm
+    integral_zero, zero_sub, D, Function.comp_apply] using! hterm
 
 end JainFirst.Unconditional.CompactHomotopyEquationPassage
 

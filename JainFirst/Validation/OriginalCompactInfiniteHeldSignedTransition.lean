@@ -123,8 +123,12 @@ theorem infinite_held_signed_transition_limit
       (fun n ↦ recenter (V n) (transition T b (F.seq n))) (stripMap W.map)
       (fun n ↦ recenter_continuous (hV n) _)
       isCompact_univ (fun _ _ _ ↦ mem_univ _) Z.finite_toSet ht
-    simpa only [MovingTransitionIntegral.termAt, zc, deriv_const, zero_mul,
-      integral_zero, zero_sub, neg_neg] using hterm.neg
+    have hz (g : R2 → Target) :
+        MovingTransitionIntegral.termAt π₀ zc zc zc D g =
+          -(∫ z in Floer.openStrip, D.curvature z (g z)) := by
+      delta MovingTransitionIntegral.termAt
+      simp only [zc, deriv_const, zero_mul, integral_zero, zero_sub]
+    simpa only [hz, neg_neg] using hterm.neg
   have hF := one false (Qf.family.data bf) (Qf.family.cylindricalEnds bf) hf Wf offF
   have hR := one true (Qr.family.data br) (Qr.family.cylindricalEnds br) hr Wr offR
   have hsum : Tendsto (fun n ↦

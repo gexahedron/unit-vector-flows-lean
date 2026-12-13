@@ -51,7 +51,8 @@ local notation "Ω" => sphereProductForm (Dart E)
 local notation "R2" => (ℝ × ℝ)
 local notation "EndPath" => C(ChordInterval,Target)
 
-variable {D : Floer.ContinuationData Ω} {low high : Set Target} {i o : EndPath}
+variable {D : Floer.ContinuationData (sphereProductForm (Dart E))}
+  {low high : Set (Dart E → UnitSphere)} {i o : C(ChordInterval,Dart E → UnitSphere)}
 
 /-- Actual energy minus ordinary area. The two rails are fixed along every level. -/
 def correction (w : ContinuationStrip D (fun _ ↦ low) (fun _ ↦ high) i o) : ℝ :=
@@ -79,7 +80,8 @@ theorem balance (w : ContinuationStrip D (fun _ ↦ low) (fun _ ↦ high) i o)
   unfold face curvature
   ring
 
-variable {A B : StripData Ω} {T : ℕ → ℝ} {x y : ℕ → EndPath}
+variable {A B : StripData (sphereProductForm (Dart E))} {T : ℕ → ℝ}
+  {x y : ℕ → C(ChordInterval,Dart E → UnitSphere)}
   {N m : ℕ} {P : (ℕ → ℕ) → (ℕ → ℝ) → Prop}
 
 /-- Take the ends of each row from its own datum and actual full paths.
@@ -173,7 +175,7 @@ theorem finite_limit_on_matched_levels
       exact ⟨τ+1,selectedCompactRelativeData_cylindricalEnds Qf Qr bf br c ht⟩
     · exact ⟨1,fun _ _ _ _ ↦ rfl,fun _ _ _ _ ↦ rfl⟩
   · have hs : (∑ j, curvature (W j)) = curvature (W (.inl ())) := by
-      refine Finset.sum_eq_single_of_mem (.inl ()) (Finset.mem_univ _) ?_
+      refine Finset.sum_eq_single_of_mem (Sum.inl () : Unit ⊕ Fin N) (Finset.mem_univ _) ?_
       rintro (a|j) _ hne
       · cases a
         exact (hne rfl).elim
@@ -225,14 +227,17 @@ theorem datum_joins (A B : StripData Ω) (e : Fin (m+1) ≃ (Bool ⊕ Fin N))
           e.symm (.inl false) < e.symm (.inr j) := by omega
       simp [outputDatum,inputDatum,auxiliary,hr,hl]
   refine ⟨?_,?_,fun j ↦ ?_⟩
-  · have hf : ¬ (e.symm (.inl false) < 0 ∧ 0 ≤ e.symm (.inl true)) := by omega
-    rw [(read _).1, e.symm_apply_apply, if_neg hf]
+  · have hf : ¬ (e.symm (.inl false) < 0 ∧ 0 ≤ e.symm (.inl true)) :=
+      fun h₀ ↦ (not_lt_of_ge (Fin.zero_le _)) h₀.1
+    rw [(read _).1, e.symm_apply_apply, ite_eq_right hf]
   · have hr : ¬ (e.symm (.inl false) ≤ Fin.last m ∧ Fin.last m < e.symm (.inl true)) := by
-      omega
-    rw [(read _).2, e.symm_apply_apply, if_neg hr]
+      exact fun h₀ ↦ (not_lt_of_ge (Fin.le_last _)) h₀.2
+    rw [(read _).2, e.symm_apply_apply, ite_eq_right hr]
   · rw [(read _).2, (read _).1, e.symm_apply_apply, e.symm_apply_apply]
     have he : (e.symm (.inl false) ≤ j.castSucc ∧ j.castSucc < e.symm (.inl true)) ↔
-        (e.symm (.inl false) < j.succ ∧ j.succ ≤ e.symm (.inl true)) := by omega
+        (e.symm (.inl false) < j.succ ∧ j.succ ≤ e.symm (.inl true)) := by
+      simp only [Fin.le_def, Fin.lt_def, Fin.val_castSucc, Fin.val_succ]
+      omega
     simp only [he]
 
 def longDatum (Qf : CompactContinuationFamily (E := E) A B)
