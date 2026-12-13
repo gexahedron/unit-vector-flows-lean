@@ -95,12 +95,12 @@ local notation "Parameter" => ℝ × HilbertParameters
 local notation "incl" => cobordismFixedBoundary_sphereProductInclusion (Dart Edge)
 local notation "hω" => sphereProductForm_isSymplectic (Dart Edge)
 
-variable (low high : BraneData Model Target)
+variable (low high : JainFirst.NativeInterface.V2.BraneData (sphereProductModel (Dart Edge)) (Dart Edge → UnitSphere))
   {A B : StripData (sphereProductForm (Dart Edge))}
   (Qf : CompactContinuationFamily (E := Edge) A B)
   (Qr : CompactContinuationFamily (E := Edge) B A)
   (bf br c : HilbertParameters) (δ : ℝ)
-  {L₀ L₁ : Set Target} (hl : low.support = L₀) (hh : high.support = L₁)
+  {L₀ L₁ : Set (Dart Edge → UnitSphere)} (hl : low.support = L₀) (hh : high.support = L₁)
 
 local notation "Fam" => (fun b : Parameter ↦
   selectedCompactRelativeData Qf Qr bf br (Prod.fst b) (Prod.snd b))
@@ -119,7 +119,8 @@ def BasedFiniteLevel (left right : Key) (S : Cl) (k : ℤ) : Prop :=
     (w : ContinuationStrip (Fam (τ,c)) (Lo (τ,c)) (Hi (τ,c)) i.val o.val),
     left = endKey A o.val ∧ right = endKey A i.val ∧
     S = signedSquareClass labels false true w.map
-      (fun t ↦ hl.symm ▸ w.atLower t) (fun t ↦ hh.symm ▸ w.atUpper t) ∧
+      (fun t ↦ show w.map (t,chordStart) ∈ low.support from hl.symm.subset (w.atLower t))
+      (fun t ↦ show w.map (t,chordFinish) ∈ high.support from hh.symm.subset (w.atUpper t)) ∧
   ∃ (r : Parameter)
     (j₀ : SmoothEmbedding low.model Model ∞ low.carrier Target)
     (j₁ : SmoothEmbedding high.model Model ∞ high.carrier Target)
