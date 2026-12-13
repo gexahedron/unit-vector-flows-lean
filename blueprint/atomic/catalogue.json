@@ -29703,7 +29703,7 @@
       "id": "compact-comparisons--parameter-regularity",
       "title": "Select regular compact relative homotopies",
       "statement": "Select one relative parameter tuple c_* in the prescribed positive-radius product ball such that every required native zero of each of the three compact H^j_(tau,c_*) has surjective state-plus-real-neck derivative.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "compact-comparisons--parameter-local-zeros",
         "compact-comparisons--parameter-universal-onto",
@@ -29726,10 +29726,17 @@
         "JainFirst/Unconditional/RelativeParameterRegularity/CompactAudit.lean",
         "docs/validation/compact-parameter-regularity-ea58/README.md",
         "docs/validation/compact-parameter-regularity-ea58/checked.json",
-        "docs/validation/compact-parameter-regularity-ea58/audit.txt"
+        "docs/validation/compact-parameter-regularity-ea58/audit.txt",
+        "JainFirst/Validation/OriginalCompactPaperRegularParameter.lean",
+        "JainFirst/Validation/OriginalCompactPrimaryIndexedMembers.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelative.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelativeAudit.lean",
+        "docs/validation/review-compact-parameter-ea58/README.md",
+        "docs/validation/review-compact-parameter-ea58/checked.json",
+        "docs/validation/review-compact-parameter-ea58/audit.txt"
       ],
       "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. Use the exact compact positive-neck chart family and its derived countable cover; take the finite intersection before choosing c_*. The identity face is supplied separately and the selected broken limits remain the original six fixed members. Fixed-K regularity does not supply relative-family regularity.",
-      "evidence": "The earlier graph application exists_regular_compact_parameter uses the incoming torus and the ordinary sphere as two of its bases. Version 2 requires the incoming sphere at end 2, the outgoing sphere at end 0 and the ordinary torus at the stage before insertion. Select the single relative tuple on the two auxiliary sphere bases and the ordinary torus base. The two reversed homotopies require their own regularity argument. See docs/compact-bases-20261213.md.",
+      "evidence": "Formalized. exists_paper_regular_compact_parameter selects one relative tuple in every prescribed positive ball, with all six directed members fixed. The three outer data are the incoming sphere at end 2, the outgoing sphere at end 0 and the ordinary torus before insertion. CompactFibreRegular covers every full chord pair and every nonnegative neck. PR #441 at 71ee974cc. Fresh Lean checks cover 50 declarations, including 34 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/review-compact-parameter-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -29788,7 +29795,7 @@
       "id": "compact-comparisons--parameter-small-energy",
       "title": "Bound compact homotopy derivatives by small energy",
       "statement": "There are one positive mass threshold and one derivative constant such that every native strip of every retained compact H^j_(tau,c_*) satisfies the original closed-strip small-energy gradient estimate at every source point and radius 0<r<=1/4, uniformly over tau>=0.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "compact-comparisons--parameter-regularity",
         "continuation-analysis--parameter-data",
@@ -29815,10 +29822,15 @@
         "JainFirst/Unconditional/CompactHomotopySmallEnergy/Audit.lean",
         "docs/validation/compact-relative-small-energy-ea58/README.md",
         "docs/validation/compact-relative-small-energy-ea58/checked.json",
-        "docs/validation/compact-relative-small-energy-ea58/audit.txt"
+        "docs/validation/compact-relative-small-energy-ea58/audit.txt",
+        "JainFirst/Unconditional/CompactHomotopySmallEnergy/Paper.lean",
+        "JainFirst/Unconditional/CompactHomotopySmallEnergy/PaperAudit.lean",
+        "docs/validation/compact-sphere-small-energy-ea58/README.md",
+        "docs/validation/compact-sphere-small-energy-ea58/checked.json",
+        "docs/validation/compact-sphere-small-energy-ea58/audit.txt"
       ],
       "assumptions": "For each fixed graph, proper stage and replaced edge, retain the same three compact endpoint pairs underlying sphereIncoming, sphereOutgoing and torusIncoming. Retain all six already-selected directed compact comparison members from continuation-regularity. Use only the three required based round trips: the incoming auxiliary sphere U, the outgoing auxiliary sphere O, and the ordinary torus T. Each is the literal selectedCompactRelativeData of its ordered forward/reverse compact families and their original fixed parameters; its base datum, full chords, two fixed branes, original coefficient character and reference caps are unchanged. Fix the one positive weight delta before selecting any member or neck, with delta<1 and below the same endpoint spectral/rate cap. The selected relative parameter tuple c_* lies in one prescribed positive-radius finite-product ball and is retained in every later action; no member, section packet, endpoint, representative, cap or weight is independently reselected. The physical outgoing-sphere attachment is not inferred from same-datum final-frame conjugacy and remains a separate geometric input. The target is the original compact sphere product and both actual fixed branes are retained. The generic compact-family graph estimate is a supplier; its actual all-neck compact relative parameter/readout attachment must be established. No moving lower-track theorem is silently enlarged.",
-      "evidence": "The earlier graph application selected_compact_small_energy uses the incoming torus and the ordinary sphere as two of its bases. Version 2 requires the incoming sphere at end 2, the outgoing sphere at end 0 and the ordinary torus at the stage before insertion. Use the small-energy estimate on each corrected family, then take one mass threshold and one gradient bound for the three. See docs/compact-bases-20261213.md.",
+      "evidence": "Formalized. paper_compact_small_energy supplies a common positive threshold and one gradient constant on all three original compact comparisons, at all nonnegative necks and radii up to 1/4. The outer data are the incoming and outgoing auxiliary spheres and the ordinary torus before insertion. PR #440 at d95f9cfc5. Fresh Lean checks cover 19 declarations, including 18 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-sphere-small-energy-ea58/README.md.",
       "legacyId": "continuation-homotopies",
       "group": "Replacing one edge",
       "paper": "s31",
@@ -30070,7 +30082,7 @@
       "id": "compact-homotopies--composition-preglue-error",
       "title": "Bound the compact composition residual",
       "statement": "For the literal chord-flow chart splice U_b,tau of every retained matched index-zero compact comparison pair, the norm of its actual H_tau residual in the original weighted L4 target tends to zero as tau tends to infinity, uniformly over the finite retained pair carrier.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "continuation-analysis--end-jets",
         "compact-comparisons--parameter-regularity",
@@ -30107,17 +30119,11 @@
         "docs/validation/compact-composition-error-ea58/checked.json",
         "docs/validation/compact-composition-error-ea58/audit.txt"
       ],
-      "evidence": "Conditional on the corrected relative parameter selection in docs/compact-bases-20261213.md. three_based_composition bounds the actual weighted L4 residual of the compact chord-flow splice by any positive tolerance at all sufficiently large necks. The threshold is common to the three based round trips and every matched pair in their finite index-zero carriers. The argument includes the relative Hamiltonian. PR #395 at e57773c72. Fresh Lean checks cover 375 declarations, including 247 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-composition-error-ea58/README.md.",
+      "evidence": "Formalized. three_based_composition bounds the actual weighted L4 residual of the compact chord-flow splice by any positive tolerance at all sufficiently large necks. The threshold is common to the three based round trips and every matched pair in their finite index-zero carriers. The argument includes the relative Hamiltonian. PR #395 at e57773c72. Fresh Lean checks cover 375 declarations, including 247 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-composition-error-ea58/README.md. The corrected selection in exists_paper_regular_compact_parameter fixes the three ordered problems at auxiliary ends 2 and 0 and ordinary stage s. See docs/validation/review-compact-parameter-ea58/README.md.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
-      "legacyId": "continuation-homotopies",
-      "conditionalOn": [
-        {
-          "node": "compact-comparisons--parameter-regularity",
-          "hypothesis": "One relative tuple is regular simultaneously on the two auxiliary sphere bases and the ordinary torus base for the six fixed continuation members."
-        }
-      ]
+      "legacyId": "continuation-homotopies"
     },
     {
       "id": "compact-homotopies--composition-uniform-frames",
@@ -31573,7 +31579,7 @@
       "id": "compact-homotopy--fibre-coefficient",
       "title": "Control the compact fibre coefficient",
       "statement": "The matrix B of the first-jet formula satisfies |B(v)−B(w)| ≤ C|v−w| on a common smaller closed fibre ball, uniformly over the prescribed bounded frame jets.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "compact-comparisons--parameter-regularity"
       ],
@@ -31599,18 +31605,12 @@
         "docs/validation/compact-fibre-coefficient-ea58/checked.json",
         "docs/validation/compact-fibre-coefficient-ea58/audit.txt"
       ],
-      "evidence": "Conditional on the corrected relative parameter selection in docs/compact-bases-20261213.md. JainFirst.Unconditional.HomotopyFibreCoefficient.compact_fibre_coefficient controls the full first-jet matrix at every neck and source point on one smaller closed ball. The exact selected Hamiltonians and compatible structures enter the estimate with the original relative parameter and the real displacement. PR #369 at 489985104. Fresh Lean checks cover 36 declarations, including 29 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-fibre-coefficient-ea58/README.md.",
+      "evidence": "Formalized. JainFirst.Unconditional.HomotopyFibreCoefficient.compact_fibre_coefficient controls the full first-jet matrix at every neck and source point on one smaller closed ball. The exact selected Hamiltonians and compatible structures enter the estimate with the original relative parameter and the real displacement. PR #369 at 489985104. Fresh Lean checks cover 36 declarations, including 29 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-fibre-coefficient-ea58/README.md. The corrected selection in exists_paper_regular_compact_parameter fixes the three ordered problems at auxiliary ends 2 and 0 and ordinary stage s. See docs/validation/review-compact-parameter-ea58/README.md.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
       "legacyId": "continuation-homotopies",
-      "label": "Control the compact fibre coefficient",
-      "conditionalOn": [
-        {
-          "node": "compact-comparisons--parameter-regularity",
-          "hypothesis": "One relative tuple is regular simultaneously on the two auxiliary sphere bases and the ordinary torus base for the six fixed continuation members."
-        }
-      ]
+      "label": "Control the compact fibre coefficient"
     },
     {
       "id": "continuation--splice-distance",
