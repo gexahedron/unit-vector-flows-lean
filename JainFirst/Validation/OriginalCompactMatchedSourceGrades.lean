@@ -99,6 +99,7 @@ open JainFirst.Pairwise.GraphTrace JainFirst.Pairwise.GraphCoefficients
   JainFirst.Unconditional.ContinuationWeight JainFirst.Unconditional.OrdinaryStage
   JainFirst.Unconditional.StageRegularity JainFirst.Unconditional.ContinuationChordEnds
 
+set_option maxHeartbeats 45000000
 local notation "DataAt" => (fun n : ℕ ↦ selectedCompactRelativeData Qf Qr bf br (T n) c)
 local notation "Labels" => stripLabels (BraneData.support low) (BraneData.support high)
 local notation "ClassSpace" => PolygonClass (TopCat.of Target) Labels
@@ -106,7 +107,6 @@ local notation "Tag" => (Bool ⊕ Fin N)
 local notation "PathSpace" => {p : C(ChordInterval,Target) //
     p chordStart ∈ BraneData.support low ∧ p chordFinish ∈ BraneData.support high}
 
-set_option maxHeartbeats 45000000 in
 include hl hh in
 /-- On a supplied complete matched list, a source marked minus one or
 zero must have mark zero, every row has mark zero, and the physical
@@ -419,7 +419,7 @@ theorem infinite_measured_source_grades
   have hLower {r : ℝ} (hE : Tendsto (fun n ↦ (u (F.seq n)).energy) atTop (𝓝 r)) :
       (∑ j, (W j).energy) ≤ r :=
     seen_energy_le (D := DataAt) (low := fun _ _ ↦ low.support) (U := high.support)
-      (x := fun _ ↦ i.val) (y := fun _ ↦ o.val) (u := u) (σ := F.seq)
+      (x := fun _ ↦ i.val) (y := fun _ ↦ o.val) (u := u)
       F.all hSep (A := longDatum Qf Qr bf br e)
       (l := fun _ _ ↦ low.support) (h := fun _ _ ↦ high.support)
       (i := fun j ↦ (inp j).val) (o := fun j ↦ (out j).val) W
