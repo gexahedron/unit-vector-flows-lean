@@ -31,7 +31,7 @@ set_option Elab.async false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 12000000
-set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxHeartbeats 64000
 
 local instance actualWeakLp : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 local notation "R²" => EuclideanSpace ℝ (Fin 2)
@@ -114,7 +114,8 @@ local notation "GF" B:max => (fun x : Jet × (Fibre × ℝ) ↦
 
 section CoreReadout
 
-variable {B : EndBounds (D := D)} {P : C(Square,Target)} (E : Equation B P)
+variable {B : EndBounds (D := D)} {P : C(ChordInterval × ChordInterval,CobordismFixedBoundaryAmbient (D → UnitSphere))}
+    (E : EndEquation W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c B P)
 local notation "stateAt" => StripW1p δ E.planes 4
 local notation "member" σ:max => (relativeMovingTube W forward E.tube T₀ (T₀+σ))
 local notation "bg" z:max =>
@@ -143,6 +144,7 @@ private theorem fixedIncrement_coreReadout {x : stateAt} (hx : x ∈ E.tube.core
   obtain ⟨hG,hF⟩ := EndEquation.increment_match W forward j₀ j₁ K₀ T₀ δ
     Kplus Kminus bplus bminus c E hz hT (hdom z hz).1 (hdom z hz).2
   rw [hv] at hG hF
+  dsimp only at hG hF
   have hphys := (member σ).frame_continuationResidual_eq_coefficients
     (Datum (T₀+σ)) (b := x) hx' ξ hξ hj hz
   change E.sectionMap (x,σ) z = _
@@ -281,13 +283,15 @@ theorem EndTail.eventually_weakEquation_at_actual_increment
     apply close_factor sectionσ L w G hclose
     · have hc : ContinuousAt E.sectionMap (b,σ) := E.smooth.continuousOn.continuousAt
         ((E.tube.region_isOpen.prod isOpen_univ).mem_nhds ⟨hb,mem_univ _⟩)
-      exact hc.comp (continuous_id.prodMk continuous_const).continuousAt
+      exact hc.comp (f := fun y : State ↦ (y,σ)) (x := b)
+        (continuous_id.prodMk continuous_const).continuousAt
     · filter_upwards [full_measure_strip] with z hz
       have ht : ContinuousAt (spatialJetCoefficient Gσ (fiberHadamardFactor Fσ))
           (bg z,w z b) :=
         (continuousOn_spatialJetCoefficient hGσ.continuousOn hHσ.continuousOn).continuousAt
           ((hU.prod isOpen_ball).mem_nhds ⟨hbg z hz,hval hbA z⟩)
-      exact ht.comp (continuous_const.prodMk continuous_id).continuousAt
+      exact ht.comp (f := fun p : Fibre ↦ (bg z,p)) (x := w z b)
+        (continuous_const.prodMk continuous_id).continuousAt
     · rintro y ⟨hy,hyA⟩
       filter_upwards [full_measure_strip,hread hy hyA,hOffset,E.tube.fullBoundedValue_ae y]
         with z hz hy' h₀ hv
@@ -338,7 +342,7 @@ theorem EndTail.eventually_weakEquation_at_actual_increment
   exact heq
 
 /-- info: 'JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_weakEquation_at_actual_increment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+#guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_weakEquation_at_actual_increment
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference

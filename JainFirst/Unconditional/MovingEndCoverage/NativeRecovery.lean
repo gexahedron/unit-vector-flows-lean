@@ -6,7 +6,7 @@ public import JainFirst.Unconditional.MovingEndFrames.Increment
 public import JainFirst.Pairwise.NativeRelativeContinuationSectionMovingJointRecovery
 public import JainFirst.Unconditional.ContinuationBreakingPreglue.Main
 import all JainFirst.Floer.ContinuationCore
-import all JainFirst.Native.BlockF2TraceBound
+public import JainFirst.Unconditional.ContinuationBreakingFrames.UniformSections
 
 /-! Recover the native strip of the one already chosen moving-end correction.
 The two signs enter only through their exact preglue exteriors and full labels.
@@ -25,7 +25,6 @@ open Floer Floer.V4 Analysis NativeInterface.V2 Unconditional.ContinuationData
   NativeRelativeContinuationMoving.Readout
 open JainFirst.Unconditional.ContinuationBreakingFrames JainFirst.Unconditional.MovingEndCoverage
 open JainFirst.Native.StripAnalysis
-open JainFirst.Native.Slice.Block (stripClosed_mem_nhds uniqueDiffOn_closedStrip)
 open JainFirst.Unconditional.ContinuationNearbyCoordinates
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Pairwise.TrineAmbient.PhysicalPhaseSlices
@@ -135,18 +134,18 @@ private theorem signed_preglue_longitudinal_two
   have hη : 0 < η := hδ.trans_lt (lt_min hrL hrR)
   have hjL : AmbientTailJets F (fun z ↦ gL z.2) true η := by
     have h₁ : AmbientTailJets (incl ∘ stripMap u.map) (fun z ↦ gL z.2) true rL := hL true
-    have h₂ := (h₁.longitudinal a (by intro z; simp)).mono_rate (min_le_left _ _)
+    have h₂ := (h₁.longitudinal a (by intro z; simp)).mono_rate (min_le_left rL rR)
     exact h₂.of_eventually_equal (a := l)
       (fun z hz hza ↦ congrArg incl (hl z hz (show z.1 < -l from hza).le))
   have hjR : AmbientTailJets F (fun z ↦ gR z.2) false η := by
     have h₁ : AmbientTailJets (incl ∘ stripMap v.map) (fun z ↦ gR z.2) false rR := hR false
-    have h₂ := (h₁.longitudinal b (by intro z; simp)).mono_rate (min_le_right _ _)
+    have h₂ := (h₁.longitudinal b (by intro z; simp)).mono_rate (min_le_right rL rR)
     exact h₂.of_eventually_equal (a := r)
       (fun z hz hza ↦ congrArg incl (hr z hz (show r < z.1 from hza).le))
   obtain ⟨CL,RL,_,_,hLeft⟩ := hjL 1
   obtain ⟨CR,RR,_,_,hRight⟩ := hjR 1
   have hc : ContinuousOn (stripLongitudinal F) S₀ :=
-    (hF.continuousOn_fderivWithin uniqueDiffOn_closedStrip (by simp)).clm_apply continuousOn_const
+    (hF.continuousOn_fderivWithin uniqueDiffOn_closedStrip_sections (by simp)).clm_apply continuousOn_const
   have hd : DifferentiableOn ℝ F S₀ := hF.differentiableOn (by simp)
   have hBound (g : ℝ → Ambient) (hg : DifferentiableOn ℝ g (Icc (0 : ℝ) 1))
       {z : Point} (hz : z ∈ S₀) :
@@ -166,11 +165,14 @@ private theorem signed_preglue_longitudinal_two
         (mul_le_mul_of_nonneg_right (le_max_left CL CR) (Real.exp_nonneg _)))
   apply MemLp.ae_eq ?_ hL2
   filter_upwards [full_measure_strip] with z hz
-  exact DFunLike.congr_fun (fderivWithin_of_mem_nhds (stripClosed_mem_nhds hz)) ds
+  exact DFunLike.congr_fun (fderivWithin_of_mem_nhds (show S₀ ∈ 𝓝 z from
+    mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)
+      (fun _ h ↦ Ioo_subset_Icc_self h))) ds
 
 section Recover
 
-variable {B : EndBounds (D := D)} {P : C(Square,Target)} (E : Equation B P)
+variable {B : EndBounds (D := D)} {P : C(ChordInterval × ChordInterval,CobordismFixedBoundaryAmbient (D → UnitSphere))}
+    (E : EndEquation W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c B P)
 local notation "State" => StripW1p δ E.planes 4
 local notation "member" σ:max => (relativeMovingTube W forward E.tube T₀ (T₀+σ))
 
@@ -185,10 +187,10 @@ private theorem nativeAt_same_weak (hω : form.IsNondegenerate)
     (hEmb : Manifold.IsSmoothEmbedding (𝓘(ℝ).prod I₀)
       (ModelWithCorners.prod 𝓘(ℝ,ℂ) I) ∞ (NativeSelectedContinuationZeroCharts.boundaryTrackGraph g))
     (hLag : ∀ s, hω.IsLagrangianEmbedding I₀ (fun p ↦ g (s,p)))
-    (hRan : ∀ s, range (fun p ↦ g (s,p)) = Lower (T₀+σ) (stripParameter s))
+    (hRan : ∀ s, range (fun p ↦ g (s,p)) = (Lower (T₀+σ)) (stripParameter s))
     {input output : C(ChordInterval,Target)}
     (hEnds : ∀ t, P (chordStart,t) = output t ∧ P (chordFinish,t) = input t)
-    (hPSides : ∀ q, P (q,chordStart) ∈ Lower T₀ q ∧ P (q,chordFinish) ∈ Upper q)
+    (hPSides : ∀ q, P (q,chordStart) ∈ (Lower T₀) q ∧ P (q,chordFinish) ∈ Upper q)
     (hCentre : Lon P)
     (hWeak : ∀ᵐ z ∂ν, let ξ := (member σ).fullBoundedValue x z
       SpatialStripTube.coordinateWeakDerivative x z ds +
@@ -250,7 +252,9 @@ private theorem nativeAt_same_weak (hω : form.IsNondegenerate)
     filter_upwards [full_measure_strip,hWeak,S.coordinateWeakDerivative_ae_fderiv hδ.le x hξ']
       with z hz heq hd
     change SpatialStripTube.coordinateWeakDerivative x z = fderiv ℝ ξ z at hd
-    rw [← fderivWithin_of_mem_nhds (stripClosed_mem_nhds hz)] at hd
+    rw [← fderivWithin_of_mem_nhds (show S₀ ∈ 𝓝 z from
+      mem_of_superset ((isOpen_Ioo.preimage continuous_snd).mem_nhds hz)
+        (fun _ h ↦ Ioo_subset_Icc_self h))] at hd
     change SpatialStripTube.coordinateWeakDerivative x z ds +
       S.continuationPrincipalInFrame D' z (ξ z) (SpatialStripTube.coordinateWeakDerivative x z dt) +
       S.continuationZerothResidualInFrame D' z (ξ z) = 0 at heq
@@ -258,7 +262,7 @@ private theorem nativeAt_same_weak (hω : form.IsNondegenerate)
     exact heq
   obtain ⟨hJ,hZ⟩ := S.contDiffOn_continuationCoefficients incl D' hω
   have hd : ContinuousOn (fderivWithin ℝ ξ S₀) openStrip :=
-    (hξ.continuousOn_fderivWithin uniqueDiffOn_closedStrip (by simp)).mono
+    (hξ.continuousOn_fderivWithin uniqueDiffOn_closedStrip_sections (by simp)).mono
       (fun _ hz ↦ Ioo_subset_Icc_self hz)
   have hξFeature : ContinuousOn (fun z ↦ (z,ξ z)) openStrip :=
     continuousOn_id.prodMk hξ'.continuousOn
@@ -287,7 +291,7 @@ private theorem nativeAt_same_weak (hω : form.IsNondegenerate)
     (moving_structure_at_boundedLength Kplus Kminus bplus bminus T c)
     (S.map x) hSmooth hEq hL2
   have hWhole (q : ChordInterval) :
-      S.map x (q,chordStart) ∈ Lower T q ∧ S.map x (q,chordFinish) ∈ Upper q := by
+      S.map x (q,chordStart) ∈ (Lower T) q ∧ S.map x (q,chordFinish) ∈ Upper q := by
     obtain ⟨r,rfl⟩ := stripParameterHomeomorph.surjective q
     induction r using EReal.rec with
     | bot =>
@@ -308,10 +312,12 @@ end Recover
 section Negative
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-  {L₀ L₁ : Set Target} {i x y : HamiltonianChord A L₀ L₁}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {i x y : HamiltonianChord A L₀ L₁}
   (C : ChordFlowCoordinates A L₀ L₁ x.val Z)
-  (w : ContinuationStrip (Datum T₀) (Lower T₀) Upper i.val x.val) (u : Strip A x y)
-  {X : Retained u.map w.map (negativeBreakingPreglue C w u) (fun t ↦ -t)}
+  (w : ContinuationStrip (translatedData Kplus Kminus bplus bminus T₀ c)
+    (fun q ↦ cobordismFixedBoundaryLower (profile W forward T₀ q) K₀)
+    (fun _ : ChordInterval ↦ range j₁) i.val x.val) (u : Strip A x y)
+  {X : EndFamilyAt W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c u.map w.map (negativeBreakingPreglue C w u) (fun t ↦ -t)}
   {V : (ℝ × ℝ) → ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) ×
       (D → EuclideanSpace ℝ (Fin 2))) ≃L[ℝ]
     ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) × (D → EuclideanSpace ℝ (Fin 2)))}
@@ -331,19 +337,21 @@ theorem EndTail.eventually_native_negative
       Manifold.IsSmoothEmbedding (𝓘(ℝ).prod I₀) (ModelWithCorners.prod 𝓘(ℝ,ℂ) I) ∞
         (NativeSelectedContinuationZeroCharts.boundaryTrackGraph (track T)) ∧
       (∀ s, hω.IsLagrangianEmbedding I₀ (fun p ↦ track T (s,p))) ∧
-      ∀ s, range (fun p ↦ track T (s,p)) = Lower T (stripParameter s))
+      ∀ s, range (fun p ↦ track T (s,p)) = (Lower T) (stripParameter s))
     (hw : ContinuationStripFullEndJets w δ) (hu : ContinuationStripFullEndJets u.toContinuation δ)
     {N : ℝ} (hN : NegativeBreakingPreglueAt C w u N) :
     ∀ᶠ R in atTop, ∀ h : Q.start ≤ R,
-      ∃ v : ContinuationStrip (Datum (Q.length R h)) (Lower (Q.length R h)) Upper
-        i.val y.val, v.map = Q.read R h := by
+      ∃ v : ContinuationStrip
+        (Datum (EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h))
+        (Lower (EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h)) Upper
+        i.val y.val, v.map = EndTail.read W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h := by
   have hW := EndTail.eventually_weakEquation_at_actual_increment W forward j₀ j₁ K₀ T₀ δ
     Kplus Kminus bplus bminus c Q hω hδ.le
   filter_upwards [hW,eventually_ge_atTop N] with R hWeak hR h
   let E := X.equation R (Q.start_le.trans h)
   let b := (Q.state R h).1
   let σ := (Q.state R h).2
-  let T := Q.length R h
+  let T := EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h
   obtain ⟨hx,hσ,_,_,_,_⟩ := Q.corrected R h
   obtain ⟨hg,hEmb,hLag,hRan⟩ := hTrack T
   have hAt := hN.at_length R hR
@@ -366,10 +374,12 @@ end Negative
 section Positive
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-  {L₀ L₁ : Set Target} {o x y : HamiltonianChord A L₀ L₁}
+  {L₀ L₁ : Set (CobordismFixedBoundaryAmbient (D → UnitSphere))} {o x y : HamiltonianChord A L₀ L₁}
   (C : ChordFlowCoordinates A L₀ L₁ x.val Z)
-  (w : ContinuationStrip (Datum T₀) (Lower T₀) Upper x.val o.val) (u : Strip A y x)
-  {X : Retained w.map u.map (positiveBreakingPreglue C w u) (fun t ↦ t)}
+  (w : ContinuationStrip (translatedData Kplus Kminus bplus bminus T₀ c)
+    (fun q ↦ cobordismFixedBoundaryLower (profile W forward T₀ q) K₀)
+    (fun _ : ChordInterval ↦ range j₁) x.val o.val) (u : Strip A y x)
+  {X : EndFamilyAt W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c w.map u.map (positiveBreakingPreglue C w u) (fun t ↦ t)}
   {V : (ℝ × ℝ) → ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) ×
       (D → EuclideanSpace ℝ (Fin 2))) ≃L[ℝ]
     ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) × (D → EuclideanSpace ℝ (Fin 2)))}
@@ -389,19 +399,21 @@ theorem EndTail.eventually_native_positive
       Manifold.IsSmoothEmbedding (𝓘(ℝ).prod I₀) (ModelWithCorners.prod 𝓘(ℝ,ℂ) I) ∞
         (NativeSelectedContinuationZeroCharts.boundaryTrackGraph (track T)) ∧
       (∀ s, hω.IsLagrangianEmbedding I₀ (fun p ↦ track T (s,p))) ∧
-      ∀ s, range (fun p ↦ track T (s,p)) = Lower T (stripParameter s))
+      ∀ s, range (fun p ↦ track T (s,p)) = (Lower T) (stripParameter s))
     (hw : ContinuationStripFullEndJets w δ) (hu : ContinuationStripFullEndJets u.toContinuation δ)
     {N : ℝ} (hN : PositiveBreakingPreglueAt C w u N) :
     ∀ᶠ R in atTop, ∀ h : Q.start ≤ R,
-      ∃ v : ContinuationStrip (Datum (Q.length R h)) (Lower (Q.length R h)) Upper
-        y.val o.val, v.map = Q.read R h := by
+      ∃ v : ContinuationStrip
+        (Datum (EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h))
+        (Lower (EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h)) Upper
+        y.val o.val, v.map = EndTail.read W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h := by
   have hW := EndTail.eventually_weakEquation_at_actual_increment W forward j₀ j₁ K₀ T₀ δ
     Kplus Kminus bplus bminus c Q hω hδ.le
   filter_upwards [hW,eventually_ge_atTop N] with R hWeak hR h
   let E := X.equation R (Q.start_le.trans h)
   let b := (Q.state R h).1
   let σ := (Q.state R h).2
-  let T := Q.length R h
+  let T := EndTail.length W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c Q R h
   obtain ⟨hx,hσ,_,_,_,_⟩ := Q.corrected R h
   obtain ⟨hg,hEmb,hLag,hRan⟩ := hTrack T
   have hAt := hN.at_length R hR
@@ -412,7 +424,9 @@ theorem EndTail.eventually_native_positive
       rw [show (z+((0 : ℝ),0)) = z from add_zero z]
       exact hAt.central z hz (by linarith)
     · intro z hz hs
-      simpa only [sub_eq_add_neg,Prod.neg_mk,neg_zero] using hAt.beyond z hz hs
+      have hb := hAt.beyond z hz hs
+      simp only [sub_eq_add_neg,Prod.neg_mk,neg_zero] at hb
+      exact hb
   exact nativeAt_same_weak W forward j₀ j₁ K₀ T₀ δ Kplus Kminus bplus bminus c E
     hω hδ hj₁ (x := b) hx (σ := σ) hσ (track T) hg hEmb hLag hRan
     (fun t ↦ ⟨hAt.atOutput t,hAt.atInput t⟩)
@@ -422,11 +436,11 @@ end Positive
 
 
 /-- info: 'JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_native_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+#guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_native_negative
 
 /-- info: 'JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_native_positive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
+#guard_msgs (whitespace := lax) in
 #print axioms JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference.EndTail.eventually_native_positive
 
 end JainFirst.Pairwise.NativeRelativeContinuationMoving.Reference
