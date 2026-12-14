@@ -36636,21 +36636,82 @@
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
-          "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4."
+          "scope": "Identifies the kernel inclusion tested by the original finite-stage induction."
         },
         {
           "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
-          "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4."
+          "scope": "Explains the direction of the implication needed for each inserted edge."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEdgeReplacement/Paper.lean",
+          "scope": "Gives the implication on the chosen pair of ordinary operators with the selected moving and compact data."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEdgeReplacement/Incoming.lean",
+          "scope": "Defines the kernel inclusion on the original ordinary stage weights."
+        },
+        {
+          "path": "JainFirst/Unconditional/FirstTorusOrder/Choose.lean",
+          "scope": "Selects the six directed compact families and all three based homotopies at each retained stage."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundarySelectedGraphCompact.lean",
+          "scope": "Recovers the required compactification using the signed incoming ends for that stage."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundarySelectedGraphSignedWitness.lean",
+          "scope": "Gives a single positive bound for the signed incoming ends of all proper stages."
+        },
+        {
+          "path": "JainFirst/Unconditional/RelativeParameterRegularity/Selected.lean",
+          "scope": "Uses the same relative parameter at all ordered endpoint pairs."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinary.lean",
+          "scope": "Proves finiteness of the original chord and isolated-orbit carriers at the terminal stage."
+        },
+        {
+          "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+          "scope": "The finite-set induction in the graph intersection proof uses the kernel inclusion of Lemma 4.4."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTerminalWitness/Moving.lean",
+          "scope": "Selects the primary families for both directions and a single relative parameter over all the stage and chord pairs of one edge."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTerminalWitness/Step.lean",
+          "scope": "Applies edge replacement to every proper stage of that edge on the supplied ordinary family."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTerminalWitness/Paper.lean",
+          "scope": "Uses finite-set induction and actual finite enumeration to give a kernel vector outside the image."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedTerminalWitness/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 37 owned declarations, including 32 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-terminal-witness-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-terminal-witness-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for d0b944509."
+        },
+        {
+          "path": "docs/validation/selected-terminal-witness-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "reviewBasis": [
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-terminal-witness-ea58/README.md"
       ],
-      "nodeSha256": "679f59b3273dfb6846a7cc655edd8a6e717621726369393a0b18bc9d5fae1024",
+      "nodeSha256": "8adddee4c5b7b70fb01c4ae4237335ff720f568ed08ecdd7fd7a188ebb442289",
       "proofStep": {
         "statement": "",
-        "scope": "Apply the selected edge implications to transport the failure of the kernel inclusion from the empty stage to the full edge set.",
+        "scope": "Formalized. The theorem terminal_witness gives a vector in the kernel outside the image of the full ordinary operator. Each edge implication uses the fixed ordinary family, the original incidence order and its generic circulation. PR #531 at d0b944509. Fresh Lean checks cover 37 declarations, including 32 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-terminal-witness-ea58/README.md.",
         "consumers": [
           "graph-intersection"
         ]
@@ -36671,10 +36732,10 @@
         "blueprint/math-references.json",
         "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
-      "nodeSha256": "95f26bbca89f599e35a8ef742534686ce47738d3df08475e69f47228fa095873",
+      "nodeSha256": "bc186332790daed77bbd7215eeea0de80db3a0031dbfb8f27170f27f21cdb942",
       "proofStep": {
         "statement": "thm:intersection",
-        "scope": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints.",
+        "scope": "Use the full-stage obstruction on the chosen data to obtain a point in the intersection of the unperturbed graph constraints.",
         "consumers": [
           "target"
         ]
@@ -70855,7 +70916,14 @@
     "JainFirst/Unconditional/SelectedBaseWitness/Audit.lean": "f6b2f6e77c37c5383a6171bd829a6bed28bf893c4b357d7d8b7f25434a5b9063",
     "docs/validation/selected-base-witness-ea58/README.md": "44d943c873afa3ea872554134c1ec0c3cb53c0c2f25b190f5b61db94d61eca46",
     "docs/validation/selected-base-witness-ea58/checked.json": "05ef939fa168db8ec621d318e8a8ba511551fc2e10754e40e272173957017fe6",
-    "docs/validation/selected-base-witness-ea58/audit.txt": "07be13fc92eb6cfc09ebaf6eeb8e7edad6ed17da998d970c9d91c5102607c259"
+    "docs/validation/selected-base-witness-ea58/audit.txt": "07be13fc92eb6cfc09ebaf6eeb8e7edad6ed17da998d970c9d91c5102607c259",
+    "JainFirst/Unconditional/SelectedTerminalWitness/Moving.lean": "729d3dc8ac77f5c0e7d3f82ae29b51eb11996e87159bfd3e1b1ed62eebb2dcb1",
+    "JainFirst/Unconditional/SelectedTerminalWitness/Step.lean": "cafef9eaac60b1143bb5109d1db4f744543edc74c5240a430ba9dc9c760ee7a6",
+    "JainFirst/Unconditional/SelectedTerminalWitness/Paper.lean": "d56bbf1d8c049908b940214b12d7c6147c629918ede6961d79c61a4deeca5e1e",
+    "JainFirst/Unconditional/SelectedTerminalWitness/Audit.lean": "8e368dcd806d5f7af4a260ec95acfcc1d694afcfbc8e4b7a75d343e0a688b299",
+    "docs/validation/selected-terminal-witness-ea58/README.md": "7b4ac9696992af40ff86343377d41006088c2cc384fceef8fb29319ff8d091a9",
+    "docs/validation/selected-terminal-witness-ea58/checked.json": "5028db740e4fa35c00e120d7e25f7acc79ee510301651f86f5662d4bf67ffc27",
+    "docs/validation/selected-terminal-witness-ea58/audit.txt": "b7d178e37fdf425f28413a5285637b40dbdacdee69b9dbcee3f3668e8ede24c7"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -71072,9 +71140,8 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 619,
-    "open": 2,
-    "conditional": 1
+    "proved": 620,
+    "open": 2
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",

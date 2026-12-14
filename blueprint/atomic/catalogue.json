@@ -33181,7 +33181,7 @@
       "id": "terminal-kernel-witness",
       "title": "Find a terminal kernel vector outside the image",
       "statement": "At the full edge stage, ker d_E is not contained in im d_E.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "base-kernel-witness",
         "edge-replacement",
@@ -33189,10 +33189,25 @@
       ],
       "files": [
         "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
-        "JainFirst/Pairwise/RetractedEdgeComparison.lean"
+        "JainFirst/Pairwise/RetractedEdgeComparison.lean",
+        "JainFirst/Unconditional/SelectedEdgeReplacement/Paper.lean",
+        "JainFirst/Unconditional/SelectedEdgeReplacement/Incoming.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Choose.lean",
+        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundarySelectedGraphCompact.lean",
+        "JainFirst/Pairwise/NativeCylindricalIndexTwoBoundarySelectedGraphSignedWitness.lean",
+        "JainFirst/Unconditional/RelativeParameterRegularity/Selected.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinary.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/SelectedTerminalWitness/Moving.lean",
+        "JainFirst/Unconditional/SelectedTerminalWitness/Step.lean",
+        "JainFirst/Unconditional/SelectedTerminalWitness/Paper.lean",
+        "JainFirst/Unconditional/SelectedTerminalWitness/Audit.lean",
+        "docs/validation/selected-terminal-witness-ea58/README.md",
+        "docs/validation/selected-terminal-witness-ea58/checked.json",
+        "docs/validation/selected-terminal-witness-ea58/audit.txt"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. Keep the four oriented comparisons at each replacement, with the original upper and lower order and the actual auxiliary operators.",
-      "evidence": "Apply the selected edge implications to transport the failure of the kernel inclusion from the empty stage to the full edge set.",
+      "evidence": "Formalized. The theorem terminal_witness gives a vector in the kernel outside the image of the full ordinary operator. Each edge implication uses the fixed ordinary family, the original incidence order and its generic circulation. PR #531 at d0b944509. Fresh Lean checks cover 37 declarations, including 32 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-terminal-witness-ea58/README.md.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
@@ -33202,7 +33217,7 @@
       "id": "graph-intersection",
       "title": "Show the vertex and edge constraints meet",
       "statement": "For every finite loopless bridgeless cubic graph the vertex and edge constraints intersect, L_V ∩ L_E ≠ ∅.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "terminal-kernel-witness",
         "joint--final-hamiltonian",
@@ -33213,17 +33228,11 @@
         "JainFirst/Floer/UnperturbedChords.lean"
       ],
       "assumptions": "In the nonempty case use one finite family of stage counts throughout. In the disjoint case select its terminal Hamiltonian to be zero from the outset.",
-      "evidence": "RetractedFiniteCountWitness.intersection supplies the contradiction for a given family. Disjointness would give no terminal chord, so the zero generator space would satisfy the kernel inclusion. For the empty graph the empty assignment lies in both constraints.",
+      "evidence": "Use the full-stage obstruction on the chosen data to obtain a point in the intersection of the unperturbed graph constraints.",
       "legacyId": "intersection",
       "group": "The graph theorem",
       "paper": "s6",
       "paperLabel": "Theorem 6.4",
-      "conditionalOn": [
-        {
-          "node": "terminal-kernel-witness",
-          "hypothesis": "For the same family with the prescribed terminal Hamiltonian, the kernel of d_E contains a vector outside its image."
-        }
-      ],
       "paperResult": "thm:intersection"
     }
   ],
