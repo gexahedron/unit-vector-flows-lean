@@ -120,7 +120,7 @@ theorem exists_retained_pairSquare_ends (ε : ℝ) (hε : 0 < ε) (hπ : ε < Re
     intro n hn s hs
     apply hn s
     intro j
-    rw [Subsingleton.elim j 0]
+    rw [show j = 0 from Fin.eq_zero j]
     exact hs
   let P : TrineHeightCriticalBoundaryProfile (fun n ↦ (u n).val) :=
     ⟨χ,hχ,σ,hσ,c 0,p 0,z,hBoundary,hConc,hIn,hOut.symm,hZero,hStat,rfl,hE,hTail⟩

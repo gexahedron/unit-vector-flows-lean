@@ -71,7 +71,8 @@ variable {ε : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi}
 
 local notation "D" => K.family.data K.parameter
 
-variable {A : TrineHeightSourceGluingFiniteFamilyData D K.weight K.rate}
+variable {A : TrineHeightSourceGluingFiniteFamilyData
+    (K.family.data K.parameter) K.weight K.rate}
   {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) K.weight_pos.le}
   {C : TrineCoherentCorrectionFamily A K.weight_pos.le Csl}
   (H : NativeTrineCoherentCollar.CollarFamily C K.weight_pos)

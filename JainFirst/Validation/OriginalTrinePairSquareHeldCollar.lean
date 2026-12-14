@@ -54,7 +54,8 @@ def retainedPairSquareCarrier (b : PairSquare.Broken (nativeLabelChord i)) :
   ⟨i,i,z,(nativeLabelIsolatedHomeomorph (x := z) (y := i)).symm b.2.2,
     (nativeLabelIsolatedHomeomorph (x := i) (y := z)).symm b.2.1⟩
 
-variable {A : TrineHeightSourceGluingFiniteFamilyData D K.weight K.rate}
+variable {A : TrineHeightSourceGluingFiniteFamilyData
+    (K.family.data K.parameter) K.weight K.rate}
   {Csl : ∀ b, TrinePhysicalTwoPhaseSlices (A.branches b).inverse (A.source_data b) K.weight_pos.le}
   {C : TrineCoherentCorrectionFamily A K.weight_pos.le Csl}
   (H : NativeTrineCoherentCollar.CollarFamily C K.weight_pos)
