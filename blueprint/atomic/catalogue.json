@@ -32367,7 +32367,7 @@
       "id": "vertex-zero--nilpotent",
       "title": "Exclude cycles in the homotopy error",
       "statement": "The directed support of dh + hd on the ordinary split module is acyclic.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--crossing-energy",
         "vertex-zero--small-round-trip",
@@ -32388,10 +32388,30 @@
         "JainFirst/Pairwise/StripFullWindowArea.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
         "JainFirst/Floer/ContinuationCurvature.lean",
-        "JainFirst/Floer/StripOrbitEnergy.lean"
+        "JainFirst/Floer/StripOrbitEnergy.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Paper.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Matrix.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Caps.lean",
+        "JainFirst/Unconditional/FixedContinuationChain/CompactChain.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelative.lean",
+        "JainFirst/Pairwise/SmallRoundTrip.lean",
+        "JainFirst/Pairwise/CrossingEnergy.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/CompactPhysical.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/SelectedTorusError/Word.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Level.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Closed.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Count.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Crossing.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Gauge.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Paper.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Audit.lean",
+        "docs/validation/selected-torus-error-ea58/README.md",
+        "docs/validation/selected-torus-error-ea58/checked.json",
+        "docs/validation/selected-torus-error-ea58/audit.txt"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Here d counts rigid autonomous strips and h counts state-index −1 strips of the selected relative family. For a cycle use a nonzero product summand at every arrow. Its closed string has equal numbers of both kinds of strip, with possibly different finite necks. Compare with a stationary strip, keeping all endpoint corrections.",
-      "evidence": "Apply the cycle exclusion theorem to the selected torus error. The closed strings must use the same fixed maps and the actual finite count of relative members of state index −1.",
+      "evidence": "Formalized. At the empty stage, torus_cycle_free excludes every nonempty directed cycle in the support of dh + hd for the actual isolated-orbit differential and the finite relative count of state index −1. Both matrices use the ordinary torus row of the based identity. PR #515 at 21a07ebae. Fresh Lean checks cover 343 declarations, including 320 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-torus-error-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -32402,7 +32422,7 @@
       "id": "vertex-zero--incidence-order",
       "title": "Keep q fixed under a transposition",
       "statement": "Interchanging positions (12) or (23) at one vertex leaves its scalar q unchanged when the other vertices retain their order.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "vertex-zero--split-square",
         "vertex-zero--nilpotent",
@@ -32424,25 +32444,11 @@
         "JainFirst/Pairwise/GraphNativeCount.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Use the same auxiliary operator Q for both orders. The acyclic support makes dh+hd nilpotent. Hence RI is invertible, and I is an isomorphism by the chord bound. Compare the two scalar squares through Q² and cancel the identical contributions from all other vertices.",
-      "evidence": "JainFirst.Pairwise.VertexOrder.incidence_order proves the cancellation of all unaffected summands after transferring both scalar squares to the same auxiliary operator. The applied comparison identities, the common end and the split square remain premises. Source 86d618919 in PR #350 passed fresh checks of all four declarations, including one private declaration. See docs/validation/vertex-order-invariance-ea58/README.md.",
+      "evidence": "Apply incidence_order to the two actual torus comparisons. Both must reach one auxiliary end with the same operator and satisfy the chord bound.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "Lemma 6.2",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--split-square",
-          "hypothesis": "For both orders the ordinary square is the sum of the same four-chord diagonal function on the ordered inverse weights, times the identity."
-        },
-        {
-          "node": "vertex-zero--nilpotent",
-          "hypothesis": "In both based comparisons the actual homotopy errors have acyclic support. Use the same maps and homotopies as in the underlying based identities and chain equations."
-        },
-        {
-          "node": "vertex-zero--common-torus-end",
-          "hypothesis": "Both forward maps intertwine their ordinary operator with the identical auxiliary operator on at most 4^|V| chords."
-        }
-      ],
       "paperResult": "lem:order"
     },
     {
