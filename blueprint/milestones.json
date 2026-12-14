@@ -15399,7 +15399,7 @@
       "id": "vertex-zero--nilpotent",
       "title": "Exclude cycles in the homotopy error",
       "statement": "The directed support of dh + hd on the ordinary split module is acyclic.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "vertex-zero--crossing-energy",
         "vertex-zero--small-round-trip",
@@ -15420,29 +15420,35 @@
         "JainFirst/Pairwise/StripFullWindowArea.lean",
         "JainFirst/Pairwise/HamiltonianImageContinuationClassArea.lean",
         "JainFirst/Floer/ContinuationCurvature.lean",
-        "JainFirst/Floer/StripOrbitEnergy.lean"
+        "JainFirst/Floer/StripOrbitEnergy.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Paper.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Matrix.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Caps.lean",
+        "JainFirst/Unconditional/FixedContinuationChain/CompactChain.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelative.lean",
+        "JainFirst/Pairwise/SmallRoundTrip.lean",
+        "JainFirst/Pairwise/CrossingEnergy.lean",
+        "JainFirst/Unconditional/AutonomousContinuationWeights/CompactPhysical.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/SelectedTorusError/Word.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Level.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Closed.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Count.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Crossing.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Gauge.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Paper.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Audit.lean",
+        "docs/validation/selected-torus-error-ea58/README.md",
+        "docs/validation/selected-torus-error-ea58/checked.json",
+        "docs/validation/selected-torus-error-ea58/audit.txt"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Here d counts rigid autonomous strips and h counts state-index −1 strips of the selected relative family. For a cycle use a nonzero product summand at every arrow. Its closed string has equal numbers of both kinds of strip, with possibly different finite necks. Compare with a stationary strip, keeping all endpoint corrections.",
-      "evidence": "JainFirst.Floer.TorusHomotopy.compact_error_acyclic rules out a nonempty cycle from the finite strip counts, the uniform curvature bound and the stationary comparison for the signed closed class. The matched-index comparison and the actual based count are geometric inputs. Source b100797f2 in PR #349 passed a fresh 29-declaration audit including 11 private declarations. See docs/validation/torus-homotopy-acyclic-ea58/README.md.",
+      "evidence": "Formalized. At the empty stage, torus_cycle_free excludes every nonempty directed cycle in the support of dh + hd for the actual isolated-orbit differential and the finite relative count of state index −1. Both matrices use the ordinary torus row of the based identity. PR #515 at 21a07ebae. Fresh Lean checks cover 343 declarations, including 320 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-torus-error-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Exclude cycles in the error",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--crossing-energy",
-          "hypothesis": "Every nonzero ordinary differential entry has an isolated representative of energy π."
-        },
-        {
-          "node": "vertex-zero--small-round-trip",
-          "hypothesis": "The target maxima of the length curvature are integrable. Their integrals over all nonnegative necks have a bounded range and supremum below π."
-        },
-        {
-          "node": "compact-comparisons--based-homotopy-identities",
-          "hypothesis": "Use the finite state-index −1 count at the selected relative parameter and the underlying matched-index and class-area comparisons with the stationary source for every closed string of those levels and isolated rigid orbits."
-        }
-      ]
+      "label": "Exclude cycles in the error"
     },
     {
       "id": "continuation-homotopies",
@@ -17194,7 +17200,7 @@
       "id": "vertex-zero--incidence-order",
       "title": "Keep q fixed under a transposition",
       "statement": "Interchanging positions (12) or (23) at one vertex leaves its scalar q unchanged when the other vertices retain their order.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "vertex-zero--split-square",
         "vertex-zero--nilpotent",
@@ -17216,25 +17222,11 @@
         "JainFirst/Pairwise/GraphNativeCount.lean"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Use the same auxiliary operator Q for both orders. The acyclic support makes dh+hd nilpotent. Hence RI is invertible, and I is an isomorphism by the chord bound. Compare the two scalar squares through Q² and cancel the identical contributions from all other vertices.",
-      "evidence": "JainFirst.Pairwise.VertexOrder.incidence_order proves the cancellation of all unaffected summands after transferring both scalar squares to the same auxiliary operator. The applied comparison identities, the common end and the split square remain premises. Source 86d618919 in PR #350 passed fresh checks of all four declarations, including one private declaration. See docs/validation/vertex-order-invariance-ea58/README.md.",
+      "evidence": "Apply incidence_order to the two actual torus comparisons. Both must reach one auxiliary end with the same operator and satisfy the chord bound.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "Lemma 6.2",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--split-square",
-          "hypothesis": "For both orders the ordinary square is the sum of the same four-chord diagonal function on the ordered inverse weights, times the identity."
-        },
-        {
-          "node": "vertex-zero--nilpotent",
-          "hypothesis": "In both based comparisons the actual homotopy errors have acyclic support. Use the same maps and homotopies as in the underlying based identities and chain equations."
-        },
-        {
-          "node": "vertex-zero--common-torus-end",
-          "hypothesis": "Both forward maps intertwine their ordinary operator with the identical auxiliary operator on at most 4^|V| chords."
-        }
-      ],
       "paperResult": "lem:order"
     },
     {
@@ -18581,7 +18573,7 @@
       "id": "compact-comparisons--based-homotopy-identities",
       "title": "Prove the three required compact based homotopies",
       "statement": "For each of the three retained compact based round trips B (actual incoming sphere, actual outgoing sphere, ordinary torus), its actual finite native weighted maps satisfy id_B = Phi_reverse composed with Phi_forward + d_B composed with h_B + h_B composed with d_B.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "compact-homotopies--composition-coverage",
         "compact-homotopies--end-breaking-coverage",
@@ -18600,9 +18592,81 @@
         "blueprint/evidence/energy-and-ends-20261211/README.md",
         "JainFirst/Unconditional/ContinuationLevelClass/ContinuousSquareClassSewing.lean",
         "JainFirst/Unconditional/ContinuationLevelClass/FinitePhysicalSewing.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Validation/OriginalCompactPaperBasedTrips.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelative.lean",
+        "JainFirst/Validation/OriginalCompactMatchedCorrectionLimits.lean",
+        "JainFirst/Validation/OriginalCompactEndTailNative.lean",
+        "JainFirst/Validation/OriginalCompactEndCentreLongitudinal.lean",
+        "JainFirst/Unconditional/CompactChainMaps/Paper.lean",
+        "JainFirst/Unconditional/CompactCompositionCoverage/Paper.lean",
+        "JainFirst/Unconditional/CompactEndCoverage/Paper.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Evaluate.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Regular.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Fibre.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Index.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Charts.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Stationary.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Diagonal.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Window.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Fill.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Away.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Display.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Joined.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Bounded.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Diverging.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Caps.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Arithmetic.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Energy.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Jets.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Compare.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Clear.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Smooth.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Forms.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Split.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Intact.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Broken.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Finite.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Clocks.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Infinity.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Bound.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Subsequence.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Negative.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Weight.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Visits.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Options.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Identity.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Narrow.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Splice.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Path.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Sew.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Side.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Phase.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Cluster.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/PairNative.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/EndPath.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Shape.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Cut.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Matrix.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Contribution.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Composite.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Recenter.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Ends.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Output.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Input.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Geometry.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Data.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Apply.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Rows.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Tails.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Paper.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Audit.lean",
+        "docs/validation/compact-based-homotopies-ea58/README.md",
+        "docs/validation/compact-based-homotopies-ea58/checked.json",
+        "docs/validation/compact-based-homotopies-ea58/audit.txt"
       ],
-      "evidence": "Open on the original endpoints. Apply the weighted cut using the two-profile estimate with signed-square sewing and the uniqueness of the ordered limit. The regular charts and coverage results must hold for the same selected maps. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. For the same six selected compact members and three relative parameters, compact_based_homotopies proves the identity on the incoming sphere, the outgoing sphere and the ordinary torus. Each homotopy counts exactly the finite positive-neck solutions of state index −1 with their signed-square weights. PR #513 at 11106df75. Fresh Lean checks cover 8766 declarations, including 8388 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/compact-based-homotopies-ea58/README.md.",
       "group": "Replacing one edge",
       "paper": "s31",
       "paperLabel": "§3.1",
@@ -18924,7 +18988,7 @@
       "id": "edge-replacement",
       "title": "Replace one torus factor",
       "statement": "For e ∉ S, the inclusion ker d_{S∪{e}} ⊆ im d_{S∪{e}} implies ker d_S ⊆ im d_S.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "cobordism-transfer",
         "cylindrical-comparison--identify-end-complexes",
@@ -18943,25 +19007,11 @@
         "JainFirst/Pairwise/NativeCylindricalTraceSphereCoefficient.lean"
       ],
       "assumptions": "Fix the chosen regular stage data for the same graph and circulation. Use L_V as the lower Lagrangian. In the upper product replace Aₑ × R by Tₑ × R, keeping all other factors R fixed. Use the transported outgoing sphere with the same degree character and the original ordinary stage counts.",
-      "evidence": "RetractedEdgeComparison.torus_acyclic uses two comparisons from the ordinary sphere, the transfer across the cylinder, and the comparison to the ordinary torus. It accepts both block orders. The ordinary and auxiliary matrices retain their distinct chord carriers.",
+      "evidence": "Transfer the kernel inclusion between the two ordinary stage operators using the three selected compact comparisons and the cylinder. Match the isolated orbits, chord coordinates and weights on each end.",
       "legacyId": "edge-replacement",
       "group": "Replacing one edge",
       "paper": "s4",
       "paperLabel": "Lemma 4.4",
-      "conditionalOn": [
-        {
-          "node": "cobordism-transfer",
-          "hypothesis": "Transfer the inclusion from the outgoing and incoming sphere ends to the incoming torus of this same auxiliary triangle."
-        },
-        {
-          "node": "compact-comparisons--chain-map-identities",
-          "hypothesis": "The six directed compact maps intertwine their actual weighted operators."
-        },
-        {
-          "node": "compact-comparisons--based-homotopy-identities",
-          "hypothesis": "Use the three based identities on the incoming sphere, outgoing sphere and ordinary torus, with those very maps."
-        }
-      ],
       "paperResult": "lem:edge-triangle"
     },
     {
