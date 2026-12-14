@@ -1,0 +1,30 @@
+@JainFirst.Unconditional.SelectedVertexZero.swap_units : ∀ {V E : Type} [Fintype V] [inst : Fintype E] [DecidableEq E]
+  (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v) (v : V),
+  ∃ σ,
+    ∀ (i : Fin 3),
+      (Units.map σ.toMonoidHom) ((fun i => (JainFirst.Unconditional.SelectedVertexQuadratic.incident G hb φ v i)⁻¹) i) =
+        (fun i => (JainFirst.Unconditional.SelectedVertexQuadratic.incident G hb φ v i)⁻¹)
+          (JainFirst.Pairwise.NativeTrineWeights.trineSwapIndex i)
+@JainFirst.Unconditional.SelectedVertexZero.matrix_zero : ∀ {V E : Type} [Fintype V] [inst : Fintype E] [DecidableEq E]
+  (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes G hb φ F a →
+      ∀ (v : V),
+        (JainFirst.Pairwise.NativeTorusWeights.nativeHeightFiniteMatrix ε (F.data a) (F.height a) fun i =>
+            (JainFirst.Unconditional.SelectedVertexQuadratic.incident G hb φ v i)⁻¹) =
+          0
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"JainFirst.Unconditional.SelectedVertexZero.matrix_zero","private":false,"required":true}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"JainFirst.Unconditional.SelectedVertexZero.swap_units","private":false,"required":true}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"_private.JainFirst.Unconditional.SelectedVertexZero.Matrix.0.JainFirst.Unconditional.SelectedVertexZero._aux_JainFirst_Unconditional_SelectedVertexZero_Matrix___unexpand_JainFirst_Pairwise_NativeTorusWeights_nativeHeightFiniteMatrix_1","private":true,"required":false}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"_private.JainFirst.Unconditional.SelectedVertexZero.Matrix.0.JainFirst.Unconditional.SelectedVertexZero._aux_JainFirst_Unconditional_SelectedVertexZero_Matrix___macroRules__private_JainFirst_Unconditional_SelectedVertexZero_Matrix_0_JainFirst_Unconditional_SelectedVertexZero_termM__1","private":true,"required":false}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"_private.JainFirst.Unconditional.SelectedVertexZero.Matrix.0.JainFirst.Unconditional.SelectedVertexZero.termM_","private":true,"required":false}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"_private.JainFirst.Unconditional.SelectedVertexZero.Matrix.0.JainFirst.Unconditional.SelectedVertexZero.termValues_","private":true,"required":false}
+SELECTED_VERTEX_ZERO_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexZero.Matrix","name":"_private.JainFirst.Unconditional.SelectedVertexZero.Matrix.0.JainFirst.Unconditional.SelectedVertexZero._aux_JainFirst_Unconditional_SelectedVertexZero_Matrix___macroRules__private_JainFirst_Unconditional_SelectedVertexZero_Matrix_0_JainFirst_Unconditional_SelectedVertexZero_termValues__1","private":true,"required":false}
+SELECTED_VERTEX_ZERO_CHECKED 7 declarations, 5 private
