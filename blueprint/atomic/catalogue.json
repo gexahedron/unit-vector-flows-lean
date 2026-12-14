@@ -13612,7 +13612,7 @@
       "id": "vertex-zero",
       "title": "Apply cancellation at every vertex",
       "statement": "The complete height matrix at each vertex of the fixed cubic graph is zero over its generic circulation field.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "vertex-zero-if",
         "vertex-zero--dual-numbers",
@@ -13626,17 +13626,11 @@
         "blueprint/evidence/support-20261212/README.md"
       ],
       "assumptions": "Use the original finite height matrix at a vertex of the fixed graph. Its only possible entries are opposite crossings. Their two products coincide. Vanishing at M₊ gives the square-zero premise of the checked semilinear cancellation for this very matrix.",
-      "evidence": "Conditional. nativeHeightFiniteMatrix_eq_zero takes the square-zero hypothesis. The closed pair identity and the vanishing diagonal supply it with nativeHeightFiniteMatrix_support. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Derive the vanishing of the complete height matrix at every vertex from its scalar square and the selected symmetries.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s5",
-      "paperLabel": "§5",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--dual-numbers",
-          "hypothesis": "The diagonal q at M₊ of the selected height matrix vanishes."
-        }
-      ]
+      "paperLabel": "§5"
     },
     {
       "id": "vertex-model",
@@ -32727,7 +32721,7 @@
       "id": "vertex-zero--dual-numbers",
       "title": "Prove q = 0 at each vertex",
       "statement": "At every vertex of the fixed cubic graph, the (M₊,M₊) entry q of D² is zero.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--invariant-quadratic",
         "weights--fixed-first",
@@ -32749,10 +32743,18 @@
         "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean",
         "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
         "JainFirst/Pairwise/GenericCirculation.lean",
-        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Audit.lean",
+        "docs/validation/selected-vertex-diagonal-ea58/README.md",
+        "docs/validation/selected-vertex-diagonal-ea58/checked.json",
+        "docs/validation/selected-vertex-diagonal-ea58/audit.txt"
       ],
       "assumptions": "Use the preceding alternative for the same vertex. For a nonempty M₊→M₋ fibre fix u₀ in it. Put S=Σ w(u)/w(u₀) and c=w(u₀)w(Pu₀). Closed differences and a closed pair give q=c S σ(S) in 𝔽₂[x,y,1/(xyz)], with c a unit, σ fixing x and interchanging y,z. An empty fibre gives zero. Evaluate at x=1, y=ω+η, z=ω²+η over 𝔽₄[η]/(η²), with ω²+ω+1=0. Only this localized ring is specialized.",
-      "evidence": "Apply the dual number calculation to the complete crossing fibres and the selected local numerator.",
+      "evidence": "Formalized. The theorem diagonal_zero writes q as the product of the complete crossing counts at the selected local height. The physical swap respects the labelled class, so the dual number calculation applied to this numerator gives q = 0. PR #526 at 4098cbbab. Fresh Lean checks cover 18 declarations, including 12 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-diagonal-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
