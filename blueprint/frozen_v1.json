@@ -1,0 +1,3542 @@
+{
+  "groups": [
+    "Graph and weights",
+    "Twisted Floer theory",
+    "Polygon counts",
+    "Matrix factorizations",
+    "Clifford torus",
+    "Split-generation",
+    "Mirror functor",
+    "Pearls and PSS",
+    "Triangle geometry",
+    "Local Floer groups",
+    "Graph branes",
+    "Product and conclusion"
+  ],
+  "nodes": [
+    {
+      "id": "graph-delete",
+      "title": "Delete loops without creating bridges",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-degree",
+      "title": "Exclude degree one",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-delete"
+      ]
+    },
+    {
+      "id": "graph-expand",
+      "title": "Replace each vertex by a circuit",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-degree"
+      ]
+    },
+    {
+      "id": "graph-loopless",
+      "title": "Exclude loops in the expansion",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-cubic",
+      "title": "Count three incidences at each new vertex",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-bridgeless",
+      "title": "Preserve bridgelessness under expansion",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-restrict",
+      "title": "Cancel the circuit edges",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-restore",
+      "title": "Restore the deleted loops",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-empty",
+      "title": "Supply the empty flow",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-reduction",
+      "title": "Reduce to nonempty cubic graphs",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-loopless",
+        "graph-cubic",
+        "graph-bridgeless",
+        "graph-restrict",
+        "graph-restore",
+        "graph-empty"
+      ]
+    },
+    {
+      "id": "graph-order",
+      "title": "Order the three half-edges at each vertex",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-triples",
+      "title": "Identify the product of triangles",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-order"
+      ]
+    },
+    {
+      "id": "graph-pairs",
+      "title": "Identify the product of antidiagonals",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-incidence",
+      "title": "Express divergence as a half-edge sum",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-decode",
+      "title": "Read a unit flow from an intersection",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-incidence"
+      ]
+    },
+    {
+      "id": "graph-circulation",
+      "title": "Find a circulation through a given edge",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-finite",
+      "title": "Construct a nowhere-zero finite-field flow",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-circulation"
+      ]
+    },
+    {
+      "id": "graph-field",
+      "title": "Embed the selected flow in the coefficient field",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-finite"
+      ]
+    },
+    {
+      "id": "graph-weights",
+      "title": "Assign reciprocal sphere weights",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-field"
+      ]
+    },
+    {
+      "id": "graph-equal",
+      "title": "Match the two weights on each edge",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-weights"
+      ]
+    },
+    {
+      "id": "graph-incident-sum",
+      "title": "Sum the inverse weights at each vertex",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-weights",
+        "graph-incidence"
+      ]
+    },
+    {
+      "id": "graph-balance",
+      "title": "Verify the local triangle equation",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-incident-sum",
+        "graph-order"
+      ]
+    },
+    {
+      "id": "twist-simple",
+      "title": "Contract loops in the ambient product",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-class",
+      "title": "Realize the ambient twist",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-root-exists",
+      "title": "Choose square roots of the weights",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-root",
+      "title": "Identify the chosen roots uniquely",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-root-exists"
+      ]
+    },
+    {
+      "id": "twist-representatives",
+      "title": "Choose compatible cochains",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-evaluate",
+      "title": "Evaluate mixed polygon classes",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-representatives"
+      ]
+    },
+    {
+      "id": "twist-absolute",
+      "title": "Recover the ambient weight",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-evaluate"
+      ]
+    },
+    {
+      "id": "twist-disc",
+      "title": "Recover the relative disc weight",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-evaluate"
+      ]
+    },
+    {
+      "id": "twist-glue",
+      "title": "Multiply weights across a matched end",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-evaluate"
+      ]
+    },
+    {
+      "id": "twist-chern-factor",
+      "title": "Compute the sphere Chern number",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-chern",
+      "title": "Exclude Chern-one spheres",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-chern-factor"
+      ]
+    },
+    {
+      "id": "twist-maslov",
+      "title": "Evaluate the relative sphere index",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-chern-factor"
+      ]
+    },
+    {
+      "id": "twist-scale",
+      "title": "Fix the common monotonicity constant",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-maslov"
+      ]
+    },
+    {
+      "id": "twist-disc-regular",
+      "title": "Make the disc evaluation regular",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-scale"
+      ]
+    },
+    {
+      "id": "twist-disc-compact",
+      "title": "Compactify a point fibre",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-disc-regular",
+        "twist-chern"
+      ]
+    },
+    {
+      "id": "twist-disc-finite",
+      "title": "Count discs through a point",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-disc-compact"
+      ]
+    },
+    {
+      "id": "twist-disc-invariance",
+      "title": "Compare the classwise disc counts",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-disc-finite",
+        "twist-chern"
+      ]
+    },
+    {
+      "id": "twist-potential",
+      "title": "Define the invariant disc potential",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-disc-invariance",
+        "twist-disc"
+      ]
+    },
+    {
+      "id": "twist-chord-select",
+      "title": "Choose transverse chord data",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-chord-finite",
+      "title": "Bound the chord basis",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-parity",
+      "title": "Grade the chords by parity",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-chord-select"
+      ]
+    },
+    {
+      "id": "twist-strip-chart",
+      "title": "Build the strip section",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-chord-select"
+      ]
+    },
+    {
+      "id": "twist-strip-index",
+      "title": "Compute the strip Fredholm index",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-chart",
+        "twist-parity"
+      ]
+    },
+    {
+      "id": "twist-strip-regular",
+      "title": "Select regular strip data",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-index"
+      ]
+    },
+    {
+      "id": "twist-strip-energy",
+      "title": "Bound strip energy",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-scale",
+        "twist-strip-index",
+        "twist-simple"
+      ]
+    },
+    {
+      "id": "twist-strip-limits",
+      "title": "Extract broken strip limits",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-energy",
+        "twist-strip-regular"
+      ]
+    },
+    {
+      "id": "twist-strip-finite",
+      "title": "Prove finiteness of rigid strips",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-limits",
+        "twist-chern"
+      ]
+    },
+    {
+      "id": "twist-strip-weight",
+      "title": "Form the strip operator",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-finite",
+        "twist-chord-finite",
+        "twist-evaluate",
+        "twist-signed"
+      ]
+    },
+    {
+      "id": "twist-cont-data",
+      "title": "Choose continuation data",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-strip-regular"
+      ]
+    },
+    {
+      "id": "twist-cont-finite",
+      "title": "Count rigid continuation strips",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-cont-data",
+        "twist-strip-energy"
+      ]
+    },
+    {
+      "id": "twist-cont-boundary",
+      "title": "Compactify continuation strips",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-cont-data",
+        "twist-strip-limits",
+        "twist-collar"
+      ]
+    },
+    {
+      "id": "twist-cont-map",
+      "title": "Prove the continuation equation",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-cont-finite",
+        "twist-cont-boundary",
+        "twist-square",
+        "twist-glue",
+        "twist-signed"
+      ]
+    },
+    {
+      "id": "twist-cont-homotopy",
+      "title": "Contract the round trip",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-cont-map"
+      ]
+    },
+    {
+      "id": "twist-continuation",
+      "title": "Compare Floer data",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-cont-homotopy"
+      ]
+    },
+    {
+      "id": "twist-self",
+      "title": "Identify self cohomology",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-continuation",
+        "twist-category"
+      ]
+    },
+    {
+      "id": "twist-empty",
+      "title": "Exclude unperturbed chords",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-vanish",
+      "title": "Detect an empty cohomology group",
+      "group": "Twisted Floer theory",
+      "needs": []
+    },
+    {
+      "id": "twist-disjoint",
+      "title": "Rule out Floer classes for disjoint branes",
+      "group": "Twisted Floer theory",
+      "needs": [
+        "twist-empty",
+        "twist-vanish",
+        "twist-continuation",
+        "twist-category"
+      ]
+    },
+    {
+      "id": "twist-domain",
+      "title": "Expand a punctured polygon",
+      "group": "Polygon counts",
+      "needs": []
+    },
+    {
+      "id": "twist-signed",
+      "title": "Normalize the output orientation",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-domain"
+      ]
+    },
+    {
+      "id": "twist-norm",
+      "title": "Put cylindrical norms on polygon ends",
+      "group": "Polygon counts",
+      "needs": []
+    },
+    {
+      "id": "twist-moving",
+      "title": "Transport a moving punctured domain",
+      "group": "Polygon counts",
+      "needs": []
+    },
+    {
+      "id": "twist-descent",
+      "title": "Descend normalized perturbations",
+      "group": "Polygon counts",
+      "needs": []
+    },
+    {
+      "id": "twist-sew",
+      "title": "Choose coherent polygon data",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-descent",
+        "twist-strip-regular"
+      ]
+    },
+    {
+      "id": "twist-section",
+      "title": "Construct polygon section charts",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-norm",
+        "twist-moving",
+        "twist-sew"
+      ]
+    },
+    {
+      "id": "twist-excision",
+      "title": "Compare the capped linearization",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-section"
+      ]
+    },
+    {
+      "id": "twist-index",
+      "title": "Identify the polygon index",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-excision",
+        "twist-parity"
+      ]
+    },
+    {
+      "id": "twist-regular",
+      "title": "Achieve polygon transversality",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-index"
+      ]
+    },
+    {
+      "id": "twist-energy",
+      "title": "Bound polygon energy",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-index",
+        "twist-scale",
+        "twist-simple"
+      ]
+    },
+    {
+      "id": "twist-extract",
+      "title": "Extract a stable polygon limit",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-energy",
+        "twist-regular"
+      ]
+    },
+    {
+      "id": "twist-neck",
+      "title": "Exclude energy loss on necks",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-extract"
+      ]
+    },
+    {
+      "id": "twist-class-limit",
+      "title": "Preserve the labelled class in the limit",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-neck",
+        "twist-signed"
+      ]
+    },
+    {
+      "id": "twist-strata",
+      "title": "Classify the boundary of positive arity",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-class-limit",
+        "twist-strip-limits",
+        "twist-chern"
+      ]
+    },
+    {
+      "id": "twist-rigid",
+      "title": "Prove finiteness across polygon classes",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-class-limit",
+        "twist-chern"
+      ]
+    },
+    {
+      "id": "twist-match",
+      "title": "Make disc attachments transverse",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-disc-regular",
+        "twist-regular"
+      ]
+    },
+    {
+      "id": "twist-break-preglue",
+      "title": "Preglue a positive break",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-strata"
+      ]
+    },
+    {
+      "id": "twist-disc-preglue",
+      "title": "Preglue an endpoint disc",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-strata",
+        "twist-match"
+      ]
+    },
+    {
+      "id": "twist-errors",
+      "title": "Estimate the pregluing error",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-break-preglue",
+        "twist-disc-preglue"
+      ]
+    },
+    {
+      "id": "twist-inverse",
+      "title": "Control the normal inverse",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-break-preglue",
+        "twist-disc-preglue"
+      ]
+    },
+    {
+      "id": "twist-lipschitz",
+      "title": "Control the nonlinear remainder",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-inverse"
+      ]
+    },
+    {
+      "id": "twist-correct",
+      "title": "Correct the approximate polygons",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-errors",
+        "twist-lipschitz"
+      ]
+    },
+    {
+      "id": "twist-unique",
+      "title": "Separate nearby glued solutions",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-correct"
+      ]
+    },
+    {
+      "id": "twist-cover",
+      "title": "Cover each limiting configuration",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-correct",
+        "twist-class-limit"
+      ]
+    },
+    {
+      "id": "twist-collar",
+      "title": "Give each stable end a collar",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-cover",
+        "twist-unique"
+      ]
+    },
+    {
+      "id": "twist-hausdorff",
+      "title": "Separate distinct stable limits",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-extract",
+        "twist-strip-limits"
+      ]
+    },
+    {
+      "id": "twist-compact",
+      "title": "Compactify each one-dimensional class",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-collar",
+        "twist-hausdorff",
+        "twist-strata"
+      ]
+    },
+    {
+      "id": "twist-count-parity",
+      "title": "Grade the positive counts",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-regular",
+        "twist-index",
+        "twist-rigid",
+        "twist-strip-finite",
+        "twist-strip-index",
+        "twist-strip-regular"
+      ]
+    },
+    {
+      "id": "twist-endpoint",
+      "title": "Identify the endpoint potentials",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-match",
+        "twist-potential"
+      ]
+    },
+    {
+      "id": "twist-square",
+      "title": "Compute the twisted strip square",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-compact",
+        "twist-endpoint",
+        "twist-strip-weight",
+        "twist-rigid",
+        "twist-glue"
+      ]
+    },
+    {
+      "id": "twist-higher",
+      "title": "Cancel higher boundary terms",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-compact",
+        "twist-rigid",
+        "twist-strip-finite",
+        "twist-glue"
+      ]
+    },
+    {
+      "id": "twist-operations",
+      "title": "Restrict operations to zero potential",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-higher",
+        "twist-square",
+        "twist-count-parity"
+      ]
+    },
+    {
+      "id": "twist-composition",
+      "title": "Descend composition to cohomology",
+      "group": "Polygon counts",
+      "needs": []
+    },
+    {
+      "id": "twist-assoc",
+      "title": "Associate compositions",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-composition"
+      ]
+    },
+    {
+      "id": "twist-unit-data",
+      "title": "Choose unit counts",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-sew"
+      ]
+    },
+    {
+      "id": "twist-unit-boundary",
+      "title": "Identify the unit boundary",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-unit-data",
+        "twist-compact"
+      ]
+    },
+    {
+      "id": "twist-unit-cycle",
+      "title": "Produce a unit cycle",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-unit-boundary",
+        "twist-operations"
+      ]
+    },
+    {
+      "id": "twist-unit-left",
+      "title": "Act on the left by the unit",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-unit-cycle",
+        "twist-composition"
+      ]
+    },
+    {
+      "id": "twist-unit-right",
+      "title": "Act on the right by the unit",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-unit-cycle",
+        "twist-composition"
+      ]
+    },
+    {
+      "id": "twist-category",
+      "title": "Obtain the twisted Fukaya category",
+      "group": "Polygon counts",
+      "needs": [
+        "twist-operations",
+        "twist-assoc",
+        "twist-unit-left",
+        "twist-unit-right"
+      ]
+    },
+    {
+      "id": "mf-unit",
+      "title": "Normalize a unit entry",
+      "group": "Matrix factorizations",
+      "needs": []
+    },
+    {
+      "id": "mf-disk",
+      "title": "Split off a rank-one factorization",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-unit"
+      ]
+    },
+    {
+      "id": "mf-contract-disk",
+      "title": "Contract the rank-one summand",
+      "group": "Matrix factorizations",
+      "needs": []
+    },
+    {
+      "id": "mf-decrease",
+      "title": "Remove a contractible summand",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-disk",
+        "mf-contract-disk"
+      ]
+    },
+    {
+      "id": "mf-minimal",
+      "title": "Choose a minimal retract",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-decrease"
+      ]
+    },
+    {
+      "id": "mf-component",
+      "title": "Find a nonzero component",
+      "group": "Matrix factorizations",
+      "needs": []
+    },
+    {
+      "id": "mf-differential",
+      "title": "Show the Hom differential squares to zero",
+      "group": "Matrix factorizations",
+      "needs": []
+    },
+    {
+      "id": "mf-finite",
+      "title": "Prove finite freeness of Hom",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-differential"
+      ]
+    },
+    {
+      "id": "mf-nonzero",
+      "title": "Exhibit a nonzero Hom cochain",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-component",
+        "mf-differential"
+      ]
+    },
+    {
+      "id": "mf-image",
+      "title": "Prove minimality of the Hom differential",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-differential"
+      ]
+    },
+    {
+      "id": "mf-transfer",
+      "title": "Pass acyclicity to retracts",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-differential"
+      ]
+    },
+    {
+      "id": "mf-dimension",
+      "title": "Bound the projective dimension of cycles",
+      "group": "Matrix factorizations",
+      "needs": []
+    },
+    {
+      "id": "mf-contract",
+      "title": "Contract the acyclic complex",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-dimension"
+      ]
+    },
+    {
+      "id": "mf-vanish",
+      "title": "Force a minimal acyclic complex to vanish",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-contract"
+      ]
+    },
+    {
+      "id": "mf-contradiction",
+      "title": "Rule out acyclicity for minimal factors",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-finite",
+        "mf-nonzero",
+        "mf-image",
+        "mf-vanish"
+      ]
+    },
+    {
+      "id": "mf-nonorthogonal",
+      "title": "Prove non-orthogonality of matrix factorizations",
+      "group": "Matrix factorizations",
+      "needs": [
+        "mf-minimal",
+        "mf-transfer",
+        "mf-contradiction"
+      ]
+    },
+    {
+      "id": "mirror-lagrangian",
+      "title": "Deduce the torus is Lagrangian",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-embedding",
+        "mirror-image",
+        "mirror-immersion",
+        "mirror-isotropic"
+      ]
+    },
+    {
+      "id": "mirror-smooth",
+      "title": "Parametrize T smoothly",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-image",
+      "title": "Identify the product image",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-embedding",
+      "title": "Embed the parameter space",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-smooth",
+        "mirror-compact"
+      ]
+    },
+    {
+      "id": "mirror-compact",
+      "title": "Establish torus compactness",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-connected",
+      "title": "Connect the torus parameters",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-orientation",
+      "title": "Orient the torus parameters",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-immersion",
+      "title": "Prove immersion in all dimensions",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-smooth"
+      ]
+    },
+    {
+      "id": "mirror-isotropic",
+      "title": "Prove torus isotropy",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-smooth"
+      ]
+    },
+    {
+      "id": "mirror-basis",
+      "title": "Use hemispheres as an integral basis",
+      "group": "Clifford torus",
+      "needs": []
+    },
+    {
+      "id": "mirror-monotone",
+      "title": "Compute the torus area character",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-basis"
+      ]
+    },
+    {
+      "id": "mirror-index",
+      "title": "Compute the torus Maslov character",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-basis"
+      ]
+    },
+    {
+      "id": "mirror-lift",
+      "title": "Lift the sphere weights to T",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-basis",
+        "twist-class"
+      ]
+    },
+    {
+      "id": "mirror-system",
+      "title": "Equip T with universal monodromy",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-lift",
+        "mirror-connected"
+      ]
+    },
+    {
+      "id": "mirror-classification",
+      "title": "Classify the round Maslov-two discs",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-index"
+      ]
+    },
+    {
+      "id": "mirror-count",
+      "title": "Count one hemisphere through a point",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-classification"
+      ]
+    },
+    {
+      "id": "mirror-weight",
+      "title": "Read off the hemisphere holonomy",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-lift"
+      ]
+    },
+    {
+      "id": "mirror-sum",
+      "title": "Sum the universal hemisphere weights",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-weight"
+      ]
+    },
+    {
+      "id": "mirror-potential",
+      "title": "Identify the universal disc potential",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-lagrangian",
+        "mirror-monotone",
+        "mirror-count",
+        "mirror-sum",
+        "mirror-system",
+        "twist-potential"
+      ]
+    },
+    {
+      "id": "mirror-incidence",
+      "title": "Evaluate the pole insertion",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-count",
+        "mirror-weight"
+      ]
+    },
+    {
+      "id": "mirror-value",
+      "title": "Evaluate W at the chosen roots",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-sum",
+        "twist-root"
+      ]
+    },
+    {
+      "id": "mirror-derive",
+      "title": "Compute logarithmic derivatives",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-sum"
+      ]
+    },
+    {
+      "id": "mirror-maximal",
+      "title": "Locate the maximal ideal at λ",
+      "group": "Clifford torus",
+      "needs": [
+        "twist-root"
+      ]
+    },
+    {
+      "id": "mirror-critical",
+      "title": "Verify criticality of λ",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-derive",
+        "mirror-maximal"
+      ]
+    },
+    {
+      "id": "mirror-jacobian",
+      "title": "Present the Laurent Jacobian",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-derive"
+      ]
+    },
+    {
+      "id": "mirror-presentation",
+      "title": "Match the two quotient presentations",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-jacobian"
+      ]
+    },
+    {
+      "id": "mirror-translation",
+      "title": "Translate Jac(W) to square-zero variables",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-presentation",
+        "twist-root"
+      ]
+    },
+    {
+      "id": "mirror-nilpotent",
+      "title": "Bound the Jacobian nilpotence index",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-translation",
+        "mirror-maximal"
+      ]
+    },
+    {
+      "id": "mirror-series",
+      "title": "Identify the critical completion",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-maximal"
+      ]
+    },
+    {
+      "id": "mirror-regular",
+      "title": "Prove regularity of R",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-series"
+      ]
+    },
+    {
+      "id": "mirror-flat",
+      "title": "Prove flatness over S",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-maximal"
+      ]
+    },
+    {
+      "id": "mirror-base-change",
+      "title": "Commute completion with cohomology",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-flat"
+      ]
+    },
+    {
+      "id": "mirror-support",
+      "title": "Show completion preserves Jac(W)",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-nilpotent"
+      ]
+    },
+    {
+      "id": "mirror-completed-w",
+      "title": "Put the completed W in the maximal ideal",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-value",
+        "mirror-maximal"
+      ]
+    },
+    {
+      "id": "mirror-critical-brane",
+      "title": "Place the critical torus in the zero summand",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-potential",
+        "mirror-value",
+        "twist-category",
+        "mirror-orientation",
+        "mirror-compact",
+        "mirror-index"
+      ]
+    },
+    {
+      "id": "mirror-complex",
+      "title": "Construct the universal torus self-complex",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-potential",
+        "twist-square"
+      ]
+    },
+    {
+      "id": "mirror-koszul-even",
+      "title": "Compute even Koszul cohomology",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-jacobian"
+      ]
+    },
+    {
+      "id": "mirror-koszul-odd",
+      "title": "Prove odd Koszul vanishing",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-jacobian"
+      ]
+    },
+    {
+      "id": "mirror-pearl",
+      "title": "Construct the Laurent pearl model",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-potential"
+      ]
+    },
+    {
+      "id": "mirror-pearl-d",
+      "title": "Compute the torus pearl differential",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-pearl",
+        "mirror-derive"
+      ]
+    },
+    {
+      "id": "mirror-pearl-compare",
+      "title": "Compare pearls with universal chords",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-complex",
+        "mirror-pearl-d"
+      ]
+    },
+    {
+      "id": "mirror-even",
+      "title": "Identify the universal even group",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-pearl-compare",
+        "mirror-koszul-even"
+      ]
+    },
+    {
+      "id": "mirror-odd",
+      "title": "Prove universal odd vanishing",
+      "group": "Clifford torus",
+      "needs": [
+        "mirror-pearl-compare",
+        "mirror-koszul-odd"
+      ]
+    },
+    {
+      "id": "mirror-quantum",
+      "title": "Construct twisted quantum multiplication",
+      "group": "Split-generation",
+      "needs": [
+        "twist-simple",
+        "twist-absolute",
+        "twist-class"
+      ]
+    },
+    {
+      "id": "mirror-quantum-relations",
+      "title": "Compute the factor point squares",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-quantum"
+      ]
+    },
+    {
+      "id": "mirror-quantum-basis",
+      "title": "Identify the twisted quantum algebra",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-quantum-relations"
+      ]
+    },
+    {
+      "id": "mirror-marked-data",
+      "title": "Select regular marked-disc data",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-complex",
+        "mirror-critical-brane",
+        "twist-match"
+      ]
+    },
+    {
+      "id": "mirror-marked-compact",
+      "title": "Compactify the marked families",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-data"
+      ]
+    },
+    {
+      "id": "mirror-marked-gluing",
+      "title": "Glue the marked boundary strata",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-compact"
+      ]
+    },
+    {
+      "id": "mirror-co-zero",
+      "title": "Construct the length-zero map",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-gluing",
+        "mirror-quantum-basis"
+      ]
+    },
+    {
+      "id": "mirror-normalization",
+      "title": "Normalize CO⁰ on point classes",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-incidence",
+        "mirror-co-zero",
+        "mirror-even"
+      ]
+    },
+    {
+      "id": "mirror-multiplication",
+      "title": "Prove the algebra law for CO⁰",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-co-zero",
+        "mirror-even"
+      ]
+    },
+    {
+      "id": "mirror-co-iso",
+      "title": "Prove Laurent CO⁰ bijective",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-normalization",
+        "mirror-multiplication",
+        "mirror-presentation"
+      ]
+    },
+    {
+      "id": "mirror-co-base-change",
+      "title": "Compare completed incidence counts",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-base-change",
+        "mirror-co-zero"
+      ]
+    },
+    {
+      "id": "mirror-co-completed",
+      "title": "Prove completed CO⁰ bijective",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-support",
+        "mirror-base-change",
+        "mirror-co-iso",
+        "mirror-odd",
+        "mirror-co-base-change"
+      ]
+    },
+    {
+      "id": "mirror-full-map",
+      "title": "Define the full closed–open map",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-gluing",
+        "mirror-quantum-basis"
+      ]
+    },
+    {
+      "id": "mirror-mixed-bar",
+      "title": "Construct the mixed Hochschild complex",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-critical-brane",
+        "mirror-complex",
+        "mirror-series"
+      ]
+    },
+    {
+      "id": "mirror-complete",
+      "title": "Prove completeness of the mixed complex",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-mixed-bar"
+      ]
+    },
+    {
+      "id": "mirror-theta",
+      "title": "Construct Smith’s map Θ",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-mixed-bar",
+        "mirror-co-base-change"
+      ]
+    },
+    {
+      "id": "mirror-graded",
+      "title": "Prove every graded comparison invertible",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-theta"
+      ]
+    },
+    {
+      "id": "mirror-theta-iso",
+      "title": "Lift the graded comparison to cohomology",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-graded",
+        "mirror-complete"
+      ]
+    },
+    {
+      "id": "mirror-phi",
+      "title": "Compare full and mixed Hochschild cohomology",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-full-map",
+        "mirror-mixed-bar"
+      ]
+    },
+    {
+      "id": "mirror-square",
+      "title": "Prove the twisted comparison square",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-theta",
+        "mirror-phi"
+      ]
+    },
+    {
+      "id": "mirror-co-injective",
+      "title": "Deduce full closed–open injectivity",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-square",
+        "mirror-theta-iso",
+        "mirror-co-completed"
+      ]
+    },
+    {
+      "id": "mirror-oc",
+      "title": "Construct the open–closed map",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-gluing",
+        "mirror-quantum-basis"
+      ]
+    },
+    {
+      "id": "mirror-pairing",
+      "title": "Pair complementary quantum monomials",
+      "group": "Split-generation",
+      "needs": []
+    },
+    {
+      "id": "mirror-hh-pairing",
+      "title": "Separate the image of CO",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-full-map",
+        "mirror-oc"
+      ]
+    },
+    {
+      "id": "mirror-adjoint",
+      "title": "Prove closed–open adjointness",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-hh-pairing",
+        "mirror-pairing"
+      ]
+    },
+    {
+      "id": "mirror-annulus",
+      "title": "Choose regular annular families",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-data"
+      ]
+    },
+    {
+      "id": "mirror-annulus-compact",
+      "title": "Compactify the annular families",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-annulus"
+      ]
+    },
+    {
+      "id": "mirror-annulus-glue",
+      "title": "Glue the annular degenerations",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-annulus-compact"
+      ]
+    },
+    {
+      "id": "mirror-cardy",
+      "title": "Prove the counted Cardy identity",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-annulus-glue",
+        "mirror-oc"
+      ]
+    },
+    {
+      "id": "mirror-unit",
+      "title": "Identify the nullary unit image",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-marked-gluing",
+        "twist-unit-cycle"
+      ]
+    },
+    {
+      "id": "mirror-bar",
+      "title": "Put each unit in the bar image",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-adjoint",
+        "mirror-cardy",
+        "mirror-unit",
+        "mirror-co-injective"
+      ]
+    },
+    {
+      "id": "mirror-extension",
+      "title": "Construct the homotopy unit extension",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-unit"
+      ]
+    },
+    {
+      "id": "mirror-inclusion",
+      "title": "Preserve the positive operations",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-extension"
+      ]
+    },
+    {
+      "id": "mirror-projection",
+      "title": "Construct the reverse unit functor",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-inclusion"
+      ]
+    },
+    {
+      "id": "mirror-generation",
+      "title": "Deduce split-generation by Tλ",
+      "group": "Split-generation",
+      "needs": [
+        "mirror-projection",
+        "mirror-bar"
+      ]
+    },
+    {
+      "id": "mirror-mixed",
+      "title": "Choose mixed Floer generators",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-critical-brane"
+      ]
+    },
+    {
+      "id": "mirror-finite",
+      "title": "Prove finite freeness of mixed cochains",
+      "group": "Mirror functor",
+      "needs": []
+    },
+    {
+      "id": "mirror-mixed-square",
+      "title": "Compute the mixed differential square",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed",
+        "twist-square",
+        "mirror-series",
+        "twist-count-parity",
+        "twist-endpoint"
+      ]
+    },
+    {
+      "id": "mirror-objects",
+      "title": "Form finite free matrix factorizations",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed-square",
+        "mirror-finite"
+      ]
+    },
+    {
+      "id": "mirror-source-weights",
+      "title": "Compare weights on source polygons",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed"
+      ]
+    },
+    {
+      "id": "mirror-mixed-identities",
+      "title": "Establish the mixed polygon relations",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed",
+        "twist-higher"
+      ]
+    },
+    {
+      "id": "mirror-functor",
+      "title": "Define the completed mirror functor",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-objects",
+        "mirror-source-weights",
+        "mirror-mixed-identities",
+        "twist-count-parity"
+      ]
+    },
+    {
+      "id": "mirror-mixed-unit",
+      "title": "Construct the mixed unit homotopy",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-functor",
+        "mirror-unit"
+      ]
+    },
+    {
+      "id": "mirror-unital",
+      "title": "Prove cohomological unitality",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed-unit"
+      ]
+    },
+    {
+      "id": "mirror-special-morse",
+      "title": "Fix the special torus Morse model",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-critical-brane",
+        "mirror-critical"
+      ]
+    },
+    {
+      "id": "mirror-gauge",
+      "title": "Realize the gauge hypertori",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-morse"
+      ]
+    },
+    {
+      "id": "mirror-special-trees",
+      "title": "Realize the special pearly trees",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-gauge"
+      ]
+    },
+    {
+      "id": "mirror-special-d",
+      "title": "Prove the special pearl square",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-trees"
+      ]
+    },
+    {
+      "id": "mirror-special-curvature",
+      "title": "Compute the special mixed curvature",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-trees",
+        "mirror-series"
+      ]
+    },
+    {
+      "id": "mirror-special-map",
+      "title": "Construct the special chain map",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-d",
+        "mirror-special-curvature"
+      ]
+    },
+    {
+      "id": "mirror-wedge",
+      "title": "Identify the leading exterior action",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-map"
+      ]
+    },
+    {
+      "id": "mirror-special-model",
+      "title": "Compare the mixed operator to the Koszul model",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-curvature"
+      ]
+    },
+    {
+      "id": "mirror-special-support",
+      "title": "Control completion of the special comparison",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-map"
+      ]
+    },
+    {
+      "id": "mirror-special-iso",
+      "title": "Prove Smith’s special quasi-isomorphism",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-wedge",
+        "mirror-special-model",
+        "mirror-special-support"
+      ]
+    },
+    {
+      "id": "mirror-source-comparison",
+      "title": "Compare special and global torus cochains",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-d",
+        "mirror-functor"
+      ]
+    },
+    {
+      "id": "mirror-target-comparison",
+      "title": "Compare the two mixed endomorphism complexes",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-special-curvature",
+        "mirror-functor"
+      ]
+    },
+    {
+      "id": "mirror-naturality",
+      "title": "Prove the fixed comparison square",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-source-comparison",
+        "mirror-target-comparison",
+        "mirror-special-map"
+      ]
+    },
+    {
+      "id": "mirror-generator-map",
+      "title": "Transfer the generator quasi-isomorphism",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-naturality",
+        "mirror-special-iso",
+        "mirror-source-comparison",
+        "mirror-target-comparison"
+      ]
+    },
+    {
+      "id": "mirror-twisted",
+      "title": "Extend ℒ to twisted complexes",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-functor"
+      ]
+    },
+    {
+      "id": "mirror-twisted-unit",
+      "title": "Preserve units on twisted complexes",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-twisted",
+        "mirror-unital",
+        "mirror-projection"
+      ]
+    },
+    {
+      "id": "mirror-shift",
+      "title": "Pass the comparison through shifts",
+      "group": "Mirror functor",
+      "needs": []
+    },
+    {
+      "id": "mirror-cone",
+      "title": "Pass the comparison through finite cones",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-shift"
+      ]
+    },
+    {
+      "id": "mirror-retract",
+      "title": "Restrict the comparison to summands",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-cone"
+      ]
+    },
+    {
+      "id": "mirror-faithful",
+      "title": "Recover the original Hom comparison",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-retract",
+        "mirror-twisted-unit",
+        "mirror-generation",
+        "mirror-generator-map"
+      ]
+    },
+    {
+      "id": "mirror-nonzero",
+      "title": "Detect a nonzero mirror object",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-faithful"
+      ]
+    },
+    {
+      "id": "mirror-mixed-nonzero",
+      "title": "Deduce nonzero mixed Floer cohomology",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-nonzero",
+        "mirror-regular",
+        "mirror-completed-w",
+        "mf-nonorthogonal",
+        "mirror-faithful"
+      ]
+    },
+    {
+      "id": "mirror-intersection",
+      "title": "Force a common point",
+      "group": "Mirror functor",
+      "needs": [
+        "mirror-mixed-nonzero",
+        "twist-disjoint",
+        "mirror-faithful"
+      ]
+    },
+    {
+      "id": "pearl-curves",
+      "title": "Count pearls in each class",
+      "group": "Pearls and PSS",
+      "needs": [
+        "local-triangle-monotone",
+        "local-edge-monotone",
+        "local-triangle-minimal",
+        "local-edge-minimal"
+      ]
+    },
+    {
+      "id": "pearl-index",
+      "title": "Grade the unary counts",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-curves"
+      ]
+    },
+    {
+      "id": "pearl-parity",
+      "title": "Extract the class coefficient",
+      "group": "Pearls and PSS",
+      "needs": []
+    },
+    {
+      "id": "pearl-monomial",
+      "title": "Weight an integral class",
+      "group": "Pearls and PSS",
+      "needs": []
+    },
+    {
+      "id": "pearl-eval",
+      "title": "Set T equal to one",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-monomial"
+      ]
+    },
+    {
+      "id": "pearl-binary",
+      "title": "Count the product configurations",
+      "group": "Pearls and PSS",
+      "needs": [
+        "local-triangle-monotone",
+        "local-triangle-minimal"
+      ]
+    },
+    {
+      "id": "pearl-compact",
+      "title": "Compactify pearl trajectories",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-curves",
+        "pearl-binary"
+      ]
+    },
+    {
+      "id": "pearl-class",
+      "title": "Conserve the relative class",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-compact"
+      ]
+    },
+    {
+      "id": "pearl-collar",
+      "title": "Glue the pearl boundary strata",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-compact"
+      ]
+    },
+    {
+      "id": "pearl-ends",
+      "title": "Compare finite boundary counts",
+      "group": "Pearls and PSS",
+      "needs": []
+    },
+    {
+      "id": "pearl-square",
+      "title": "Prove the pearl differential squares to zero",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-class",
+        "pearl-collar",
+        "pearl-ends",
+        "pearl-parity"
+      ]
+    },
+    {
+      "id": "pearl-zero",
+      "title": "Isolate the classical coefficient",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-monomial"
+      ]
+    },
+    {
+      "id": "pearl-morse",
+      "title": "Identify the order-zero differential",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-zero",
+        "pearl-index"
+      ]
+    },
+    {
+      "id": "pearl-page-one",
+      "title": "Compute the first Oh page",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-square",
+        "pearl-morse"
+      ]
+    },
+    {
+      "id": "pearl-leibniz",
+      "title": "Prove the weighted Leibniz rule",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-class",
+        "pearl-collar",
+        "pearl-ends",
+        "pearl-parity",
+        "pearl-monomial",
+        "twist-glue"
+      ]
+    },
+    {
+      "id": "pearl-cup",
+      "title": "Identify the first-page cup product",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-page-one",
+        "pearl-leibniz",
+        "pearl-zero"
+      ]
+    },
+    {
+      "id": "pearl-leading",
+      "title": "Read the first possible differential",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-page-one",
+        "pearl-index"
+      ]
+    },
+    {
+      "id": "pearl-pages",
+      "title": "Descend Leibniz to the Oh pages",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-leibniz",
+        "pearl-cup"
+      ]
+    },
+    {
+      "id": "pearl-cap",
+      "title": "Cap each self-chord",
+      "group": "Pearls and PSS",
+      "needs": []
+    },
+    {
+      "id": "pearl-strip",
+      "title": "Read the capped strip weight",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-cap"
+      ]
+    },
+    {
+      "id": "pearl-gauge",
+      "title": "Rescale the chord differential",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-strip"
+      ]
+    },
+    {
+      "id": "pearl-mixed-ray",
+      "title": "Match the mixed cap to a Morse ray",
+      "group": "Pearls and PSS",
+      "needs": []
+    },
+    {
+      "id": "pearl-mixed-weight",
+      "title": "Compute the mixed cap weight",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-cap"
+      ]
+    },
+    {
+      "id": "pearl-chord",
+      "title": "Refine the self complex by class",
+      "group": "Pearls and PSS",
+      "needs": [
+        "twist-self",
+        "twist-potential",
+        "pearl-cap"
+      ]
+    },
+    {
+      "id": "pearl-native",
+      "title": "Match the selected self complex",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-chord",
+        "pearl-gauge"
+      ]
+    },
+    {
+      "id": "pearl-mixed",
+      "title": "Construct the mixed PSS families",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-mixed-ray",
+        "pearl-square",
+        "pearl-chord"
+      ]
+    },
+    {
+      "id": "pearl-regular",
+      "title": "Regularize mixed configurations",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-mixed"
+      ]
+    },
+    {
+      "id": "pearl-degree",
+      "title": "Grade the mixed maps",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-regular"
+      ]
+    },
+    {
+      "id": "pearl-compact-mixed",
+      "title": "Compactify the PSS families",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-regular"
+      ]
+    },
+    {
+      "id": "pearl-finite-mixed",
+      "title": "Bound the rigid PSS counts",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-compact-mixed"
+      ]
+    },
+    {
+      "id": "pearl-class-mixed",
+      "title": "Track capped classes at breaking",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-compact-mixed",
+        "pearl-mixed-weight",
+        "twist-glue"
+      ]
+    },
+    {
+      "id": "pearl-glue",
+      "title": "Identify the ends of mixed spaces",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-compact-mixed"
+      ]
+    },
+    {
+      "id": "pearl-forward",
+      "title": "Prove the forward chain equation",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-degree",
+        "pearl-finite-mixed",
+        "pearl-class-mixed",
+        "pearl-glue",
+        "pearl-ends"
+      ]
+    },
+    {
+      "id": "pearl-reverse",
+      "title": "Prove the reverse chain equation",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-degree",
+        "pearl-finite-mixed",
+        "pearl-class-mixed",
+        "pearl-glue",
+        "pearl-ends"
+      ]
+    },
+    {
+      "id": "pearl-pearl-inverse",
+      "title": "Contract the pearl composite",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-forward",
+        "pearl-reverse"
+      ]
+    },
+    {
+      "id": "pearl-chord-composite",
+      "title": "Compare the chord composite to continuation",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-forward",
+        "pearl-reverse"
+      ]
+    },
+    {
+      "id": "pearl-continuation",
+      "title": "Contract the endpoint continuation",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-chord-composite"
+      ]
+    },
+    {
+      "id": "pearl-chord-inverse",
+      "title": "Add the two chord homotopies",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-chord-composite",
+        "pearl-continuation"
+      ]
+    },
+    {
+      "id": "pearl-weighted",
+      "title": "Specialize the PSS equivalence",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-forward",
+        "pearl-reverse",
+        "pearl-pearl-inverse",
+        "pearl-chord-inverse"
+      ]
+    },
+    {
+      "id": "twist-pearl",
+      "title": "Identify pearl and self-Floer cohomology",
+      "group": "Pearls and PSS",
+      "needs": [
+        "pearl-weighted",
+        "pearl-native",
+        "pearl-eval"
+      ]
+    },
+    {
+      "id": "local-triangle-angle",
+      "title": "Compute the triangle angles",
+      "group": "Triangle geometry",
+      "needs": []
+    },
+    {
+      "id": "local-triangle-moment",
+      "title": "Compute the rotation moment map",
+      "group": "Triangle geometry",
+      "needs": []
+    },
+    {
+      "id": "local-triangle-free",
+      "title": "Exclude infinitesimal stabilizers",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-angle"
+      ]
+    },
+    {
+      "id": "local-triangle-regular",
+      "title": "Show zero is a regular value",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-moment",
+        "local-triangle-free"
+      ]
+    },
+    {
+      "id": "local-triangle-lagrangian",
+      "title": "Embed the triangle as a Lagrangian",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-regular"
+      ]
+    },
+    {
+      "id": "local-triangle-compact",
+      "title": "Prove the triangle is compact",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-moment"
+      ]
+    },
+    {
+      "id": "local-triangle-frame",
+      "title": "Identify ordered triangles with rotations",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-angle"
+      ]
+    },
+    {
+      "id": "local-triangle-connected",
+      "title": "Prove the triangle is connected",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-frame"
+      ]
+    },
+    {
+      "id": "local-triangle-orientable",
+      "title": "Orient the triangle manifold",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-regular"
+      ]
+    },
+    {
+      "id": "local-triangle-projective",
+      "title": "Identify the triangle with RP³",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-frame"
+      ]
+    },
+    {
+      "id": "local-triangle-homology",
+      "title": "Compute the first homology",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-projective"
+      ]
+    },
+    {
+      "id": "local-triangle-exact",
+      "title": "Obtain the relative exact sequence",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-projective"
+      ]
+    },
+    {
+      "id": "local-triangle-disjoint",
+      "title": "Separate the triangle from the diagonals",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-angle"
+      ]
+    },
+    {
+      "id": "local-triangle-intersection",
+      "title": "Define diagonal intersection numbers",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-disjoint"
+      ]
+    },
+    {
+      "id": "local-triangle-sphere-coordinates",
+      "title": "Compute the sphere intersections",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-intersection"
+      ]
+    },
+    {
+      "id": "local-triangle-lattice",
+      "title": "Identify the even-sum lattice",
+      "group": "Triangle geometry",
+      "needs": []
+    },
+    {
+      "id": "local-triangle-discs",
+      "title": "Construct the three holomorphic discs",
+      "group": "Triangle geometry",
+      "needs": []
+    },
+    {
+      "id": "local-triangle-boundary",
+      "title": "Check the triangle boundary condition",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-discs"
+      ]
+    },
+    {
+      "id": "local-triangle-boundary-generator",
+      "title": "Compute the disc boundary classes",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-boundary",
+        "local-triangle-homology"
+      ]
+    },
+    {
+      "id": "local-triangle-disc-intersections",
+      "title": "Compute the disc intersection vectors",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-boundary",
+        "local-triangle-intersection"
+      ]
+    },
+    {
+      "id": "local-triangle-surjection",
+      "title": "Span the three intersection coordinates",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-disc-intersections"
+      ]
+    },
+    {
+      "id": "local-triangle-injection",
+      "title": "Exclude a nonzero kernel class",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-exact",
+        "local-triangle-sphere-coordinates",
+        "local-triangle-lattice",
+        "local-triangle-disc-intersections",
+        "local-triangle-boundary-generator"
+      ]
+    },
+    {
+      "id": "local-triangle-basis",
+      "title": "Identify the integral disc basis",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-injection",
+        "local-triangle-surjection"
+      ]
+    },
+    {
+      "id": "local-triangle-sphere-relations",
+      "title": "Express spheres in the disc basis",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-basis",
+        "local-triangle-sphere-coordinates"
+      ]
+    },
+    {
+      "id": "local-triangle-area",
+      "title": "Compute area by intersections",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-sphere-relations",
+        "local-triangle-lagrangian"
+      ]
+    },
+    {
+      "id": "local-triangle-maslov",
+      "title": "Compute the triangle Maslov index",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-sphere-relations",
+        "local-triangle-lagrangian"
+      ]
+    },
+    {
+      "id": "local-triangle-monotone",
+      "title": "Prove triangle monotonicity",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-area",
+        "local-triangle-maslov"
+      ]
+    },
+    {
+      "id": "local-triangle-minimal",
+      "title": "Compute the minimum Maslov number",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-maslov",
+        "local-triangle-disc-intersections"
+      ]
+    },
+    {
+      "id": "local-triangle-positive",
+      "title": "Prove nonnegative diagonal intersections",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-intersection"
+      ]
+    },
+    {
+      "id": "local-triangle-types",
+      "title": "Classify the minimal disc classes",
+      "group": "Triangle geometry",
+      "needs": [
+        "local-triangle-positive",
+        "local-triangle-basis",
+        "local-triangle-maslov"
+      ]
+    },
+    {
+      "id": "local-triangle-disc-gap",
+      "title": "Bound nonconstant disc area",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-monotone",
+        "local-triangle-minimal"
+      ]
+    },
+    {
+      "id": "local-triangle-sphere-gap",
+      "title": "Bound nonconstant sphere area",
+      "group": "Local Floer groups",
+      "needs": []
+    },
+    {
+      "id": "local-triangle-limit",
+      "title": "Extract one unbubbled disc",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-disc-gap",
+        "local-triangle-sphere-gap",
+        "local-triangle-compact"
+      ]
+    },
+    {
+      "id": "local-triangle-support",
+      "title": "Control classes near the product",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-limit",
+        "local-triangle-types"
+      ]
+    },
+    {
+      "id": "local-triangle-simple",
+      "title": "Show nearby minimal discs are simple",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-limit",
+        "local-triangle-types"
+      ]
+    },
+    {
+      "id": "local-triangle-eval-chart",
+      "title": "Prove nearby fixed-disc regularity",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-limit",
+        "local-triangle-types"
+      ]
+    },
+    {
+      "id": "local-triangle-eval-data",
+      "title": "Choose regular evaluation data",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-support",
+        "local-triangle-simple",
+        "local-triangle-eval-chart",
+        "twist-potential"
+      ]
+    },
+    {
+      "id": "local-triangle-rotate",
+      "title": "Rotate the three basis classes",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-basis"
+      ]
+    },
+    {
+      "id": "local-triangle-fibres",
+      "title": "Transport marked evaluation fibres",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-rotate"
+      ]
+    },
+    {
+      "id": "local-triangle-admissible",
+      "title": "Transport regularity under rotation",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-rotate",
+        "local-triangle-eval-data"
+      ]
+    },
+    {
+      "id": "local-triangle-equal",
+      "title": "Equate the three evaluation degrees",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-fibres",
+        "local-triangle-admissible",
+        "twist-potential"
+      ]
+    },
+    {
+      "id": "local-triangle-weights",
+      "title": "Factor the three sphere weights",
+      "group": "Local Floer groups",
+      "needs": [
+        "twist-root"
+      ]
+    },
+    {
+      "id": "local-triangle-character",
+      "title": "Extend the character to discs",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-weights",
+        "local-triangle-sphere-relations"
+      ]
+    },
+    {
+      "id": "local-triangle-lift",
+      "title": "Lift the triangle twist",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-character"
+      ]
+    },
+    {
+      "id": "local-triangle-sum",
+      "title": "Cancel the three disc weights",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-lift"
+      ]
+    },
+    {
+      "id": "local-triangle-potential",
+      "title": "Cancel the triangle potential",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-sum",
+        "local-triangle-equal",
+        "local-triangle-support"
+      ]
+    },
+    {
+      "id": "local-triangle-cup",
+      "title": "Generate the triangle cup algebra",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-projective"
+      ]
+    },
+    {
+      "id": "local-triangle-pairing",
+      "title": "Evaluate the generator on each boundary",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-boundary-generator"
+      ]
+    },
+    {
+      "id": "local-triangle-evaluation",
+      "title": "Count the product evaluation fibre",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-types",
+        "local-triangle-discs"
+      ]
+    },
+    {
+      "id": "local-triangle-sweep",
+      "title": "Compute the second-mark sweep",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-evaluation",
+        "local-triangle-boundary-generator"
+      ]
+    },
+    {
+      "id": "local-triangle-morse",
+      "title": "Choose perfect projective Morse models",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-projective"
+      ]
+    },
+    {
+      "id": "local-triangle-morse-zero",
+      "title": "Cancel the classical trajectories",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-morse"
+      ]
+    },
+    {
+      "id": "local-triangle-incidence",
+      "title": "Compute the first classwise incidence",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-morse",
+        "local-triangle-sweep",
+        "local-triangle-pairing"
+      ]
+    },
+    {
+      "id": "local-triangle-unary-regular",
+      "title": "Regularize the triangle unary counts",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-incidence"
+      ]
+    },
+    {
+      "id": "local-triangle-binary-regular",
+      "title": "Regularize the triangle products",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-unary-regular",
+        "pearl-binary"
+      ]
+    },
+    {
+      "id": "local-triangle-morse-coeff",
+      "title": "Cancel the zero-order coefficient",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-morse-zero",
+        "local-triangle-binary-regular",
+        "pearl-morse"
+      ]
+    },
+    {
+      "id": "local-triangle-first",
+      "title": "Cancel the first generator entry",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-incidence",
+        "local-triangle-binary-regular",
+        "local-triangle-sum",
+        "pearl-curves",
+        "pearl-index"
+      ]
+    },
+    {
+      "id": "local-triangle-delta-one",
+      "title": "Kill the first Oh differential",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-cup",
+        "local-triangle-first",
+        "local-triangle-morse-coeff",
+        "pearl-cup",
+        "pearl-pages",
+        "pearl-leading"
+      ]
+    },
+    {
+      "id": "local-triangle-delta-higher",
+      "title": "Kill the higher Oh differentials",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-delta-one",
+        "pearl-pages"
+      ]
+    },
+    {
+      "id": "local-triangle-first-chain",
+      "title": "Recover the first chain coefficient",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-morse-coeff",
+        "local-triangle-delta-one",
+        "pearl-leading"
+      ]
+    },
+    {
+      "id": "local-triangle-second-chain",
+      "title": "Recover the second chain coefficient",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-first-chain",
+        "local-triangle-delta-higher",
+        "pearl-leading"
+      ]
+    },
+    {
+      "id": "local-triangle-higher-chain",
+      "title": "Exclude higher chain coefficients",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-morse"
+      ]
+    },
+    {
+      "id": "local-triangle-differential",
+      "title": "Specialize the zero triangle differential",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-second-chain",
+        "local-triangle-higher-chain",
+        "pearl-index",
+        "pearl-eval"
+      ]
+    },
+    {
+      "id": "local-triangle-even",
+      "title": "Exhibit an even triangle pearl class",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-differential"
+      ]
+    },
+    {
+      "id": "local-triangle-hf",
+      "title": "Prove triangle self-Floer nonvanishing",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-triangle-even",
+        "local-triangle-potential",
+        "twist-pearl",
+        "twist-self"
+      ]
+    },
+    {
+      "id": "local-edge-lagrangian",
+      "title": "Embed the antidiagonal sphere",
+      "group": "Local Floer groups",
+      "needs": []
+    },
+    {
+      "id": "local-edge-compact",
+      "title": "Verify compactness of the edge sphere",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "local-edge-connected",
+      "title": "Verify connectivity of the edge sphere",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "local-edge-orientable",
+      "title": "Orient the edge sphere",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "local-edge-relative",
+      "title": "Identify the relative sphere degree",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "local-edge-lift",
+      "title": "Lift the equal edge weights",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-relative"
+      ]
+    },
+    {
+      "id": "local-edge-generator",
+      "title": "Compute the relative homotopy group",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-relative"
+      ]
+    },
+    {
+      "id": "local-edge-area",
+      "title": "Evaluate the antidiagonal area",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-relative"
+      ]
+    },
+    {
+      "id": "local-edge-maslov",
+      "title": "Evaluate the antidiagonal Maslov index",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-relative"
+      ]
+    },
+    {
+      "id": "local-edge-monotone",
+      "title": "Prove antidiagonal monotonicity",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-area",
+        "local-edge-maslov"
+      ]
+    },
+    {
+      "id": "local-edge-minimal",
+      "title": "Compute the edge minimum Maslov number",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-maslov",
+        "local-edge-generator"
+      ]
+    },
+    {
+      "id": "local-edge-potential",
+      "title": "Exclude the edge potential",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lift",
+        "local-edge-minimal"
+      ]
+    },
+    {
+      "id": "local-edge-morse",
+      "title": "Choose the height Morse datum",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "local-edge-morse-zero",
+      "title": "Exclude a classical differential",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-morse"
+      ]
+    },
+    {
+      "id": "local-edge-positive-zero",
+      "title": "Exclude positive pearl contributions",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-minimal",
+        "local-edge-morse"
+      ]
+    },
+    {
+      "id": "local-edge-even",
+      "title": "Exhibit an even edge pearl class",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-lift",
+        "local-edge-morse-zero",
+        "local-edge-positive-zero",
+        "pearl-eval"
+      ]
+    },
+    {
+      "id": "local-edge-regular",
+      "title": "Match the height model to PSS",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-even",
+        "pearl-index",
+        "pearl-curves"
+      ]
+    },
+    {
+      "id": "local-edge-hf",
+      "title": "Prove edge self-Floer nonvanishing",
+      "group": "Local Floer groups",
+      "needs": [
+        "local-edge-regular",
+        "local-edge-potential",
+        "twist-pearl",
+        "twist-self"
+      ]
+    },
+    {
+      "id": "product-vertex-lagrangian",
+      "title": "Embed the vertex product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "local-triangle-lagrangian"
+      ]
+    },
+    {
+      "id": "product-vertex-compact",
+      "title": "Prove L_V compact",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "local-triangle-compact"
+      ]
+    },
+    {
+      "id": "product-vertex-connected",
+      "title": "Connect points in L_V",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "local-triangle-connected"
+      ]
+    },
+    {
+      "id": "product-vertex-orientable",
+      "title": "Orient the vertex product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "local-triangle-orientable"
+      ]
+    },
+    {
+      "id": "product-vertex-monotone",
+      "title": "Prove monotonicity of L_V",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "local-triangle-monotone"
+      ]
+    },
+    {
+      "id": "product-vertex-index",
+      "title": "Add the trine Maslov indices",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples"
+      ]
+    },
+    {
+      "id": "product-vertex-gap",
+      "title": "Exclude Maslov one on L_V",
+      "group": "Graph branes",
+      "needs": [
+        "product-vertex-index",
+        "local-triangle-minimal"
+      ]
+    },
+    {
+      "id": "product-edge-lagrangian",
+      "title": "Embed the edge product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-lagrangian"
+      ]
+    },
+    {
+      "id": "product-edge-compact",
+      "title": "Prove L_E compact",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-compact"
+      ]
+    },
+    {
+      "id": "product-edge-connected",
+      "title": "Connect points in L_E",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-connected"
+      ]
+    },
+    {
+      "id": "product-edge-orientable",
+      "title": "Orient the edge product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-orientable"
+      ]
+    },
+    {
+      "id": "product-edge-monotone",
+      "title": "Prove monotonicity of L_E",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-monotone"
+      ]
+    },
+    {
+      "id": "product-edge-gap",
+      "title": "Exclude Maslov two on L_E",
+      "group": "Graph branes",
+      "needs": [
+        "graph-pairs",
+        "local-edge-minimal"
+      ]
+    },
+    {
+      "id": "product-vertex-class",
+      "title": "Regroup χ by vertices",
+      "group": "Graph branes",
+      "needs": [
+        "twist-class",
+        "graph-triples"
+      ]
+    },
+    {
+      "id": "product-vertex-lift",
+      "title": "Pull back the trine lifts",
+      "group": "Graph branes",
+      "needs": [
+        "product-vertex-class",
+        "local-triangle-lift"
+      ]
+    },
+    {
+      "id": "product-vertex-evaluation",
+      "title": "Evaluate β_V on a relative class",
+      "group": "Graph branes",
+      "needs": [
+        "product-vertex-lift"
+      ]
+    },
+    {
+      "id": "product-edge-class",
+      "title": "Regroup χ by edges",
+      "group": "Graph branes",
+      "needs": [
+        "twist-class",
+        "graph-pairs"
+      ]
+    },
+    {
+      "id": "product-edge-lift",
+      "title": "Pull back the antidiagonal lifts",
+      "group": "Graph branes",
+      "needs": [
+        "product-edge-class",
+        "local-edge-lift"
+      ]
+    },
+    {
+      "id": "product-active-disc",
+      "title": "Locate the moving trine",
+      "group": "Graph branes",
+      "needs": [
+        "product-vertex-index",
+        "local-triangle-monotone",
+        "local-triangle-minimal"
+      ]
+    },
+    {
+      "id": "product-disc-fibre",
+      "title": "Identify the product evaluation fibre",
+      "group": "Graph branes",
+      "needs": [
+        "product-active-disc"
+      ]
+    },
+    {
+      "id": "product-disc-class",
+      "title": "Preserve the inserted disc class",
+      "group": "Graph branes",
+      "needs": [
+        "product-disc-fibre"
+      ]
+    },
+    {
+      "id": "product-disc-constant",
+      "title": "Prove constant trine discs regular",
+      "group": "Graph branes",
+      "needs": [
+        "local-triangle-lagrangian"
+      ]
+    },
+    {
+      "id": "product-disc-regular",
+      "title": "Prove the product disc regular",
+      "group": "Graph branes",
+      "needs": [
+        "product-disc-constant",
+        "product-active-disc",
+        "product-vertex-lagrangian"
+      ]
+    },
+    {
+      "id": "product-disc-evaluation",
+      "title": "Check transversality at the mark",
+      "group": "Graph branes",
+      "needs": [
+        "product-disc-regular"
+      ]
+    },
+    {
+      "id": "product-disc-add",
+      "title": "Add the vertex disc potentials",
+      "group": "Graph branes",
+      "needs": [
+        "product-disc-class",
+        "product-vertex-evaluation"
+      ]
+    },
+    {
+      "id": "product-vertex-zero",
+      "title": "Cancel the round vertex potential",
+      "group": "Graph branes",
+      "needs": [
+        "product-disc-add"
+      ]
+    },
+    {
+      "id": "product-edge-zero",
+      "title": "Compute the edge potential",
+      "group": "Graph branes",
+      "needs": [
+        "product-edge-gap"
+      ]
+    },
+    {
+      "id": "product-vertex-potential",
+      "title": "Place L_V in the zero sector",
+      "group": "Graph branes",
+      "needs": [
+        "product-vertex-zero",
+        "product-disc-evaluation",
+        "twist-potential"
+      ]
+    },
+    {
+      "id": "product-binary-data",
+      "title": "Form two-factor strip data",
+      "group": "Product and conclusion",
+      "needs": []
+    },
+    {
+      "id": "product-chords",
+      "title": "Separate the product chords",
+      "group": "Product and conclusion",
+      "needs": []
+    },
+    {
+      "id": "product-strip-space",
+      "title": "Separate the strip equations",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-chords"
+      ]
+    },
+    {
+      "id": "product-stationary-isolated",
+      "title": "Isolate a stationary strip",
+      "group": "Product and conclusion",
+      "needs": []
+    },
+    {
+      "id": "product-active-strip",
+      "title": "Locate the moving strip",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-strip-space"
+      ]
+    },
+    {
+      "id": "product-strip-bijection",
+      "title": "Identify the isolated strip orbits",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-active-strip",
+        "product-stationary-isolated"
+      ]
+    },
+    {
+      "id": "product-factor-data",
+      "title": "Choose regular self-pair data",
+      "group": "Product and conclusion",
+      "needs": [
+        "twist-strip-regular",
+        "local-triangle-potential",
+        "local-edge-potential"
+      ]
+    },
+    {
+      "id": "product-split-data",
+      "title": "Construct the split graph data",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-factor-data",
+        "product-binary-data",
+        "graph-triples",
+        "graph-pairs"
+      ]
+    },
+    {
+      "id": "product-stationary-onto",
+      "title": "Invert the stationary strip operator",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-factor-data"
+      ]
+    },
+    {
+      "id": "product-linearization",
+      "title": "Split the physical linearization",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-split-data",
+        "product-strip-space"
+      ]
+    },
+    {
+      "id": "product-regularity",
+      "title": "Prove split strip regularity",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-linearization",
+        "product-stationary-onto",
+        "twist-strip-regular"
+      ]
+    },
+    {
+      "id": "product-index-one",
+      "title": "Identify the index-one orbits",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-regularity",
+        "product-strip-bijection"
+      ]
+    },
+    {
+      "id": "product-caps",
+      "title": "Assemble product reference caps",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-chords"
+      ]
+    },
+    {
+      "id": "product-class-pair",
+      "title": "Project the binary capped class",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-caps",
+        "product-stationary-isolated"
+      ]
+    },
+    {
+      "id": "product-weight-pair",
+      "title": "Compute a binary strip weight",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-class-pair"
+      ]
+    },
+    {
+      "id": "product-class-blocks",
+      "title": "Transport capped classes by blocks",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-index-one",
+        "product-class-pair"
+      ]
+    },
+    {
+      "id": "product-weight-blocks",
+      "title": "Identify the graph strip weight",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-class-blocks",
+        "product-weight-pair",
+        "product-vertex-evaluation",
+        "product-edge-lift",
+        "twist-glue"
+      ]
+    },
+    {
+      "id": "product-coefficient",
+      "title": "Sum the isolated orbit weights",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-strip-bijection"
+      ]
+    },
+    {
+      "id": "product-differential",
+      "title": "Obtain the graph differential",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-coefficient",
+        "product-weight-blocks",
+        "twist-strip-finite"
+      ]
+    },
+    {
+      "id": "product-grading",
+      "title": "Add the chord parities",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-chords",
+        "product-split-data",
+        "product-vertex-orientable",
+        "product-edge-orientable"
+      ]
+    },
+    {
+      "id": "product-chain",
+      "title": "Identify the split cochain complex",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-grading",
+        "product-differential",
+        "twist-self"
+      ]
+    },
+    {
+      "id": "product-kunneth",
+      "title": "Apply periodic Künneth",
+      "group": "Product and conclusion",
+      "needs": []
+    },
+    {
+      "id": "product-nonzero",
+      "title": "Preserve nonzero even classes",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-kunneth"
+      ]
+    },
+    {
+      "id": "product-vertex-split-hf",
+      "title": "Retain a split class on L_V",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-nonzero",
+        "product-chain",
+        "local-triangle-hf"
+      ]
+    },
+    {
+      "id": "product-edge-split-hf",
+      "title": "Retain a split class on L_E",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-nonzero",
+        "product-chain",
+        "local-edge-hf"
+      ]
+    },
+    {
+      "id": "product-vertex-hf",
+      "title": "Transfer nonvanishing to L_V",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-vertex-split-hf",
+        "product-vertex-potential",
+        "product-vertex-lift",
+        "twist-continuation"
+      ]
+    },
+    {
+      "id": "product-edge-hf",
+      "title": "Transfer nonvanishing to L_E",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-edge-split-hf",
+        "product-edge-zero",
+        "product-edge-lift",
+        "twist-continuation"
+      ]
+    },
+    {
+      "id": "product-intersection",
+      "title": "Intersect the graph constraints",
+      "group": "Product and conclusion",
+      "needs": [
+        "mirror-intersection",
+        "product-vertex-lagrangian",
+        "product-edge-lagrangian",
+        "product-vertex-compact",
+        "product-edge-compact",
+        "product-vertex-connected",
+        "product-edge-connected",
+        "product-vertex-orientable",
+        "product-edge-orientable",
+        "product-vertex-monotone",
+        "product-edge-monotone",
+        "product-vertex-gap",
+        "product-edge-gap",
+        "product-vertex-potential",
+        "product-edge-zero",
+        "product-vertex-hf",
+        "product-edge-hf",
+        "product-vertex-lift",
+        "product-edge-lift"
+      ]
+    },
+    {
+      "id": "graph-relabel",
+      "title": "Transport the weighted intersection across labels",
+      "group": "Product and conclusion",
+      "needs": []
+    },
+    {
+      "id": "graph-main",
+      "title": "Deduce the flow by the v1 argument",
+      "group": "Product and conclusion",
+      "needs": [
+        "product-intersection",
+        "graph-equal",
+        "graph-balance",
+        "graph-decode",
+        "graph-reduction",
+        "graph-relabel"
+      ]
+    }
+  ]
+}

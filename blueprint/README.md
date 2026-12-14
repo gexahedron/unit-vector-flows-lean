@@ -1,6 +1,10 @@
 # Jain’s first conjecture blueprint
 
-[Open the current blueprint](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+[Open v2](index.html) · [Dependency tree](dependency-tree.html) · [Paper](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf).
+
+[Open v1](index_v1.html) · [Dependency tree](dependency-tree_v1.html) · [Paper](../paper/v1_main/s2_flows_bridgeless_graphs.pdf) · [Remaining work by proof area](README_v1.md).
+
+The **v1** and **v2** header links switch manuscripts while keeping the same view. An ordinary build checks and renders both editions. Add `--v1` to build only v1 or to direct an explicit layout operation at v1. The following guide describes v2.
 
 The [version 2 reading guide](../docs/v2-comparisons-20261212.md) links the new comparison arguments to their uses in the proposed proof. A node’s status describes its Lean evidence. Revising the manuscript alone leaves that status unchanged.
 

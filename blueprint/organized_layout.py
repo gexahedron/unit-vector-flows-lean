@@ -141,7 +141,7 @@ def render(data, classification):
             panel["height"] = layout["height"] + 88
         count = len(area["panels"])
         cap = 5400 if count >= 7 else 3900 if count >= 3 else 3100
-        width, height = pack_items(area["panels"], cap)
+        width, height = pack_items(area["panels"], area.get("panelRowWidth", cap))
         area["width"], area["height"] = width + 60, height + 96
     # Choose a landscape layout close to 1.6 without stretching any local layout.
     options = []

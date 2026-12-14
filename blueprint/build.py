@@ -32,8 +32,16 @@ ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", XLINK_NS)
 
 
+def artifact(data, name):
+    """Keep the original v2 URLs and isolate every v1 output, including locks."""
+    if data['meta'].get('edition') == 'v1':
+        stem, extension = name.rsplit('.', 1)
+        return f'{stem}_v1.{extension}'
+    return name
+
+
 def dependency_graph(data):
-    area_file = HERE / 'layout_areas.json'
+    area_file = HERE / artifact(data, 'layout_areas.json')
     if area_file.exists():
         from organized_layout import build_svg
         return build_svg(data, json.loads(area_file.read_text()))
@@ -62,7 +70,7 @@ def dependency_graph(data):
             lines.append(f'{quote(dependency)} -> {quote(node["id"])};')
     lines.append('}')
     dot = "\n".join(lines) + "\n"
-    (HERE / "dependency_graph.dot").write_text(dot)
+    (HERE / artifact(data, 'dependency_graph.dot')).write_text(dot)
     svg = subprocess.run(["dot", "-Tsvg"], input=dot, text=True,
                          capture_output=True, check=True).stdout
     svg = svg[svg.index("<svg"):]
@@ -98,13 +106,13 @@ def layout_element(data):
 
 def rerouted_frozen_graph(data, tree=False):
     """Change arrow paths only, retaining the exact saved scene geometry."""
-    lock_name = 'dependency_tree.lock.json' if tree else 'frozen.lock.json'
-    layout_name = 'dependency_tree_layout.json' if tree else 'frozen_layout.json'
+    lock_name = artifact(data, 'dependency_tree.lock.json') if tree else artifact(data, 'frozen.lock.json')
+    layout_name = artifact(data, 'dependency_tree_layout.json') if tree else artifact(data, 'frozen_layout.json')
     lock = json.loads((HERE / lock_name).read_text())
     for name,digest in lock['files'].items():
         assert hashlib.sha256((HERE/name).read_bytes()).hexdigest() == digest, \
             f'Frozen blueprint changed: {name}'
-    assert structure(data) == json.loads((HERE/'frozen.json').read_text()), \
+    assert structure(data) == json.loads((HERE/artifact(data, 'frozen.json')).read_text()), \
         'A route-only change cannot change the mathematical structure'
     svg = layout_element(json.loads((HERE/layout_name).read_text()))
     graph = svg.find(f'{{{SVG_NS}}}g')
@@ -120,7 +128,7 @@ def rerouted_frozen_graph(data, tree=False):
         # Match the single opacity group used by global_tree.render.
         areas = [{'panels': [{'id': 'global', 'nodeIds': [n['id'] for n in data['nodes']]}]}]
     else:
-        areas = json.loads((HERE/'layout_areas.json').read_text())['areas']
+        areas = json.loads((HERE/artifact(data, 'layout_areas.json')).read_text())['areas']
     routing = route_edges(graph, areas, width, height)
     assert before == [layout_data(g) for g in graph if g.get('class') != 'edge'], \
         'A route-only change moved a node, panel or area'
@@ -137,35 +145,35 @@ def freeze(data, reason, routes_only=False):
         assert_geometry(tree_svg, data)
     else:
         svg = ET.fromstring(dependency_graph(data))
-    area_file = HERE / 'layout_areas.json'
+    area_file = HERE / artifact(data, 'layout_areas.json')
     if area_file.exists():
         from geometry import assert_geometry
         assert_geometry(svg, data, json.loads(area_file.read_text()))
     # Validate both candidates before replacing any frozen files.
     if routes_only:
-        name = 'dependency_tree_layout.json'
+        name = artifact(data, 'dependency_tree_layout.json')
         old_tree = json.loads((HERE / name).read_text())
         if layout_data(tree_svg) != old_tree:
-            metrics = json.loads((HERE / 'dependency_tree.lock.json').read_text())['metrics']
+            metrics = json.loads((HERE / artifact(data, 'dependency_tree.lock.json')).read_text())['metrics']
             metrics['width'], metrics['height'] = map(float, tree_svg.get('viewBox').split()[2:])
             metrics['routing'] = routing
             save_tree_layout(data, reason, tree_svg, metrics)
     else:
-        (HERE / 'frozen.json').write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
+        (HERE / artifact(data, 'frozen.json')).write_text(json.dumps(structure(data), ensure_ascii=False, indent=2) + '\n')
     layout = layout_data(svg)
-    (HERE / 'frozen_layout.json').write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
+    (HERE / artifact(data, 'frozen_layout.json')).write_text(json.dumps(layout, ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
                 files={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest()
-                       for name in ('frozen.json','frozen_layout.json','layout_areas.json')
+                       for name in (artifact(data, 'frozen.json'),artifact(data, 'frozen_layout.json'),artifact(data, 'layout_areas.json'))
                        if (HERE/name).exists()})
-    (HERE / 'frozen.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
+    (HERE / artifact(data, 'frozen.lock.json')).write_text(json.dumps(lock, indent=2) + '\n')
 
 
 def refresh_tree_layout(data, reason):
     """Explicitly generate the alternate layout, retaining grouped geometry."""
     assert reason.strip(), 'Record the user request authorizing the global layout'
-    assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
+    assert structure(data) == json.loads((HERE / artifact(data, 'frozen.json')).read_text()), \
         'Generating another view cannot change the mathematical structure'
     from global_tree import render
     from geometry import assert_geometry
@@ -175,14 +183,14 @@ def refresh_tree_layout(data, reason):
 
 
 def save_tree_layout(data, reason, svg, metrics):
-    name = 'dependency_tree_layout.json'
+    name = artifact(data, 'dependency_tree_layout.json')
     (HERE / name).write_text(json.dumps(layout_data(svg), ensure_ascii=False, indent=2) + '\n')
     lock = dict(date=data['meta']['freezeDate'], reason=reason,
                 nodes=len(data['nodes']), edges=sum(len(n['needs']) for n in data['nodes']),
                 mode='ungrouped', metrics=metrics,
                 files={p:hashlib.sha256((HERE/p).read_bytes()).hexdigest()
-                       for p in ('frozen.json', name)})
-    (HERE / 'dependency_tree.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
+                       for p in (artifact(data, 'frozen.json'), name)})
+    (HERE / artifact(data, 'dependency_tree.lock.json')).write_text(json.dumps(lock, indent=2) + '\n')
 
 
 def open_with_formalized_inputs(node, nodes):
@@ -206,15 +214,15 @@ def fixed_graph(data, view='grouped'):
     """Render the locked layout data with current status styling."""
     assert view in ('grouped', 'tree'), 'Unknown blueprint view'
     tree = view == 'tree'
-    lock_name = 'dependency_tree.lock.json' if tree else 'frozen.lock.json'
-    layout_name = 'dependency_tree_layout.json' if tree else 'frozen_layout.json'
+    lock_name = artifact(data, 'dependency_tree.lock.json') if tree else artifact(data, 'frozen.lock.json')
+    layout_name = artifact(data, 'dependency_tree_layout.json') if tree else artifact(data, 'frozen_layout.json')
     assert (HERE / lock_name).exists(), \
         'Missing dependency-tree cache; generate it explicitly with --refresh-tree-layout USER_REQUEST'
     lock = json.loads((HERE / lock_name).read_text())
     for name, digest in lock["files"].items():
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == digest, \
             f"Frozen blueprint changed: {name}"
-    inventory = json.loads((HERE / "frozen.json").read_text())
+    inventory = json.loads((HERE / artifact(data, 'frozen.json')).read_text())
     assert structure(data) == inventory, \
         'Frozen structure changed. Ordinary updates may change statuses/evidence only; a structural revision requires an explicit user-authorized refreeze.'
     frozen = {node["id"]: node for node in inventory["nodes"]}
@@ -226,7 +234,7 @@ def fixed_graph(data, view='grouped'):
     svg_nodes = {group.attrib["id"].removeprefix("node-"): group
                  for group in groups if group.get("class") == "node"}
     assert svg_nodes.keys() == frozen.keys(), "Frozen SVG node mismatch"
-    area_file = HERE / 'layout_areas.json'
+    area_file = HERE / artifact(data, 'layout_areas.json')
     if tree:
         assert not any(g.get('class') in ('proof-area', 'proof-panel') for g in groups), \
             'The ungrouped view must contain no area or panel frames'
@@ -301,22 +309,22 @@ def fixed_graph(data, view='grouped'):
     if tree or area_file.exists():
         from geometry import assert_geometry
         report = assert_geometry(svg, data, None if tree else json.loads(area_file.read_text()))
-        svg_name = 'dependency_tree.svg' if tree else 'dependency_graph.svg'
+        svg_name = artifact(data, 'dependency_tree.svg') if tree else artifact(data, 'dependency_graph.svg')
         report['files'] = {
-            'milestones.json': hashlib.sha256((HERE / 'milestones.json').read_bytes()).hexdigest(),
+            artifact(data, 'milestones.json'): hashlib.sha256((HERE / artifact(data, 'milestones.json')).read_bytes()).hexdigest(),
             layout_name: hashlib.sha256((HERE / layout_name).read_bytes()).hexdigest(),
             svg_name: hashlib.sha256(rendered.encode()).hexdigest(),
         }
         if not tree:
-            report['files']['layout_areas.json'] = hashlib.sha256(area_file.read_bytes()).hexdigest()
-        report_name = 'tree-layout-audit.json' if tree else 'layout-audit.json'
+            report['files'][artifact(data, 'layout_areas.json')] = hashlib.sha256(area_file.read_bytes()).hexdigest()
+        report_name = artifact(data, 'tree-layout-audit.json') if tree else artifact(data, 'layout-audit.json')
         (HERE / report_name).write_text(json.dumps(report, indent=2) + '\n')
     return rendered
 
 
-def view_links(view):
+def view_links(view, data):
     return '\n'.join(
-        f'<a class="view-option" href="{path}"' +
+        f'<a class="view-option" href="{artifact(data, path)}"' +
         (' aria-current="page"' if view == key else '') + f'>{label}</a>'
         for key, path, label in (('grouped', 'index.html', 'Grouped'),
                                  ('tree', 'dependency-tree.html', 'Dependency tree')))
@@ -324,27 +332,39 @@ def view_links(view):
 
 def write_page(template, data, svg, view='grouped'):
     layout_name = "dependency_tree_layout.json" if view == "tree" else "frozen_layout.json"
-    layout_key = hashlib.sha256((HERE / layout_name).read_bytes()).hexdigest()[:16]
+    layout_key = hashlib.sha256((HERE / artifact(data, layout_name)).read_bytes()).hexdigest()[:16]
     payload_data = dict(data, meta=dict(data["meta"], viewLayout=layout_key))
     payload = json.dumps(payload_data, ensure_ascii=False).replace("<", "\\u003c")
     status_counts = Counter(node["status"] for node in data["nodes"])
-    legend = "\n".join(
-        f'    <span><i class="key {status}"></i>{label} ({status_counts[status]})</span>'
-        for status, label in STATUS_NAMES.items() if status_counts[status]
-    )
+    v1 = data['meta'].get('edition') == 'v1'
+
+    def legend_entry(status, label, count):
+        content = f'<i class="key {status}"></i>{label} ({count})'
+        if v1:
+            return f'    <button type="button" data-status="{status}" aria-haspopup="dialog">{content}</button>'
+        return f'    <span>{content}</span>'
+
+    legend = "\n".join(legend_entry(status, label, status_counts[status])
+                       for status, label in STATUS_NAMES.items() if status_counts[status])
     nodes = {node['id']: node for node in data['nodes']}
     input_count = sum(open_with_formalized_inputs(node, nodes) for node in data['nodes'])
     if input_count:
-        legend += ('\n    <span><i class="key inputs-formalized"></i>'
-                   f'Open with formalized inputs ({input_count})</span>')
+        legend += '\n' + legend_entry('inputs-formalized', 'Open with formalized inputs', input_count)
+    other = 'v2' if v1 else 'v1'
+    basename = 'index' if view == 'grouped' else 'dependency-tree'
+    link = basename + ('.html' if v1 else '_v1.html')
+    switch = f'<a class="edition" href="{link}" title="Open the {other} proof">{other}</a>'
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
+    page = page.replace('<!--BLUEPRINT_EDITION-->', switch)
+    if v1:
+        page = page.replace('Jain’s first conjecture</title>', 'Jain’s first conjecture · v1</title>')
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
-    page = page.replace('<!--BLUEPRINT_VIEWS-->', view_links(view))
+    page = page.replace('<!--BLUEPRINT_VIEWS-->', view_links(view, data))
     page_name, svg_name = (('index.html', 'dependency_graph.svg') if view == 'grouped'
                           else ('dependency-tree.html', 'dependency_tree.svg'))
-    (HERE / page_name).write_text(page)
-    (HERE / svg_name).write_text(svg)
+    (HERE / artifact(data, page_name)).write_text(page)
+    (HERE / artifact(data, svg_name)).write_text(svg)
 
 
 def preserved_routes(data):
@@ -539,7 +559,7 @@ def write_archive(data, archive):
 
 def add_math_references(data, reference_dir=None):
     """Attach checked reading locations without changing the frozen graph."""
-    path = HERE / "math-references.json"
+    path = HERE / artifact(data, 'math-references.json')
     catalogue = json.loads(path.read_text())
     sources, references, bindings = (catalogue[key] for key in ("sources", "references", "nodes"))
     node_ids = {node["id"] for node in data["nodes"]}
@@ -708,6 +728,8 @@ def validate_source_review(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--v1', action='store_true',
+                        help='Build only the v1 proof. Explicit layout operations affect v2 unless --v1 is set.')
     revision = parser.add_mutually_exclusive_group()
     revision.add_argument('--freeze', metavar='USER_REQUEST',
                         help='Explicitly replace the locked structure/layout after a user-authorized revision')
@@ -722,10 +744,19 @@ def main():
     args = parser.parse_args()
     if args.routes_only and args.relayout is None:
         parser.error('--routes-only requires --relayout with the explicit user request')
-    data = json.loads((HERE / "milestones.json").read_text())
-    if (HERE / 'atomic/manifest.json').exists():
+    if not args.v1:
+        build_edition(args, False)
+    if args.v1 or not (args.relayout or args.freeze or args.refresh_tree_layout):
+        build_edition(args, True)
+
+
+def build_edition(args, v1):
+    registry = HERE / ('milestones_v1.json' if v1 else 'milestones.json')
+    data = json.loads(registry.read_text())
+    assert (data['meta'].get('edition') == 'v1') == v1, 'Wrong blueprint edition'
+    if not v1 and (HERE / 'atomic/manifest.json').exists():
         assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
-    archive = preserved_routes(data)
+    archive = None if v1 else preserved_routes(data)
     nodes = {node["id"]: node for node in data["nodes"]}
     assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
     for alias, targets in data["meta"].get("aliases", {}).items():
@@ -744,6 +775,9 @@ def main():
         active.remove(key)
         visited.add(key)
 
+    if v1:
+        visit(data['meta']['proofRoot'])
+        assert visited == nodes.keys(), f'Actions outside the v1 proof: {nodes.keys() - visited}'
     for node in nodes.values():
         visit(node["id"])
         assert 'current' not in node, 'The frozen diagram has no hidden milestones'
@@ -766,29 +800,39 @@ def main():
     for node in nodes.values():
         assert node.get("paper", "foundations") in section_ids
     data["meta"]["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    data["meta"]["source_digest"] = hashlib.sha256((HERE / "milestones.json").read_bytes()).hexdigest()
+    data["meta"]["source_digest"] = hashlib.sha256(registry.read_bytes()).hexdigest()
     add_math_references(data, args.reference_dir.resolve() if args.reference_dir else None)
+    if v1:
+        from validate_v1 import check_actions
+        check_actions(data, ROOT)
     template = (HERE / "template.html").read_text()
     assert template.count("/*BLUEPRINT_DATA*/") == 1
     assert template.count("<!--BLUEPRINT_DAG-->") == 1
     assert template.count("<!--BLUEPRINT_LEGEND-->") == 1
     assert template.count('<!--BLUEPRINT_VIEWS-->') == 1
+    assert template.count('<!--BLUEPRINT_EDITION-->') == 1
     if args.relayout is not None:
-        assert structure(data) == json.loads((HERE / 'frozen.json').read_text()), \
+        assert structure(data) == json.loads((HERE / artifact(data, 'frozen.json')).read_text()), \
             'A layout-only change cannot change nodes, titles, groups or dependencies'
         freeze(data, args.relayout, routes_only=args.routes_only)
     elif args.freeze is not None:
         freeze(data, args.freeze)
+        if v1:
+            refresh_tree_layout(data, args.freeze)
     elif args.refresh_tree_layout is not None:
         refresh_tree_layout(data, args.refresh_tree_layout)
     svg = fixed_graph(data)
     tree_svg = fixed_graph(data, 'tree')
     write_page(template, data, svg)
     write_page(template, data, tree_svg, 'tree')
+    if v1:
+        counts = Counter(STATUS_NAMES[n['status']] for n in nodes.values())
+        print(f"Built v1 with {len(nodes)} actions, {sum(len(n['needs']) for n in nodes.values())} arrows and {dict(counts)}.")
+        return
     write_archive(data, archive)
     if data['meta'].get('atomicPlan'):
         write_bundled_history(data)
-    print(f"Built the single frozen blueprint: {len(nodes)} nodes, "
+    print(f"Built the frozen v2 blueprint: {len(nodes)} nodes, "
           f"{sum(len(n['needs']) for n in nodes.values())} arrows; "
           f"{len(archive['nodes'])} preserved separately in the archive. "
           "Mathematical references, source preservation, final-proof reachability, DAG and structure/layout lock checked.")

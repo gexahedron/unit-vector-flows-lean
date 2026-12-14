@@ -8,7 +8,15 @@
 html, body { margin: 0; height: 100%; background: white; color: #111; }
 body { display: flex; flex-direction: column; font: 14px Georgia, serif; }
 header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; padding: 6px 10px; border-bottom: 1px solid #ddd; }
-h1 { font-size: 16px; margin: 0; }
+h1 { font-size: 16px; margin: 0; white-space: nowrap; }
+.edition { margin-left: 6px; padding: 2px 6px; font: bold 12px Arial,sans-serif; background: #eaf1f8; border-radius: 6px; }
+.edition:hover { background: #d3e2f1; }
+.legend button { padding: 3px 4px; white-space: nowrap; border-radius: 5px; border-color: #dde3ea; }
+.legend button:hover { background: #f0f5fa; border-color: #9daec0; }
+dialog summary { cursor: pointer; font-weight: bold; padding: 6px 0; }
+dialog details { border-top: 1px solid #e1e6eb; }
+dialog details li { margin-bottom: 6px; }
+dialog .back { margin: 0 0 12px; color: #254f95; font: 12px Arial,sans-serif; }
 .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; font: 12px Arial, sans-serif; }
 .legend span { white-space: nowrap; }
 .key { display: inline-block; width: 12px; height: 9px; border: 1px solid #888; border-radius: 50%; margin-right: 4px; }
@@ -88,7 +96,7 @@ dialog .reference-note { color: #444; font-size: 12px; }
 @media print { header .controls, #area-nav { display: none; } }
 </style>
 <header>
-  <h1>Jain’s first conjecture</h1>
+  <h1>Jain’s first conjecture<!--BLUEPRINT_EDITION--></h1>
   <div class="legend" aria-label="Node status">
 <!--BLUEPRINT_LEGEND-->
   </div>
@@ -383,6 +391,45 @@ document.addEventListener('visibilitychange', () => { if(document.hidden) cancel
 const dialog = document.getElementById('detail');
 const body = document.getElementById('detail-body');
 function element(tag,text,cls) { const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e; }
+const statusButtons = new Map([...document.querySelectorAll('.legend button')].map(b=>[b.dataset.status,b]));
+let activeList = null;
+function showStatus(key) {
+  const button = statusButtons.get(key);
+  if(!button) return;
+  const ready = key === 'inputs-formalized';
+  const matches = data.nodes.filter(n => ready ? nodeElements.get(n.id).dataset.inputsFormalized === 'true' : n.status === key);
+  const h = element('h2',button.textContent); h.id='detail-title';
+  body.replaceChildren(h);
+  body.append(element('p',ready ? 'Each listed action has only Formalized inputs or no prerequisites.'
+    : key === 'conditional' ? 'Lean proves the implication. At least one required premise still needs a proof.'
+    : key === 'open' ? 'These actions still need a Lean proof at the stated scope. A bold outline marks an action whose inputs are all Formalized.'
+    : 'These actions have Lean evidence for the stated result. Open applications can still depend on them.'));
+  for(const group of data.meta.groups) {
+    const actions = matches.filter(n => n.group === group);
+    if(!actions.length) continue;
+    const section = element('details'), list = element('ul');
+    section.append(element('summary',group+' ('+actions.length+')'),list);
+    section.open = matches.length <= 25;
+    for(const n of actions) {
+      const li=element('li'), a=element('a',n.title);
+      a.href='#'+n.id;
+      a.onclick=e=>{e.preventDefault(); activeList={key,scroll:dialog.scrollTop,sections:[...body.querySelectorAll('details')].map(d=>d.open)}; show(n.id);};
+      li.append(a,element('span',' · '+n.paperLabel,'meta')); list.append(li);
+    }
+    body.append(section);
+  }
+  history.replaceState(null,'','#status='+key);
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  pointer = null; updateHover(null);
+}
+for(const [key,button] of statusButtons) button.onclick=()=>showStatus(key);
+function sourceLink(path, label) {
+  const a=element('a',label || path);
+  a.href='../'+path;
+  a.target='_blank'; a.rel='noopener';
+  return a;
+}
 function showMathReferences(n) {
   const section=element('section'); section.setAttribute('aria-label','Mathematical references');
   section.append(element('h3','Mathematical references'));
@@ -398,7 +445,12 @@ function showMathReferences(n) {
       citation.title=source.linkType==='pdf'?'Open online PDF page '+ref.page:'Open publication page';
     }
     item.append(citation,element('p',source.edition,'reference-note'),element('p',ref.location));
-    if(ref.search) item.append(element('p','Find in text: “'+ref.search+'”','reference-search'));
+    if(ref.lines && data.meta.edition === 'v1') {
+      const [first,last] = ref.lines;
+      const link = sourceLink('paper/v1_main/s2_flows_bridgeless_graphs.tex','Read the TeX source');
+      link.hash = 'L'+first+'-L'+last;
+      item.append(link);
+    } else if(ref.search) item.append(element('p','Find in text: “'+ref.search+'”','reference-search'));
     if(ref.note) item.append(element('p',ref.note,'reference-note'));
     list.append(item);
   }
@@ -407,6 +459,15 @@ function showMathReferences(n) {
 function show(id) {
   const n = nodes.get(id); if(!n){showAlias(id);return;}
   body.replaceChildren();
+  if(activeList) {
+    const back=element('button','← '+statusButtons.get(activeList.key).textContent,'back');
+    back.onclick=()=>{
+      showStatus(activeList.key);
+      body.querySelectorAll('details').forEach((el,i)=>el.open=activeList.sections[i]);
+      dialog.scrollTop=activeList.scroll; activeList=null;
+    };
+    body.append(back);
+  }
   const h=element('h2',n.title); h.id='detail-title'; body.append(h);
   body.append(element('p',`${n.paperLabel} · ${statusNames[n.status]}`,'meta'));
   body.append(element('p',n.statement));
@@ -426,10 +487,26 @@ function show(id) {
     body.append(list);
   }
   const sources=element('div',null,'sources');
-  for(const path of n.files){
-    const line=element('div');const a=element('a',path);a.href='../'+path;a.target='_blank';a.rel='noopener';line.append(a);sources.append(line);
+  for(const entry of n.leanReferences || n.files){
+    const path = entry.path || entry;
+    const line=element('div'), a=sourceLink(path,entry.declaration);
+    if(entry.line) { a.hash='L'+entry.line; a.title=path+' · line '+entry.line; }
+    line.append(a);sources.append(line);
+  }
+  for(const entry of n.external || []) {
+    const link=element('a',entry.title), line=element('div');
+    link.href=entry.url; link.target='_blank'; link.rel='noopener';
+    line.append(link); sources.append(line);
   }
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
+  if(data.meta.edition === 'v1') {
+    const locate = element('button','Show in diagram');
+    locate.onclick=()=>{
+      dialog.close(); focusBounds(nodeElements.get(id));
+      zoom(.36); nodeElements.get(id).querySelector('a').focus({preventScroll:true});
+    };
+    body.append(locate);
+  }
   history.replaceState(null,'','#'+id);
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop = 0;
@@ -473,6 +550,7 @@ graph.addEventListener('click', e => {
 });
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
+  activeList=null;
   restoreHover();
   history.replaceState(null,'',anchor ? '#'+anchor : location.pathname+location.search);
 });
@@ -623,6 +701,7 @@ function restoredView(value, layout) {
 function applyHash() {
   let value = location.hash.slice(1);
   try { value = decodeURIComponent(value); } catch(error) {}
+  if(value.startsWith('status=') && statusButtons.has(value.slice(7))) { showStatus(value.slice(7)); return; }
   const match = value.match(/^(area|panel|view)=(.+)$/);
   if(value && !match) { show(value); return; }
   clearTimeout(viewTimer); anchor = value;
