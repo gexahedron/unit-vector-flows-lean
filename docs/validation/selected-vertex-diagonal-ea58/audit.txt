@@ -1,0 +1,76 @@
+@JainFirst.Unconditional.SelectedVertexDiagonal.swap_orbits : ∀ {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)],
+  ∃ e,
+    ∀
+      (q :
+        JainFirst.Floer.SplitProduct.IsolatedStrip
+          (JainFirst.Pairwise.NativeTorusWeights.nativeHeightFourChord ε (F.data a) (F.height a) (true, false))
+          (JainFirst.Pairwise.NativeTorusWeights.nativeHeightFourChord ε (F.data a) (F.height a) (false, false))),
+      (↑(e q)).polygonClass =
+        (CategoryTheory.ConcreteCategory.hom JainFirst.Pairwise.NativeTorusWeights.nativeSwapLabelledClassMap)
+          (↑q).polygonClass
+@JainFirst.Unconditional.SelectedVertexDiagonal.crossing_product : ∀ {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    ∀ {k : Type} [inst : Field k] [CharP k 2] (x : Fin 3 → kˣ),
+      have l := fun j => (x j)⁻¹;
+      JainFirst.Unconditional.FirstTorusOrder.diagonal F a x =
+        (∑ q, ↑(JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight l ↑q)) *
+          ∑ q, ↑(JainFirst.Pairwise.NativeTorusWeights.nativeModuliWeight l ↑q)
+@JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes : {V E : Type} →
+  [Fintype E] →
+    (G : JainFirst.Graph V E) →
+      G.Bridgeless →
+        ((v : V) → Fin 3 ≃ G.Incident v) →
+          {ε : ℝ} →
+            (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+              (a : ↥JainFirst.Analysis.HilbertParameters) →
+                [rigid :
+                    (i o :
+                        JainFirst.Floer.HamiltonianChord (F.data a)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)] →
+                  Prop
+@JainFirst.Unconditional.SelectedVertexDiagonal.diagonal_zero : ∀ {V E : Type} [Fintype V] [inst : Fintype E]
+  [DecidableEq E] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    JainFirst.Unconditional.SelectedVertexQuadratic.Alternative G hb φ F a →
+      JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes G hb φ F a
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___macroRules__private_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal_0_JainFirst_Unconditional_SelectedVertexDiagonal_termSwappedChord_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___unexpand_JainFirst_Pairwise_NativeTorusWeights_nativeHeightFourChord_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal.termForward","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes._proof_2","private":false,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___macroRules__private_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal_0_JainFirst_Unconditional_SelectedVertexDiagonal_termCh__1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes._proof_1","private":false,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___unexpand_JainFirst_Floer_SplitProduct_IsolatedStrip_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal.termSwappedChord","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.diagonal_zero","private":false,"required":true}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___unexpand_JainFirst_Pairwise_NativeTorusWeights_nativeHeightSwappedChord_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___macroRules__private_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal_0_JainFirst_Unconditional_SelectedVertexDiagonal_termBack_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.Vanishes","private":false,"required":true}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.swap_orbits","private":false,"required":true}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___macroRules__private_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal_0_JainFirst_Unconditional_SelectedVertexDiagonal_termForward_1","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal._aux_JainFirst_Unconditional_SelectedVertexDiagonal_Diagonal___unexpand_JainFirst_Floer_SplitProduct_IsolatedStrip_2","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal.termBack","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"_private.JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal.0.JainFirst.Unconditional.SelectedVertexDiagonal.termCh_","private":true,"required":false}
+SELECTED_VERTEX_DIAGONAL_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexDiagonal.Diagonal","name":"JainFirst.Unconditional.SelectedVertexDiagonal.crossing_product","private":false,"required":true}
+SELECTED_VERTEX_DIAGONAL_CHECKED 18 declarations, 12 private
