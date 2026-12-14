@@ -1,0 +1,815 @@
+JainFirst.Unconditional.FirstTorusOrder.permute : Equiv.Perm (Fin 3) → C(JainFirst.TrineProduct, JainFirst.TrineProduct)
+JainFirst.Unconditional.FirstTorusOrder.projection : ∀ (σ : Equiv.Perm (Fin 3)) (i : Fin 3),
+  (JainFirst.trineSphereProjection i).comp (JainFirst.Unconditional.FirstTorusOrder.permute σ) =
+    JainFirst.trineSphereProjection (σ i)
+JainFirst.Unconditional.FirstTorusOrder.preserves : ∀ (σ : Equiv.Perm (Fin 3)) {p : JainFirst.TrineProduct},
+  JainFirst.trineMomentCoordinates p = 0 →
+    JainFirst.trineMomentCoordinates ((JainFirst.Unconditional.FirstTorusOrder.permute σ) p) = 0
+JainFirst.Unconditional.FirstTorusOrder.permutePair : Equiv.Perm (Fin 3) → (JainFirst.trinePair ⟶ JainFirst.trinePair)
+JainFirst.Unconditional.FirstTorusOrder.absolute : Equiv.Perm (Fin 3) →
+  ↑(JainFirst.IntegralSecondHomology JainFirst.TrineProduct) →ₗ[ℤ]
+    ↑(JainFirst.IntegralSecondHomology JainFirst.TrineProduct)
+JainFirst.Unconditional.FirstTorusOrder.relative : Equiv.Perm (Fin 3) →
+  ↑JainFirst.IntegralTrineRelativeSecondHomology →ₗ[ℤ] ↑JainFirst.IntegralTrineRelativeSecondHomology
+JainFirst.Unconditional.FirstTorusOrder.natural : ∀ (σ : Equiv.Perm (Fin 3))
+  (s : ↑(JainFirst.IntegralSecondHomology JainFirst.TrineProduct)),
+  (JainFirst.Unconditional.FirstTorusOrder.relative σ)
+      ((ModuleCat.Hom.hom (JainFirst.trinePair.singularHomologyπ (↧ℤ) 2)) s) =
+    (ModuleCat.Hom.hom (JainFirst.trinePair.singularHomologyπ (↧ℤ) 2))
+      ((JainFirst.Unconditional.FirstTorusOrder.absolute σ) s)
+JainFirst.Unconditional.FirstTorusOrder.lift_permute : ∀ (σ : Equiv.Perm (Fin 3))
+  (B : ↑JainFirst.IntegralTrineRelativeSecondHomology),
+  JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleLift ((JainFirst.Unconditional.FirstTorusOrder.relative σ) B) =
+    (JainFirst.Unconditional.FirstTorusOrder.absolute σ) (JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleLift B)
+JainFirst.Unconditional.FirstTorusOrder.degree_permute : ∀ (σ : Equiv.Perm (Fin 3))
+  (B : ↑JainFirst.IntegralTrineRelativeSecondHomology) (i : Fin 3),
+  JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleDegrees
+      ((JainFirst.Unconditional.FirstTorusOrder.relative σ) B) i =
+    JainFirst.Pairwise.NativeTrineWeights.nativeTrineDoubleDegrees B (σ i)
+@JainFirst.Unconditional.FirstTorusOrder.projection_comp : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) (v : V),
+  CategoryTheory.CategoryStruct.comp (JainFirst.Pairwise.GraphCoefficients.vertexPairProjection G φ v)
+      (JainFirst.Unconditional.FirstTorusOrder.permutePair ((ψ v).trans (φ v).symm)) =
+    JainFirst.Pairwise.GraphCoefficients.vertexPairProjection G ψ v
+@JainFirst.Unconditional.FirstTorusOrder.dart_degree : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) (d : JainFirst.Dart E),
+  JainFirst.Pairwise.GraphCoefficients.vertexDartDegree G φ d =
+    JainFirst.Pairwise.GraphCoefficients.vertexDartDegree G ψ d
+@JainFirst.Unconditional.FirstTorusOrder.same_degrees : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v),
+  JainFirst.Pairwise.GraphCoefficients.vertexDegrees G φ = JainFirst.Pairwise.GraphCoefficients.vertexDegrees G ψ
+@JainFirst.Unconditional.FirstTorusOrder.same_label : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) (j : Option (Finset E)),
+  JainFirst.Pairwise.GraphCoefficients.labelDegrees G φ j = JainFirst.Pairwise.GraphCoefficients.labelDegrees G ψ j
+@JainFirst.Unconditional.FirstTorusOrder.same_brane : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) (j : Option (Finset E)),
+  JainFirst.Pairwise.GraphCoefficients.branes G φ j = JainFirst.Pairwise.GraphCoefficients.branes G ψ j
+@JainFirst.Unconditional.FirstTorusOrder.same_end_branes : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) [inst_1 : DecidableEq E] {r : ℝ} (hR : 0 < r) (small : r < 1 / 8) (edge : E),
+  JainFirst.Pairwise.GraphCoefficients.nativeTraceEndBranes G φ hR small edge =
+    JainFirst.Pairwise.GraphCoefficients.nativeTraceEndBranes G ψ hR small edge
+@JainFirst.Unconditional.FirstTorusOrder.same_character : ∀ {V E : Type} [inst : Fintype E] (G : JainFirst.Graph V E)
+  (φ ψ : (v : V) → Fin 3 ≃ G.Incident v) [inst_1 : DecidableEq E] {r : ℝ} (hR : 0 < r) (small : r < 1 / 8) (edge : E)
+  (i : Finset E × Bool) {k : Type} [inst_2 : Field k] (f : E → kˣ),
+  JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR small edge i f rfl =
+    JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G ψ hR small edge i f rfl
+@JainFirst.Unconditional.FirstTorusOrder.Scalar : {X k : Type} → [Field k] → [Fintype X] → Matrix X X k → k → Prop
+@JainFirst.Unconditional.FirstTorusOrder.scalar_equiv : ∀ {X Y k : Type} [inst : Field k] [CharP k 2]
+  {d : (X → k) →ₗ[k] X → k} {u : (Y → k) →ₗ[k] Y → k} (e : (X → k) ≃ₗ[k] Y → k),
+  (∀ (x : X → k), e (d x) = u (e x)) → ∀ (c : k), (∀ (x : X → k), d (d x) = c • x) → ∀ (y : Y → k), u (u y) = c • y
+@JainFirst.Unconditional.FirstTorusOrder.transfer_scalar : ∀ {X Y k : Type} [inst : Field k] [CharP k 2]
+  [inst_2 : Fintype X] [inst_3 : Fintype Y] [Nonempty X] (d h : Matrix X X k) (I : Matrix Y X k) (R : Matrix X Y k)
+  (Q : Matrix Y Y k) (c : k),
+  Nat.card Y ≤ Nat.card X →
+    JainFirst.Unconditional.FirstTorusOrder.Scalar d c →
+      (∀ (x : X → k), I.mulVec (d.mulVec x) = Q.mulVec (I.mulVec x)) →
+        (∀ (x : X → k), x = R.mulVec (I.mulVec x) + (d.mulVec (h.mulVec x) + h.mulVec (d.mulVec x))) →
+          (∀ (x : X), ¬Relation.TransGen (fun u v => (d * h + h * d) v u ≠ 0) x x) →
+            Nonempty Y ∧ JainFirst.Unconditional.FirstTorusOrder.Scalar Q c
+@JainFirst.Unconditional.FirstTorusOrder.unique_scalar : ∀ {X k : Type} [inst : Field k] [CharP k 2]
+  [inst_2 : Fintype X] [Nonempty X] {d : Matrix X X k} {a b : k},
+  JainFirst.Unconditional.FirstTorusOrder.Scalar d a → JainFirst.Unconditional.FirstTorusOrder.Scalar d b → a = b
+@JainFirst.Unconditional.FirstTorusOrder.full_chords : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a),
+  0 < ε →
+    ε < Real.pi →
+      Nat.card (JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) =
+        4 ^ Fintype.card V
+@JainFirst.Unconditional.FirstTorusOrder.diagonal : {k : Type} →
+  [inst : Field k] →
+    {ε : ℝ} →
+      (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+        (a : ↥JainFirst.Analysis.HilbertParameters) →
+          [rigid :
+              (i o :
+                  JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                    (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)] →
+            (Fin 3 → kˣ) → k
+@JainFirst.Unconditional.FirstTorusOrder.vertexSum : {V E k : Type} →
+  [Fintype V] →
+    [inst : Field k] →
+      (G : JainFirst.Graph V E) →
+        ((v : V) → Fin 3 ≃ G.Incident v) →
+          {ε : ℝ} →
+            (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+              (a : ↥JainFirst.Analysis.HilbertParameters) →
+                [rigid :
+                    (i o :
+                        JainFirst.Floer.HamiltonianChord (F.data a)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)] →
+                  (E → kˣ) → k
+@JainFirst.Unconditional.FirstTorusOrder.split_square : ∀ {V E k : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [inst_3 : Field k] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a) {rate δ : ℝ} {hε : 0 < ε}
+  {hπ : ε < Real.pi}
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  [CharP k 2],
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    ∀ (f : E → kˣ)
+      [fx : Fintype (JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅))]
+      [fo :
+        (x y : JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) →
+          Fintype ((fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y) x y)],
+      JainFirst.Unconditional.FirstTorusOrder.Scalar
+        (JainFirst.Unconditional.MovingTotalHomotopy.count (fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y)
+          fun {i o} q => ↑(JainFirst.Pairwise.GraphCoefficients.stageModuliWeight G φ f ↑q))
+        (JainFirst.Unconditional.FirstTorusOrder.vertexSum G φ F a f)
+@JainFirst.Unconditional.FirstTorusOrder.scalar_scale : ∀ {k : Type} [inst : Field k] [CharP k 2] {X : Type}
+  [inst_2 : Fintype X] (g : X → kˣ) (A B : Matrix X X k) (c : k),
+  JainFirst.Unconditional.FirstTorusOrder.Scalar A c →
+    (∀ (i o : X), B o i = ↑(g o) * A o i * ↑(g i)⁻¹) → JainFirst.Unconditional.FirstTorusOrder.Scalar B c
+@JainFirst.Unconditional.FirstTorusOrder.normalized_square : ∀ {V E k : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [inst_3 : Field k] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a) {rate δ : ℝ} {hε : 0 < ε}
+  {hπ : ε < Real.pi} {r : ℝ} (hR : 0 < r) (small : r < 1 / 8) (edge : E) (f : E → kˣ)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  [CharP k 2],
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    ∀
+      [inst_5 :
+        Fintype (JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅))]
+      [inst_6 :
+        (x y : JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) →
+          Fintype ((fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y) x y)],
+      JainFirst.Unconditional.FirstTorusOrder.Scalar
+        (JainFirst.Unconditional.MovingTotalHomotopy.count (fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y)
+          fun {i o} q =>
+          ↑(JainFirst.Unconditional.ContinuationBoundaryWeights.compactPhysicalClassWeight G φ hR small edge (∅, false)
+              f rfl (↑(JainFirst.Unconditional.CompactChainMaps.rep q)).polygonClass))
+        (JainFirst.Unconditional.FirstTorusOrder.vertexSum G φ F a f)
+@JainFirst.Unconditional.FirstTorusOrder.ScalarCount : {k : Type} →
+  [Field k] → {X : Type} → (A : X → X → Type) → ({i o : X} → A i o → k) → k → Prop
+@JainFirst.Unconditional.FirstTorusOrder.scalar_count_unique : ∀ {k : Type} [inst : Field k] [CharP k 2] {X : Type}
+  {A : X → X → Type} {w : {i o : X} → A i o → k} {a b : k},
+  JainFirst.Unconditional.FirstTorusOrder.ScalarCount A (fun {i o} => w) a →
+    JainFirst.Unconditional.FirstTorusOrder.ScalarCount A (fun {i o} => w) b → a = b
+@JainFirst.Unconditional.FirstTorusOrder.to_middle : ∀ {E : Type} [inst : Fintype E]
+  {R : JainFirst.Unconditional.CompactCompositionError.RoundTrip E} {δ : ℝ} {k : Type} [inst_1 : Field k] [CharP k 2]
+  (f :
+    ↑(JainFirst.PolygonClass (↧(JainFirst.Dart E → ↑JainFirst.UnitSphere))
+          (JainFirst.Floer.stripLabels R.lower R.upper)) →
+      k),
+  JainFirst.Unconditional.CompactChainMaps.ChainCount R.transverse.low R.transverse.high R.lower R.upper R.reverse R.br
+      δ f →
+    JainFirst.Unconditional.CompactBasedHomotopies.BasedIdentity R δ f →
+      JainFirst.Unconditional.SelectedTorusError.CycleFree R f →
+        Nonempty R.Outer →
+          Nat.card R.Middle ≤ Nat.card R.Outer →
+            ∀ (c : k),
+              (∀ [inst_3 : Fintype R.Outer]
+                  [inst_4 :
+                    (i o : R.Outer) → Fintype ((fun i o => JainFirst.Floer.SplitProduct.IsolatedStrip i o) i o)],
+                  JainFirst.Unconditional.FirstTorusOrder.Scalar
+                    (JainFirst.Unconditional.MovingTotalHomotopy.count
+                      (fun i o => JainFirst.Floer.SplitProduct.IsolatedStrip i o) fun {i o} j =>
+                      f (↑(JainFirst.Unconditional.CompactChainMaps.rep j)).polygonClass)
+                    c) →
+                JainFirst.Unconditional.FirstTorusOrder.ScalarCount
+                  (fun i o => JainFirst.Floer.SplitProduct.IsolatedStrip i o)
+                  (fun {i o} j => f (↑(JainFirst.Unconditional.CompactChainMaps.rep j)).polygonClass) c
+@JainFirst.Unconditional.FirstTorusOrder.Received : {V E k : Type} →
+  [inst : Fintype E] →
+    [DecidableEq E] →
+      [inst_2 : Field k] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            {r : ℝ} →
+              0 < r →
+                r < 1 / 8 →
+                  E →
+                    (E → kˣ) →
+                      JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)) → k → Prop
+@JainFirst.Unconditional.FirstTorusOrder.same_scalar : ∀ {V E k : Type} [Fintype V] [inst : Fintype E]
+  [inst_1 : DecidableEq E] [inst_2 : Field k] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {r : ℝ}
+  (hR : 0 < r) (small : r < 1 / 8) (edge : E) (f : E → kˣ) [CharP k 2] (ψ : (v : V) → Fin 3 ≃ G.Incident v)
+  (B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))) {z z' : k},
+  JainFirst.Unconditional.FirstTorusOrder.Received G φ hR small edge f B z →
+    JainFirst.Unconditional.FirstTorusOrder.Received G ψ hR small edge f B z' → z = z'
+@JainFirst.Unconditional.FirstTorusOrder.receives : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (hQ :
+    JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q)
+  (p : ↥JainFirst.Analysis.HilbertParameters) {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P₀ : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL) (stage : { s // edge ∉ s })
+  (RU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)) (P₀.data ↑stage))
+  (IU :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data ↑stage)
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 1)))
+  (RO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0))
+      (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage))
+  (IO :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (JainFirst.Unconditional.CompactCompositionFrames.imageDatum G φ edge hR P₀ ↑stage)
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0)))
+  (IW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily (P₀.data (insert edge ↑stage))
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)))
+  (RW :
+    JainFirst.Unconditional.ContinuationData.CompactContinuationFamily
+      (Q.data p (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+      (P₀.data (insert edge ↑stage)))
+  (bu bu' bo bo' bt bt' : ↥JainFirst.Analysis.HilbertParameters)
+  (c :
+    ↥JainFirst.Analysis.HilbertParameters ×
+      ↥JainFirst.Analysis.HilbertParameters × ↥JainFirst.Analysis.HilbertParameters)
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+    ∀ (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G φ P₀ δ),
+      JainFirst.Unconditional.StageRegularity.AllStripsRegular G φ P₀ hw →
+        JainFirst.Unconditional.CylindricalEndData.Selection.EndTupleRegular G φ edge
+            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q p δ →
+          ∀ (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR)
+            (S : JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.RetainedSelectionWindows hQ W p δ)
+            (b : ↥JainFirst.Analysis.HilbertParameters),
+            JainFirst.Pairwise.NativeCylindricalSelectedAllStripRegularity.SelectedStageParameterRegular hQ W S (↑stage)
+                b →
+              ∀
+                [rigid :
+                  (i o :
+                      JainFirst.Floer.HamiltonianChord (F.data aL)
+                        (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                        (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                    Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)],
+                ↑stage = ∅ →
+                  JainFirst.Unconditional.SelectedTorusError.SmallCurvature
+                      (JainFirst.Unconditional.CompactCompositionFrames.paper_based_trips G φ edge hQ p P₀ stage RU IU
+                        RO IO IW RW bu bu' bo bo' bt bt' c 2) →
+                    Nat.card
+                          (JainFirst.Floer.HamiltonianChord (Q.data p (∅, false)) G.vertexConstraint
+                            (JainFirst.Pairwise.edgeStage ∅)) ≤
+                        4 ^ Fintype.card V →
+                      ∀ [SimplyConnectedSpace (JainFirst.Dart E → ↑JainFirst.UnitSphere)],
+                        JainFirst.Pairwise.NativeCylindricalCommonWeightPicker.OriginalPacketCylindricalWeight hQ W axes
+                            F aL δ →
+                          (∀ (l : Fin (Nat.succ 5)),
+                              JainFirst.Unconditional.CompactChainMaps.Initial
+                                (JainFirst.Unconditional.CompactCompositionFrames.based_trips G φ edge hQ p P₀ stage RU
+                                  IU RO IO IW RW 0 0 0 0 0 0 0)
+                                δ (![bu, bu', bo, bo', bt, bt'] l)) →
+                            JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                                (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+                                (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                                  (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2))
+                                RW IW bt' bt δ G.vertexConstraint
+                                (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                                    (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 2)).support
+                                c.1 →
+                              JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                                  (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+                                  (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                                    (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage) 0))
+                                  RO IO bo bo' δ G.vertexConstraint
+                                  (JainFirst.Pairwise.nativeTraceEndStageBrane hR Fact.out edge
+                                      (JainFirst.Pairwise.NativeCylindricalOriginalEnds.endIndex edge (↑stage)
+                                        0)).support
+                                  c.2.1 →
+                                JainFirst.Unconditional.RelativeParameterRegularity.CompactFibreRegular
+                                    (JainFirst.NativeInterface.V2.graphBranes G φ JainFirst.Floer.V2.Label.vertex)
+                                    (JainFirst.Pairwise.nativeStageBrane ↑stage) IU RU bu' bu δ G.vertexConstraint
+                                    (JainFirst.Pairwise.edgeStage ↑stage) c.2.2 →
+                                  ∀ {k : Type} [inst_5 : Field k] [CharP k 2] (f : E → kˣ),
+                                    JainFirst.Unconditional.FirstTorusOrder.Received G φ hR Fact.out edge f
+                                      (Q.data p (∅, false))
+                                      (JainFirst.Unconditional.FirstTorusOrder.vertexSum G φ F aL f)
+JainFirst.Unconditional.FirstTorusOrder.transposition : Bool → Equiv.Perm (Fin 3)
+@JainFirst.Unconditional.FirstTorusOrder.orders : {V E : Type} →
+  (G : JainFirst.Graph V E) → ((v : V) → Fin 3 ≃ G.Incident v) → Option (V × Bool) → (v : V) → Fin 3 ≃ G.Incident v
+@JainFirst.Unconditional.FirstTorusOrder.Invariant : {V E k : Type} →
+  [inst : Field k] →
+    (G : JainFirst.Graph V E) →
+      ((v : V) → Fin 3 ≃ G.Incident v) →
+        {ε : ℝ} →
+          (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+            (a : ↥JainFirst.Analysis.HilbertParameters) →
+              (E → kˣ) →
+                [rigid :
+                    (i o :
+                        JainFirst.Floer.HamiltonianChord (F.data a)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)] →
+                  Prop
+@JainFirst.Unconditional.FirstTorusOrder.change_one : ∀ {V E k : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [inst_3 : Field k] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  {r : ℝ} (hR : 0 < r) (small : r < 1 / 8) (edge : E) (f : E → kˣ)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  [CharP k 2] (B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E)))
+  (ψ : (v : V) → Fin 3 ≃ G.Incident v) (v : V),
+  (∀ (w : V), w ≠ v → φ w = ψ w) →
+    JainFirst.Unconditional.FirstTorusOrder.Received G φ hR small edge f B
+        (JainFirst.Unconditional.FirstTorusOrder.vertexSum G φ F a f) →
+      JainFirst.Unconditional.FirstTorusOrder.Received G ψ hR small edge f B
+          (JainFirst.Unconditional.FirstTorusOrder.vertexSum G ψ F a f) →
+        (JainFirst.Unconditional.FirstTorusOrder.diagonal F a fun i => f (↑((φ v) i)).1) =
+          JainFirst.Unconditional.FirstTorusOrder.diagonal F a fun i => f (↑((ψ v) i)).1
+@JainFirst.Unconditional.FirstTorusOrder.incidence_order : ∀ {V E k : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] [inst_3 : Field k] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  {r : ℝ} (hR : 0 < r) (small : r < 1 / 8) (edge : E) (f : E → kˣ)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  [CharP k 2] (B : JainFirst.Floer.StripData (JainFirst.Floer.sphereProductForm (JainFirst.Dart E))),
+  (∀ (j : Option (V × Bool)),
+      JainFirst.Unconditional.FirstTorusOrder.Received G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j) hR small
+        edge f B
+        (JainFirst.Unconditional.FirstTorusOrder.vertexSum G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j) F a
+          f)) →
+    JainFirst.Unconditional.FirstTorusOrder.Invariant G φ F a f
+@JainFirst.Unconditional.FirstTorusOrder.Eligible : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          (φ : (v : V) → Fin 3 ≃ G.Incident v) →
+            (edge : E) →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          ↥JainFirst.Analysis.HilbertParameters →
+                            {axes : JainFirst.Dart E → JainFirst.Vec3} →
+                              {ε : ℝ} →
+                                {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} →
+                                  {aL : ↥JainFirst.Analysis.HilbertParameters} →
+                                    JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL →
+                                      { s // edge ∉ s } → ℝ → Prop
+@JainFirst.Unconditional.FirstTorusOrder.Trips : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          (φ : (v : V) → Fin 3 ≃ G.Incident v) →
+            (edge : E) →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_3 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        {Q :
+                            JainFirst.Unconditional.CylindricalEndData.EndFamily
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                              U} →
+                          JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+                              (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                              (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge)
+                              hR a U Q →
+                            ↥JainFirst.Analysis.HilbertParameters →
+                              {axes : JainFirst.Dart E → JainFirst.Vec3} →
+                                {ε : ℝ} →
+                                  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} →
+                                    {aL : ↥JainFirst.Analysis.HilbertParameters} →
+                                      JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL →
+                                        { s // edge ∉ s } → ℝ → ℝ → Prop
+@JainFirst.Unconditional.FirstTorusOrder.Selects : {V E : Type} →
+  [Fintype V] → [Fintype E] → [DecidableEq E] → (G : JainFirst.Graph V E) → ((v : V) → Fin 3 ≃ G.Incident v) → ℝ → Prop
+@JainFirst.Unconditional.FirstTorusOrder.select_trips : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v),
+  ∃ η > 0, JainFirst.Unconditional.FirstTorusOrder.Selects G φ η
+@JainFirst.Unconditional.FirstTorusOrder.Simultaneous : {V E : Type} →
+  [Fintype V] → [Fintype E] → [DecidableEq E] → (G : JainFirst.Graph V E) → ((v : V) → Fin 3 ≃ G.Incident v) → ℝ → Prop
+@JainFirst.Unconditional.FirstTorusOrder.simultaneous : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v),
+  ∃ η > 0, JainFirst.Unconditional.FirstTorusOrder.Simultaneous G φ η
+@JainFirst.Unconditional.FirstTorusOrder.Prepared : {V E : Type} →
+  [Fintype V] →
+    [inst : Fintype E] →
+      [inst_1 : DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            (edge : E) →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_2 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        JainFirst.Unconditional.CylindricalEndData.EndFamily
+                            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                            U →
+                          ↥JainFirst.Analysis.HilbertParameters →
+                            {ε : ℝ} →
+                              JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε →
+                                ↥JainFirst.Analysis.HilbertParameters → ℝ → ℝ → Prop
+@JainFirst.Unconditional.FirstTorusOrder.receive_at : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (p : ↥JainFirst.Analysis.HilbertParameters) {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+    ∀
+      [rigid :
+        (i o :
+            JainFirst.Floer.HamiltonianChord (F.data aL) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+              (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+          Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+      {k : Type} [inst_4 : Field k] [CharP k 2] [SimplyConnectedSpace (JainFirst.Dart E → ↑JainFirst.UnitSphere)]
+      {η θ : ℝ},
+      JainFirst.Unconditional.FirstTorusOrder.Prepared G φ edge Q p F aL δ η →
+        η < θ →
+          JainFirst.Unconditional.FirstTorusOrder.Selects G φ θ →
+            Nat.card
+                  (JainFirst.Floer.HamiltonianChord (Q.data p (∅, false)) G.vertexConstraint
+                    (JainFirst.Pairwise.edgeStage ∅)) ≤
+                4 ^ Fintype.card V →
+              ∀ (f : E → kˣ),
+                JainFirst.Unconditional.FirstTorusOrder.Received G φ hR Fact.out edge f (Q.data p (∅, false))
+                  (JainFirst.Unconditional.FirstTorusOrder.vertexSum G φ F aL f)
+@JainFirst.Unconditional.FirstTorusOrder.selected_incidence_order : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (edge : E) {R : ℝ} {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (p : ↥JainFirst.Analysis.HilbertParameters) {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+    ∀
+      [rigid :
+        (i o :
+            JainFirst.Floer.HamiltonianChord (F.data aL) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+              (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+          Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+      {k : Type} [inst_4 : Field k] [CharP k 2] [SimplyConnectedSpace (JainFirst.Dart E → ↑JainFirst.UnitSphere)]
+      {η : ℝ},
+      JainFirst.Unconditional.FirstTorusOrder.Simultaneous G φ η →
+        (∀ (j : Option (V × Bool)),
+            JainFirst.Unconditional.FirstTorusOrder.Prepared G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j)
+              edge Q p F aL δ η) →
+          Nat.card
+                (JainFirst.Floer.HamiltonianChord (Q.data p (∅, false)) G.vertexConstraint
+                  (JainFirst.Pairwise.edgeStage ∅)) ≤
+              4 ^ Fintype.card V →
+            ∀ (f : E → kˣ), JainFirst.Unconditional.FirstTorusOrder.Invariant G φ F aL f
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termLabels","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termSquare_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termSiblings","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termω_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termSqClass_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termTimes_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_MeasureTheory_Lp_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termRowsArgs","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termLoc_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.permute._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___unexpand_JainFirst_Floer_StripData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termBaseCh___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termHσ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termBack","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termHσ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactCompositionFrames_paper_based_outer_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Choose_0_JainFirst_Unconditional_FirstTorusOrder_termSmall_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Split_0_JainFirst_Unconditional_FirstTorusOrder_termValAt___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.absolute","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termRows","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termWt_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Selects","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termFixed","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termJet","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termCh_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termHigh","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termJet_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termY₀","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termGauge____1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termν_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termHigh_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_TauCeti_SmoothTwoForm_IsSymplectic_isNondegenerate_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder.termSmall","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Trips","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.simultaneous","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___unexpand_JainFirst_Floer_StripData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Split_0_JainFirst_Unconditional_FirstTorusOrder_termOrd_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termAtMinus_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Selected___unexpand_Fact_out_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.CoefficientTransport.imageBrane.congr_simp","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termEndOrbits__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder.termTerms_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactChainMaps_row_labels_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termLoc","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder.termSmall","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Split_0_JainFirst_Unconditional_FirstTorusOrder_termTerms__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termS₁","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Prepared._proof_3","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termCh_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Choose_0_JainFirst_Unconditional_FirstTorusOrder_termY₂_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Coordinate.0.JainFirst.Unconditional.FirstTorusOrder.termZₘ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.degree_permute","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Analysis_HilbertParameters_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termS₀_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.orders.eq_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Pairwise.GraphCoefficients.nativeTraceEndBranes.eq_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___unexpand_JainFirst_Pairwise_nativeTraceEndStageBrane_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactCompositionFrames_paper_based_trips_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termω","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Floer_closedStrip_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.transposition","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termSymbol_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.Received","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Linear","name":"JainFirst.Unconditional.FirstTorusOrder.transfer_scalar","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactCompositionFrames_based_trips_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactChainMaps_row_coefficient_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"JainFirst.Unconditional.FirstTorusOrder.diagonal","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termLow_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Floer_stripLabels_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"JainFirst.Unconditional.FirstTorusOrder.diagonal._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder.termCh","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termFixed_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termFeature","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Prepared._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termEndOrbits_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termω_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termY₁_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termSquare","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Choose_0_JainFirst_Unconditional_FirstTorusOrder_termVertex_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___unexpand_JainFirst_Pairwise_nativeTraceEndStageBrane_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termMiddleO_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termΛ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termBase_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.Received._proof_4","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termLow","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termBaseEnd_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termCh","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___unexpand_JainFirst_Pairwise_stripWeight_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Split_0_JainFirst_Unconditional_FirstTorusOrder_termLoc_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactCompositionFrames_paper_based_trips_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termPoint","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termAtOrbit_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termSmall_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Prepared","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Simultaneous","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termGauge____1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termValAt__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Degree.0.JainFirst.Unconditional.FirstTorusOrder.termOrderAt_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder.termBound","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_Fact_out_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termTriple_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termOrbits_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Floer_sphereProductForm_isSymplectic_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termHLab","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"JainFirst.Unconditional.FirstTorusOrder.projection_comp","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.Received._proof_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termFibre_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder.termInitialStage","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termForth","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termForth_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Trips._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termPoint_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.selected_incidence_order","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Unconditional.FirstTorusOrder.same_end_branes","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.permute","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termBaseCh___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Linear","name":"JainFirst.Unconditional.FirstTorusOrder.unique_scalar","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.transposition.match_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termOrd","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termData","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termChoices","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.Received._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.incidence_order","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termOrd_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Unconditional_CompactCompositionFrames_imageDatum_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.orders.match_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___unexpand_JainFirst_Pairwise_stripWeight_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Selected___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Selected_0_JainFirst_Unconditional_FirstTorusOrder_termBound_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder.termValAt__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible._proof_5","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termIₛ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder.termY₂","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termHND","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_Set_prod_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Pairwise.GraphCoefficients.nativeTraceEndBranes.eq_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"JainFirst.Unconditional.FirstTorusOrder.basedRowsFact","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termS₀","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termWeight_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termRowsArgs_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termMinus","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Unconditional.FirstTorusOrder.same_label","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termY₁","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termOrd","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Pairwise.GraphCoefficients.nativeTraceEndUpperBrane.eq_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___unexpand_JainFirst_Floer_HamiltonianChord_3","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termAtMinus__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termLoc_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termChoices_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Linear","name":"JainFirst.Unconditional.FirstTorusOrder.scalar_equiv","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termVertex_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"JainFirst.Unconditional.FirstTorusOrder.same_degrees","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termTerms_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"JainFirst.Unconditional.FirstTorusOrder.vertexSum","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_Insert_insert_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termY₂","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.Received._proof_3","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"JainFirst.Unconditional.FirstTorusOrder.scalar_scale","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termTriple","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termBaseCh__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termY₂_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder.termVertex","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termTarget_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termFeature_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termTerms_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termParam","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termω__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termValAt___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termIₛ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termValAt__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Coordinate.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Coordinate___unexpand_ModuleCat_of_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termSlots","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder.termOrd","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder.termY₀","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termData","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termSqClass","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termValAt__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.select_trips","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termCh","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Degree.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Degree___unexpand_ModuleCat_of_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.relative._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.receive_at","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___unexpand_JainFirst_Floer_StripData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Split___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Split_0_JainFirst_Unconditional_FirstTorusOrder_termCh_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termMiddleO","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termLoc_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termCh","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"JainFirst.Unconditional.FirstTorusOrder.ScalarCount","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termSlots_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Degree.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Degree___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Degree_0_JainFirst_Unconditional_FirstTorusOrder_termZₘ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termAc__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termBack_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"JainFirst.Unconditional.FirstTorusOrder.dart_degree","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Unconditional.FirstTorusOrder.same_brane","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"JainFirst.Unconditional.FirstTorusOrder.receives","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Floer_sphereProductModel_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termBaseEnd","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termSmall","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termD","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termAmb_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"JainFirst.Unconditional.FirstTorusOrder.scalar_count_unique","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termWeight_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termν","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Coordinate.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Coordinate___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Coordinate_0_JainFirst_Unconditional_FirstTorusOrder_termZₘ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termY₀_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termWeight__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Pairwise_nativeTraceEndStageBrane_3","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.relative._proof_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.permutePair","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"JainFirst.Unconditional.FirstTorusOrder.same_scalar","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termD_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Degree.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Degree___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Degree_0_JainFirst_Unconditional_FirstTorusOrder_termOrderAt__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Selected___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Selected_0_JainFirst_Unconditional_FirstTorusOrder_termInitialStage_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Prepared._proof_4","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termJ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___unexpand_JainFirst_NativeInterface_V2_graphBranes_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termOrd_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termBaseCh__","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Common.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Common___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Common_0_JainFirst_Unconditional_FirstTorusOrder_termZₘ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termOrd_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termValAt___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termLoc","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"JainFirst.Unconditional.FirstTorusOrder.to_middle","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termTimes","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termParam_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termTerms__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"JainFirst.Unconditional.FirstTorusOrder.full_chords","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termOrd","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.Invariant._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Dart_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termAtOrbit__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.preserves","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termSymbol","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termTerms__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termSiblings_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Common.0.JainFirst.Unconditional.FirstTorusOrder.termZₘ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termRows_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termFibre","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termOrbits","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Pairwise_cobordismFixedBoundary_sphereProductInclusion_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termData_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"JainFirst.Unconditional.FirstTorusOrder.normalized_square","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___unexpand_Fact_out_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termLow_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termLow","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Selected.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Selected___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Selected_0_JainFirst_Unconditional_FirstTorusOrder_termSmall_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Unconditional_CompactBasedHomotopies_Minus_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.natural","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"JainFirst.Unconditional.FirstTorusOrder.same_character","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termJ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.projection","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___unexpand_JainFirst_Floer_HamiltonianChord_3","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termAtRigid_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Pairwise_nativeTraceEndStageBrane_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termAtRigid__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termΛ_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termS₁_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Order___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Order_0_JainFirst_Unconditional_FirstTorusOrder_termTerms__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termWeight__1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Choose.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Choose___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Choose_0_JainFirst_Unconditional_FirstTorusOrder_termY₀_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.relative","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Split.0.JainFirst.Unconditional.FirstTorusOrder.termLoc","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Degree","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Degree.0.JainFirst.Unconditional.FirstTorusOrder.termZₘ","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termMinus_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termLabels_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Receiver_0_JainFirst_Unconditional_FirstTorusOrder_termCh_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible._proof_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termAc_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Gauge___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Gauge_0_JainFirst_Unconditional_FirstTorusOrder_termValAt___1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Selected","name":"JainFirst.Unconditional.FirstTorusOrder.Prepared._proof_2","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___unexpand_JainFirst_Pairwise_CobordismFixedBoundaryFeatures_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Coordinate","name":"JainFirst.Unconditional.FirstTorusOrder.lift_permute","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Transport___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Transport_0_JainFirst_Unconditional_FirstTorusOrder_termHND_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Receiver___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible._proof_3","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.orders.eq_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termAmb","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termWt","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termData","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Split","name":"JainFirst.Unconditional.FirstTorusOrder.split_square","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible._proof_4","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Order.0.JainFirst.Unconditional.FirstTorusOrder.termTerms_","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termLoc","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termBase","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Gauge","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Gauge.0.JainFirst.Unconditional.FirstTorusOrder.termGauge___","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Receiver","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Receiver.0.JainFirst.Unconditional.FirstTorusOrder.termGauge___","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___unexpand_JainFirst_Pairwise_nativeTraceEndStageBrane_2","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder.termVertex","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.transposition._proof_1","private":false,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.orders","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.change_one","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Common","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Common.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Common___unexpand_ModuleCat_of_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Linear","name":"JainFirst.Unconditional.FirstTorusOrder.Scalar","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Paper","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Paper.0.JainFirst.Unconditional.FirstTorusOrder._aux_JainFirst_Unconditional_FirstTorusOrder_Paper___macroRules__private_JainFirst_Unconditional_FirstTorusOrder_Paper_0_JainFirst_Unconditional_FirstTorusOrder_termHLab_1","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Order","name":"JainFirst.Unconditional.FirstTorusOrder.Invariant","private":false,"required":true}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.FirstTorusOrder.Transport","name":"_private.JainFirst.Unconditional.FirstTorusOrder.Transport.0.JainFirst.Unconditional.FirstTorusOrder.termTarget","private":true,"required":false}
+FIRST_TORUS_ORDER_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.FirstTorusOrder.Choose","name":"JainFirst.Unconditional.FirstTorusOrder.Eligible","private":false,"required":true}
+FIRST_TORUS_ORDER_CHECKED 307 declarations, 232 private
