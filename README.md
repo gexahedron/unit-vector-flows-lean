@@ -8,11 +8,29 @@ Lean formalization of *S²-flows on bridgeless graphs*.
 
 ## Current proof status
 
-The [blueprint](blueprint/index.html) has **1 Open, 0 Conditional and 621 Formalized** actions. The full Lean theorem remains Open. The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed unconditional proof. Its [comparison arguments](docs/v2-comparisons-20261212.md) still need independent mathematical review.
+[**Jain’s first conjecture**](JainFirst/Unconditional/FinalTheorem/Main.lean) is proved in Lean. Every finite bridgeless multigraph admits a unit vector in real three-space on each edge such that the incoming and outgoing sums agree at each vertex. The theorem allows arbitrary orientations, loops, parallel edges and disconnected graphs.
 
-At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish. The manuscript derives the required comparison identities by counting the ends of the strip moduli spaces. The proof no longer requires gluing a disc to a strip.
+```lean
+import JainFirst.Unconditional.FinalTheorem.Main
 
-The [proof note](blueprint/evidence/support-20261212/README.md) accounts for 20 retired and 17 new Open actions, including the comparison for different orders at a vertex. The original statements and their Lean evidence are archived. The [contribution reports](docs/jain-current-20261212.md) track subsequent proofs and the remaining hypotheses of the invariant quadratic.
+#check JainFirst.jainFirstConjecture
+#print axioms JainFirst.jainFirstConjecture
+```
+
+The theorem has the original type [`JainFirstConjecture.{u,v}`](JainFirst/Graph.lean). The [audit](JainFirst/Unconditional/FinalTheorem/Audit.lean) checks the cut condition and the two sums explicitly. Its recursive axiom check reports only `propext`, `Classical.choice` and `Quot.sound`.
+
+The [interactive blueprint](https://gexahedron.github.io/jain/) and [local copy](blueprint/index.html) have **0 Open, 0 Conditional and 622 Formalized** actions. See the [final proof and replay instructions](docs/validation/jain-first-ea58/README.md), [proof guide](docs/jain-current-20261212.md) and [verification record](docs/jain-validation-20261214.md). The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) presents the argument in version 2. Its [comparison arguments](docs/v2-comparisons-20261212.md) remain available for independent mathematical review.
+
+## How the proof works
+
+At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish. The proof avoids gluing a disc to a strip.
+
+The zero operator at the initial stage gives a kernel vector outside the image. [Edge replacement](JainFirst/Unconditional/SelectedEdgeReplacement/Paper.lean) propagates failure of the kernel inclusion to the terminal stage. Disjoint graph constraints would leave no terminal chords, making that failure impossible. The resulting [intersection](JainFirst/Unconditional/SelectedGraphIntersection/Paper.lean) gives a unit flow on a loopless cubic graph. Cubic reduction and relabelling give the general theorem.
+
+<details>
+<summary>Earlier contributions and proof routes</summary>
+
+The entries below retain the statements, status counts and verification scope at their original dates. For the completed argument see the [current proof status](#current-proof-status).
 
 ## Previous reconciliation
 
@@ -369,3 +387,5 @@ The [recovered PR27 proof package](blueprint/evidence/draft-pr27-recovered.json)
 The [recovered PR29 proof package](blueprint/evidence/draft-pr29-recovered.json) formalizes the original three coherent class, exact-energy and full-index actions with the original retained cap. Original statements, hypotheses, selected witnesses and dependency arrows are preserved. Current graph: 609 actions and 1416 arrows: 541 Formalized, 64 Open and 4 Conditional.
 
 The [retained native continuation regular selector](blueprint/evidence/draft-pr57-recovered.json) formalizes one common regular auxiliary parameter for the same required paper continuation families and every full native solution. Original endpoints, tracks, positive weight, chart/state derivative and selected witnesses remain fixed; no energy or index cutoff is imposed. Relative homotopy regularity, geometric energy/index attachment, compactification, gluing and count identities retain their separate obligations. Current graph: 609 actions and 1416 arrows: 542 Formalized, 63 Open and 4 Conditional.
+
+</details>

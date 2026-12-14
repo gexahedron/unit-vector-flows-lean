@@ -1,12 +1,31 @@
-# Jain proof on the revised degree argument
+# Jain’s first conjecture in Lean
 
-The [active blueprint](../blueprint/index.html) records the current dependencies. The [manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) now gives a proposed unconditional argument. The full Lean theorem remains open. The [version 2 reading guide](v2-comparisons-20261212.md) describes the changes since the [strategy audit at c14754288](strategy-audit-20261212.md).
+The [final theorem](../JainFirst/Unconditional/FinalTheorem/Main.lean) proves the original [unit-flow assertion](../JainFirst/Graph.lean) in arbitrary finite vertex and edge types. The [expanded check](../JainFirst/Unconditional/FinalTheorem/Audit.lean) states the conclusion directly in terms of edge endpoints and the two sums of Euclidean vectors. It assumes only that no cut is crossed by exactly one edge.
+
+The [active blueprint](https://gexahedron.github.io/jain/) records the 622 actions and all 1,553 prerequisite arrows. See the [last proof contributions and verification record](jain-validation-20261214.md) for the source commits, native checks and hosted runs. The [version 2 reading guide](v2-comparisons-20261212.md) describes the changes to the [manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) since the [earlier strategy audit](strategy-audit-20261212.md).
+
+## From the comparison identities to the graph theorem
+
+| Step | Where the argument is checked |
+| --- | --- |
+| Moving comparison | The [two chain maps](validation/moving-chain-maps-ea58/README.md) and the [homotopy](validation/moving-total-homotopy-ea58/README.md) act on the original triangular operator. |
+| Compact comparisons | The [six maps](validation/compact-chain-maps-ea58/README.md) and [three homotopies](validation/compact-based-homotopies-ea58/README.md) use the [corrected bases](compact-bases-20261213.md). |
+| Kernel inclusion | [Transfer through the cylinder](validation/cobordism-transfer-ea58/README.md) and [replacement of one edge](validation/selected-edge-replacement-ea58/README.md) let the proof work with the kernel and image directly. |
+| Order at a vertex | [Cycle exclusion](validation/selected-torus-error-ea58/README.md) and [comparison through one end](validation/first-torus-order-ea58/README.md) give the two transposition equalities. |
+| Polynomial | The [six degrees](validation/selected-pair-square-ea58/README.md) supply a single polynomial on the same trine family. The [invariant numerator](validation/selected-vertex-quadratic-ea58/README.md) and [dual numbers](validation/selected-vertex-diagonal-ea58/README.md) force its value to vanish. |
+| Initial operator | The [four-chord computation](validation/selected-vertex-zero-ea58/README.md) gives the [zero split operator](validation/selected-base-zero-ea58/README.md) and a [kernel vector outside the image](validation/selected-base-witness-ea58/README.md). |
+| Theorem 6.4 | At the [terminal stage](validation/selected-terminal-witness-ea58/README.md) the kernel inclusion still fails. [Disjointness would give no chords](validation/selected-graph-intersection-ea58/README.md), which is impossible. |
+| Theorem 1.1 | [The final deduction](validation/jain-first-ea58/README.md) uses the sphere equivalence, cubic reduction and relabelling. |
+
+## Development record
+
+The contribution reports below describe earlier stages of the proof. Status references in those reports are historical.
 
 [PR #332](https://github.com/gexahedron/unit-vector-flows-lean/pull/332) changed the argument at [dd9ce1b2f](https://github.com/gexahedron/unit-vector-flows-lean/commit/dd9ce1b2fbde08af9d610b5a0cb3b3110fef1c7e). The degree restriction removes the need to normalize a convergent disc or glue it back to a strip. The [revision check](https://github.com/gexahedron/unit-vector-flows-lean/blob/dd9ce1b2fbde08af9d610b5a0cb3b3110fef1c7e/blueprint/evidence/support-20261212/verify.py) compares that exact revision with its parent and expects no new theorem promotions. Run that historical comparison at the indicated commit. For each later change, rebuild the live views with `python3 blueprint/build.py` and check the original action and its dependencies against the linked evidence.
 
-## Integrated contributions
+### Early integrated contributions
 
-Each report links the implementation, original mathematical statement, fresh Lean replay, full axiom transcript and checked digests. The six-degree support bound now supplies the same coefficients for all three orders. The two new deductions use the actual torus homotopy count and the matched-string comparison with a stationary source. Their geometric inputs remain open. Acyclicity of the error, change of incidence order, the invariant quadratic and the dual-number test are Conditional. The other entries have reached Formalized status.
+Each report links the implementation, original mathematical statement, fresh Lean replay, full axiom transcript and checked digests. The six-degree support bound now supplies the same coefficients for all three orders. The two new deductions use the actual torus homotopy count and the matched-string comparison with a stationary source. Their geometric inputs were open at that stage. Acyclicity of the error, change of incidence order, the invariant quadratic and the dual-number test were Conditional. The other entries have reached Formalized status.
 
 | Action and evidence | Review | Lean source | Source run and attempt | Evidence run and attempt |
 | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 See the [compact base audit](compact-bases-20261213.md) for the exact order of the six fixed members and the evidence for all five graph applications rechecked on 13 December.
 
-The [revised manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed proof of [Theorem 1.1](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex#L465-L477) for every finite bridgeless graph. The [previous audit](strategy-audit-20261212.md) concerned a version that assumed the comparison identities. This revision supplies arguments for those identities. It needs independent mathematical review. In particular, the Lean proof of the graph theorem is still open.
+The [revised manuscript](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) gives a proposed proof of [Theorem 1.1](../paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex#L465-L477) for every finite bridgeless graph. The [previous audit](strategy-audit-20261212.md) concerned a version that assumed the comparison identities. This revision supplies arguments for those identities. It needs independent mathematical review. The [Lean theorem](../JainFirst/Unconditional/FinalTheorem/Main.lean) now proves the original graph assertion. The [proof guide](jain-current-20261212.md) links each comparison to its use in that proof.
 
 ## Where the assumptions were used
 
@@ -24,4 +24,4 @@ The later corollary concerning prescribed edge rotations has an extra comparison
 
 ## Verification boundary
 
-Both blueprint views use the same 599 action records and 1,516 dependencies. The reading locations, search phrases, PDF page count and manuscript digests were updated against the rebuilt version. All 120 manuscript search phrases occur in the indicated page ranges after normalizing PDF text. The 48 blueprint tests passed. The PDF has 96 pages and all 20 linked margin notes passed structural and native PDFKit selection and link checks. These are document checks. Lean acceptance requires the separate source, axiom and mathematical reviews of each action.
+Both blueprint views use the same 622 action records and 1,553 dependencies. The reading locations, search phrases, PDF page count and manuscript digests were updated against the rebuilt version. All 121 manuscript search phrases occur in the indicated page ranges after normalizing PDF text. The 53 blueprint tests passed. The PDF has 96 pages and all 20 linked margin notes passed structural and native PDFKit selection and link checks. These are document checks. Lean acceptance requires the separate source, axiom and mathematical reviews of each action.

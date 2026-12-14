@@ -44,9 +44,11 @@ structure, so a changed DAG cannot silently display an outdated tree.
 
 ## Current status
 
-Both views contain **622 actions and 1,553 arrows**, with **621 Formalized, 1 Open and 0 Conditional** actions. The theorem remains Open. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
+Both views contain **622 actions and 1,553 arrows**, with **622 Formalized, 0 Open and 0 Conditional** actions. The [original Lean theorem](../JainFirst/Unconditional/FinalTheorem/Main.lean) is proved. The [expanded audit](../JainFirst/Unconditional/FinalTheorem/Audit.lean) checks the cut hypothesis and the equality of incoming and outgoing sums. See the [verification record](../docs/jain-validation-20261214.md) for the source and checks. The [proof note](evidence/support-20261212/README.md) explains how the restriction on bubble degrees replaces gluing at a disc and why the first torus comparison needs a common auxiliary end. Its [ledger](evidence/support-20261212/migration.json) records all 20 retired and 17 new Open actions. Three previously audited strip results are used separately. The [archive](atomic/history/support-20261212.json) retains the original records and evidence.
 
 ## Previous reconciliation
+
+All subsequent status references describe earlier checkpoints and retain their original scope.
 
 The [reconciliation record](evidence/finish-reconciliation-20261211/README.md) describes the preceding inventory and its disc and compact-comparison hypotheses.
 

@@ -16783,62 +16783,103 @@
       ]
     },
     "target": {
-      "nodeSha256": "4593f38cbf770064151ef4590dddbde0184e0023c3ebbb12c5205ebe36ea563e",
+      "nodeSha256": "b29309e2d024461aa00548f108b487b707e28653351a43e79d5ffc661c6da66c",
       "reviewBasis": [
         "blueprint/evidence/finish-reconciliation-20261211/README.md",
         "blueprint/evidence/support-20261212/README.md",
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/jain-first-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Graph.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Defines the original graph, the cut condition for bridgelessness, the real Euclidean space, divergence, a unit flow and the quantified conjecture."
         },
         {
           "path": "JainFirst/Pairwise/GenericFiniteEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "The earlier implication from a generic finite count witness explains the role of the intersection. The final deduction applies the proved intersection directly."
         },
         {
           "path": "JainFirst/Pairwise/FiniteStageCountEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Identifies the terminal contradiction for an ordinary finite count witness."
         },
         {
           "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Identifies the selected native base operator in the proof of the intersection."
         },
         {
           "path": "JainFirst/Pairwise/NativeGraphModuli.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Defines the original weighted stage operators used in the terminal obstruction."
         },
         {
           "path": "JainFirst/Pairwise/RawGenericFiniteEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Records the previous count formulation without square-zero as an input to the graph argument."
         },
         {
           "path": "JainFirst/Pairwise/RawFiniteStageCountEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Expresses the kernel inclusion form of the graph argument and its intersection criterion."
         },
         {
           "path": "JainFirst/Unconditional/ContinuationJets/C0SmoothOpen.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Provides the local graph regularity input to the comparison theory."
         },
         {
           "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Records the earlier implication through retracted finite counts. The intersection proof discharges its geometric content directly on the selected operators."
         },
         {
           "path": "JainFirst/Pairwise/RetractedEdgeComparison.lean",
-          "scope": "Exact source/contract review; supporting generic results only for an Open selected application."
+          "scope": "Explains the role of the four retractions in the stage implication without assuming global square-zero."
         },
         {
           "path": "blueprint/evidence/support-20261212/README.md",
-          "scope": "Mathematical argument, remaining inputs and selected-data scope for Jain’s first conjecture. No Lean acceptance."
+          "scope": "Records how the six-degree restriction replaces gluing at a disc in the chosen proof."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedGraphIntersection/Paper.lean",
+          "scope": "Proves the intersection for every finite loopless bridgeless cubic graph without any chosen data as input."
+        },
+        {
+          "path": "JainFirst/SphereIntersection.lean",
+          "scope": "Turns an intersection point into real unit vectors with zero divergence at every vertex."
+        },
+        {
+          "path": "JainFirst/CubicReduction.lean",
+          "scope": "Removes loops, expands the remaining stars to cubic vertices and recovers a unit flow on the original multigraph."
+        },
+        {
+          "path": "JainFirst/GraphRelabel.lean",
+          "scope": "Relabels the finite vertex and edge types separately and transports the result back to the original graph."
+        },
+        {
+          "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+          "scope": "Theorem 1.1 is the unconditional assertion for all finite bridgeless multigraphs."
+        },
+        {
+          "path": "JainFirst/Unconditional/FinalTheorem/Main.lean",
+          "scope": "Derives the original conjecture by the sphere equivalence and cubic reduction, then transports it to arbitrary universes."
+        },
+        {
+          "path": "JainFirst/Unconditional/FinalTheorem/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 1 owned declarations, including 0 private declarations."
+        },
+        {
+          "path": "docs/validation/jain-first-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/jain-first-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for d88f2321c."
+        },
+        {
+          "path": "docs/validation/jain-first-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "proofStep": {
         "statement": "thm:main",
-        "scope": "Use Theorem 6.4 for each nonempty cubic graph, convert the intersection to a unit flow by sphereIntersection_iff, and apply Lemma 2.1. The selected comparisons needed for the intersection remain open. The generic endpoint theorem takes the count witnesses as a hypothesis.",
+        "scope": "Formalized. JainFirst.jainFirstConjecture proves JainFirstConjecture in arbitrary vertex and edge universes. Every finite bridgeless multigraph admits an assignment of real three-dimensional unit vectors whose incoming and outgoing sums agree at each vertex. PR #541 at d88f2321c. Fresh Lean checks cover 1 declarations, including 0 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/jain-first-ea58/README.md.",
         "consumers": []
       }
     },
@@ -71025,7 +71066,12 @@
     "JainFirst/Unconditional/SelectedGraphIntersection/Audit.lean": "f973b840183b992f021bef19baea20da8982067b5691eb50db097cccba5dfc03",
     "docs/validation/selected-graph-intersection-ea58/README.md": "d1ee2cebf3c7a39210c239638d57950a22036ffe2928f6e61f2dc956b189fe27",
     "docs/validation/selected-graph-intersection-ea58/checked.json": "b5cb10ad690c93f5568d4995382e0410dd447759793acb57c8b92a269990fc12",
-    "docs/validation/selected-graph-intersection-ea58/audit.txt": "3a91b633dc9217eb9bfbc93c06cff9f9431581a6b3325363b6075b69cdb9e8db"
+    "docs/validation/selected-graph-intersection-ea58/audit.txt": "3a91b633dc9217eb9bfbc93c06cff9f9431581a6b3325363b6075b69cdb9e8db",
+    "JainFirst/Unconditional/FinalTheorem/Main.lean": "d2b6cdbf7346d35ff2bf5191ab20fdd8714c7cd9fb7970c2b405ce06cc6c39eb",
+    "JainFirst/Unconditional/FinalTheorem/Audit.lean": "eb6c4e7d007feaff521c090ec062f9d22774929033dff93bdb38cf344f43751c",
+    "docs/validation/jain-first-ea58/README.md": "e2c8f22bf4102545f6252bdb6bc94540c2d6be63965a1d2ccb3c9e1f76dd4ec3",
+    "docs/validation/jain-first-ea58/checked.json": "3d94310ecc32eadb0074d3a6352f7176bc5efaf28fc1bae1b31ade7d0e62feea",
+    "docs/validation/jain-first-ea58/audit.txt": "ecc6dfe1ec6eecaa5829bf338783d047cd938c1cd73ecfc5fad59cdeada59055"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -71242,8 +71288,7 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 621,
-    "open": 1
+    "proved": 622
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",
