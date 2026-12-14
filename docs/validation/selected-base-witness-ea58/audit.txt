@@ -1,0 +1,87 @@
+@JainFirst.Unconditional.SelectedBaseWitness.ZeroBase : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] →
+      [inst_2 : DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          G.Bridgeless →
+            (φ : (v : V) → Fin 3 ≃ G.Incident v) →
+              {axes : JainFirst.Dart E → JainFirst.Vec3} →
+                {ε : ℝ} →
+                  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} →
+                    {a : ↥JainFirst.Analysis.HilbertParameters} →
+                      JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a → Prop
+@JainFirst.Unconditional.SelectedBaseWitness.one_outside : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a),
+  JainFirst.Unconditional.SelectedBaseWitness.ZeroBase G hb φ P →
+    ∀ [fx : Fintype (JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅))]
+      [fo :
+        (x y : JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅)) →
+          Fintype ((fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y) x y)],
+      have d :=
+        (JainFirst.Unconditional.MovingTotalHomotopy.count (fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y)
+            fun {i o} q =>
+            ↑(JainFirst.Pairwise.GraphCoefficients.stageModuliWeight G φ
+                (JainFirst.Pairwise.GenericCirculation.circulation G hb) ↑q)).mulVecLin;
+      (d fun x => 1) = 0 ∧
+        ∀
+          (y :
+            JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅) →
+              JainFirst.Pairwise.GenericCirculation.Coeff E),
+          d y ≠ fun x => 1
+@JainFirst.Unconditional.SelectedBaseWitness.base_failure : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a),
+  JainFirst.Unconditional.SelectedBaseWitness.ZeroBase G hb φ P →
+    ¬JainFirst.Unconditional.SelectedEdgeReplacement.StageExact G φ
+        (JainFirst.Pairwise.GenericCirculation.circulation G hb) ∅ (P.data ∅)
+@JainFirst.Unconditional.SelectedBaseWitness.base_witness : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {a : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F a) {rate δ : ℝ} {hε : 0 < ε}
+  {hπ : ε < Real.pi},
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F a →
+    ∀ (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G φ P δ),
+      JainFirst.Unconditional.StageRegularity.AllStripsRegular G φ P hw →
+        JainFirst.Unconditional.SelectedBaseWitness.ZeroBase G hb φ P →
+          ∃ fx fo,
+            have x := fx;
+            have x_1 := fo;
+            have d :=
+              (JainFirst.Unconditional.MovingTotalHomotopy.count
+                  (fun x y => JainFirst.Floer.SplitProduct.IsolatedStrip x y) fun {i o} q =>
+                  ↑(JainFirst.Pairwise.GraphCoefficients.stageModuliWeight G φ
+                      (JainFirst.Pairwise.GenericCirculation.circulation G hb) ↑q)).mulVecLin;
+            ∃ x,
+              d x = 0 ∧
+                ∀
+                  (y :
+                    JainFirst.Floer.HamiltonianChord (P.data ∅) G.vertexConstraint (JainFirst.Pairwise.edgeStage ∅) →
+                      JainFirst.Pairwise.GenericCirculation.Coeff E),
+                  d y ≠ x
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness.termCh","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.base_failure","private":false,"required":true}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.ZeroBase._proof_1","private":false,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___macroRules__private_JainFirst_Unconditional_SelectedBaseWitness_Kernel_0_JainFirst_Unconditional_SelectedBaseWitness_termGeneric_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___macroRules__private_JainFirst_Unconditional_SelectedBaseWitness_Kernel_0_JainFirst_Unconditional_SelectedBaseWitness_termCh_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness.termTerms_","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.ZeroBase._proof_3","private":false,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___unexpand_JainFirst_Floer_HamiltonianChord_2","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.ZeroBase","private":false,"required":true}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness.termLoc","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.one_outside","private":false,"required":true}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___macroRules__private_JainFirst_Unconditional_SelectedBaseWitness_Kernel_0_JainFirst_Unconditional_SelectedBaseWitness_termLoc_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.base_witness","private":false,"required":true}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"JainFirst.Unconditional.SelectedBaseWitness.ZeroBase._proof_2","private":false,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness.termGeneric","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___macroRules__private_JainFirst_Unconditional_SelectedBaseWitness_Kernel_0_JainFirst_Unconditional_SelectedBaseWitness_termTerms__1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___unexpand_JainFirst_Floer_HamiltonianChord_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness.termOrd","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___unexpand_JainFirst_Pairwise_GenericCirculation_circulation_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedBaseWitness.Kernel","name":"_private.JainFirst.Unconditional.SelectedBaseWitness.Kernel.0.JainFirst.Unconditional.SelectedBaseWitness._aux_JainFirst_Unconditional_SelectedBaseWitness_Kernel___macroRules__private_JainFirst_Unconditional_SelectedBaseWitness_Kernel_0_JainFirst_Unconditional_SelectedBaseWitness_termOrd_1","private":true,"required":false}
+SELECTED_BASE_WITNESS_CHECKED 20 declarations, 13 private

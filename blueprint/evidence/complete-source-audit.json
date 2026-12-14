@@ -36579,17 +36579,54 @@
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
-          "scope": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}."
+          "scope": "Identifies the empty-stage obstruction needed in the finite-set argument."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "scope": "Gives an actual base chord by the split product of local chords."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedBaseZero/Split.lean",
+          "scope": "Supplies zero on every pair of original generators."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedEdgeReplacement/Incoming.lean",
+          "scope": "Defines the kernel inclusion for the same graph weights."
+        },
+        {
+          "path": "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinary.lean",
+          "scope": "Supplies finiteness of both the generators and every isolated orbit fibre."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedBaseWitness/Kernel.lean",
+          "scope": "Uses a real generator of the chosen base, proves the constant vector lies outside the image, and expresses that fact independently of the enumeration."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedBaseWitness/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 20 owned declarations, including 13 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-base-witness-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-base-witness-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for 9896c47e5."
+        },
+        {
+          "path": "docs/validation/selected-base-witness-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "reviewBasis": [
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-base-witness-ea58/README.md"
       ],
-      "nodeSha256": "c4985ec0a54a1dd3619570a7b264f5c0011f6ff6a15f8b2749e6145c8118dce1",
+      "nodeSha256": "d316dab4b7477cda80af91e2435bccbc7ea5bcb180173ca1a72bfdef600ff5bf",
       "proofStep": {
         "statement": "",
-        "scope": "Use a generator of the nonempty empty-stage chord space and the zero operator to exhibit a kernel element outside its image.",
+        "scope": "Formalized. The constant vector 1 lies in the kernel of the actual empty-stage count and outside its image. The theorem base_witness includes explicit finite enumerations. Edge replacement uses base_failure, which applies one_outside to the enumerations in a putative kernel inclusion. PR #534 at 9896c47e5. Fresh Lean checks cover 20 declarations, including 13 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-base-witness-ea58/README.md.",
         "consumers": [
           "terminal-kernel-witness"
         ]
@@ -36610,10 +36647,10 @@
         "blueprint/math-references.json",
         "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
-      "nodeSha256": "3376eed211babaed0948cf1c844f01ba02afe226cb7713ab594ff54fe463e13c",
+      "nodeSha256": "679f59b3273dfb6846a7cc655edd8a6e717621726369393a0b18bc9d5fae1024",
       "proofStep": {
         "statement": "",
-        "scope": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4.",
+        "scope": "Apply the selected edge implications to transport the failure of the kernel inclusion from the empty stage to the full edge set.",
         "consumers": [
           "graph-intersection"
         ]
@@ -70813,7 +70850,12 @@
     "JainFirst/Unconditional/SelectedBaseZero/Audit.lean": "1205138e34474225c6a11143ec251776202fe7408c06c5a085b96b873799c5d6",
     "docs/validation/selected-base-zero-ea58/README.md": "f9eddb76bd5e557af9c9e2c4ccb4337d90cbea412f4fd3af67d768a6826a5cbd",
     "docs/validation/selected-base-zero-ea58/checked.json": "ed9c7ee68ef52cb765dbeee950a56f239eb2d588275f33835f65dbd7d83cc32a",
-    "docs/validation/selected-base-zero-ea58/audit.txt": "de16f1194728c2b0b406b27bdb30c6f8b39014bbb9403b24546fd4bd5c30db24"
+    "docs/validation/selected-base-zero-ea58/audit.txt": "de16f1194728c2b0b406b27bdb30c6f8b39014bbb9403b24546fd4bd5c30db24",
+    "JainFirst/Unconditional/SelectedBaseWitness/Kernel.lean": "f60f237d0d3f0b7fbd66d75ae12c04bb17e07be8f1fb3146173212a445fa1894",
+    "JainFirst/Unconditional/SelectedBaseWitness/Audit.lean": "f6b2f6e77c37c5383a6171bd829a6bed28bf893c4b357d7d8b7f25434a5b9063",
+    "docs/validation/selected-base-witness-ea58/README.md": "44d943c873afa3ea872554134c1ec0c3cb53c0c2f25b190f5b61db94d61eca46",
+    "docs/validation/selected-base-witness-ea58/checked.json": "05ef939fa168db8ec621d318e8a8ba511551fc2e10754e40e272173957017fe6",
+    "docs/validation/selected-base-witness-ea58/audit.txt": "07be13fc92eb6cfc09ebaf6eeb8e7edad6ed17da998d970c9d91c5102607c259"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -71030,9 +71072,9 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 618,
+    "proved": 619,
     "open": 2,
-    "conditional": 2
+    "conditional": 1
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",

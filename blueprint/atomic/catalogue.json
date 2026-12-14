@@ -33153,16 +33153,25 @@
       "id": "base-kernel-witness",
       "title": "Find a base kernel vector outside the image",
       "statement": "The kernel of d∅ contains a vector outside its image.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "base-operator-zero",
         "joint--base-nonempty"
       ],
       "files": [
-        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean"
+        "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+        "JainFirst/Unconditional/SelectedBaseZero/Split.lean",
+        "JainFirst/Unconditional/SelectedEdgeReplacement/Incoming.lean",
+        "JainFirst/Unconditional/ContinuationEndpointCompactness/FixedCompactOrdinary.lean",
+        "JainFirst/Unconditional/SelectedBaseWitness/Kernel.lean",
+        "JainFirst/Unconditional/SelectedBaseWitness/Audit.lean",
+        "docs/validation/selected-base-witness-ea58/README.md",
+        "docs/validation/selected-base-witness-ea58/checked.json",
+        "docs/validation/selected-base-witness-ea58/audit.txt"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage.",
-      "evidence": "Use a generator of the nonempty empty-stage chord space and the zero operator to exhibit a kernel element outside its image.",
+      "evidence": "Formalized. The constant vector 1 lies in the kernel of the actual empty-stage count and outside its image. The theorem base_witness includes explicit finite enumerations. Edge replacement uses base_failure, which applies one_outside to the enumerations in a putative kernel inclusion. PR #534 at 9896c47e5. Fresh Lean checks cover 20 declarations, including 13 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-base-witness-ea58/README.md.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
@@ -33172,7 +33181,7 @@
       "id": "terminal-kernel-witness",
       "title": "Find a terminal kernel vector outside the image",
       "statement": "At the full edge stage, ker d_E is not contained in im d_E.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "base-kernel-witness",
         "edge-replacement",
@@ -33183,21 +33192,11 @@
         "JainFirst/Pairwise/RetractedEdgeComparison.lean"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. Keep the four oriented comparisons at each replacement, with the original upper and lower order and the actual auxiliary operators.",
-      "evidence": "RetractedFiniteCountWitness.stage_nonacyclic specializes the finite-set induction to E. A kernel inclusion at the terminal stage would imply the same inclusion at the empty stage by successive applications of Lemma 4.4.",
+      "evidence": "Apply the selected edge implications to transport the failure of the kernel inclusion from the empty stage to the full edge set.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
-      "paperLabel": "§6",
-      "conditionalOn": [
-        {
-          "node": "base-kernel-witness",
-          "hypothesis": "The kernel inclusion fails at the empty stage of this family."
-        },
-        {
-          "node": "edge-replacement",
-          "hypothesis": "For every e ∉ S, the inclusion at S ∪ {e} implies it at S for these same ordinary operators."
-        }
-      ]
+      "paperLabel": "§6"
     },
     {
       "id": "graph-intersection",
