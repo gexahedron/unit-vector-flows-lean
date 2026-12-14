@@ -13612,7 +13612,7 @@
       "id": "vertex-zero",
       "title": "Apply cancellation at every vertex",
       "statement": "The complete height matrix at each vertex of the fixed cubic graph is zero over its generic circulation field.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "vertex-zero-if",
         "vertex-zero--dual-numbers",
@@ -13623,20 +13623,24 @@
       "files": [
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Pairwise/SplitSquareVertex.lean",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+        "JainFirst/Pairwise/NativeVertexSwapDegrees.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Audit.lean",
+        "docs/validation/selected-vertex-zero-ea58/README.md",
+        "docs/validation/selected-vertex-zero-ea58/checked.json",
+        "docs/validation/selected-vertex-zero-ea58/audit.txt"
       ],
       "assumptions": "Use the original finite height matrix at a vertex of the fixed graph. Its only possible entries are opposite crossings. Their two products coincide. Vanishing at M₊ gives the square-zero premise of the checked semilinear cancellation for this very matrix.",
-      "evidence": "Conditional. nativeHeightFiniteMatrix_eq_zero takes the square-zero hypothesis. The closed pair identity and the vanishing diagonal supply it with nativeHeightFiniteMatrix_support. See blueprint/evidence/support-20261212/README.md.",
+      "evidence": "Formalized. The theorem matrix_zero uses the selected scalar square at each vertex. The vanishing distinguished diagonal forces the entire square to vanish. The semilinear cancellation then gives the zero matrix on all four chords. PR #530 at b5e648dce. Fresh Lean checks cover 7 declarations, including 5 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-zero-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s5",
-      "paperLabel": "§5",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--dual-numbers",
-          "hypothesis": "The diagonal q at M₊ of the selected height matrix vanishes."
-        }
-      ]
+      "paperLabel": "§5"
     },
     {
       "id": "vertex-model",
@@ -32286,10 +32290,32 @@
         "JainFirst/Unconditional/NativeBreakingFaceCoverage/Trine.lean",
         "JainFirst/Native/StripShiftQuotientTopology.lean",
         "JainFirst/Analysis/CompactEscape.lean",
-        "JainFirst/Topology/CutWeightedEnds.lean"
+        "JainFirst/Topology/CutWeightedEnds.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareInterior.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareCharts.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareOneLevel.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareTwoLevels.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareHeldCollar.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareHeldRay.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareReadingSeparation.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareDisc.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareEnds.lean",
+        "JainFirst/Validation/OriginalTrinePairSquareAudit.lean",
+        "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Profiles.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/support-trine-ends-519-ea58/README.md",
+        "docs/validation/support-trine-ends-519-ea58/checked.json",
+        "docs/validation/support-trine-ends-519-ea58/audit.txt",
+        "JainFirst/Unconditional/RetainedPairSquare/Native.lean",
+        "JainFirst/Unconditional/RetainedPairSquare/Packet.lean",
+        "JainFirst/Unconditional/RetainedPairSquare/Paper.lean",
+        "JainFirst/Unconditional/RetainedPairSquare/Audit.lean",
+        "docs/validation/selected-pair-square-ea58/README.md",
+        "docs/validation/selected-pair-square-ea58/checked.json",
+        "docs/validation/selected-pair-square-ea58/audit.txt"
       ],
       "assumptions": "Use the full fixed-end index-two quotient for the selected symmetric height datum, with its original positive weight and three integral degrees before specializing the variables Xᵢ. Compare with the stationary strip at energy 2π. For one degree outside the list cut the ordinary broken ends with weight one, over every intermediate chord. Degree stabilization precludes any bubble there. Nothing is counted at a disc end.",
-      "evidence": "JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support restricts the Laurent diagonal to the six stated exponents. The companion pairSquare_six_terms reads its fixed binary coefficients in the full native weighted square. PR #343 source 8d4ecc1a6 passed a fresh 77-declaration audit including 28 private, using only propext, Classical.choice and Quot.sound. See docs/validation/pair-square-support-ea58/README.md.",
+      "evidence": "Formalized. The theorem select_six_terms chooses the original trine datum below any prescribed positive bound. Applying pairSquare_degree_support and pairSquare_six_terms to its actual index-two ends gives one set of binary coefficients for the full selected diagonal over all fields of characteristic two. PR #537 at 4e9f2c5eb. Fresh Lean checks cover 7 declarations, including 0 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-pair-square-ea58/README.md.",
       "legacyId": "pair-square",
       "group": "Ordinary strips and minimal discs",
       "paper": "s3",
@@ -32667,7 +32693,7 @@
       "id": "vertex-zero--invariant-quadratic",
       "title": "Determine the invariant quadratic",
       "statement": "For the actual vertex values x,y,z the numerator xyz q belongs to {0, x²+xy+y²}.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "pair-square--degree-support",
         "vertex-zero--incidence-order",
@@ -32682,10 +32708,19 @@
         "JainFirst/Pairwise/VertexInvariantQuadraticAudit.lean",
         "docs/validation/vertex-invariant-quadratic-ea58/README.md",
         "docs/validation/vertex-invariant-quadratic-ea58/checked.json",
-        "docs/validation/vertex-invariant-quadratic-ea58/audit.txt"
+        "docs/validation/vertex-invariant-quadratic-ea58/audit.txt",
+        "JainFirst/Unconditional/FirstTorusOrder/Order.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Selected.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+        "JainFirst/Unconditional/RetainedPairSquare/Paper.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Audit.lean",
+        "docs/validation/selected-vertex-quadratic-ea58/README.md",
+        "docs/validation/selected-vertex-quadratic-ea58/checked.json",
+        "docs/validation/selected-vertex-quadratic-ea58/audit.txt"
       ],
       "assumptions": "The three values are nonzero linear forms in the circuit indeterminates over 𝔽₂, with z=x+y. Thus x,y are independent coordinates. The same Laurent polynomial is evaluated in each order. Use the support restriction and the two transpositions.",
-      "evidence": "Apply the two transposition equalities to the numerator at the actual three local circulation values.",
+      "evidence": "Formalized. The theorem numerator evaluates the common six-term diagonal at the three incident circulation units. Its two transposition equalities give either zero or x² + xy + y² after multiplication by xyz. PR #524 at f572077d4. Fresh Lean checks cover 6 declarations, including 0 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-quadratic-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -32696,7 +32731,7 @@
       "id": "vertex-zero--dual-numbers",
       "title": "Prove q = 0 at each vertex",
       "statement": "At every vertex of the fixed cubic graph, the (M₊,M₊) entry q of D² is zero.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "vertex-zero--invariant-quadratic",
         "weights--fixed-first",
@@ -32718,20 +32753,22 @@
         "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean",
         "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
         "JainFirst/Pairwise/GenericCirculation.lean",
-        "JainFirst/Pairwise/GenericGraphCirculation.lean"
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Audit.lean",
+        "docs/validation/selected-vertex-diagonal-ea58/README.md",
+        "docs/validation/selected-vertex-diagonal-ea58/checked.json",
+        "docs/validation/selected-vertex-diagonal-ea58/audit.txt"
       ],
       "assumptions": "Use the preceding alternative for the same vertex. For a nonempty M₊→M₋ fibre fix u₀ in it. Put S=Σ w(u)/w(u₀) and c=w(u₀)w(Pu₀). Closed differences and a closed pair give q=c S σ(S) in 𝔽₂[x,y,1/(xyz)], with c a unit, σ fixing x and interchanging y,z. An empty fibre gives zero. Evaluate at x=1, y=ω+η, z=ω²+η over 𝔽₄[η]/(η²), with ω²+ω+1=0. Only this localized ring is specialized.",
-      "evidence": "Conditional. JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero gives the vanishing product of the actual two crossing entries from the invariant numerator alternative. The order comparison underlying that alternative is still needed. The fresh PR #344 audit of ba707b38d checks 43 declarations including 35 private with only propext, Classical.choice and Quot.sound. See docs/validation/vertex-dual-numbers-ea58/README.md.",
+      "evidence": "Formalized. The theorem diagonal_zero writes q as the product of the complete crossing counts at the selected local height. The physical swap respects the labelled class, so the dual number calculation applied to this numerator gives q = 0. PR #526 at 4098cbbab. Fresh Lean checks cover 18 declarations, including 12 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-diagonal-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "Lemma 6.3",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero--invariant-quadratic",
-          "hypothesis": "For these two complete crossing entries in the original order, xyz times their product is either zero or x² + xy + y²."
-        }
-      ],
       "paperResult": "lem:quadratic"
     },
     {
@@ -33084,7 +33121,7 @@
       "id": "base-operator-zero",
       "title": "Show the split torus operator is zero",
       "statement": "The ordinary split torus operator d∅ is zero.",
-      "status": "conditional",
+      "status": "proved",
       "needs": [
         "vertex-zero",
         "joint--base-hamiltonian",
@@ -33094,26 +33131,29 @@
       ],
       "files": [
         "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean"
+        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Ends.lean",
+        "JainFirst/Unconditional/SelectedBaseZero/Split.lean",
+        "JainFirst/Unconditional/SelectedBaseZero/Audit.lean",
+        "docs/validation/selected-base-zero-ea58/README.md",
+        "docs/validation/selected-base-zero-ea58/checked.json",
+        "docs/validation/selected-base-zero-ea58/audit.txt"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. At the empty stage take the product of the selected vertex Hamiltonians and complex structures.",
-      "evidence": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+      "evidence": "Formalized. The theorem base_zero identifies each local isolated sum with an entry of the zero four-chord matrix. The product formula gives zero on every original empty-stage chord pair. PR #533 at 5cfcd1455. Fresh Lean checks cover 14 declarations, including 13 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-base-zero-ea58/README.md.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
-      "paperLabel": "§6",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero",
-          "hypothesis": "The complete weighted count matrix vanishes for each vertex of this same split product."
-        }
-      ]
+      "paperLabel": "§6"
     },
     {
       "id": "base-kernel-witness",
       "title": "Find a base kernel vector outside the image",
       "statement": "The kernel of d∅ contains a vector outside its image.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "base-operator-zero",
         "joint--base-nonempty"
@@ -33122,17 +33162,11 @@
         "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage.",
-      "evidence": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}.",
+      "evidence": "Use a generator of the nonempty empty-stage chord space and the zero operator to exhibit a kernel element outside its image.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
-      "paperLabel": "§6",
-      "conditionalOn": [
-        {
-          "node": "base-operator-zero",
-          "hypothesis": "The matrix of the ordinary empty stage is zero on this nonempty generator set."
-        }
-      ]
+      "paperLabel": "§6"
     },
     {
       "id": "terminal-kernel-witness",

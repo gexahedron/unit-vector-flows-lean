@@ -28140,7 +28140,7 @@
       "scope": "Complete original-contract compiler and independent mathematical/evidence acceptance; no extra hypothesis."
     },
     "vertex-zero": {
-      "nodeSha256": "1c380940dd5a943463a2fedb3650191a79b059cb249a0b77b36e79a3497da188",
+      "nodeSha256": "3ed8812c8f12dcd2e03054f4352c1b3261c38a1f60e2fef0e03f823e78912885",
       "reviewBasis": [
         "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
         "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
@@ -28150,47 +28150,91 @@
         "blueprint/evidence/energy-and-ends-20261211/README.md",
         "blueprint/evidence/support-20261212/README.md",
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-vertex-zero-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
           "declaration": "nativeHeightFinite_count_eq_zero",
           "line": 236,
-          "materialHypotheses": "Field K with CharP K 2; 0<ε<π; prescribed H; anti-invariant J under ρ and invariant J under P; finite ENTIRE isolated fibres; actual opposite parity; units λ; automorphism σ with σ(λ_i)=λ_swap(i); hSquare for exactly the same finite matrix."
+          "materialHypotheses": "Field K with CharP K 2; 0<ε<π; prescribed H; anti-invariant J under ρ and invariant J under P; finite ENTIRE isolated fibres; actual opposite parity; units λ; automorphism σ with σ(λ_i)=λ_swap(i); hSquare for exactly the same finite matrix.",
+          "scope": "Supplies the matrix cancellation theorem with the indicated height, antipode and swap."
         },
         {
           "path": "JainFirst/Pairwise/TrineKleinHilbertHeightConstructedFiniteVertex.lean",
           "declaration": "exists_trineKleinHilbertHeight_accepted_constructed_finite_vertex",
           "line": 37,
-          "materialHypotheses": "Positive input cap β; one selected F,a,δ below β; same actual full finite fibre Fintypes internally constructed; λ covariance and same-matrix hSquare remain premises."
+          "materialHypotheses": "Positive input cap β; one selected F,a,δ below β; same actual full finite fibre Fintypes internally constructed; λ covariance and same-matrix hSquare remain premises.",
+          "scope": "Constructs a finite vertex family under a prescribed cap and records the same-matrix square hypothesis."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
           "declaration": "selectedBoundaryPotentials_inverse_cancel",
           "line": 134,
-          "materialHypotheses": "The supplied F and aL, original native frozen structures and inverse incident circulation units."
+          "materialHypotheses": "The supplied F and aL, original native frozen structures and inverse incident circulation units.",
+          "scope": "Cancels the two boundary potentials at the inverse incident units of a chosen height member."
         },
         {
           "path": "JainFirst/Pairwise/OneDiagonalVertexCancellation.lean",
-          "scope": "Supporting result for Cancel the four-chord count. The exact application remains conditional. See blueprint/evidence/energy-and-ends-20261211/README.md."
+          "scope": "Gives the algebraic cancellation from one diagonal entry, swap and reversal."
         },
         {
           "path": "blueprint/evidence/energy-and-ends-20261211/README.md",
-          "scope": "Mathematical argument, remaining inputs and selected-data scope for Cancel the four-chord count. No Lean acceptance."
+          "scope": "Records the earlier reduction to a square for the full selected fibres."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-          "scope": "Supporting result for Cancel the four-chord count. The exact application remains conditional. See blueprint/evidence/support-20261212/README.md."
+          "scope": "Transports the complete finite counts under reversal and the trine swap."
         },
         {
           "path": "blueprint/evidence/support-20261212/README.md",
-          "scope": "Mathematical argument, remaining inputs and selected-data scope for Cancel the four-chord count. No Lean acceptance."
+          "scope": "Describes the finite symmetry inputs to the four-chord calculation."
+        },
+        {
+          "path": "JainFirst/Pairwise/GenericGraphCirculation.lean",
+          "scope": "Gives the incident involution at every original vertex."
+        },
+        {
+          "path": "JainFirst/Pairwise/SplitSquareVertex.lean",
+          "scope": "Identifies the entire square with its distinguished scalar diagonal."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+          "scope": "Provides the distinguished diagonal at the same three units."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+          "scope": "Defines the incident weights of the generic circulation."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeVertexSwapDegrees.lean",
+          "scope": "The physical permutation of factors fixes coordinate zero and swaps one and two."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+          "scope": "Maps the inverse incident units by the actual vertex involution. Uses the scalar square to cancel the complete native matrix."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexZero/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 7 owned declarations, including 5 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for b5e648dce."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "proofStep": {
         "statement": "",
-        "scope": "Conditional. nativeHeightFiniteMatrix_eq_zero takes the square-zero hypothesis. The closed pair identity and the vanishing diagonal supply it with nativeHeightFiniteMatrix_support. See blueprint/evidence/support-20261212/README.md.",
+        "scope": "Formalized. The theorem matrix_zero uses the selected scalar square at each vertex. The vanishing distinguished diagonal forces the entire square to vanish. The semilinear cancellation then gives the zero matrix on all four chords. PR #530 at b5e648dce. Fresh Lean checks cover 7 declarations, including 5 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-zero-ea58/README.md.",
         "consumers": [
           "base-operator-zero"
         ]
@@ -34523,7 +34567,8 @@
         "blueprint/evidence/support-20261212/README.md",
         "docs/validation/pair-square-support-ea58/README.md",
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-pair-square-ea58/README.md"
       ],
       "sourceChecks": [
         {
@@ -34673,12 +34718,100 @@
         {
           "path": "JainFirst/Topology/CutWeightedEnds.lean",
           "scope": "The original class fibre is cut at the broken ends with constant weight one in characteristic two."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareInterior.lean",
+          "scope": "Recovers exactly the native interior from nonconstant shifts of the same original sources."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareCharts.lean",
+          "scope": "Implements the index-two interval charts on the retained self-chord stratum."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareOneLevel.lean",
+          "scope": "Reinstates the one-level quotient limit with its original class."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareTwoLevels.lean",
+          "scope": "Identifies the complete two-level alternative and its actual intermediate chord."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareHeldCollar.lean",
+          "scope": "Supplies one coherent correction family for the original pair at the chosen weight."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareHeldRay.lean",
+          "scope": "Uses the held gluing family to recover the ray and its geometric limit."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareReadingSeparation.lean",
+          "scope": "Separates the quotient readings and proves uniqueness for the recorded broken pair."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareDisc.lean",
+          "scope": "Identifies the full signed integral native class on the original first-disc subsequence."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareEnds.lean",
+          "scope": "Builds all the fixed-end hypotheses of pairSquare_six_terms from one retained input."
+        },
+        {
+          "path": "JainFirst/Validation/OriginalTrinePairSquareAudit.lean",
+          "scope": "Checks the signatures and audits all nine geometric implementation modules."
+        },
+        {
+          "path": "JainFirst/Unconditional/NativeTrineIndexTwoBreaking/Profiles.lean",
+          "scope": "Retains the packet, local index system and relative energy-index law on the very same height family and parameter."
+        },
+        {
+          "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+          "scope": "Section 3 restricts the integral degrees before specialization of any of the three variables."
+        },
+        {
+          "path": "docs/validation/support-trine-ends-519-ea58/README.md",
+          "scope": "Compares the nine geometric modules with the native fixed-end hypotheses."
+        },
+        {
+          "path": "docs/validation/support-trine-ends-519-ea58/checked.json",
+          "scope": "Preserves compiler and source hashes for the actual retained ends."
+        },
+        {
+          "path": "docs/validation/support-trine-ends-519-ea58/audit.txt",
+          "scope": "Audits the geometric proof including private declarations."
+        },
+        {
+          "path": "JainFirst/Unconditional/RetainedPairSquare/Native.lean",
+          "scope": "Reindexes the entire intermediate-chord sum along the prescribed four-chord equivalence on the selected height datum."
+        },
+        {
+          "path": "JainFirst/Unconditional/RetainedPairSquare/Packet.lean",
+          "scope": "Chooses the regular original local packet with its local index system and relative energy law below the prescribed bound."
+        },
+        {
+          "path": "JainFirst/Unconditional/RetainedPairSquare/Paper.lean",
+          "scope": "Uses the smaller of the geometric and externally imposed bounds, then applies the actual fixed-end construction to that same packet."
+        },
+        {
+          "path": "JainFirst/Unconditional/RetainedPairSquare/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 7 owned declarations, including 0 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-pair-square-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-pair-square-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for 4e9f2c5eb."
+        },
+        {
+          "path": "docs/validation/selected-pair-square-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
-      "nodeSha256": "0ab6bdafc1feec4bdb803d0755198f7f6c2fb8aac7784c3990052e00c79cd7fb",
+      "nodeSha256": "6503de9abb5ed83632ddbdc27620e6919527402f46d02afeb8f22e5965181a3d",
       "proofStep": {
         "statement": "",
-        "scope": "JainFirst.Pairwise.NativeTorusWeights.pairSquare_degree_support restricts the Laurent diagonal to the six stated exponents. The companion pairSquare_six_terms reads its fixed binary coefficients in the full native weighted square. PR #343 source 8d4ecc1a6 passed a fresh 77-declaration audit including 28 private, using only propext, Classical.choice and Quot.sound. See docs/validation/pair-square-support-ea58/README.md.",
+        "scope": "Formalized. The theorem select_six_terms chooses the original trine datum below any prescribed positive bound. Applying pairSquare_degree_support and pairSquare_six_terms to its actual index-two ends gives one set of binary coefficients for the full selected diagonal over all fields of characteristic two. PR #537 at 4e9f2c5eb. Fresh Lean checks cover 7 declarations, including 0 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-pair-square-ea58/README.md.",
         "consumers": [
           "vertex-zero--invariant-quadratic"
         ]
@@ -34906,78 +35039,111 @@
         "blueprint/evidence/support-20261212/README.md",
         "docs/validation/vertex-dual-numbers-ea58/README.md",
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-vertex-diagonal-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
-          "scope": "The four-chord matrix has exactly the two opposite entries in the tested diagonal product."
+          "scope": "Identifies the sole possible intermediate chord in the tested diagonal."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-          "scope": "The full return fibre is obtained by the same physical swap. The proof uses its class action before summing."
+          "scope": "Links opposite crossings by the physical swap."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteLaurentCount.lean",
-          "scope": "The original endpoint gauges are allowed on open orbits. Only closed pairs and closed differences need integer exponents."
+          "scope": "Controls exponents for closed differences and products of crossings."
         },
         {
           "path": "blueprint/evidence/support-20261212/README.md",
-          "scope": "The test of the invariant numerator uses a unit times the product of conjugate normalized counts."
+          "scope": "Specifies the selected numerator needed by the dual number argument."
         },
         {
           "path": "JainFirst/Pairwise/VertexDualNumbers.lean",
-          "scope": "The native_diagonal_zero theorem constructs the norm from the closed classes of the actual isolated strips. The vertex_diagonal_zero theorem rules out the nonzero numerator by a specialization with invertible denominators."
+          "scope": "Performs the dual number evaluation with invertible denominators and proves the crossing product zero."
         },
         {
           "path": "JainFirst/Pairwise/VertexDualNumbersAudit.lean",
-          "scope": "Use nativeHeightSwapIsolated on the same height member and apply invariant_quadratic to the same three ordered values. Check the two public heads and every private declaration."
+          "scope": "Checks the signatures and axioms of the dual number calculation."
         },
         {
           "path": "docs/validation/vertex-dual-numbers-ea58/README.md",
-          "scope": "Original character comparison on closed differences, the chosen incidence order, actual return equivalence and localization at invertible denominators."
+          "scope": "Records its hypotheses on the two opposite fibres."
         },
         {
           "path": "docs/validation/vertex-dual-numbers-ea58/checked.json",
-          "scope": "Committed source, dependency inputs and fresh compiler receipt hashes for both owned roots."
+          "scope": "Records the compiler and input digests of the dual number argument."
         },
         {
           "path": "docs/validation/vertex-dual-numbers-ea58/audit.txt",
-          "scope": "Public theorem types and exhaustive recursive axiom rows, including private declarations."
+          "scope": "Records its recursive axiom audit."
         },
         {
           "path": "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
-          "scope": "Only the preceding alternative for the same vertex and weights is used. Its two required order comparisons are retained in the audit."
+          "scope": "Supplies the algebraic numerator alternative before specialization."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightCompletedSwap.lean",
-          "scope": "The physical action on the original chords, complete isolated fibres and signed classes."
+          "scope": "Carries isolated strips to the opposite fibre by a homeomorphism."
         },
         {
           "path": "JainFirst/Pairwise/TrineFrozenEndNeighbourhoods.lean",
-          "scope": "The factor swap changes the circle bit and preserves the endpoint bit."
+          "scope": "Uses the same frozen height data at both ends."
         },
         {
           "path": "JainFirst/Pairwise/NativeVertexCompletedCharacter.lean",
-          "scope": "The original and integer evaluations agree on closed classes. The same integer exponent is permuted under swap."
+          "scope": "Computes the character after the swap on closed data."
         },
         {
           "path": "JainFirst/Pairwise/NativeSelectedStageChainClass.lean",
-          "scope": "Matched strips give a closed sum and parallel strips give a closed difference."
+          "scope": "Relates the labelled class of a concatenation to the sum of its parts."
         },
         {
           "path": "JainFirst/Pairwise/GenericCirculation.lean",
-          "scope": "Binary pairing realizes the desired values of the two independent forms."
+          "scope": "Uses the binary pairing to realize the two prescribed values of the independent forms."
         },
         {
           "path": "JainFirst/Pairwise/GenericGraphCirculation.lean",
-          "scope": "The third incident coefficient vector is the sum of the first two. Each is nonzero for the original graph."
+          "scope": "Shows the incident coefficient vectors are nonzero and the third is the sum of the first two."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+          "scope": "Computes the two possible numerators at the same incident units."
+        },
+        {
+          "path": "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+          "scope": "The diagonal uses the inverse of each incident weight in the native matrix."
+        },
+        {
+          "path": "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+          "scope": "The dual number test is applied at the original vertex in Lemma 6.3."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+          "scope": "Evaluates the entire diagonal by the only surviving intermediate chord and applies the labelled swap to the two crossing fibres."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexDiagonal/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 18 owned declarations, including 12 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-vertex-diagonal-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-vertex-diagonal-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for 4098cbbab."
+        },
+        {
+          "path": "docs/validation/selected-vertex-diagonal-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
-      "nodeSha256": "5da24282908abb513c1d97b6c18529d687d808578d06a2839941701909b81d74",
+      "nodeSha256": "40373d903393009af928b9b3651d575687174353406608dcd3af5e77b3292930",
       "proofStep": {
         "statement": "lem:quadratic",
-        "scope": "Conditional. JainFirst.Pairwise.VertexDualNumbers.native_diagonal_zero gives the vanishing product of the actual two crossing entries from the invariant numerator alternative. The order comparison underlying that alternative is still needed. The fresh PR #344 audit of ba707b38d checks 43 declarations including 35 private with only propext, Classical.choice and Quot.sound. See docs/validation/vertex-dual-numbers-ea58/README.md.",
+        "scope": "Formalized. The theorem diagonal_zero writes q as the product of the complete crossing counts at the selected local height. The physical swap respects the labelled class, so the dual number calculation applied to this numerator gives q = 0. PR #526 at 4098cbbab. Fresh Lean checks cover 18 declarations, including 12 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-diagonal-ea58/README.md.",
         "consumers": [
           "vertex-zero"
         ]
@@ -35149,47 +35315,84 @@
     "vertex-zero--invariant-quadratic": {
       "reviewBasis": [
         "blueprint/evidence/support-20261212/README.md",
-        "docs/validation/vertex-invariant-quadratic-ea58/README.md"
+        "docs/validation/vertex-invariant-quadratic-ea58/README.md",
+        "docs/validation/selected-vertex-quadratic-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
-          "scope": "Provides the actual diagonal whose single polynomial must be evaluated on the ordered triples."
+          "scope": "Defines the local matrix at the prescribed height."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-          "scope": "Identifies the actual opposite entries. No symmetry at an arbitrary assignment is used."
+          "scope": "Relates the two crossing fibres in this same local problem."
         },
         {
           "path": "JainFirst/Pairwise/GenericGraphCirculation.lean",
-          "scope": "Supplies the same three nonzero circulation units and their sum at the original vertex."
+          "scope": "Gives the nonzero units on the incident edges and their vertex sum."
         },
         {
           "path": "blueprint/evidence/support-20261212/README.md",
-          "scope": "States the support and order requirements for this calculation."
+          "scope": "Specifies the required support and order comparisons."
         },
         {
           "path": "JainFirst/Pairwise/VertexInvariantQuadratic.lean",
-          "scope": "Clear the six denominators and classify the numerator by the two actual swaps, then apply vertex_numerator to the original graph circulation."
+          "scope": "Establishes the algebraic alternative from the two equalities at the incident triple."
         },
         {
           "path": "JainFirst/Pairwise/VertexInvariantQuadraticAudit.lean",
-          "scope": "Read the two opposite entries of the same four-state matrix in each order and audit every private and public constant."
+          "scope": "Checks the algebraic alternative and its public signatures."
         },
         {
           "path": "docs/validation/vertex-invariant-quadratic-ea58/README.md",
-          "scope": "Review the two unproved inputs and the graph-specific application of the algebraic implication."
+          "scope": "Reviews that calculation for the original vertex."
         },
         {
           "path": "docs/validation/vertex-invariant-quadratic-ea58/checked.json",
-          "scope": "Committed source, dependency inputs and fresh compiler receipt hashes for both owned roots."
+          "scope": "Records compiler and input digests of the algebraic proof."
         },
         {
           "path": "docs/validation/vertex-invariant-quadratic-ea58/audit.txt",
-          "scope": "Public theorem types and exhaustive recursive axiom rows, including private declarations."
+          "scope": "Records the recursive axiom audit of the algebraic proof."
+        },
+        {
+          "path": "JainFirst/Unconditional/FirstTorusOrder/Order.lean",
+          "scope": "Uses the two adjacent transpositions at exactly one vertex."
+        },
+        {
+          "path": "JainFirst/Unconditional/FirstTorusOrder/Selected.lean",
+          "scope": "Supplies both order equalities for the selected members and the same edge values."
+        },
+        {
+          "path": "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+          "scope": "Defines the diagonal at the distinguished chord using the complete selected matrix."
+        },
+        {
+          "path": "JainFirst/Unconditional/RetainedPairSquare/Paper.lean",
+          "scope": "Supplies a single six-term expression valid for every evaluation on the selected trine family."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+          "scope": "Applies the two transpositions of the selected matrix to the incident units and obtains the two possible numerators."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexQuadratic/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 6 owned declarations, including 0 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-vertex-quadratic-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-vertex-quadratic-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for f572077d4."
+        },
+        {
+          "path": "docs/validation/selected-vertex-quadratic-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
-      "nodeSha256": "ba3df4b0c7f9674399289ddbc30588182a548a055bcf1d07a483df5cd0932b01"
+      "nodeSha256": "806921440e583c040fb4b82de6e1eab1d43789821c1c474a778b873edce6fa6b"
     },
     "vertex-zero--nearby-height": {
       "reviewBasis": [
@@ -36315,21 +36518,58 @@
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-          "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum."
+          "scope": "Derives zero on the split base from the complete local counts with the specified Hamiltonian and complex structure."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
-          "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum."
+          "scope": "The four-chord equivalence covers every pair of local endpoints."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+          "scope": "Proves the zero matrix at each original vertex on exactly the chosen local family."
+        },
+        {
+          "path": "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+          "scope": "Proves the required splitting of the base Hamiltonian and complex structure."
+        },
+        {
+          "path": "JainFirst/Pairwise/GraphNativeCount.lean",
+          "scope": "Defines the native base count with complete input and output fibres."
+        },
+        {
+          "path": "JainFirst/Unconditional/MovingTotalHomotopy/Ends.lean",
+          "scope": "Defines the matrix of weighted counts with output row and input column."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedBaseZero/Split.lean",
+          "scope": "Evaluates every full isolated sum with the selected four-chord matrix, then applies the graph product formula to the original ordinary operator."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedBaseZero/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 14 owned declarations, including 13 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-base-zero-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-base-zero-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for 5cfcd1455."
+        },
+        {
+          "path": "docs/validation/selected-base-zero-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "reviewBasis": [
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-base-zero-ea58/README.md"
       ],
-      "nodeSha256": "d4c1d4b9b8106a898b42287d1a3fad2d426f05c727cdb92148ce55a3aef6b935",
+      "nodeSha256": "cc2b6a215533e65eaeaf74f2db79a05fa344586c505c2bef1b6a045db49ee453",
       "proofStep": {
         "statement": "",
-        "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+        "scope": "Formalized. The theorem base_zero identifies each local isolated sum with an entry of the zero four-chord matrix. The product formula gives zero on every original empty-stage chord pair. PR #533 at 5cfcd1455. Fresh Lean checks cover 14 declarations, including 13 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-base-zero-ea58/README.md.",
         "consumers": [
           "base-kernel-witness"
         ]
@@ -36346,10 +36586,10 @@
         "blueprint/math-references.json",
         "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
-      "nodeSha256": "ad9020f109cfb5d1eff2be713074b25b76b4d0dd9d278733390599c16fe57015",
+      "nodeSha256": "c4985ec0a54a1dd3619570a7b264f5c0011f6ff6a15f8b2749e6145c8118dce1",
       "proofStep": {
         "statement": "",
-        "scope": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}.",
+        "scope": "Use a generator of the nonempty empty-stage chord space and the zero operator to exhibit a kernel element outside its image.",
         "consumers": [
           "terminal-kernel-witness"
         ]
@@ -70533,7 +70773,47 @@
     "JainFirst/Unconditional/FirstTorusOrder/Audit.lean": "2ee6c29f39ac4d49ad5991e21e698e0a14b1e39e7c4ed3a5cbfc524106694ba9",
     "docs/validation/first-torus-order-ea58/README.md": "dac29a2eb014fc5dcab7ba6ccce6e993c8bd3bc6f37e4b70d0e368d2b6f1dca6",
     "docs/validation/first-torus-order-ea58/checked.json": "4b9ebba72af6a25b7f56ef361e3030a3439ed1f16729bdd1797742ce1142325a",
-    "docs/validation/first-torus-order-ea58/audit.txt": "445c8380a1b44e34cf6779ce4d386a320cb18201b90727d7f2a521c1ce913784"
+    "docs/validation/first-torus-order-ea58/audit.txt": "445c8380a1b44e34cf6779ce4d386a320cb18201b90727d7f2a521c1ce913784",
+    "JainFirst/Validation/OriginalTrinePairSquareInterior.lean": "1503fcfe7e94aee2cbf52d1573e49e315f68025580ba7be8ca23645b83a44044",
+    "JainFirst/Validation/OriginalTrinePairSquareCharts.lean": "43948349b11966e9c06bd6a73dc3665808ed00a4ae8b783c2c3c855e534dad50",
+    "JainFirst/Validation/OriginalTrinePairSquareOneLevel.lean": "5e9667537905ae178f049b10f5e8cc26f9c79c355c5f14f5322a2347e3b902fc",
+    "JainFirst/Validation/OriginalTrinePairSquareTwoLevels.lean": "c9ae2503d43f8d8cbfeb0232735775dec3a43038b92e4e6ee6253b50abeb47c0",
+    "JainFirst/Validation/OriginalTrinePairSquareHeldCollar.lean": "9292dbfaf5941127b6c41318a773783f489ea696f150407c036d5aaeb779e394",
+    "JainFirst/Validation/OriginalTrinePairSquareHeldRay.lean": "ff76b72bd43d722117fefd7a9019956b8301e9f9f45ca93cc8c9d2efdab6ab73",
+    "JainFirst/Validation/OriginalTrinePairSquareReadingSeparation.lean": "c80e4c4f54a186ba85ad6c2075cbfbe6cf0c2732650fcae6dc878437dea5baab",
+    "JainFirst/Validation/OriginalTrinePairSquareDisc.lean": "36a65ed77159571dc89832b95533521f512182a100f190c86f86f20d24567fdd",
+    "JainFirst/Validation/OriginalTrinePairSquareEnds.lean": "880a515fc9cc692cea9db66d7aa574a57d28309aa5ffc9615316ff263b3c4c0f",
+    "JainFirst/Validation/OriginalTrinePairSquareAudit.lean": "6c38962f685519cb22fbd8504c63d2c93c53c2b5eb9f3cdce593b9799f99cc24",
+    "docs/validation/support-trine-ends-519-ea58/README.md": "b51e68c2a9ba6c7c83ff6713cc4f75a8602681d4401dcf6aaedb00f00586b6e3",
+    "docs/validation/support-trine-ends-519-ea58/checked.json": "d1a6fc9ecd3ed99dac02ed674f01c130bc0c0d8ca7c9c4438295325cdfb63cb8",
+    "docs/validation/support-trine-ends-519-ea58/audit.txt": "7f1fc77e3115259c9da95916bf37cff9cbcc9ac63715603be0e5ea67b12cff67",
+    "JainFirst/Unconditional/RetainedPairSquare/Native.lean": "64892fca138316387052cdce4700b3c2e4701a74ab16c3df65624fb26581ca54",
+    "JainFirst/Unconditional/RetainedPairSquare/Packet.lean": "28bad5320c422978fe6abe6479053fc45ffcbef7e46083f7cf9b4fa31d01b08f",
+    "JainFirst/Unconditional/RetainedPairSquare/Paper.lean": "54c54e4114556bf83928160767a135b4ab4db4754aaba7919322256b51be62dc",
+    "JainFirst/Unconditional/RetainedPairSquare/Audit.lean": "95dfa4602bba61ed7da554d073133233dedb7462f210a6a9f0116306bffb2298",
+    "docs/validation/selected-pair-square-ea58/README.md": "902251dc1c59fbc829918d06a55d832fe744d4811b4197f270453a3ac88cd2d6",
+    "docs/validation/selected-pair-square-ea58/checked.json": "d3cd2a7ce2c8243e457f1650bc303c30855c91f79eb86844d42b711ca53506bc",
+    "docs/validation/selected-pair-square-ea58/audit.txt": "c305214bed35007e1adbc70c002433249398c06ec5c068e04b41ca06fb5160a4",
+    "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean": "97a4d497e56d500f100d3a638a88f1e29d4b0e48ee1e6ba7faacd69e0f905792",
+    "JainFirst/Unconditional/SelectedVertexQuadratic/Audit.lean": "dd07c60725960f2980ba5862ad37ea2a6e97e279d4ce2bedd9e0e849a13f6336",
+    "docs/validation/selected-vertex-quadratic-ea58/README.md": "9cf7c4704f6effe7a6a305e7d9a0f71a94f6b46ea821e2aa552b89841b7f649e",
+    "docs/validation/selected-vertex-quadratic-ea58/checked.json": "9a0464c44ecc5e5ef221155e21046b16a020d618075218f0c3fb676399c84e71",
+    "docs/validation/selected-vertex-quadratic-ea58/audit.txt": "3550426ca012e0dbf301f2ef24daf5034099888efc438f08f3254790f080b20d",
+    "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean": "e50cefb8b518962de5d8c9ab26a025f406bd2eea702d2c6fefe7f93e07be01e4",
+    "JainFirst/Unconditional/SelectedVertexDiagonal/Audit.lean": "3bd10967abfbf767eb763680aad36197da3f7bac223b1dfbbb54caa180b29525",
+    "docs/validation/selected-vertex-diagonal-ea58/README.md": "41321c5c0b874076fb72a643516fed356b651ad9993ff11413317e55ec25facb",
+    "docs/validation/selected-vertex-diagonal-ea58/checked.json": "3857f76fc93503f2ec43428acefae8309b1d2bd3b45e731ef7af8163d27befe5",
+    "docs/validation/selected-vertex-diagonal-ea58/audit.txt": "b589439c467738c94e53a043c41b42056e1d4fdacf7ff2b19297d212d18c6660",
+    "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean": "c3beb7da3570504a591c3ae26906024eec96e7d1c316ef35990040802b353dff",
+    "JainFirst/Unconditional/SelectedVertexZero/Audit.lean": "f24bd44d6394d53775a12663f22fb28bd2eb2ce06927aa14329926009cbac930",
+    "docs/validation/selected-vertex-zero-ea58/README.md": "a5b5e6be60d31e7520b8300bf74735b4d02dfeecd00f5a69eaf2d500c05659f9",
+    "docs/validation/selected-vertex-zero-ea58/checked.json": "08ee83bd5dda669ac78808c942e57a9746342135cd6e24d8dac15f6c68c3cb4b",
+    "docs/validation/selected-vertex-zero-ea58/audit.txt": "bc2c3c509198051cb8f0b800db0d9909ba183b32b121f5d0c011dca0f27ed4ba",
+    "JainFirst/Unconditional/SelectedBaseZero/Split.lean": "d2b5a180cf4cd41f05040498ebfcee417bb1920f14677389997b60a1c000a842",
+    "JainFirst/Unconditional/SelectedBaseZero/Audit.lean": "1205138e34474225c6a11143ec251776202fe7408c06c5a085b96b873799c5d6",
+    "docs/validation/selected-base-zero-ea58/README.md": "f9eddb76bd5e557af9c9e2c4ccb4337d90cbea412f4fd3af67d768a6826a5cbd",
+    "docs/validation/selected-base-zero-ea58/checked.json": "ed9c7ee68ef52cb765dbeee950a56f239eb2d588275f33835f65dbd7d83cc32a",
+    "docs/validation/selected-base-zero-ea58/audit.txt": "de16f1194728c2b0b406b27bdb30c6f8b39014bbb9403b24546fd4bd5c30db24"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -70750,9 +71030,9 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 614,
+    "proved": 618,
     "open": 2,
-    "conditional": 6
+    "conditional": 2
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",

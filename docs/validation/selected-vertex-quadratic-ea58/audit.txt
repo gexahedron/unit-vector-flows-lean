@@ -1,0 +1,40 @@
+@JainFirst.Unconditional.SelectedVertexQuadratic.incident : {V E : Type} →
+  [Fintype E] →
+    (G : JainFirst.Graph V E) →
+      G.Bridgeless → ((v : V) → Fin 3 ≃ G.Incident v) → V → Fin 3 → (JainFirst.Pairwise.GenericCirculation.Coeff E)ˣ
+@JainFirst.Unconditional.SelectedVertexQuadratic.Alternative : {V E : Type} →
+  [Fintype E] →
+    (G : JainFirst.Graph V E) →
+      G.Bridgeless →
+        ((v : V) → Fin 3 ≃ G.Incident v) →
+          {ε : ℝ} →
+            (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) →
+              (a : ↥JainFirst.Analysis.HilbertParameters) →
+                [rigid :
+                    (i o :
+                        JainFirst.Floer.HamiltonianChord (F.data a)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+                          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+                      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)] →
+                  Prop
+@JainFirst.Unconditional.SelectedVertexQuadratic.numerator : ∀ {V E : Type} [Fintype V] [inst : Fintype E]
+  [DecidableEq E] (G : JainFirst.Graph V E) (hb : G.Bridgeless) (φ : (v : V) → Fin 3 ≃ G.Incident v) {ε : ℝ}
+  (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε) (a : ↥JainFirst.Analysis.HilbertParameters)
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data a) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)],
+  (∃ c d,
+      ∀ (x : Fin 3 → (JainFirst.Pairwise.GenericCirculation.Coeff E)ˣ),
+        JainFirst.Unconditional.FirstTorusOrder.diagonal F a x =
+          JainFirst.Pairwise.VertexQuadratic.sixTerms c d ↑(x 0) ↑(x 1) ↑(x 2)) →
+    JainFirst.Unconditional.FirstTorusOrder.Invariant G φ F a (JainFirst.Pairwise.GenericCirculation.circulation G hb) →
+      JainFirst.Unconditional.SelectedVertexQuadratic.Alternative G hb φ F a
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.numerator","private":false,"required":true}
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.Alternative._proof_3","private":false,"required":false}
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.Alternative._proof_1","private":false,"required":false}
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.Alternative","private":false,"required":true}
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.Alternative._proof_2","private":false,"required":false}
+SELECTED_VERTEX_QUADRATIC_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedVertexQuadratic.Numerator","name":"JainFirst.Unconditional.SelectedVertexQuadratic.incident","private":false,"required":true}
+SELECTED_VERTEX_QUADRATIC_CHECKED 6 declarations, 0 private
