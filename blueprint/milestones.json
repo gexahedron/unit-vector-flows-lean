@@ -19268,7 +19268,7 @@
       "id": "base-operator-zero",
       "title": "Show the split torus operator is zero",
       "statement": "The ordinary split torus operator d∅ is zero.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero",
         "joint--base-hamiltonian",
@@ -19278,10 +19278,19 @@
       ],
       "files": [
         "JainFirst/Pairwise/GraphNativeFiniteCount.lean",
-        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean"
+        "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+        "JainFirst/Unconditional/OrdinaryStage/BaseStage.lean",
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Unconditional/MovingTotalHomotopy/Ends.lean",
+        "JainFirst/Unconditional/SelectedBaseZero/Split.lean",
+        "JainFirst/Unconditional/SelectedBaseZero/Audit.lean",
+        "docs/validation/selected-base-zero-ea58/README.md",
+        "docs/validation/selected-base-zero-ea58/checked.json",
+        "docs/validation/selected-base-zero-ea58/audit.txt"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. At the empty stage take the product of the selected vertex Hamiltonians and complex structures.",
-      "evidence": "Apply the split count formula to the vanishing local counts on the selected empty stage.",
+      "evidence": "Formalized. The theorem base_zero identifies each local isolated sum with an entry of the zero four-chord matrix. The product formula gives zero on every original empty-stage chord pair. PR #533 at 5cfcd1455. Fresh Lean checks cover 14 declarations, including 13 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-base-zero-ea58/README.md.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
@@ -19291,7 +19300,7 @@
       "id": "base-kernel-witness",
       "title": "Find a base kernel vector outside the image",
       "statement": "The kernel of d∅ contains a vector outside its image.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "base-operator-zero",
         "joint--base-nonempty"
@@ -19300,17 +19309,11 @@
         "JainFirst/Pairwise/RetractedFiniteStageCountEndpoint.lean"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage.",
-      "evidence": "RetractedFiniteCountWitness.base_nonacyclic uses only the zero matrix and a generator. The constant vector 1 is nonzero and the image is {0}.",
+      "evidence": "Use a generator of the nonempty empty-stage chord space and the zero operator to exhibit a kernel element outside its image.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
-      "paperLabel": "§6",
-      "conditionalOn": [
-        {
-          "node": "base-operator-zero",
-          "hypothesis": "The matrix of the ordinary empty stage is zero on this nonempty generator set."
-        }
-      ]
+      "paperLabel": "§6"
     },
     {
       "id": "terminal-kernel-witness",
