@@ -1,6 +1,6 @@
 # The first manuscript’s proof of Jain’s conjecture
 
-[Grouped blueprint](https://gexahedron.github.io/jain/index_v1.html) · [Dependency tree](https://gexahedron.github.io/jain/dependency-tree_v1.html) · [Manuscript](../paper/v1_main/s2_flows_bridgeless_graphs.pdf) · [v2](https://gexahedron.github.io/jain/)
+[Grouped blueprint](https://gexahedron.github.io/jain/index_v1.html) · [Dependency tree](https://gexahedron.github.io/jain/dependency-tree_v1.html) · [Manuscript](../paper/v1_main/s2_flows_bridgeless_graphs.pdf) · [v1.5](README_v1_5.md) · [v2](https://gexahedron.github.io/jain/)
 
 The [Lean proof of the graph theorem](../JainFirst/Unconditional/FinalTheorem/Main.lean) is complete. The first manuscript reaches it through a more general intersection theorem for weighted Lagrangians in products of spheres. **200 of the 408 actions in that argument remain unfinished.** The count measures statements and constructions. A gluing theorem and a short specialization each count once.
 
@@ -45,6 +45,6 @@ The [evidence record](evidence_v1.json) records the source revision, file digest
 
 ## Maintaining the diagrams
 
-Run `python3 blueprint/build.py` from the repository root for both editions, or `python3 blueprint/build.py --v1` for v1 alone. Both reuse frozen positions. Run `python3 -m unittest discover -s blueprint -p 'test_*.py'` to test the viewers and the proof data.
+Run `python3 blueprint/build.py` from the repository root for all three editions, or `python3 blueprint/build.py --v1` for v1 alone. Both reuse frozen positions. Run `python3 -m unittest discover -s blueprint -p 'test_*.py'` to test the viewers and the proof data.
 
 Maintain the [action registry](milestones_v1.json), [reading locations](math-references_v1.json) and evidence together. The [visual panels](layout_areas_v1.json) and the two layout locks are separate. The [grouped](layout-audit_v1.json) and [tree](tree-layout-audit_v1.json) audits check the same arrows. For an explicitly requested visual change only, use `--v1 --relayout 'request'` and add `--routes-only` for arrows alone.

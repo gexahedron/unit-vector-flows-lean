@@ -32,12 +32,17 @@ ET.register_namespace("", SVG_NS)
 ET.register_namespace("xlink", XLINK_NS)
 
 
+EDITIONS = {'v1': '_v1', 'v1.5': '_v1_5', 'v2': ''}
+
+
+def edition_file(edition, name):
+    """Keep the original v2 URLs and isolate every edition's files and locks."""
+    stem, extension = name.rsplit('.', 1)
+    return f'{stem}{EDITIONS[edition]}.{extension}'
+
+
 def artifact(data, name):
-    """Keep the original v2 URLs and isolate every v1 output, including locks."""
-    if data['meta'].get('edition') == 'v1':
-        stem, extension = name.rsplit('.', 1)
-        return f'{stem}_v1.{extension}'
-    return name
+    return edition_file(data['meta'].get('edition', 'v2'), name)
 
 
 def dependency_graph(data):
@@ -336,11 +341,11 @@ def write_page(template, data, svg, view='grouped'):
     payload_data = dict(data, meta=dict(data["meta"], viewLayout=layout_key))
     payload = json.dumps(payload_data, ensure_ascii=False).replace("<", "\\u003c")
     status_counts = Counter(node["status"] for node in data["nodes"])
-    v1 = data['meta'].get('edition') == 'v1'
+    edition = data['meta'].get('edition', 'v2')
 
     def legend_entry(status, label, count):
         content = f'<i class="key {status}"></i>{label} ({count})'
-        if v1:
+        if edition != 'v2':
             return f'    <button type="button" data-status="{status}" aria-haspopup="dialog">{content}</button>'
         return f'    <span>{content}</span>'
 
@@ -350,14 +355,14 @@ def write_page(template, data, svg, view='grouped'):
     input_count = sum(open_with_formalized_inputs(node, nodes) for node in data['nodes'])
     if input_count:
         legend += '\n' + legend_entry('inputs-formalized', 'Open with formalized inputs', input_count)
-    other = 'v2' if v1 else 'v1'
-    basename = 'index' if view == 'grouped' else 'dependency-tree'
-    link = basename + ('.html' if v1 else '_v1.html')
-    switch = f'<a class="edition" href="{link}" title="Open the {other} proof">{other}</a>'
+    basename = 'index.html' if view == 'grouped' else 'dependency-tree.html'
+    switch = ''.join(
+        f'<a class="edition" href="{edition_file(other, basename)}" title="Open the {other} proof">{other}</a>'
+        for other in EDITIONS if other != edition)
     page = template.replace("/*BLUEPRINT_DATA*/", payload)
     page = page.replace('<!--BLUEPRINT_EDITION-->', switch)
-    if v1:
-        page = page.replace('Jain’s first conjecture</title>', 'Jain’s first conjecture · v1</title>')
+    if edition != 'v2':
+        page = page.replace('Jain’s first conjecture</title>', f'Jain’s first conjecture · {edition}</title>')
     page = page.replace("<!--BLUEPRINT_DAG-->", svg)
     page = page.replace("<!--BLUEPRINT_LEGEND-->", legend)
     page = page.replace('<!--BLUEPRINT_VIEWS-->', view_links(view, data))
@@ -626,6 +631,8 @@ def add_math_references(data, reference_dir=None):
               if field in source}
         for key, source in sources.items()
     }
+    if data["meta"].get("edition") in ("v1", "v1.5"):
+        data["mathSources"]["manuscript"]["tex"] = sources["manuscript"]["tex"]
     data["mathReferences"] = references
     data["meta"]["math_reference_digest"] = hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -728,8 +735,10 @@ def validate_source_review(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--v1', action='store_true',
-                        help='Build only the v1 proof. Explicit layout operations affect v2 unless --v1 is set.')
+    selection = parser.add_mutually_exclusive_group()
+    for edition, option in [('v1', '--v1'), ('v1.5', '--v1-5'), ('v2', '--v2')]:
+        selection.add_argument(option, dest='edition', action='store_const', const=edition,
+                               help=f'Build only {edition}. Explicit layout operations default to v2.')
     revision = parser.add_mutually_exclusive_group()
     revision.add_argument('--freeze', metavar='USER_REQUEST',
                         help='Explicitly replace the locked structure/layout after a user-authorized revision')
@@ -744,19 +753,22 @@ def main():
     args = parser.parse_args()
     if args.routes_only and args.relayout is None:
         parser.error('--routes-only requires --relayout with the explicit user request')
-    if not args.v1:
-        build_edition(args, False)
-    if args.v1 or not (args.relayout or args.freeze or args.refresh_tree_layout):
-        build_edition(args, True)
+    if args.edition:
+        build_edition(args, args.edition)
+    elif any(x is not None for x in (args.relayout, args.freeze, args.refresh_tree_layout)):
+        build_edition(args, 'v2')
+    else:
+        for edition in EDITIONS:
+            build_edition(args, edition)
 
 
-def build_edition(args, v1):
-    registry = HERE / ('milestones_v1.json' if v1 else 'milestones.json')
+def build_edition(args, edition):
+    registry = HERE / edition_file(edition, 'milestones.json')
     data = json.loads(registry.read_text())
-    assert (data['meta'].get('edition') == 'v1') == v1, 'Wrong blueprint edition'
-    if not v1 and (HERE / 'atomic/manifest.json').exists():
+    assert data['meta'].get('edition', 'v2') == edition, 'Wrong blueprint edition'
+    if edition == 'v2' and (HERE / 'atomic/manifest.json').exists():
         assert data['meta'].get('atomicPlan'), 'An older bundled revision cannot replace the single-action blueprint'
-    archive = None if v1 else preserved_routes(data)
+    archive = None if edition != 'v2' else preserved_routes(data)
     nodes = {node["id"]: node for node in data["nodes"]}
     assert len(nodes) == len(data["nodes"]), "Duplicate node IDs"
     for alias, targets in data["meta"].get("aliases", {}).items():
@@ -775,9 +787,9 @@ def build_edition(args, v1):
         active.remove(key)
         visited.add(key)
 
-    if v1:
+    if edition != 'v2':
         visit(data['meta']['proofRoot'])
-        assert visited == nodes.keys(), f'Actions outside the v1 proof: {nodes.keys() - visited}'
+        assert visited == nodes.keys(), f'Actions outside the {edition} proof: {nodes.keys() - visited}'
     for node in nodes.values():
         visit(node["id"])
         assert 'current' not in node, 'The frozen diagram has no hidden milestones'
@@ -802,7 +814,7 @@ def build_edition(args, v1):
     data["meta"]["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     data["meta"]["source_digest"] = hashlib.sha256(registry.read_bytes()).hexdigest()
     add_math_references(data, args.reference_dir.resolve() if args.reference_dir else None)
-    if v1:
+    if edition != 'v2':
         from validate_v1 import check_actions
         check_actions(data, ROOT)
     template = (HERE / "template.html").read_text()
@@ -817,7 +829,7 @@ def build_edition(args, v1):
         freeze(data, args.relayout, routes_only=args.routes_only)
     elif args.freeze is not None:
         freeze(data, args.freeze)
-        if v1:
+        if edition != 'v2':
             refresh_tree_layout(data, args.freeze)
     elif args.refresh_tree_layout is not None:
         refresh_tree_layout(data, args.refresh_tree_layout)
@@ -825,9 +837,9 @@ def build_edition(args, v1):
     tree_svg = fixed_graph(data, 'tree')
     write_page(template, data, svg)
     write_page(template, data, tree_svg, 'tree')
-    if v1:
+    if edition != 'v2':
         counts = Counter(STATUS_NAMES[n['status']] for n in nodes.values())
-        print(f"Built v1 with {len(nodes)} actions, {sum(len(n['needs']) for n in nodes.values())} arrows and {dict(counts)}.")
+        print(f"Built {edition} with {len(nodes)} actions, {sum(len(n['needs']) for n in nodes.values())} arrows and {dict(counts)}.")
         return
     write_archive(data, archive)
     if data['meta'].get('atomicPlan'):

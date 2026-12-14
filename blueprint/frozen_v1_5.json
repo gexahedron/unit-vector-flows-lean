@@ -1,0 +1,5003 @@
+{
+  "groups": [
+    "Graph and weights",
+    "Weighted discs",
+    "Ordinary strips",
+    "Continuation and products",
+    "Two-ended strips",
+    "Moving boundaries",
+    "Torus and sphere",
+    "Curve surgery",
+    "Edge replacement",
+    "Coincidence indices",
+    "Trine and circles",
+    "Local coordinates",
+    "Local strips",
+    "Antipodal reversal",
+    "Vertex differential",
+    "Graph branes",
+    "Graph intersection"
+  ],
+  "nodes": [
+    {
+      "id": "graph-delete",
+      "title": "Delete loops without creating bridges",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-degree",
+      "title": "Exclude degree one",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-delete"
+      ]
+    },
+    {
+      "id": "graph-expand",
+      "title": "Replace each vertex by a circuit",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-degree"
+      ]
+    },
+    {
+      "id": "graph-loopless",
+      "title": "Exclude loops in the expansion",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-cubic",
+      "title": "Count three incidences at each new vertex",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-bridgeless",
+      "title": "Preserve bridgelessness under expansion",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-restrict",
+      "title": "Cancel the circuit edges",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-expand"
+      ]
+    },
+    {
+      "id": "graph-restore",
+      "title": "Restore the deleted loops",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-empty",
+      "title": "Supply the empty flow",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-reduction",
+      "title": "Reduce to nonempty cubic graphs",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-loopless",
+        "graph-cubic",
+        "graph-bridgeless",
+        "graph-restrict",
+        "graph-restore",
+        "graph-empty"
+      ]
+    },
+    {
+      "id": "graph-order",
+      "title": "Order the three half-edges at each vertex",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-triples",
+      "title": "Identify the product of triangles",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-vertex-blocks"
+      ]
+    },
+    {
+      "id": "graph-pairs",
+      "title": "Identify the product of antidiagonals",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-edge-blocks"
+      ]
+    },
+    {
+      "id": "graph-incidence",
+      "title": "Express divergence as a half-edge sum",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-decode",
+      "title": "Read a unit flow from an intersection",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-incidence"
+      ]
+    },
+    {
+      "id": "graph-vertex-blocks",
+      "title": "Group half-edges by vertex",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-order"
+      ]
+    },
+    {
+      "id": "graph-edge-blocks",
+      "title": "Group half-edges by edge",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-edge-order",
+      "title": "Fix an order on the edges",
+      "group": "Graph and weights",
+      "needs": []
+    },
+    {
+      "id": "graph-circulation",
+      "title": "Select a binary circulation through each edge",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-edge-order"
+      ]
+    },
+    {
+      "id": "graph-polynomial",
+      "title": "Encode the binary values in one variable",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-circulation"
+      ]
+    },
+    {
+      "id": "graph-coefficient",
+      "title": "Read the distinguished coefficient",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-polynomial"
+      ]
+    },
+    {
+      "id": "graph-units",
+      "title": "Obtain units in 𝔽₂(t)",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-coefficient"
+      ]
+    },
+    {
+      "id": "graph-conservation",
+      "title": "Transfer conservation to the rational functions",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-units"
+      ]
+    },
+    {
+      "id": "graph-balance",
+      "title": "Sum the three values at each vertex",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-incidence",
+        "graph-conservation",
+        "graph-order"
+      ]
+    },
+    {
+      "id": "graph-q",
+      "title": "Assign the same square weight to both ends",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-units",
+        "graph-edge-blocks"
+      ]
+    },
+    {
+      "id": "graph-edge-character",
+      "title": "Factor the sphere character by edges",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-q"
+      ]
+    },
+    {
+      "id": "graph-vertex-character",
+      "title": "Factor the same character by vertices",
+      "group": "Graph and weights",
+      "needs": [
+        "graph-edge-character",
+        "graph-vertex-blocks"
+      ]
+    },
+    {
+      "id": "weighted-simple",
+      "title": "Contract loops in the sphere product",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-paths",
+      "title": "Connect the endpoint path space",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-simple"
+      ]
+    },
+    {
+      "id": "weighted-sphere",
+      "title": "Construct the sphere character",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-caps",
+      "title": "Close the annulus by oriented caps",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-simple"
+      ]
+    },
+    {
+      "id": "weighted-cap-change",
+      "title": "Compute the effect of replacing a cap",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-caps",
+        "weighted-sphere"
+      ]
+    },
+    {
+      "id": "weighted-cap-cancel",
+      "title": "Cancel the transferred sphere weight",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-homotopy",
+      "title": "Descend the cap formula to loop classes",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-cap-change",
+        "weighted-cap-cancel"
+      ]
+    },
+    {
+      "id": "weighted-character",
+      "title": "Prove that the annular weight multiplies",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-homotopy"
+      ]
+    },
+    {
+      "id": "weighted-transport",
+      "title": "Cancel intermediate references",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-gauge",
+      "title": "Compute the endpoint gauge",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-conjugation",
+      "title": "Conjugate finite path counts",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-gauge"
+      ]
+    },
+    {
+      "id": "weighted-strip-weight",
+      "title": "Define the strip weight on orbits",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-paths",
+        "weighted-character"
+      ]
+    },
+    {
+      "id": "weighted-bubble-weight",
+      "title": "Read the weight of a boundary bubble",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-strip-weight"
+      ]
+    },
+    {
+      "id": "weighted-chern",
+      "title": "Compute the minimal Chern number",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-monotone",
+      "title": "Fix the monotonicity constant",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-chern"
+      ]
+    },
+    {
+      "id": "weighted-even",
+      "title": "Establish Maslov parity",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-disc-bound",
+      "title": "Bound nonconstant disc area",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-monotone",
+        "weighted-even"
+      ]
+    },
+    {
+      "id": "weighted-sphere-bound",
+      "title": "Bound nonconstant sphere area",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-chern"
+      ]
+    },
+    {
+      "id": "weighted-minimal",
+      "title": "Exclude positive-area splitting",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-disc-simple",
+      "title": "Prove simplicity at Maslov two",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-bound",
+        "weighted-sphere-bound"
+      ]
+    },
+    {
+      "id": "weighted-disc-regular",
+      "title": "Cut out the marked disc fibre",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-simple"
+      ]
+    },
+    {
+      "id": "weighted-disc-limit",
+      "title": "Extract minimal disc limits",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-bound",
+        "weighted-sphere-bound"
+      ]
+    },
+    {
+      "id": "weighted-disc-class",
+      "title": "Retain the moving-basepoint class",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-limit",
+        "weighted-minimal"
+      ]
+    },
+    {
+      "id": "weighted-disc-finite",
+      "title": "Prove total point-count finiteness",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-regular",
+        "weighted-disc-class"
+      ]
+    },
+    {
+      "id": "weighted-disc-path",
+      "title": "Choose a regular comparison path",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-regular"
+      ]
+    },
+    {
+      "id": "weighted-disc-boundary",
+      "title": "Identify the comparison boundary",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-disc-path",
+        "weighted-disc-class"
+      ]
+    },
+    {
+      "id": "weighted-parity",
+      "title": "Count boundary points with a fixed label",
+      "group": "Weighted discs",
+      "needs": []
+    },
+    {
+      "id": "weighted-invariance",
+      "title": "Prove classwise point-count invariance",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-parity",
+        "weighted-disc-boundary",
+        "weighted-disc-finite"
+      ]
+    },
+    {
+      "id": "weighted-potential",
+      "title": "Define the weighted potential",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-invariance"
+      ]
+    },
+    {
+      "id": "weighted-naturality",
+      "title": "Transport the classwise count",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-invariance"
+      ]
+    },
+    {
+      "id": "weighted-specialize",
+      "title": "Specialize to a prescribed structure",
+      "group": "Weighted discs",
+      "needs": [
+        "weighted-invariance"
+      ]
+    },
+    {
+      "id": "weighted-annulus",
+      "title": "Calibrate the annulus",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-monotone",
+        "weighted-caps"
+      ]
+    },
+    {
+      "id": "weighted-chords",
+      "title": "Choose transverse chords",
+      "group": "Ordinary strips",
+      "needs": []
+    },
+    {
+      "id": "weighted-generators",
+      "title": "Prove chord finiteness",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-chords"
+      ]
+    },
+    {
+      "id": "weighted-decay",
+      "title": "Prove uniform strip decay",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-chords"
+      ]
+    },
+    {
+      "id": "weighted-fredholm",
+      "title": "Prove the strip linearization Fredholm",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-decay"
+      ]
+    },
+    {
+      "id": "weighted-index",
+      "title": "Compute the relative index",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-fredholm"
+      ]
+    },
+    {
+      "id": "weighted-regular",
+      "title": "Choose regular strip data",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-fredholm"
+      ]
+    },
+    {
+      "id": "weighted-translation",
+      "title": "Divide out strip translations",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-regular"
+      ]
+    },
+    {
+      "id": "weighted-energy",
+      "title": "Fix energy at given ends and index",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-annulus",
+        "weighted-index"
+      ]
+    },
+    {
+      "id": "weighted-extraction",
+      "title": "Extract stable strip buildings",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-energy"
+      ]
+    },
+    {
+      "id": "weighted-balance",
+      "title": "Recover the total index",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-extraction"
+      ]
+    },
+    {
+      "id": "weighted-one",
+      "title": "Classify index-one budgets",
+      "group": "Ordinary strips",
+      "needs": []
+    },
+    {
+      "id": "weighted-two",
+      "title": "Classify index-two budgets",
+      "group": "Ordinary strips",
+      "needs": []
+    },
+    {
+      "id": "weighted-finite",
+      "title": "Prove finiteness of rigid strips",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-one",
+        "weighted-balance",
+        "weighted-translation",
+        "weighted-disc-bound",
+        "weighted-sphere-bound"
+      ]
+    },
+    {
+      "id": "weighted-differential",
+      "title": "Form the finite strip operator",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-finite",
+        "weighted-generators",
+        "weighted-strip-weight"
+      ]
+    },
+    {
+      "id": "weighted-residual",
+      "title": "Identify the ends of the residual strip",
+      "group": "Ordinary strips",
+      "needs": []
+    },
+    {
+      "id": "weighted-faces",
+      "title": "Identify the boundary candidates",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-two",
+        "weighted-balance",
+        "weighted-translation",
+        "weighted-disc-bound",
+        "weighted-sphere-bound",
+        "weighted-residual"
+      ]
+    },
+    {
+      "id": "weighted-node",
+      "title": "Make the bubble constraint regular",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-faces",
+        "weighted-disc-regular"
+      ]
+    },
+    {
+      "id": "weighted-preglue",
+      "title": "Preglue each broken strip pair",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-faces"
+      ]
+    },
+    {
+      "id": "weighted-inverse",
+      "title": "Control the broken-strip inverse",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-preglue"
+      ]
+    },
+    {
+      "id": "weighted-broken",
+      "title": "Construct the broken-strip collar",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-inverse"
+      ]
+    },
+    {
+      "id": "weighted-disc-preglue",
+      "title": "Preglue the boundary discs",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-node"
+      ]
+    },
+    {
+      "id": "weighted-disc-inverse",
+      "title": "Control the disc attachment inverse",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-disc-preglue"
+      ]
+    },
+    {
+      "id": "weighted-disc-collar",
+      "title": "Construct the disc collar",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-disc-inverse"
+      ]
+    },
+    {
+      "id": "weighted-boundary",
+      "title": "Cover the compactified boundary",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-broken",
+        "weighted-disc-collar",
+        "weighted-finite",
+        "weighted-disc-finite"
+      ]
+    },
+    {
+      "id": "weighted-glue-weight",
+      "title": "Multiply weights under strip gluing",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-transport",
+        "weighted-strip-weight"
+      ]
+    },
+    {
+      "id": "weighted-continuous",
+      "title": "Extend weights to the strip boundary",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-boundary",
+        "weighted-glue-weight",
+        "weighted-bubble-weight"
+      ]
+    },
+    {
+      "id": "weighted-sum",
+      "title": "Cancel weighted boundary sums",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-parity"
+      ]
+    },
+    {
+      "id": "weighted-compose",
+      "title": "Sum the ordered pairs",
+      "group": "Ordinary strips",
+      "needs": []
+    },
+    {
+      "id": "weighted-square",
+      "title": "Prove the curved square",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-sum",
+        "weighted-compose",
+        "weighted-differential",
+        "weighted-continuous",
+        "weighted-potential"
+      ]
+    },
+    {
+      "id": "weighted-hf",
+      "title": "Define weighted pair cohomology",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-square"
+      ]
+    },
+    {
+      "id": "weighted-reference-hf",
+      "title": "Change references on cohomology",
+      "group": "Ordinary strips",
+      "needs": [
+        "weighted-hf",
+        "weighted-conjugation"
+      ]
+    },
+    {
+      "id": "weighted-moving",
+      "title": "Select regular continuation data",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-regular"
+      ]
+    },
+    {
+      "id": "weighted-family",
+      "title": "Regularize the round trips",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving"
+      ]
+    },
+    {
+      "id": "weighted-cost",
+      "title": "Bound moving-strip energy",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-family",
+        "weighted-energy"
+      ]
+    },
+    {
+      "id": "weighted-moving-limits",
+      "title": "Compactify continuation solutions",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-cost",
+        "weighted-extraction"
+      ]
+    },
+    {
+      "id": "weighted-moving-index",
+      "title": "Exclude bubbles in compact continuation",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-limits",
+        "weighted-balance"
+      ]
+    },
+    {
+      "id": "weighted-moving-finite",
+      "title": "Prove moving counts finite",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-index"
+      ]
+    },
+    {
+      "id": "weighted-moving-glue",
+      "title": "Glue the moving strip ends",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-index",
+        "weighted-broken"
+      ]
+    },
+    {
+      "id": "weighted-moving-boundary",
+      "title": "Cancel the two chain-map faces",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-glue",
+        "weighted-moving-finite",
+        "weighted-glue-weight",
+        "weighted-sum"
+      ]
+    },
+    {
+      "id": "weighted-chain",
+      "title": "Prove the continuation chain law",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-boundary",
+        "weighted-differential"
+      ]
+    },
+    {
+      "id": "weighted-composition",
+      "title": "Glue at the stretched endpoint",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-index"
+      ]
+    },
+    {
+      "id": "weighted-identity",
+      "title": "Identify the zero-parameter count",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-moving-finite"
+      ]
+    },
+    {
+      "id": "weighted-four-faces",
+      "title": "Cancel the round-trip boundary",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-identity",
+        "weighted-composition",
+        "weighted-moving-glue",
+        "weighted-sum",
+        "weighted-glue-weight"
+      ]
+    },
+    {
+      "id": "weighted-homotopy-inverse",
+      "title": "Deduce the inverse homotopies",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-four-faces",
+        "weighted-chain"
+      ]
+    },
+    {
+      "id": "weighted-data",
+      "title": "Change regular Floer data",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-homotopy-inverse",
+        "weighted-hf",
+        "weighted-reference-hf"
+      ]
+    },
+    {
+      "id": "weighted-isotopy",
+      "title": "Transport the brane weights",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-character"
+      ]
+    },
+    {
+      "id": "weighted-continuation",
+      "title": "Prove Hamiltonian invariance",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-data",
+        "weighted-isotopy",
+        "weighted-naturality"
+      ]
+    },
+    {
+      "id": "weighted-empty",
+      "title": "Exclude chords at zero Hamiltonian",
+      "group": "Continuation and products",
+      "needs": []
+    },
+    {
+      "id": "weighted-disjoint",
+      "title": "Vanish on disjoint supports",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-empty",
+        "weighted-data"
+      ]
+    },
+    {
+      "id": "weighted-chord-product",
+      "title": "Split the product chord set",
+      "group": "Continuation and products",
+      "needs": []
+    },
+    {
+      "id": "weighted-strip-product",
+      "title": "Split the parametrized strip space",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-chord-product"
+      ]
+    },
+    {
+      "id": "weighted-stationary",
+      "title": "Isolate stationary factors",
+      "group": "Continuation and products",
+      "needs": []
+    },
+    {
+      "id": "weighted-shift",
+      "title": "Separate relative translations",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-strip-product"
+      ]
+    },
+    {
+      "id": "weighted-active",
+      "title": "Identify the isolated product orbits",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-shift",
+        "weighted-stationary"
+      ]
+    },
+    {
+      "id": "weighted-insert",
+      "title": "Restrict the product weight",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-strip-weight",
+        "weighted-active"
+      ]
+    },
+    {
+      "id": "weighted-product",
+      "title": "Compute the split differential",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-insert",
+        "weighted-differential"
+      ]
+    },
+    {
+      "id": "weighted-product-zero",
+      "title": "Deduce a zero product operator",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-product"
+      ]
+    },
+    {
+      "id": "weighted-product-nonzero",
+      "title": "Detect nonzero product cohomology",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-product-zero",
+        "weighted-hf"
+      ]
+    },
+    {
+      "id": "weighted-disc-active",
+      "title": "Locate the active disc factor",
+      "group": "Continuation and products",
+      "needs": []
+    },
+    {
+      "id": "weighted-disc-product",
+      "title": "Split marked product fibres",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-disc-active",
+        "weighted-disc-finite"
+      ]
+    },
+    {
+      "id": "weighted-product-potential",
+      "title": "Add the product potentials",
+      "group": "Continuation and products",
+      "needs": [
+        "weighted-disc-product",
+        "weighted-potential"
+      ]
+    },
+    {
+      "id": "cone-profiles",
+      "title": "Choose the planar test graphs",
+      "group": "Two-ended strips",
+      "needs": []
+    },
+    {
+      "id": "cone-crossing",
+      "title": "Cross each intermediate height once",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-profiles"
+      ]
+    },
+    {
+      "id": "cone-transverse",
+      "title": "Check crossing transversality",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-crossing"
+      ]
+    },
+    {
+      "id": "cone-clear",
+      "title": "Avoid the compact core",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-profiles"
+      ]
+    },
+    {
+      "id": "cone-one",
+      "title": "Identify the single end generators",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-clear",
+        "cone-transverse",
+        "weighted-hf"
+      ]
+    },
+    {
+      "id": "cone-two",
+      "title": "Identify the incoming generators",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-clear",
+        "cone-transverse",
+        "weighted-hf"
+      ]
+    },
+    {
+      "id": "cone-isotopy",
+      "title": "Shear the two profiles",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-profiles"
+      ]
+    },
+    {
+      "id": "cone-tails",
+      "title": "Preserve both horizontal tails",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-isotopy"
+      ]
+    },
+    {
+      "id": "cone-regular",
+      "title": "Select regular cylindrical data",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-one",
+        "cone-two"
+      ]
+    },
+    {
+      "id": "cone-window",
+      "title": "Confine ordinary strips",
+      "group": "Two-ended strips",
+      "needs": []
+    },
+    {
+      "id": "cone-side",
+      "title": "Keep strips on the prescribed side",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-regular",
+        "cone-window"
+      ]
+    },
+    {
+      "id": "cone-order",
+      "title": "Order the lower boundary",
+      "group": "Two-ended strips",
+      "needs": []
+    },
+    {
+      "id": "cone-forbidden",
+      "title": "Exclude reverse crossings",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-two",
+        "cone-side",
+        "cone-order"
+      ]
+    },
+    {
+      "id": "cone-constant",
+      "title": "Fix the diagonal projection",
+      "group": "Two-ended strips",
+      "needs": []
+    },
+    {
+      "id": "cone-fibres",
+      "title": "Recover the end strips",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-regular",
+        "cone-side",
+        "cone-order",
+        "cone-constant"
+      ]
+    },
+    {
+      "id": "cone-caps",
+      "title": "Cap cylindrical strips",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-one",
+        "cone-two",
+        "weighted-character"
+      ]
+    },
+    {
+      "id": "cone-multiply",
+      "title": "Multiply the glued weights",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-caps",
+        "weighted-glue-weight"
+      ]
+    },
+    {
+      "id": "cone-restriction",
+      "title": "Restrict weights at each crossing",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-caps",
+        "cone-fibres"
+      ]
+    },
+    {
+      "id": "cone-diagonal",
+      "title": "Read the diagonal differentials",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-fibres",
+        "cone-restriction"
+      ]
+    },
+    {
+      "id": "cone-annulus",
+      "title": "Control cylindrical strip area",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-caps",
+        "weighted-annulus"
+      ]
+    },
+    {
+      "id": "cone-energy",
+      "title": "Bound ordinary strip energy",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-annulus",
+        "cone-regular"
+      ]
+    },
+    {
+      "id": "cone-distinct",
+      "title": "Force a moving level",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-two"
+      ]
+    },
+    {
+      "id": "cone-positive",
+      "title": "Give the residual chain positive index",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-distinct",
+        "cone-regular"
+      ]
+    },
+    {
+      "id": "cone-disc",
+      "title": "Exclude cross-fibre disc bubbles",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-positive"
+      ]
+    },
+    {
+      "id": "cone-sphere",
+      "title": "Exclude cross-fibre sphere bubbles",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-positive",
+        "weighted-chern"
+      ]
+    },
+    {
+      "id": "cone-finite",
+      "title": "Count the rigid cross strips",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-energy",
+        "cone-window",
+        "cone-disc",
+        "cone-sphere",
+        "cone-caps"
+      ]
+    },
+    {
+      "id": "cone-shape",
+      "title": "Identify the triangular operator",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-forbidden",
+        "cone-diagonal",
+        "cone-finite"
+      ]
+    },
+    {
+      "id": "cone-limits",
+      "title": "Classify cross-strip limits",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-energy",
+        "cone-window",
+        "cone-disc",
+        "cone-sphere",
+        "cone-finite"
+      ]
+    },
+    {
+      "id": "cone-collar",
+      "title": "Glue each broken cross strip",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-limits"
+      ]
+    },
+    {
+      "id": "cone-boundary",
+      "title": "Compactify cross strips",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-collar",
+        "cone-limits"
+      ]
+    },
+    {
+      "id": "cone-weights",
+      "title": "Extend weights to broken ends",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-boundary",
+        "cone-multiply"
+      ]
+    },
+    {
+      "id": "cone-parity",
+      "title": "Cancel a weighted boundary",
+      "group": "Two-ended strips",
+      "needs": []
+    },
+    {
+      "id": "cone-equation",
+      "title": "Cancel the off-diagonal entry",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-shape",
+        "cone-parity",
+        "cone-weights"
+      ]
+    },
+    {
+      "id": "cone-square",
+      "title": "Deduce the triangular square",
+      "group": "Two-ended strips",
+      "needs": [
+        "cone-shape",
+        "cone-equation",
+        "weighted-square"
+      ]
+    },
+    {
+      "id": "cone-motion",
+      "title": "Regularize the two directions",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-regular",
+        "cone-tails"
+      ]
+    },
+    {
+      "id": "cone-family",
+      "title": "Regularize the return families",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-motion"
+      ]
+    },
+    {
+      "id": "cone-moving-window",
+      "title": "Confine moving strips",
+      "group": "Moving boundaries",
+      "needs": []
+    },
+    {
+      "id": "cone-area",
+      "title": "Control the moving boundary area",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-family",
+        "cone-moving-window",
+        "cone-annulus"
+      ]
+    },
+    {
+      "id": "cone-moving-energy",
+      "title": "Bound continuation energy",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-area",
+        "cone-moving-window"
+      ]
+    },
+    {
+      "id": "cone-moving-weight",
+      "title": "Transport the cylindrical weights",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-motion",
+        "cone-multiply"
+      ]
+    },
+    {
+      "id": "cone-moving-bubbles",
+      "title": "Exclude bubbles on the moving cylinder",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-motion",
+        "weighted-chern"
+      ]
+    },
+    {
+      "id": "cone-homotopy-bubbles",
+      "title": "Exclude bubbles in return homotopies",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-family",
+        "weighted-chern"
+      ]
+    },
+    {
+      "id": "cone-moving-finite",
+      "title": "Count rigid continuation strips",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-energy",
+        "cone-moving-bubbles"
+      ]
+    },
+    {
+      "id": "cone-homotopy-finite",
+      "title": "Count rigid homotopy solutions",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-energy",
+        "cone-homotopy-bubbles"
+      ]
+    },
+    {
+      "id": "cone-moving-limits",
+      "title": "Classify continuation breakings",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-finite",
+        "cone-moving-bubbles",
+        "cone-finite",
+        "cone-diagonal"
+      ]
+    },
+    {
+      "id": "cone-moving-collar",
+      "title": "Glue the continuation ends",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-limits"
+      ]
+    },
+    {
+      "id": "cone-moving-extension",
+      "title": "Extend the moving weights",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-collar",
+        "cone-moving-weight"
+      ]
+    },
+    {
+      "id": "cone-maps",
+      "title": "Prove the chain map identity",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-moving-extension",
+        "cone-parity",
+        "cone-square"
+      ]
+    },
+    {
+      "id": "cone-stationary",
+      "title": "Identify each stationary diagonal",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-regular",
+        "cone-moving-weight"
+      ]
+    },
+    {
+      "id": "cone-stationary-off",
+      "title": "Exclude off-diagonal identity solutions",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-regular"
+      ]
+    },
+    {
+      "id": "cone-identity",
+      "title": "Count the identity face",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-stationary",
+        "cone-stationary-off"
+      ]
+    },
+    {
+      "id": "cone-return-limits",
+      "title": "Classify return degenerations",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-homotopy-finite",
+        "cone-moving-finite",
+        "cone-stationary",
+        "cone-homotopy-bubbles"
+      ]
+    },
+    {
+      "id": "cone-return-collar",
+      "title": "Glue the return degenerations",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-return-limits"
+      ]
+    },
+    {
+      "id": "cone-return-weight",
+      "title": "Extend the return weights",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-return-collar",
+        "cone-moving-weight"
+      ]
+    },
+    {
+      "id": "cone-inverse",
+      "title": "Prove the return identity",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-maps",
+        "cone-return-weight",
+        "cone-identity",
+        "cone-parity"
+      ]
+    },
+    {
+      "id": "cone-transfer",
+      "title": "Transfer acyclicity along a retract",
+      "group": "Moving boundaries",
+      "needs": []
+    },
+    {
+      "id": "cone-comparison",
+      "title": "Compare vanishing on the two tests",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-inverse",
+        "cone-transfer"
+      ]
+    },
+    {
+      "id": "cone-lower",
+      "title": "Solve in the lower block",
+      "group": "Moving boundaries",
+      "needs": []
+    },
+    {
+      "id": "cone-upper",
+      "title": "Solve in the upper block",
+      "group": "Moving boundaries",
+      "needs": []
+    },
+    {
+      "id": "cone-vanish",
+      "title": "Transfer vanishing to the other end",
+      "group": "Moving boundaries",
+      "needs": [
+        "cone-comparison",
+        "cone-square",
+        "cone-diagonal",
+        "cone-lower",
+        "cone-upper",
+        "weighted-hf",
+        "weighted-continuation"
+      ]
+    },
+    {
+      "id": "torus-smooth",
+      "title": "Parametrize T smoothly",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-image",
+      "title": "Identify the product image",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-embedding",
+      "title": "Embed the parameter space",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-smooth",
+        "torus-compact"
+      ]
+    },
+    {
+      "id": "torus-compact",
+      "title": "Establish torus compactness",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-connected",
+      "title": "Connect the torus parameters",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-orientation",
+      "title": "Orient the torus parameters",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-immersion",
+      "title": "Prove immersion in all dimensions",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-smooth"
+      ]
+    },
+    {
+      "id": "torus-isotropic",
+      "title": "Prove torus isotropy",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-smooth"
+      ]
+    },
+    {
+      "id": "torus-lagrangian",
+      "title": "Deduce the torus is Lagrangian",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-embedding",
+        "torus-image",
+        "torus-immersion",
+        "torus-isotropic"
+      ]
+    },
+    {
+      "id": "torus-basis",
+      "title": "Use hemispheres as an integral basis",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-monotone",
+      "title": "Compute the torus area character",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-basis"
+      ]
+    },
+    {
+      "id": "torus-index",
+      "title": "Compute the torus Maslov character",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-basis"
+      ]
+    },
+    {
+      "id": "torus-even",
+      "title": "Read off even coordinate indices",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-basis"
+      ]
+    },
+    {
+      "id": "torus-winding",
+      "title": "Measure the boundary winding",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-cap",
+      "title": "Cap the winding difference",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-winding"
+      ]
+    },
+    {
+      "id": "torus-congruence",
+      "title": "Compute the winding congruence",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-cap",
+        "torus-even"
+      ]
+    },
+    {
+      "id": "torus-character",
+      "title": "Realize the half-index character",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-even",
+        "torus-index"
+      ]
+    },
+    {
+      "id": "torus-sphere",
+      "title": "Compute the torus sphere weights",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-character",
+        "weighted-sphere"
+      ]
+    },
+    {
+      "id": "torus-hemisphere",
+      "title": "Evaluate both hemisphere weights",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-character",
+        "torus-index"
+      ]
+    },
+    {
+      "id": "torus-reverse",
+      "title": "Reverse a relative disc class",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-image"
+      ]
+    },
+    {
+      "id": "torus-reverse-index",
+      "title": "Preserve the coordinate Maslov indices",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-reverse",
+        "torus-even"
+      ]
+    },
+    {
+      "id": "torus-reverse-winding",
+      "title": "Negate the winding vector",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-reverse",
+        "torus-winding"
+      ]
+    },
+    {
+      "id": "torus-reverse-weight",
+      "title": "Preserve the torus weight",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-reverse-index",
+        "torus-character"
+      ]
+    },
+    {
+      "id": "torus-reverse-mark",
+      "title": "Preserve the winding sector",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-reverse-winding"
+      ]
+    },
+    {
+      "id": "torus-not-fixed",
+      "title": "Exclude a fixed winding vector",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "torus-free",
+      "title": "Exclude a fixed Maslov-two class",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-not-fixed",
+        "torus-congruence",
+        "torus-index",
+        "torus-reverse-winding"
+      ]
+    },
+    {
+      "id": "torus-real-structure",
+      "title": "Transport J on the sphere product",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-reverse"
+      ]
+    },
+    {
+      "id": "torus-count-natural",
+      "title": "Transport the marked disc count",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-real-structure",
+        "torus-reverse-index",
+        "torus-lagrangian",
+        "torus-monotone",
+        "torus-orientation",
+        "torus-connected",
+        "weighted-naturality"
+      ]
+    },
+    {
+      "id": "torus-count-invariant",
+      "title": "Return to the same point and data",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-count-natural",
+        "weighted-invariance",
+        "weighted-disc-finite"
+      ]
+    },
+    {
+      "id": "torus-parity",
+      "title": "Cancel each winding sector",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-free",
+        "torus-count-invariant",
+        "torus-reverse-mark",
+        "torus-reverse-weight",
+        "torus-sphere",
+        "torus-hemisphere"
+      ]
+    },
+    {
+      "id": "torus-potential",
+      "title": "Cancel the torus potential",
+      "group": "Torus and sphere",
+      "needs": [
+        "torus-free",
+        "torus-count-invariant",
+        "torus-reverse-weight",
+        "torus-sphere",
+        "torus-hemisphere"
+      ]
+    },
+    {
+      "id": "edge-lagrangian",
+      "title": "Embed the antidiagonal sphere",
+      "group": "Torus and sphere",
+      "needs": []
+    },
+    {
+      "id": "edge-compact",
+      "title": "Verify compactness of the edge sphere",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-lagrangian"
+      ]
+    },
+    {
+      "id": "edge-connected",
+      "title": "Verify connectivity of the edge sphere",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-lagrangian"
+      ]
+    },
+    {
+      "id": "edge-orientable",
+      "title": "Orient the edge sphere",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-lagrangian"
+      ]
+    },
+    {
+      "id": "edge-relative",
+      "title": "Identify the relative sphere degree",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-lagrangian"
+      ]
+    },
+    {
+      "id": "edge-generator",
+      "title": "Compute the relative homotopy group",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-relative"
+      ]
+    },
+    {
+      "id": "edge-area",
+      "title": "Evaluate the antidiagonal area",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-relative"
+      ]
+    },
+    {
+      "id": "edge-maslov",
+      "title": "Evaluate the antidiagonal Maslov index",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-relative"
+      ]
+    },
+    {
+      "id": "edge-monotone",
+      "title": "Prove antidiagonal monotonicity",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-area",
+        "edge-maslov"
+      ]
+    },
+    {
+      "id": "edge-minimal",
+      "title": "Compute the edge minimum Maslov number",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-maslov",
+        "edge-generator"
+      ]
+    },
+    {
+      "id": "edge-potential",
+      "title": "Exclude the edge potential",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-minimal"
+      ]
+    },
+    {
+      "id": "edge-character",
+      "title": "Weight antidiagonal discs by degree",
+      "group": "Torus and sphere",
+      "needs": [
+        "edge-relative",
+        "edge-generator"
+      ]
+    },
+    {
+      "id": "edge-trace-round",
+      "title": "Shape the smoothing curve",
+      "group": "Curve surgery",
+      "needs": []
+    },
+    {
+      "id": "edge-trace-handle",
+      "title": "Embed the rounded handle",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-round"
+      ]
+    },
+    {
+      "id": "edge-trace-lagrangian",
+      "title": "Check the Lagrangian equation",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-handle"
+      ]
+    },
+    {
+      "id": "edge-trace-boundary",
+      "title": "Read the smoothing at the boundary",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-handle"
+      ]
+    },
+    {
+      "id": "edge-trace-chart",
+      "title": "Put both branches in area coordinates",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-boundary"
+      ]
+    },
+    {
+      "id": "edge-trace-inverse",
+      "title": "Invert the collar projection",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-chart"
+      ]
+    },
+    {
+      "id": "edge-trace-sheets",
+      "title": "Exclude other sheets near the seam",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-inverse"
+      ]
+    },
+    {
+      "id": "edge-trace-primitive",
+      "title": "Find a primitive on each collar",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-inverse",
+        "edge-trace-lagrangian"
+      ]
+    },
+    {
+      "id": "edge-trace-flatten",
+      "title": "Make the collar cylindrical",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-primitive"
+      ]
+    },
+    {
+      "id": "edge-trace-overlap",
+      "title": "Match the unmodified handle",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-primitive"
+      ]
+    },
+    {
+      "id": "edge-trace-band",
+      "title": "Keep the change within each chart",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-sheets",
+        "edge-trace-primitive"
+      ]
+    },
+    {
+      "id": "edge-trace-assembly",
+      "title": "Embed the flattened Lagrangian",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-flatten",
+        "edge-trace-overlap",
+        "edge-trace-band"
+      ]
+    },
+    {
+      "id": "edge-trace-tails",
+      "title": "Recover the straight product tails",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-assembly"
+      ]
+    },
+    {
+      "id": "edge-trace-seam",
+      "title": "Attach the outgoing collar",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-assembly"
+      ]
+    },
+    {
+      "id": "edge-trace-local",
+      "title": "Extend to horizontal ends",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-tails",
+        "edge-trace-seam"
+      ]
+    },
+    {
+      "id": "edge-trace-level",
+      "title": "Trivialize the nonpolar zero level",
+      "group": "Curve surgery",
+      "needs": []
+    },
+    {
+      "id": "edge-trace-area",
+      "title": "Pull back the reduced area",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-level"
+      ]
+    },
+    {
+      "id": "edge-trace-equator",
+      "title": "Identify the torus fibre",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-level"
+      ]
+    },
+    {
+      "id": "edge-trace-meridian",
+      "title": "Identify the antidiagonal fibre",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-level"
+      ]
+    },
+    {
+      "id": "edge-trace-rectangle",
+      "title": "Choose the crossing chart",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-area"
+      ]
+    },
+    {
+      "id": "edge-trace-glue",
+      "title": "Match the exterior products",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-rectangle",
+        "edge-trace-local"
+      ]
+    },
+    {
+      "id": "edge-trace-reduced",
+      "title": "Embed the reduced trace",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-glue"
+      ]
+    },
+    {
+      "id": "edge-trace-reduced-ends",
+      "title": "Identify the ends of W",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-reduced"
+      ]
+    },
+    {
+      "id": "edge-trace-lift",
+      "title": "Lift the reduced trace",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-reduced",
+        "edge-trace-area"
+      ]
+    },
+    {
+      "id": "edge-trace-caps",
+      "title": "Complete both polar regions",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-lift",
+        "edge-trace-meridian"
+      ]
+    },
+    {
+      "id": "edge-trace-trace",
+      "title": "Prove the completed trace is Lagrangian",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-caps"
+      ]
+    },
+    {
+      "id": "edge-trace-torus-end",
+      "title": "Read the incoming torus end",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-trace",
+        "edge-trace-equator",
+        "edge-trace-reduced-ends"
+      ]
+    },
+    {
+      "id": "edge-trace-sphere-end",
+      "title": "Read the incoming sphere end",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-trace",
+        "edge-trace-meridian",
+        "edge-trace-reduced-ends"
+      ]
+    },
+    {
+      "id": "edge-trace-out-end",
+      "title": "Read the outgoing fibre",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-trace",
+        "edge-trace-reduced-ends"
+      ]
+    },
+    {
+      "id": "edge-trace-window",
+      "title": "Confine the noncylindrical part",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-torus-end",
+        "edge-trace-sphere-end",
+        "edge-trace-out-end"
+      ]
+    },
+    {
+      "id": "edge-trace-arc",
+      "title": "Parametrize the outgoing arc",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-reduced-ends"
+      ]
+    },
+    {
+      "id": "edge-trace-away",
+      "title": "Separate horizontal tangencies from the seam",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-arc"
+      ]
+    },
+    {
+      "id": "edge-trace-period",
+      "title": "Descend the angular Hamiltonian",
+      "group": "Curve surgery",
+      "needs": []
+    },
+    {
+      "id": "edge-trace-derivative",
+      "title": "Compute the shear velocity",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-period"
+      ]
+    },
+    {
+      "id": "edge-trace-slope",
+      "title": "Make the shear slope positive",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-derivative"
+      ]
+    },
+    {
+      "id": "edge-trace-height",
+      "title": "Obtain strictly increasing height",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-away",
+        "edge-trace-slope"
+      ]
+    },
+    {
+      "id": "edge-trace-confine",
+      "title": "Keep the moving arc in the cutoff region",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-height"
+      ]
+    },
+    {
+      "id": "edge-trace-cutoff",
+      "title": "Lift the shear to both spheres",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-derivative"
+      ]
+    },
+    {
+      "id": "edge-trace-motion",
+      "title": "Compute the lifted shear trajectories",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-confine",
+        "edge-trace-cutoff"
+      ]
+    },
+    {
+      "id": "edge-trace-fixed",
+      "title": "Fix the antidiagonal under the shear",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-cutoff"
+      ]
+    },
+    {
+      "id": "edge-trace-longitude",
+      "title": "Write the arc as a longitude graph",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-confine"
+      ]
+    },
+    {
+      "id": "edge-trace-shear-image",
+      "title": "Identify the sheared outgoing sphere",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-longitude",
+        "edge-trace-motion",
+        "edge-trace-fixed",
+        "edge-trace-out-end"
+      ]
+    },
+    {
+      "id": "edge-trace-rotation",
+      "title": "Construct the opposite rotations",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-longitude"
+      ]
+    },
+    {
+      "id": "edge-trace-rotation-image",
+      "title": "Identify the rotated sphere",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-rotation"
+      ]
+    },
+    {
+      "id": "edge-trace-isotopy",
+      "title": "Carry A to the actual outgoing sphere",
+      "group": "Curve surgery",
+      "needs": [
+        "edge-trace-rotation-image",
+        "edge-trace-shear-image"
+      ]
+    },
+    {
+      "id": "edge-trace-core",
+      "title": "Compare the incoming torus with the core",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-torus-end"
+      ]
+    },
+    {
+      "id": "edge-trace-cover",
+      "title": "Cover the trace by the core and polar products",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-trace"
+      ]
+    },
+    {
+      "id": "edge-trace-polar",
+      "title": "Contract the polar pieces",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-cover"
+      ]
+    },
+    {
+      "id": "edge-trace-overlap-paths",
+      "title": "Connect the polar overlaps",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-cover"
+      ]
+    },
+    {
+      "id": "edge-trace-connected",
+      "title": "Prove connectedness of Vₑ",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-core",
+        "edge-trace-polar",
+        "edge-trace-overlap-paths"
+      ]
+    },
+    {
+      "id": "edge-trace-first-homology",
+      "title": "Generate trace H₁ from the torus",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-core",
+        "edge-trace-polar",
+        "edge-trace-overlap-paths"
+      ]
+    },
+    {
+      "id": "edge-trace-relative",
+      "title": "Lift relative classes from the torus",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-first-homology"
+      ]
+    },
+    {
+      "id": "edge-trace-integration",
+      "title": "Evaluate area on relative classes",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-trace"
+      ]
+    },
+    {
+      "id": "edge-trace-determinant",
+      "title": "Define the geometric trace index",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-trace"
+      ]
+    },
+    {
+      "id": "edge-trace-hemisphere-area",
+      "title": "Compute the area of an incoming hemisphere",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-integration",
+        "edge-trace-torus-end"
+      ]
+    },
+    {
+      "id": "edge-trace-hemisphere-index",
+      "title": "Compute the index of an incoming hemisphere",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-determinant",
+        "edge-trace-torus-end"
+      ]
+    },
+    {
+      "id": "edge-trace-monotone",
+      "title": "Prove monotonicity of the trace",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-relative",
+        "edge-trace-hemisphere-area",
+        "edge-trace-hemisphere-index"
+      ]
+    },
+    {
+      "id": "edge-trace-even",
+      "title": "Prove evenness of the trace index",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-relative",
+        "edge-trace-hemisphere-index"
+      ]
+    },
+    {
+      "id": "edge-trace-minimal",
+      "title": "Realize minimal index two",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-even",
+        "edge-trace-hemisphere-index"
+      ]
+    },
+    {
+      "id": "edge-trace-half",
+      "title": "Divide the index by two",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-even"
+      ]
+    },
+    {
+      "id": "edge-trace-weight",
+      "title": "Define the trace coefficient",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-half"
+      ]
+    },
+    {
+      "id": "edge-trace-sphere-weight",
+      "title": "Evaluate the factor spheres",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-weight",
+        "edge-trace-hemisphere-index"
+      ]
+    },
+    {
+      "id": "edge-trace-torus-weight",
+      "title": "Compute the incoming torus restriction",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-weight",
+        "edge-trace-hemisphere-index"
+      ]
+    },
+    {
+      "id": "edge-trace-incoming-weight",
+      "title": "Compute the antidiagonal restriction",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-sphere-end",
+        "edge-trace-sphere-weight",
+        "edge-character"
+      ]
+    },
+    {
+      "id": "edge-trace-outgoing-weight",
+      "title": "Compute the outgoing sphere restriction",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-incoming-weight",
+        "edge-trace-isotopy"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-embedding",
+      "title": "Embed the product Lagrangian",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-trace"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-connected",
+      "title": "Connect the product cobordism",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-connected"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-ends",
+      "title": "Identify the product ends",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-window",
+        "edge-trace-prod-embedding"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-monotone",
+      "title": "Prove product monotonicity",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-monotone",
+        "edge-trace-prod-embedding"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-minimal",
+      "title": "Compute the product minimum",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-minimal",
+        "edge-trace-prod-embedding"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-weight",
+      "title": "Construct the product disc weight",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-sphere-weight",
+        "edge-trace-prod-embedding"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-torus-weight",
+      "title": "Restrict to the product torus end",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-weight",
+        "edge-trace-prod-ends",
+        "edge-trace-torus-weight",
+        "torus-character"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-sphere-weight",
+      "title": "Restrict to the product antidiagonal end",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-weight",
+        "edge-trace-prod-ends",
+        "edge-trace-incoming-weight"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-isotopy",
+      "title": "Extend the chosen isotopy over R",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-isotopy"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-out-weight",
+      "title": "Transport the product character",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-sphere-weight",
+        "edge-trace-prod-isotopy",
+        "edge-trace-outgoing-weight"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-torus-zero",
+      "title": "Cancel the product torus potential",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-torus-weight",
+        "torus-potential",
+        "weighted-product-potential"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-sphere-zero",
+      "title": "Cancel the product sphere potential",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-sphere-weight",
+        "edge-potential",
+        "weighted-product-potential"
+      ]
+    },
+    {
+      "id": "edge-trace-prod-out-zero",
+      "title": "Transport vanishing of the potential",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-sphere-zero",
+        "edge-trace-prod-out-weight",
+        "weighted-naturality"
+      ]
+    },
+    {
+      "id": "edge-trace-floer",
+      "title": "Identify the two sphere-end groups",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-out-zero",
+        "weighted-continuation"
+      ]
+    },
+    {
+      "id": "edge-replace",
+      "title": "Replace one torus factor",
+      "group": "Edge replacement",
+      "needs": [
+        "edge-trace-prod-connected",
+        "edge-trace-prod-monotone",
+        "edge-trace-prod-minimal",
+        "edge-trace-prod-torus-zero",
+        "edge-trace-floer",
+        "cone-vanish"
+      ]
+    },
+    {
+      "id": "trine-segment",
+      "title": "Exclude the positive ray",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-deformation",
+      "title": "Deform the second vector to −a",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-segment"
+      ]
+    },
+    {
+      "id": "trine-cap",
+      "title": "Construct the piecewise cap",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-deformation"
+      ]
+    },
+    {
+      "id": "trine-cap-separation",
+      "title": "Keep the cap off the diagonal",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-cap"
+      ]
+    },
+    {
+      "id": "trine-index",
+      "title": "Define the capped index",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-cap-separation"
+      ]
+    },
+    {
+      "id": "trine-off-zero",
+      "title": "Cancel degrees off the diagonal",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-deformation"
+      ]
+    },
+    {
+      "id": "trine-independent",
+      "title": "Show cap independence",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-index",
+        "trine-off-zero"
+      ]
+    },
+    {
+      "id": "trine-homotopy",
+      "title": "Extend a boundary homotopy",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-independent"
+      ]
+    },
+    {
+      "id": "trine-glue",
+      "title": "Add indices under boundary gluing",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-independent"
+      ]
+    },
+    {
+      "id": "trine-zero",
+      "title": "Evaluate a coincidence-free disc",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-independent"
+      ]
+    },
+    {
+      "id": "trine-insertion",
+      "title": "Insert a sphere pair",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-independent"
+      ]
+    },
+    {
+      "id": "trine-antipodal",
+      "title": "Negate the coincidence index",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-independent"
+      ]
+    },
+    {
+      "id": "trine-isolated",
+      "title": "Isolate holomorphic coincidences",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-finite",
+      "title": "Prove finiteness of coincidences",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-isolated"
+      ]
+    },
+    {
+      "id": "trine-frame",
+      "title": "Frame the tangent bundle along u",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-rotations",
+      "title": "Rotate u to the north pole",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-frame"
+      ]
+    },
+    {
+      "id": "trine-north",
+      "title": "Reduce to a constant first component",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-rotations",
+        "trine-homotopy"
+      ]
+    },
+    {
+      "id": "trine-north-cap",
+      "title": "Locate every preimage of N",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-north",
+        "trine-cap-separation"
+      ]
+    },
+    {
+      "id": "trine-degree",
+      "title": "Identify the capped sphere degree",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-north"
+      ]
+    },
+    {
+      "id": "trine-local-sum",
+      "title": "Sum the local indices",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-north-cap",
+        "trine-finite",
+        "trine-degree"
+      ]
+    },
+    {
+      "id": "trine-factor",
+      "title": "Factor the rotated coordinate",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-rotations"
+      ]
+    },
+    {
+      "id": "trine-contract",
+      "title": "Contract the nonvanishing factor",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-factor",
+        "trine-isolated"
+      ]
+    },
+    {
+      "id": "trine-order",
+      "title": "Compute the analytic local index",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-positive",
+      "title": "Express I as a sum of orders",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-local-sum",
+        "trine-contract",
+        "trine-order"
+      ]
+    },
+    {
+      "id": "trine-angle",
+      "title": "Compute the triangle angles",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-rotation",
+      "title": "Parametrize ordered trines by SO(3)",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-angle"
+      ]
+    },
+    {
+      "id": "trine-projective",
+      "title": "Identify L with RP³",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-rotation"
+      ]
+    },
+    {
+      "id": "trine-compact",
+      "title": "Check compactness of L",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-connected",
+      "title": "Check connectivity of L",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-rotation"
+      ]
+    },
+    {
+      "id": "trine-lagrangian",
+      "title": "Prove the trine Lagrangian",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-angle"
+      ]
+    },
+    {
+      "id": "trine-orientable",
+      "title": "Orient the trine",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-lagrangian"
+      ]
+    },
+    {
+      "id": "trine-boundary",
+      "title": "Compute the order of boundary classes",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-projective"
+      ]
+    },
+    {
+      "id": "trine-double",
+      "title": "Lift twice a trine class",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-boundary"
+      ]
+    },
+    {
+      "id": "trine-triple",
+      "title": "Define the three capped coordinates",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-angle",
+        "trine-homotopy"
+      ]
+    },
+    {
+      "id": "trine-comparison",
+      "title": "Match capped and relative degrees",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-triple",
+        "trine-zero",
+        "trine-glue",
+        "trine-insertion"
+      ]
+    },
+    {
+      "id": "trine-sphere",
+      "title": "Compute absolute diagonal degrees",
+      "group": "Coincidence indices",
+      "needs": []
+    },
+    {
+      "id": "trine-doubled",
+      "title": "Read the complementary degree sum",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-sphere",
+        "trine-double"
+      ]
+    },
+    {
+      "id": "trine-maslov",
+      "title": "Compute the relative Maslov index",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-doubled",
+        "trine-lagrangian"
+      ]
+    },
+    {
+      "id": "trine-even",
+      "title": "Exclude Maslov one",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-maslov"
+      ]
+    },
+    {
+      "id": "trine-area",
+      "title": "Evaluate the trine area",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-doubled",
+        "trine-lagrangian"
+      ]
+    },
+    {
+      "id": "trine-monotone",
+      "title": "Prove trine monotonicity",
+      "group": "Coincidence indices",
+      "needs": [
+        "trine-area",
+        "trine-maslov"
+      ]
+    },
+    {
+      "id": "trine-disc-gap",
+      "title": "Bound product disc area",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-monotone",
+        "trine-even"
+      ]
+    },
+    {
+      "id": "trine-sphere-gap",
+      "title": "Bound product sphere area",
+      "group": "Trine and circles",
+      "needs": []
+    },
+    {
+      "id": "trine-compactness",
+      "title": "Extract an unbubbled limit",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-disc-gap",
+        "trine-sphere-gap",
+        "trine-compact"
+      ]
+    },
+    {
+      "id": "trine-types",
+      "title": "Restrict the three coincidence types",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-positive",
+        "trine-comparison",
+        "trine-maslov"
+      ]
+    },
+    {
+      "id": "trine-support",
+      "title": "Specialize every nonzero count",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-types",
+        "trine-compactness",
+        "weighted-specialize"
+      ]
+    },
+    {
+      "id": "trine-rotate",
+      "title": "Rotate the three type labels",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-sphere"
+      ]
+    },
+    {
+      "id": "trine-equal",
+      "title": "Equate the generic type totals",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-rotate",
+        "trine-support",
+        "weighted-invariance",
+        "weighted-naturality"
+      ]
+    },
+    {
+      "id": "trine-weights",
+      "title": "Recover the sphere weights",
+      "group": "Trine and circles",
+      "needs": [
+        "graph-balance"
+      ]
+    },
+    {
+      "id": "trine-character",
+      "title": "Construct the trine disc weight",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-weights",
+        "trine-comparison"
+      ]
+    },
+    {
+      "id": "trine-cancel",
+      "title": "Cancel the diagonal weights",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-weights"
+      ]
+    },
+    {
+      "id": "trine-potential",
+      "title": "Cancel the generic trine potential",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-cancel",
+        "trine-character",
+        "trine-equal"
+      ]
+    },
+    {
+      "id": "trine-phase",
+      "title": "Classify equatorial trines",
+      "group": "Trine and circles",
+      "needs": []
+    },
+    {
+      "id": "trine-circle-set",
+      "title": "Identify the intersection set",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-phase"
+      ]
+    },
+    {
+      "id": "trine-disjoint",
+      "title": "Separate the two circles",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-phase"
+      ]
+    },
+    {
+      "id": "trine-circles",
+      "title": "Prove the intersection is clean",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-circle-set",
+        "trine-disjoint",
+        "trine-lagrangian"
+      ]
+    },
+    {
+      "id": "trine-anti-form",
+      "title": "Negate the area form",
+      "group": "Trine and circles",
+      "needs": []
+    },
+    {
+      "id": "trine-anti-locus",
+      "title": "Preserve the trine",
+      "group": "Trine and circles",
+      "needs": []
+    },
+    {
+      "id": "trine-anti-equators",
+      "title": "Preserve the equator product",
+      "group": "Trine and circles",
+      "needs": []
+    },
+    {
+      "id": "trine-circle-antipodal",
+      "title": "Translate each circle by π",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-circle-set",
+        "trine-anti-locus",
+        "trine-anti-equators"
+      ]
+    },
+    {
+      "id": "trine-filling",
+      "title": "Fill each common circle",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-circle-set"
+      ]
+    },
+    {
+      "id": "trine-orientation",
+      "title": "Orient the common filling",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-filling"
+      ]
+    },
+    {
+      "id": "trine-torus-cap",
+      "title": "Evaluate the torus cap",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-orientation"
+      ]
+    },
+    {
+      "id": "trine-simple",
+      "title": "Find the simple coincidences",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-filling"
+      ]
+    },
+    {
+      "id": "trine-cap-indices",
+      "title": "Compute the three cap degrees",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-simple",
+        "trine-orientation"
+      ]
+    },
+    {
+      "id": "trine-cap-equality",
+      "title": "Compare the two cap weights",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-cap-indices",
+        "trine-torus-cap",
+        "trine-character",
+        "torus-hemisphere"
+      ]
+    },
+    {
+      "id": "trine-annulus",
+      "title": "Read holonomy from the cap ratio",
+      "group": "Trine and circles",
+      "needs": [
+        "weighted-character",
+        "trine-orientation"
+      ]
+    },
+    {
+      "id": "trine-monodromy",
+      "title": "Prove trivial circle monodromy",
+      "group": "Trine and circles",
+      "needs": [
+        "trine-annulus",
+        "trine-cap-equality"
+      ]
+    },
+    {
+      "id": "circle-lower",
+      "title": "Bound the barriers from below",
+      "group": "Local coordinates",
+      "needs": []
+    },
+    {
+      "id": "circle-quotient",
+      "title": "Derive the quotient equation",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-lower"
+      ]
+    },
+    {
+      "id": "circle-interior",
+      "title": "Exclude a positive interior maximum",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-quotient"
+      ]
+    },
+    {
+      "id": "circle-left",
+      "title": "Exclude a lower Neumann maximum",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-lower"
+      ]
+    },
+    {
+      "id": "circle-right",
+      "title": "Exclude an upper Neumann maximum",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-lower"
+      ]
+    },
+    {
+      "id": "circle-rectangle",
+      "title": "Localize a positive maximum",
+      "group": "Local coordinates",
+      "needs": []
+    },
+    {
+      "id": "circle-nonpos",
+      "title": "Prove the scalar upper bound",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-rectangle",
+        "circle-left",
+        "circle-right",
+        "circle-interior"
+      ]
+    },
+    {
+      "id": "circle-dd",
+      "title": "Prove DD uniqueness",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-nonpos"
+      ]
+    },
+    {
+      "id": "circle-nd",
+      "title": "Prove ND uniqueness",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-nonpos"
+      ]
+    },
+    {
+      "id": "circle-dn",
+      "title": "Prove DN uniqueness",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-nonpos"
+      ]
+    },
+    {
+      "id": "circle-radical",
+      "title": "Control the radical chart",
+      "group": "Local coordinates",
+      "needs": []
+    },
+    {
+      "id": "circle-norm",
+      "title": "Check unit lengths",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-radical"
+      ]
+    },
+    {
+      "id": "circle-sum",
+      "title": "Verify trine conservation",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-radical"
+      ]
+    },
+    {
+      "id": "circle-branch",
+      "title": "Determine the positive branch",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-norm",
+        "circle-sum"
+      ]
+    },
+    {
+      "id": "circle-phase",
+      "title": "Recover the two angle corrections",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-branch"
+      ]
+    },
+    {
+      "id": "circle-smooth",
+      "title": "Prove the angle map smooth",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-phase"
+      ]
+    },
+    {
+      "id": "circle-even",
+      "title": "Check symmetry of the angles",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-phase"
+      ]
+    },
+    {
+      "id": "circle-mixed",
+      "title": "Identify the mixed derivatives",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-smooth"
+      ]
+    },
+    {
+      "id": "circle-shear",
+      "title": "Straighten the graph symplectically",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-mixed"
+      ]
+    },
+    {
+      "id": "circle-form",
+      "title": "Compute the ambient form",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-shear"
+      ]
+    },
+    {
+      "id": "circle-chart",
+      "title": "Obtain local coordinates on both circles",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-form"
+      ]
+    },
+    {
+      "id": "circle-real-plane",
+      "title": "Identify the trine boundary",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-chart",
+        "circle-branch"
+      ]
+    },
+    {
+      "id": "circle-imag-plane",
+      "title": "Identify the torus boundary",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-chart"
+      ]
+    },
+    {
+      "id": "circle-rho",
+      "title": "Lift the antipodal action",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-chart",
+        "circle-even"
+      ]
+    },
+    {
+      "id": "circle-tubes",
+      "title": "Separate the model tubes",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-real-plane",
+        "circle-imag-plane",
+        "trine-circle-set"
+      ]
+    },
+    {
+      "id": "circle-invariant",
+      "title": "Keep the tubes invariant",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-tubes",
+        "circle-rho"
+      ]
+    },
+    {
+      "id": "circle-product-j",
+      "title": "Prescribe the product structure",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-invariant"
+      ]
+    },
+    {
+      "id": "circle-anti",
+      "title": "Prove local anti-invariance",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-product-j",
+        "circle-rho"
+      ]
+    },
+    {
+      "id": "circle-cutoff",
+      "title": "Extend the cosine Hamiltonian",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-invariant",
+        "trine-circles"
+      ]
+    },
+    {
+      "id": "circle-odd",
+      "title": "Negate the cutoff under reversal",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-cutoff",
+        "circle-rho"
+      ]
+    },
+    {
+      "id": "circle-flow",
+      "title": "Compute the local flow",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-cutoff",
+        "circle-form"
+      ]
+    },
+    {
+      "id": "circle-critical",
+      "title": "Restrict local chords to extrema",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-flow",
+        "circle-real-plane",
+        "circle-imag-plane"
+      ]
+    },
+    {
+      "id": "circle-nondegenerate",
+      "title": "Prove nondegeneracy at each extremum",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-critical"
+      ]
+    },
+    {
+      "id": "circle-radius",
+      "title": "Confine small-energy strips for fixed data",
+      "group": "Local coordinates",
+      "needs": [
+        "trine-circle-set"
+      ]
+    },
+    {
+      "id": "circle-four",
+      "title": "Exhaust the four generators",
+      "group": "Local coordinates",
+      "needs": [
+        "circle-radius",
+        "circle-critical"
+      ]
+    },
+    {
+      "id": "circle-normal",
+      "title": "Obtain the normal strip equation",
+      "group": "Local strips",
+      "needs": [
+        "circle-product-j",
+        "circle-flow",
+        "circle-real-plane",
+        "circle-imag-plane"
+      ]
+    },
+    {
+      "id": "circle-real-zero",
+      "title": "Eliminate the real normal part",
+      "group": "Local strips",
+      "needs": [
+        "circle-normal",
+        "circle-nd",
+        "weighted-decay",
+        "circle-nondegenerate"
+      ]
+    },
+    {
+      "id": "circle-imag-zero",
+      "title": "Eliminate the imaginary normal part",
+      "group": "Local strips",
+      "needs": [
+        "circle-normal",
+        "circle-dn",
+        "weighted-decay",
+        "circle-nondegenerate"
+      ]
+    },
+    {
+      "id": "circle-tangent",
+      "title": "Derive the tangential system",
+      "group": "Local strips",
+      "needs": [
+        "circle-product-j",
+        "circle-flow"
+      ]
+    },
+    {
+      "id": "circle-drift",
+      "title": "Obtain the momentum equation",
+      "group": "Local strips",
+      "needs": [
+        "circle-tangent"
+      ]
+    },
+    {
+      "id": "circle-momentum",
+      "title": "Eliminate momentum",
+      "group": "Local strips",
+      "needs": [
+        "circle-drift",
+        "circle-dd",
+        "weighted-decay",
+        "circle-nondegenerate"
+      ]
+    },
+    {
+      "id": "circle-gradient",
+      "title": "Reduce to a gradient line",
+      "group": "Local strips",
+      "needs": [
+        "circle-real-zero",
+        "circle-imag-zero",
+        "circle-momentum",
+        "circle-tangent"
+      ]
+    },
+    {
+      "id": "circle-solve",
+      "title": "Solve the circle equation",
+      "group": "Local strips",
+      "needs": []
+    },
+    {
+      "id": "circle-classify",
+      "title": "Classify the nonconstant trajectories",
+      "group": "Local strips",
+      "needs": [
+        "circle-solve"
+      ]
+    },
+    {
+      "id": "circle-norm-energy",
+      "title": "Integrate the gradient energy",
+      "group": "Local strips",
+      "needs": [
+        "circle-solve"
+      ]
+    },
+    {
+      "id": "circle-confined",
+      "title": "Count the confined trajectories",
+      "group": "Local strips",
+      "needs": [
+        "circle-gradient",
+        "circle-classify",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "circle-energy",
+      "title": "Compute the geometric arc energy",
+      "group": "Local strips",
+      "needs": [
+        "circle-confined",
+        "circle-norm-energy",
+        "circle-form"
+      ]
+    },
+    {
+      "id": "circle-linear",
+      "title": "Linearize the local equation",
+      "group": "Local strips",
+      "needs": [
+        "circle-tangent",
+        "circle-confined"
+      ]
+    },
+    {
+      "id": "circle-adjoint",
+      "title": "Identify the formal adjoint",
+      "group": "Local strips",
+      "needs": [
+        "circle-linear"
+      ]
+    },
+    {
+      "id": "circle-smooth-weak",
+      "title": "Regularize weak null vectors",
+      "group": "Local strips",
+      "needs": [
+        "circle-adjoint",
+        "circle-normal",
+        "weighted-fredholm"
+      ]
+    },
+    {
+      "id": "circle-vanish-ends",
+      "title": "Prove decay of weak null vectors",
+      "group": "Local strips",
+      "needs": [
+        "circle-smooth-weak",
+        "circle-nondegenerate"
+      ]
+    },
+    {
+      "id": "circle-linear-b",
+      "title": "Eliminate tangential b",
+      "group": "Local strips",
+      "needs": [
+        "circle-vanish-ends",
+        "circle-dd",
+        "circle-linear",
+        "circle-adjoint"
+      ]
+    },
+    {
+      "id": "circle-linear-normal",
+      "title": "Eliminate the normal nullspace",
+      "group": "Local strips",
+      "needs": [
+        "circle-vanish-ends",
+        "circle-nd",
+        "circle-dn",
+        "circle-normal"
+      ]
+    },
+    {
+      "id": "circle-translation",
+      "title": "Compute the arc kernel",
+      "group": "Local strips",
+      "needs": [
+        "circle-linear-b",
+        "circle-linear-normal"
+      ]
+    },
+    {
+      "id": "circle-adj-zero",
+      "title": "Eliminate the arc cokernel",
+      "group": "Local strips",
+      "needs": [
+        "circle-linear-b",
+        "circle-linear-normal"
+      ]
+    },
+    {
+      "id": "circle-arc-index",
+      "title": "Compute the index of the arcs",
+      "group": "Local strips",
+      "needs": [
+        "circle-translation",
+        "circle-adj-zero"
+      ]
+    },
+    {
+      "id": "circle-constant-null",
+      "title": "Exclude constant-strip null vectors",
+      "group": "Local strips",
+      "needs": [
+        "circle-linear-b",
+        "circle-linear-normal"
+      ]
+    },
+    {
+      "id": "circle-constant-regular",
+      "title": "Prove stationary regularity",
+      "group": "Local strips",
+      "needs": [
+        "circle-constant-null"
+      ]
+    },
+    {
+      "id": "circle-constant-index",
+      "title": "Compute the stationary index",
+      "group": "Local strips",
+      "needs": [
+        "circle-constant-regular",
+        "circle-constant-null"
+      ]
+    },
+    {
+      "id": "circle-field",
+      "title": "Transport an odd Hamiltonian field",
+      "group": "Local strips",
+      "needs": []
+    },
+    {
+      "id": "circle-commute",
+      "title": "Commute reversal with the flow",
+      "group": "Local strips",
+      "needs": [
+        "circle-field",
+        "circle-odd",
+        "trine-anti-form"
+      ]
+    },
+    {
+      "id": "circle-collar",
+      "title": "Bound the cost of escape",
+      "group": "Local strips",
+      "needs": [
+        "circle-product-j",
+        "circle-cutoff"
+      ]
+    },
+    {
+      "id": "circle-scale",
+      "title": "Choose a single small scale",
+      "group": "Local strips",
+      "needs": [
+        "circle-collar",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "circle-external",
+      "title": "Find an exterior injective point",
+      "group": "Local strips",
+      "needs": [
+        "circle-scale"
+      ]
+    },
+    {
+      "id": "circle-regular",
+      "title": "Choose global regular data",
+      "group": "Local strips",
+      "needs": [
+        "circle-external",
+        "circle-arc-index",
+        "circle-constant-regular",
+        "weighted-regular"
+      ]
+    },
+    {
+      "id": "circle-gauge",
+      "title": "Retain the gauged local symmetry",
+      "group": "Local strips",
+      "needs": [
+        "circle-anti",
+        "circle-commute",
+        "circle-regular"
+      ]
+    },
+    {
+      "id": "circle-area",
+      "title": "Transfer arc energy to area",
+      "group": "Local strips",
+      "needs": [
+        "circle-energy",
+        "circle-gauge"
+      ]
+    },
+    {
+      "id": "circle-whole-energy",
+      "title": "Fix the energy of the coefficient",
+      "group": "Local strips",
+      "needs": [
+        "weighted-energy",
+        "circle-energy",
+        "circle-arc-index",
+        "circle-regular"
+      ]
+    },
+    {
+      "id": "circle-arcs",
+      "title": "Exhaust the same-circle coefficient",
+      "group": "Local strips",
+      "needs": [
+        "circle-scale",
+        "circle-whole-energy",
+        "circle-confined",
+        "weighted-translation"
+      ]
+    },
+    {
+      "id": "circle-longitude",
+      "title": "Read the longitude of each arc",
+      "group": "Local strips",
+      "needs": [
+        "circle-solve"
+      ]
+    },
+    {
+      "id": "circle-semicircles",
+      "title": "Identify the two semicircles",
+      "group": "Local strips",
+      "needs": [
+        "circle-longitude"
+      ]
+    },
+    {
+      "id": "circle-marks",
+      "title": "Cancel the endpoint paths",
+      "group": "Local strips",
+      "needs": [
+        "circle-semicircles"
+      ]
+    },
+    {
+      "id": "circle-parity",
+      "title": "Identify the odd strip",
+      "group": "Local strips",
+      "needs": [
+        "circle-arcs",
+        "circle-marks",
+        "circle-gauge"
+      ]
+    },
+    {
+      "id": "circle-weights",
+      "title": "Compare the two strip weights",
+      "group": "Local strips",
+      "needs": [
+        "circle-arcs",
+        "circle-semicircles",
+        "trine-monodromy",
+        "weighted-strip-weight"
+      ]
+    },
+    {
+      "id": "circle-local",
+      "title": "Cancel the same-circle coefficient",
+      "group": "Local strips",
+      "needs": [
+        "circle-arcs",
+        "circle-weights"
+      ]
+    },
+    {
+      "id": "circle-odd-unit",
+      "title": "Compute the odd coefficient",
+      "group": "Local strips",
+      "needs": [
+        "circle-parity",
+        "circle-weights"
+      ]
+    },
+    {
+      "id": "vertex-pair",
+      "title": "Preserve the perturbed torus",
+      "group": "Antipodal reversal",
+      "needs": [
+        "trine-anti-equators",
+        "circle-commute"
+      ]
+    },
+    {
+      "id": "vertex-exchange",
+      "title": "Exchange the two extrema on each circle",
+      "group": "Antipodal reversal",
+      "needs": [
+        "trine-circle-antipodal",
+        "circle-four",
+        "vertex-pair"
+      ]
+    },
+    {
+      "id": "vertex-transport",
+      "title": "Transport the trine strip datum",
+      "group": "Antipodal reversal",
+      "needs": [
+        "trine-anti-form"
+      ]
+    },
+    {
+      "id": "vertex-local-j",
+      "title": "Keep the prescribed local structures",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-transport"
+      ]
+    },
+    {
+      "id": "vertex-reverse",
+      "title": "Reverse strips between the two data",
+      "group": "Antipodal reversal",
+      "needs": [
+        "trine-anti-form",
+        "trine-anti-locus",
+        "trine-anti-equators",
+        "vertex-transport"
+      ]
+    },
+    {
+      "id": "vertex-orbits",
+      "title": "Descend reversal to translation orbits",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-reverse"
+      ]
+    },
+    {
+      "id": "vertex-area-reverse",
+      "title": "Preserve the area of each reference class",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-pair",
+        "trine-anti-locus",
+        "trine-anti-form"
+      ]
+    },
+    {
+      "id": "vertex-relative-index",
+      "title": "Preserve the relative index under reversal",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-pair",
+        "trine-anti-locus",
+        "trine-anti-form",
+        "weighted-index"
+      ]
+    },
+    {
+      "id": "vertex-linear",
+      "title": "Conjugate the two linearizations",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-reverse",
+        "circle-odd",
+        "circle-regular"
+      ]
+    },
+    {
+      "id": "vertex-regular",
+      "title": "Transport strip regularity",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-linear",
+        "vertex-orbits"
+      ]
+    },
+    {
+      "id": "vertex-half",
+      "title": "Construct the cross-circle half-disc",
+      "group": "Antipodal reversal",
+      "needs": [
+        "trine-circles",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "vertex-half-area",
+      "title": "Evaluate the half-disc area",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-half"
+      ]
+    },
+    {
+      "id": "vertex-ribbon",
+      "title": "Attach the Hamiltonian ribbon",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-half",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "vertex-beta-area",
+      "title": "Show the ribbon adds zero area",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-ribbon",
+        "vertex-half-area"
+      ]
+    },
+    {
+      "id": "vertex-loop-area",
+      "title": "Measure the closed strip",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-beta-area",
+        "vertex-area-reverse",
+        "circle-area",
+        "vertex-exchange"
+      ]
+    },
+    {
+      "id": "vertex-loop-index",
+      "title": "Compute the closed strip index",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-ribbon",
+        "vertex-relative-index",
+        "circle-arc-index",
+        "vertex-exchange"
+      ]
+    },
+    {
+      "id": "vertex-beta-index",
+      "title": "Determine the cross-circle index",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-loop-area",
+        "vertex-loop-index",
+        "weighted-annulus"
+      ]
+    },
+    {
+      "id": "vertex-parity",
+      "title": "Determine the vertex grading",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-beta-index",
+        "circle-arc-index",
+        "weighted-index"
+      ]
+    },
+    {
+      "id": "vertex-cross",
+      "title": "Produce both minimum references",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-beta-area",
+        "vertex-beta-index",
+        "circle-area",
+        "circle-arc-index",
+        "vertex-area-reverse",
+        "vertex-relative-index",
+        "vertex-exchange"
+      ]
+    },
+    {
+      "id": "vertex-negative",
+      "title": "Exclude a maximum to the opposite minimum",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-cross",
+        "weighted-annulus",
+        "circle-scale"
+      ]
+    },
+    {
+      "id": "vertex-self",
+      "title": "Measure a self-strip of index zero",
+      "group": "Antipodal reversal",
+      "needs": [
+        "weighted-annulus",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "vertex-mark",
+      "title": "Mark the first torus coordinate",
+      "group": "Antipodal reversal",
+      "needs": []
+    },
+    {
+      "id": "vertex-homotopy",
+      "title": "Preserve the winding mark under homotopy",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-mark"
+      ]
+    },
+    {
+      "id": "vertex-add",
+      "title": "Add winding marks at a common end",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-mark"
+      ]
+    },
+    {
+      "id": "vertex-stationary",
+      "title": "Mark a stationary strip by zero",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-mark"
+      ]
+    },
+    {
+      "id": "vertex-identify",
+      "title": "Transport the mark to the chosen strips",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-mark",
+        "circle-gauge",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "vertex-breaking",
+      "title": "Read the marked breaking boundary",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-identify",
+        "weighted-boundary"
+      ]
+    },
+    {
+      "id": "vertex-partition",
+      "title": "Split the finite differential by parity",
+      "group": "Antipodal reversal",
+      "needs": []
+    },
+    {
+      "id": "vertex-convolution",
+      "title": "Extract the odd part of a product",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-partition"
+      ]
+    },
+    {
+      "id": "vertex-odd-breaks",
+      "title": "Count odd broken trajectories",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-convolution",
+        "vertex-breaking",
+        "vertex-add",
+        "vertex-homotopy",
+        "weighted-finite",
+        "weighted-strip-weight",
+        "weighted-glue-weight"
+      ]
+    },
+    {
+      "id": "vertex-trine-bubble",
+      "title": "Exclude odd trine bubble ends",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-identify",
+        "weighted-boundary",
+        "vertex-stationary",
+        "vertex-homotopy"
+      ]
+    },
+    {
+      "id": "vertex-torus-bubble",
+      "title": "Identify the torus bubble mark",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-identify",
+        "weighted-boundary",
+        "vertex-stationary",
+        "vertex-homotopy",
+        "vertex-add"
+      ]
+    },
+    {
+      "id": "vertex-odd-torus",
+      "title": "Cancel odd torus bubble ends",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-torus-bubble",
+        "torus-parity",
+        "weighted-bubble-weight"
+      ]
+    },
+    {
+      "id": "vertex-mark-continuity",
+      "title": "Keep the mark constant on each component",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-breaking",
+        "vertex-trine-bubble",
+        "vertex-torus-bubble",
+        "vertex-homotopy",
+        "vertex-add",
+        "weighted-boundary"
+      ]
+    },
+    {
+      "id": "vertex-odd-boundary",
+      "title": "Count the odd boundary components",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-odd-breaks",
+        "vertex-trine-bubble",
+        "vertex-odd-torus",
+        "weighted-boundary",
+        "vertex-homotopy",
+        "vertex-mark-continuity",
+        "weighted-continuous",
+        "weighted-sum"
+      ]
+    },
+    {
+      "id": "vertex-commute",
+      "title": "Commute the differential with the odd count",
+      "group": "Antipodal reversal",
+      "needs": [
+        "vertex-odd-boundary",
+        "vertex-partition"
+      ]
+    },
+    {
+      "id": "vertex-sphere-sign",
+      "title": "Negate the three sphere degrees",
+      "group": "Vertex differential",
+      "needs": []
+    },
+    {
+      "id": "vertex-pole-sign",
+      "title": "Negate the sums of pole degrees",
+      "group": "Vertex differential",
+      "needs": []
+    },
+    {
+      "id": "vertex-torus-sign",
+      "title": "Reverse the coordinate Maslov indices",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-pole-sign",
+        "torus-even",
+        "torus-character"
+      ]
+    },
+    {
+      "id": "vertex-invert",
+      "title": "Invert the annulus character",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-sphere-sign",
+        "trine-antipodal",
+        "trine-character",
+        "vertex-torus-sign",
+        "vertex-pair",
+        "circle-commute",
+        "weighted-character",
+        "weighted-isotopy"
+      ]
+    },
+    {
+      "id": "vertex-reflection",
+      "title": "Reverse the longitudinal orientation",
+      "group": "Vertex differential",
+      "needs": []
+    },
+    {
+      "id": "vertex-weights",
+      "title": "Preserve the reversed strip weight",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-reflection",
+        "vertex-invert",
+        "weighted-strip-weight",
+        "vertex-orbits"
+      ]
+    },
+    {
+      "id": "vertex-gauge",
+      "title": "Identify the reversed matrix up to gauge",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-weights",
+        "vertex-exchange",
+        "vertex-regular",
+        "vertex-relative-index",
+        "weighted-conjugation",
+        "weighted-finite"
+      ]
+    },
+    {
+      "id": "vertex-data",
+      "title": "Choose the fixed-pair continuation",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-regular",
+        "vertex-local-j",
+        "circle-gauge",
+        "circle-nondegenerate",
+        "weighted-moving",
+        "circle-constant-regular",
+        "circle-constant-index"
+      ]
+    },
+    {
+      "id": "vertex-chain",
+      "title": "Obtain the continuation chain equation",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-data",
+        "weighted-chain"
+      ]
+    },
+    {
+      "id": "vertex-nonpositive",
+      "title": "Bound energy in the maximum columns",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-data",
+        "vertex-negative",
+        "vertex-parity",
+        "vertex-self"
+      ]
+    },
+    {
+      "id": "vertex-stationary-weight",
+      "title": "Normalize stationary continuation weights",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-data",
+        "weighted-strip-weight"
+      ]
+    },
+    {
+      "id": "vertex-column",
+      "title": "Compute each maximum column",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-nonpositive",
+        "circle-constant-index",
+        "vertex-stationary-weight",
+        "circle-four",
+        "vertex-chain"
+      ]
+    },
+    {
+      "id": "vertex-gauged-chain",
+      "title": "Absorb the diagonal gauge",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-chain",
+        "vertex-gauge"
+      ]
+    },
+    {
+      "id": "vertex-gauged-column",
+      "title": "Read the diagonal units",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-column",
+        "vertex-gauge"
+      ]
+    },
+    {
+      "id": "vertex-shape",
+      "title": "Restrict the differential to six entries",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-parity",
+        "circle-local",
+        "trine-monodromy",
+        "weighted-finite",
+        "weighted-differential"
+      ]
+    },
+    {
+      "id": "vertex-square",
+      "title": "Specialize the square to the vertex pair",
+      "group": "Vertex differential",
+      "needs": [
+        "weighted-square",
+        "trine-potential",
+        "torus-potential",
+        "circle-regular"
+      ]
+    },
+    {
+      "id": "vertex-transpose",
+      "title": "Read the extrema after transposition",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-shape"
+      ]
+    },
+    {
+      "id": "vertex-relation",
+      "title": "Read the continuation relation",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-transpose",
+        "vertex-gauged-chain",
+        "vertex-gauged-column"
+      ]
+    },
+    {
+      "id": "vertex-product",
+      "title": "Extract the cross product",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-square",
+        "vertex-shape"
+      ]
+    },
+    {
+      "id": "vertex-positive",
+      "title": "Read the positive marked relation",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-shape",
+        "vertex-commute"
+      ]
+    },
+    {
+      "id": "vertex-negative-relation",
+      "title": "Read the negative marked relation",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-shape",
+        "vertex-commute"
+      ]
+    },
+    {
+      "id": "vertex-s2",
+      "title": "Cancel the positive maximum crossing",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-product",
+        "vertex-positive",
+        "vertex-relation",
+        "circle-odd-unit",
+        "vertex-gauged-column"
+      ]
+    },
+    {
+      "id": "vertex-s1",
+      "title": "Cancel the positive minimum crossing",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-s2",
+        "vertex-positive",
+        "circle-odd-unit"
+      ]
+    },
+    {
+      "id": "vertex-s3",
+      "title": "Cancel the negative minimum crossing",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-s2",
+        "vertex-relation",
+        "vertex-gauged-column"
+      ]
+    },
+    {
+      "id": "vertex-s4",
+      "title": "Cancel the negative maximum crossing",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-s3",
+        "vertex-negative-relation",
+        "circle-odd-unit"
+      ]
+    },
+    {
+      "id": "vertex-ep",
+      "title": "Cancel the positive return coefficient",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-s2",
+        "vertex-s4",
+        "vertex-shape",
+        "vertex-commute",
+        "circle-odd-unit"
+      ]
+    },
+    {
+      "id": "vertex-en",
+      "title": "Cancel the negative return coefficient",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-s2",
+        "vertex-s4",
+        "vertex-shape",
+        "vertex-commute",
+        "circle-odd-unit"
+      ]
+    },
+    {
+      "id": "vertex-zero",
+      "title": "Prove the vertex differential vanishes",
+      "group": "Vertex differential",
+      "needs": [
+        "vertex-shape",
+        "vertex-s1",
+        "vertex-s2",
+        "vertex-s3",
+        "vertex-s4",
+        "vertex-ep",
+        "vertex-en"
+      ]
+    },
+    {
+      "id": "assembly-vertex-lagrangian",
+      "title": "Embed the vertex product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "trine-lagrangian"
+      ]
+    },
+    {
+      "id": "assembly-vertex-compact",
+      "title": "Prove L_V compact",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "trine-compact"
+      ]
+    },
+    {
+      "id": "assembly-vertex-connected",
+      "title": "Connect points in L_V",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "trine-connected"
+      ]
+    },
+    {
+      "id": "assembly-vertex-orientable",
+      "title": "Orient the vertex product",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "trine-orientable"
+      ]
+    },
+    {
+      "id": "assembly-vertex-monotone",
+      "title": "Prove monotonicity of L_V",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples",
+        "trine-monotone"
+      ]
+    },
+    {
+      "id": "assembly-vertex-index",
+      "title": "Add the trine Maslov indices",
+      "group": "Graph branes",
+      "needs": [
+        "graph-triples"
+      ]
+    },
+    {
+      "id": "assembly-vertex-gap",
+      "title": "Exclude Maslov one on L_V",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-vertex-index",
+        "trine-even"
+      ]
+    },
+    {
+      "id": "assembly-stage",
+      "title": "Form each edge stage",
+      "group": "Graph branes",
+      "needs": [
+        "graph-edge-blocks",
+        "graph-edge-order"
+      ]
+    },
+    {
+      "id": "assembly-stage-lagrangian",
+      "title": "Embed the edge stages",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage"
+      ]
+    },
+    {
+      "id": "assembly-stage-compact",
+      "title": "Prove Y(S) compact",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "edge-compact",
+        "torus-compact"
+      ]
+    },
+    {
+      "id": "assembly-stage-connected",
+      "title": "Connect points in Y(S)",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "edge-connected",
+        "torus-connected"
+      ]
+    },
+    {
+      "id": "assembly-stage-orientable",
+      "title": "Orient the edge stages",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage-lagrangian",
+        "edge-orientable",
+        "torus-orientation"
+      ]
+    },
+    {
+      "id": "assembly-stage-monotone",
+      "title": "Prove monotonicity of Y(S)",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "edge-monotone",
+        "torus-monotone"
+      ]
+    },
+    {
+      "id": "assembly-stage-gap",
+      "title": "Exclude Maslov one on Y(S)",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "edge-minimal",
+        "torus-even"
+      ]
+    },
+    {
+      "id": "assembly-lifts",
+      "title": "Lift χ to graph discs",
+      "group": "Graph branes",
+      "needs": [
+        "graph-q",
+        "graph-edge-character",
+        "graph-triples",
+        "assembly-stage"
+      ]
+    },
+    {
+      "id": "assembly-vertex-weight",
+      "title": "Factor the vertex disc weight",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-lifts",
+        "graph-vertex-character",
+        "trine-weights"
+      ]
+    },
+    {
+      "id": "assembly-vertex-caps",
+      "title": "Match the capped trine weights",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-vertex-weight",
+        "trine-character"
+      ]
+    },
+    {
+      "id": "assembly-stage-weight",
+      "title": "Evaluate the stage disc weight",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-lifts"
+      ]
+    },
+    {
+      "id": "assembly-hemisphere",
+      "title": "Evaluate every torus hemisphere",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage-weight"
+      ]
+    },
+    {
+      "id": "assembly-stage-product",
+      "title": "Match the edge disc characters",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage-weight",
+        "assembly-hemisphere",
+        "edge-character",
+        "torus-character"
+      ]
+    },
+    {
+      "id": "assembly-initial",
+      "title": "Identify the torus support",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "graph-triples"
+      ]
+    },
+    {
+      "id": "assembly-torus-regroup",
+      "title": "Regroup the torus disc character",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-initial",
+        "assembly-hemisphere",
+        "graph-vertex-character"
+      ]
+    },
+    {
+      "id": "assembly-final",
+      "title": "Identify the last support",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage",
+        "graph-pairs"
+      ]
+    },
+    {
+      "id": "assembly-vertex-potential",
+      "title": "Cancel the vertex potential",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-vertex-lagrangian",
+        "assembly-vertex-compact",
+        "assembly-vertex-connected",
+        "assembly-vertex-orientable",
+        "assembly-vertex-monotone",
+        "assembly-vertex-gap",
+        "assembly-vertex-caps",
+        "graph-balance",
+        "trine-potential",
+        "weighted-product-potential"
+      ]
+    },
+    {
+      "id": "assembly-edge-potential",
+      "title": "Vanish on the last stage",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-final",
+        "assembly-stage-weight",
+        "edge-potential"
+      ]
+    },
+    {
+      "id": "assembly-torus-potential",
+      "title": "Cancel the starting potential",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-initial",
+        "assembly-stage-product",
+        "torus-lagrangian",
+        "torus-potential"
+      ]
+    },
+    {
+      "id": "assembly-mixed-potential",
+      "title": "Cancel each intermediate potential",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-stage-product",
+        "assembly-stage-monotone",
+        "assembly-stage-gap",
+        "torus-lagrangian",
+        "edge-lagrangian",
+        "edge-potential",
+        "torus-potential",
+        "weighted-product-potential"
+      ]
+    },
+    {
+      "id": "assembly-stage-hf",
+      "title": "Define the ordinary stage groups",
+      "group": "Graph branes",
+      "needs": [
+        "assembly-vertex-potential",
+        "assembly-edge-potential",
+        "assembly-torus-potential",
+        "assembly-mixed-potential",
+        "assembly-stage-lagrangian",
+        "assembly-stage-compact",
+        "assembly-stage-connected",
+        "assembly-stage-orientable",
+        "weighted-hf"
+      ]
+    },
+    {
+      "id": "assembly-split-data",
+      "title": "Take the product strip datum",
+      "group": "Graph intersection",
+      "needs": [
+        "graph-triples",
+        "assembly-initial"
+      ]
+    },
+    {
+      "id": "assembly-base-local",
+      "title": "Match the vertex differentials",
+      "group": "Graph intersection",
+      "needs": [
+        "circle-four",
+        "assembly-split-data",
+        "assembly-vertex-caps",
+        "assembly-stage-product",
+        "weighted-isotopy",
+        "weighted-conjugation"
+      ]
+    },
+    {
+      "id": "assembly-split-regular",
+      "title": "Verify split regularity",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-split-data",
+        "circle-regular",
+        "weighted-regular"
+      ]
+    },
+    {
+      "id": "assembly-base-generators",
+      "title": "Choose a product chord",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-split-data",
+        "circle-four"
+      ]
+    },
+    {
+      "id": "assembly-base-coefficients",
+      "title": "Compare active strip weights",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-split-data",
+        "assembly-vertex-weight",
+        "assembly-torus-regroup"
+      ]
+    },
+    {
+      "id": "assembly-base-zero",
+      "title": "Cancel the split differential",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-split-regular",
+        "assembly-base-local",
+        "assembly-base-coefficients",
+        "graph-balance",
+        "vertex-zero",
+        "weighted-product-zero"
+      ]
+    },
+    {
+      "id": "assembly-base-nonzero",
+      "title": "Detect L_V with the torus",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-stage-hf",
+        "assembly-base-generators",
+        "assembly-base-zero",
+        "weighted-product-nonzero"
+      ]
+    },
+    {
+      "id": "assembly-split-edge",
+      "title": "Separate the selected edge",
+      "group": "Graph intersection",
+      "needs": [
+        "graph-edge-blocks",
+        "graph-edge-order"
+      ]
+    },
+    {
+      "id": "assembly-rest",
+      "title": "Fix the untouched product",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-split-edge",
+        "assembly-stage"
+      ]
+    },
+    {
+      "id": "assembly-rest-lagrangian",
+      "title": "Embed R as a Lagrangian",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest",
+        "assembly-stage-lagrangian"
+      ]
+    },
+    {
+      "id": "assembly-rest-compact",
+      "title": "Prove R compact",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest",
+        "assembly-stage-compact"
+      ]
+    },
+    {
+      "id": "assembly-rest-connected",
+      "title": "Connect points in R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest",
+        "assembly-stage-connected"
+      ]
+    },
+    {
+      "id": "assembly-rest-orientable",
+      "title": "Orient R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest",
+        "assembly-stage-orientable"
+      ]
+    },
+    {
+      "id": "assembly-rest-monotone",
+      "title": "Prove monotonicity of R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest-lagrangian",
+        "assembly-stage-monotone"
+      ]
+    },
+    {
+      "id": "assembly-rest-periods",
+      "title": "Bound positive periods of R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest-monotone",
+        "assembly-stage-gap"
+      ]
+    },
+    {
+      "id": "assembly-rest-weight",
+      "title": "Restrict the disc character to R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest",
+        "assembly-stage-product",
+        "graph-edge-character"
+      ]
+    },
+    {
+      "id": "assembly-rest-potential",
+      "title": "Cancel the potential of R",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest-weight",
+        "assembly-rest-compact",
+        "assembly-rest-connected",
+        "assembly-rest-orientable",
+        "assembly-rest-periods",
+        "weighted-product-potential",
+        "edge-potential",
+        "torus-potential"
+      ]
+    },
+    {
+      "id": "assembly-before",
+      "title": "Identify the torus end",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest"
+      ]
+    },
+    {
+      "id": "assembly-after",
+      "title": "Identify the sphere end",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-rest"
+      ]
+    },
+    {
+      "id": "assembly-end-weights",
+      "title": "Match the end weights",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-before",
+        "assembly-after",
+        "assembly-rest-weight",
+        "assembly-stage-product"
+      ]
+    },
+    {
+      "id": "assembly-continue",
+      "title": "Identify the stage groups across data",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-stage-hf",
+        "weighted-data",
+        "assembly-split-regular"
+      ]
+    },
+    {
+      "id": "assembly-step",
+      "title": "Propagate vanishing one edge",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-end-weights",
+        "assembly-rest-potential",
+        "assembly-vertex-potential",
+        "assembly-continue",
+        "edge-replace"
+      ]
+    },
+    {
+      "id": "assembly-descent",
+      "title": "Descend to the empty stage",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-step",
+        "assembly-initial",
+        "assembly-final"
+      ]
+    },
+    {
+      "id": "assembly-hf",
+      "title": "Prove mixed Floer nonvanishing",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-descent",
+        "assembly-base-nonzero"
+      ]
+    },
+    {
+      "id": "assembly-intersection",
+      "title": "Force the graph intersection",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-hf",
+        "weighted-disjoint"
+      ]
+    },
+    {
+      "id": "graph-relabel",
+      "title": "Transport flows to arbitrary finite labels",
+      "group": "Graph intersection",
+      "needs": []
+    },
+    {
+      "id": "graph-main",
+      "title": "Deduce Theorem 1.1 from the intersection",
+      "group": "Graph intersection",
+      "needs": [
+        "assembly-intersection",
+        "graph-decode",
+        "graph-reduction",
+        "graph-relabel"
+      ]
+    }
+  ]
+}

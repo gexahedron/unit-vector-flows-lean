@@ -8,11 +8,12 @@ Why exclude bridges? Sum the balance equations over the vertices on one side of 
 
 ## Which proof to read
 
-The formal proof follows **v2**. The first manuscript takes a different route through a more general intersection theorem.
+The formal proof follows **v2**. Version 1.5 uses weighted Floer cohomology of pairs. Version 1 goes through a more general intersection theorem and the Fukaya category.
 
 | Manuscript | Blueprint | Formalization |
 | --- | --- | --- |
 | [v2 (PDF)](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) | [Interactive](https://gexahedron.github.io/jain/#target) · [Offline](blueprint/index.html) | All 622 steps formalized · [Proof guide](docs/jain-current-20261212.md) |
+| [v1.5 (PDF)](paper/v1_5_main/s2_flows_bridgeless_graphs_v1_5.pdf) | [Interactive](https://gexahedron.github.io/jain/index_v1_5.html) · [Offline](blueprint/index_v1_5.html) | [266 formalized, 255 open, 45 conditional](blueprint/README_v1_5.md) · [Ready to work on](https://gexahedron.github.io/jain/index_v1_5.html#status=inputs-formalized) |
 | [v1 (PDF)](paper/v1_main/s2_flows_bridgeless_graphs.pdf) | [Interactive](https://gexahedron.github.io/jain/index_v1.html) · [Offline](blueprint/index_v1.html) | [208 formalized, 168 open, 32 conditional](blueprint/README_v1.md) · [Ready to work on](https://gexahedron.github.io/jain/index_v1.html#status=inputs-formalized) |
 
 ## How the proof works

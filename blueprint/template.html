@@ -445,9 +445,9 @@ function showMathReferences(n) {
       citation.title=source.linkType==='pdf'?'Open online PDF page '+ref.page:'Open publication page';
     }
     item.append(citation,element('p',source.edition,'reference-note'),element('p',ref.location));
-    if(ref.lines && data.meta.edition === 'v1') {
+    if(ref.lines && data.mathSources.manuscript.tex) {
       const [first,last] = ref.lines;
-      const link = sourceLink('paper/v1_main/s2_flows_bridgeless_graphs.tex','Read the TeX source');
+      const link = sourceLink(data.mathSources.manuscript.tex,'Read the TeX source');
       link.hash = 'L'+first+'-L'+last;
       item.append(link);
     } else if(ref.search) item.append(element('p','Find in text: “'+ref.search+'”','reference-search'));
@@ -499,7 +499,7 @@ function show(id) {
     line.append(link); sources.append(line);
   }
   if(sources.childElementCount){body.append(element('h3','Lean / project evidence'),sources);}
-  if(data.meta.edition === 'v1') {
+  if(data.mathSources.manuscript.tex) {
     const locate = element('button','Show in diagram');
     locate.onclick=()=>{
       dialog.close(); focusBounds(nodeElements.get(id));
