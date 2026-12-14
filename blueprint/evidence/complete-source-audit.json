@@ -28140,7 +28140,7 @@
       "scope": "Complete original-contract compiler and independent mathematical/evidence acceptance; no extra hypothesis."
     },
     "vertex-zero": {
-      "nodeSha256": "99b0ca0e705343bf778acbd82dac133aa71604fb39f01ae79d1ad8b7a8ee6b6c",
+      "nodeSha256": "3ed8812c8f12dcd2e03054f4352c1b3261c38a1f60e2fef0e03f823e78912885",
       "reviewBasis": [
         "blueprint/evidence/native-proof-simplification-20261210/mathematics.md",
         "blueprint/atomic/history/native-proof-simplification-20261210-before.json",
@@ -28150,47 +28150,91 @@
         "blueprint/evidence/energy-and-ends-20261211/README.md",
         "blueprint/evidence/support-20261212/README.md",
         "blueprint/math-references.json",
-        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "docs/validation/selected-vertex-zero-ea58/README.md"
       ],
       "sourceChecks": [
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
           "declaration": "nativeHeightFinite_count_eq_zero",
           "line": 236,
-          "materialHypotheses": "Field K with CharP K 2; 0<ε<π; prescribed H; anti-invariant J under ρ and invariant J under P; finite ENTIRE isolated fibres; actual opposite parity; units λ; automorphism σ with σ(λ_i)=λ_swap(i); hSquare for exactly the same finite matrix."
+          "materialHypotheses": "Field K with CharP K 2; 0<ε<π; prescribed H; anti-invariant J under ρ and invariant J under P; finite ENTIRE isolated fibres; actual opposite parity; units λ; automorphism σ with σ(λ_i)=λ_swap(i); hSquare for exactly the same finite matrix.",
+          "scope": "Supplies the matrix cancellation theorem with the indicated height, antipode and swap."
         },
         {
           "path": "JainFirst/Pairwise/TrineKleinHilbertHeightConstructedFiniteVertex.lean",
           "declaration": "exists_trineKleinHilbertHeight_accepted_constructed_finite_vertex",
           "line": 37,
-          "materialHypotheses": "Positive input cap β; one selected F,a,δ below β; same actual full finite fibre Fintypes internally constructed; λ covariance and same-matrix hSquare remain premises."
+          "materialHypotheses": "Positive input cap β; one selected F,a,δ below β; same actual full finite fibre Fintypes internally constructed; λ covariance and same-matrix hSquare remain premises.",
+          "scope": "Constructs a finite vertex family under a prescribed cap and records the same-matrix square hypothesis."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightTrineBoundaryPotentials.lean",
           "declaration": "selectedBoundaryPotentials_inverse_cancel",
           "line": 134,
-          "materialHypotheses": "The supplied F and aL, original native frozen structures and inverse incident circulation units."
+          "materialHypotheses": "The supplied F and aL, original native frozen structures and inverse incident circulation units.",
+          "scope": "Cancels the two boundary potentials at the inverse incident units of a chosen height member."
         },
         {
           "path": "JainFirst/Pairwise/OneDiagonalVertexCancellation.lean",
-          "scope": "Supporting result for Cancel the four-chord count. The exact application remains conditional. See blueprint/evidence/energy-and-ends-20261211/README.md."
+          "scope": "Gives the algebraic cancellation from one diagonal entry, swap and reversal."
         },
         {
           "path": "blueprint/evidence/energy-and-ends-20261211/README.md",
-          "scope": "Mathematical argument, remaining inputs and selected-data scope for Cancel the four-chord count. No Lean acceptance."
+          "scope": "Records the earlier reduction to a square for the full selected fibres."
         },
         {
           "path": "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-          "scope": "Supporting result for Cancel the four-chord count. The exact application remains conditional. See blueprint/evidence/support-20261212/README.md."
+          "scope": "Transports the complete finite counts under reversal and the trine swap."
         },
         {
           "path": "blueprint/evidence/support-20261212/README.md",
-          "scope": "Mathematical argument, remaining inputs and selected-data scope for Cancel the four-chord count. No Lean acceptance."
+          "scope": "Describes the finite symmetry inputs to the four-chord calculation."
+        },
+        {
+          "path": "JainFirst/Pairwise/GenericGraphCirculation.lean",
+          "scope": "Gives the incident involution at every original vertex."
+        },
+        {
+          "path": "JainFirst/Pairwise/SplitSquareVertex.lean",
+          "scope": "Identifies the entire square with its distinguished scalar diagonal."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+          "scope": "Provides the distinguished diagonal at the same three units."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+          "scope": "Defines the incident weights of the generic circulation."
+        },
+        {
+          "path": "JainFirst/Pairwise/NativeVertexSwapDegrees.lean",
+          "scope": "The physical permutation of factors fixes coordinate zero and swaps one and two."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+          "scope": "Maps the inverse incident units by the actual vertex involution. Uses the scalar square to cancel the complete native matrix."
+        },
+        {
+          "path": "JainFirst/Unconditional/SelectedVertexZero/Audit.lean",
+          "scope": "Checks the public signatures and recursively audits all 7 owned declarations, including 5 private declarations."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/README.md",
+          "scope": "Original statement, selected witnesses, application to the proof and replay instructions."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/checked.json",
+          "scope": "Fresh Lean source, compiler, import and output checks for b5e648dce."
+        },
+        {
+          "path": "docs/validation/selected-vertex-zero-ea58/audit.txt",
+          "scope": "Complete fresh audit transcript with the required signatures and one axiom record per declaration."
         }
       ],
       "proofStep": {
         "statement": "",
-        "scope": "Derive the vanishing of the complete height matrix at every vertex from its scalar square and the selected symmetries.",
+        "scope": "Formalized. The theorem matrix_zero uses the selected scalar square at each vertex. The vanishing distinguished diagonal forces the entire square to vanish. The semilinear cancellation then gives the zero matrix on all four chords. PR #530 at b5e648dce. Fresh Lean checks cover 7 declarations, including 5 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-zero-ea58/README.md.",
         "consumers": [
           "base-operator-zero"
         ]
@@ -36485,10 +36529,10 @@
         "blueprint/math-references.json",
         "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex"
       ],
-      "nodeSha256": "d4c1d4b9b8106a898b42287d1a3fad2d426f05c727cdb92148ce55a3aef6b935",
+      "nodeSha256": "cfb5031b959a87386485d9c59eccd1e4ccf1e6338b18339ef708badc016d74c6",
       "proofStep": {
         "statement": "",
-        "scope": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+        "scope": "Apply the split count formula to the vanishing local counts on the selected empty stage.",
         "consumers": [
           "base-kernel-witness"
         ]
@@ -70722,7 +70766,12 @@
     "JainFirst/Unconditional/SelectedVertexDiagonal/Audit.lean": "3bd10967abfbf767eb763680aad36197da3f7bac223b1dfbbb54caa180b29525",
     "docs/validation/selected-vertex-diagonal-ea58/README.md": "41321c5c0b874076fb72a643516fed356b651ad9993ff11413317e55ec25facb",
     "docs/validation/selected-vertex-diagonal-ea58/checked.json": "3857f76fc93503f2ec43428acefae8309b1d2bd3b45e731ef7af8163d27befe5",
-    "docs/validation/selected-vertex-diagonal-ea58/audit.txt": "b589439c467738c94e53a043c41b42056e1d4fdacf7ff2b19297d212d18c6660"
+    "docs/validation/selected-vertex-diagonal-ea58/audit.txt": "b589439c467738c94e53a043c41b42056e1d4fdacf7ff2b19297d212d18c6660",
+    "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean": "c3beb7da3570504a591c3ae26906024eec96e7d1c316ef35990040802b353dff",
+    "JainFirst/Unconditional/SelectedVertexZero/Audit.lean": "f24bd44d6394d53775a12663f22fb28bd2eb2ce06927aa14329926009cbac930",
+    "docs/validation/selected-vertex-zero-ea58/README.md": "a5b5e6be60d31e7520b8300bf74735b4d02dfeecd00f5a69eaf2d500c05659f9",
+    "docs/validation/selected-vertex-zero-ea58/checked.json": "08ee83bd5dda669ac78808c942e57a9746342135cd6e24d8dac15f6c68c3cb4b",
+    "docs/validation/selected-vertex-zero-ea58/audit.txt": "bc2c3c509198051cb8f0b800db0d9909ba183b32b121f5d0c011dca0f27ed4ba"
   },
   "stageCoherentCorrections": {
     "date": "2026-12-06",
@@ -70939,9 +70988,9 @@
     "previousRecords": "atomic/history/stationary-index-zero-before.json"
   },
   "statusCounts": {
-    "proved": 616,
+    "proved": 617,
     "open": 2,
-    "conditional": 4
+    "conditional": 3
   },
   "trineCoherentCorrections": {
     "date": "2026-12-06",

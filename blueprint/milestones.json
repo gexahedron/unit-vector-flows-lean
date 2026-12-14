@@ -15671,7 +15671,7 @@
       "id": "vertex-zero",
       "title": "Apply cancellation at every vertex",
       "statement": "The complete height matrix at each vertex of the fixed cubic graph is zero over its generic circulation field.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero-if",
         "vertex-zero--dual-numbers",
@@ -15682,10 +15682,20 @@
       "files": [
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean",
         "JainFirst/Pairwise/NativeHeightFiniteSymmetry.lean",
-        "blueprint/evidence/support-20261212/README.md"
+        "blueprint/evidence/support-20261212/README.md",
+        "JainFirst/Pairwise/GenericGraphCirculation.lean",
+        "JainFirst/Pairwise/SplitSquareVertex.lean",
+        "JainFirst/Unconditional/SelectedVertexDiagonal/Diagonal.lean",
+        "JainFirst/Unconditional/SelectedVertexQuadratic/Numerator.lean",
+        "JainFirst/Pairwise/NativeVertexSwapDegrees.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Matrix.lean",
+        "JainFirst/Unconditional/SelectedVertexZero/Audit.lean",
+        "docs/validation/selected-vertex-zero-ea58/README.md",
+        "docs/validation/selected-vertex-zero-ea58/checked.json",
+        "docs/validation/selected-vertex-zero-ea58/audit.txt"
       ],
       "assumptions": "Use the original finite height matrix at a vertex of the fixed graph. Its only possible entries are opposite crossings. Their two products coincide. Vanishing at M₊ gives the square-zero premise of the checked semilinear cancellation for this very matrix.",
-      "evidence": "Derive the vanishing of the complete height matrix at every vertex from its scalar square and the selected symmetries.",
+      "evidence": "Formalized. The theorem matrix_zero uses the selected scalar square at each vertex. The vanishing distinguished diagonal forces the entire square to vanish. The semilinear cancellation then gives the zero matrix on all four chords. PR #530 at b5e648dce. Fresh Lean checks cover 7 declarations, including 5 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/selected-vertex-zero-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s5",
@@ -19258,7 +19268,7 @@
       "id": "base-operator-zero",
       "title": "Show the split torus operator is zero",
       "statement": "The ordinary split torus operator d∅ is zero.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "vertex-zero",
         "joint--base-hamiltonian",
@@ -19271,17 +19281,11 @@
         "JainFirst/Pairwise/NativeHeightFiniteVertex.lean"
       ],
       "assumptions": "Fix a nonempty finite loopless bridgeless cubic graph with the generic circulation. Let d_S denote the ordinary weighted strip operator of the chosen regular family at stage S, using its full chord carrier and the same labelled evaluation at every stage. At the empty stage take the product of the selected vertex Hamiltonians and complex structures.",
-      "evidence": "nativeHeightFinite_count_eq_zero gives zero sums on the complete local fibres. nativeBaseCounts_matrixOver_zero applies to these sums for the same split datum.",
+      "evidence": "Apply the split count formula to the vanishing local counts on the selected empty stage.",
       "legacyId": "stage-induction",
       "group": "The graph theorem",
       "paper": "s6",
-      "paperLabel": "§6",
-      "conditionalOn": [
-        {
-          "node": "vertex-zero",
-          "hypothesis": "The complete weighted count matrix vanishes for each vertex of this same split product."
-        }
-      ]
+      "paperLabel": "§6"
     },
     {
       "id": "base-kernel-witness",
