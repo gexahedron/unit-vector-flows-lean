@@ -21,6 +21,8 @@ The theorem has the original type [`JainFirstConjecture.{u,v}`](JainFirst/Graph.
 
 The [interactive blueprint](https://gexahedron.github.io/jain/) and [local copy](blueprint/index.html) have **0 Open, 0 Conditional and 622 Formalized** actions. See the [final proof and replay instructions](docs/validation/jain-first-ea58/README.md), [proof guide](docs/jain-current-20261212.md) and [verification record](docs/jain-validation-20261214.md). The [revised manuscript](paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf) presents the argument in version 2. Its [comparison arguments](docs/v2-comparisons-20261212.md) remain available for independent mathematical review.
 
+[Lean Comparator](comparator/README.md) checks the theorem against a [standalone graph statement](comparator/Challenge.lean) that imports only Mathlib. The [runner](comparator/run.py) supports a direct Linux check and a separate export and replay on two machines.
+
 ## How the proof works
 
 At a vertex, only six degrees can carry a disc bubble. Counting broken strips in all other degrees restricts the square of the strip operator to a quadratic after clearing denominators. A comparison at the first torus stage and the symmetry of the strips force this quadratic to vanish. The proof avoids gluing a disc to a strip.
