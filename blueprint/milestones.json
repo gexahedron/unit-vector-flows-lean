@@ -17200,7 +17200,7 @@
       "id": "vertex-zero--incidence-order",
       "title": "Keep q fixed under a transposition",
       "statement": "Interchanging positions (12) or (23) at one vertex leaves its scalar q unchanged when the other vertices retain their order.",
-      "status": "open",
+      "status": "proved",
       "needs": [
         "vertex-zero--split-square",
         "vertex-zero--nilpotent",
@@ -17219,10 +17219,34 @@
         "docs/validation/vertex-order-invariance-ea58/README.md",
         "docs/validation/vertex-order-invariance-ea58/checked.json",
         "docs/validation/vertex-order-invariance-ea58/audit.txt",
-        "JainFirst/Pairwise/GraphNativeCount.lean"
+        "JainFirst/Pairwise/GraphNativeCount.lean",
+        "JainFirst/Unconditional/SelectedTorusError/Paper.lean",
+        "JainFirst/Unconditional/CompactBasedHomotopies/Paper.lean",
+        "JainFirst/Unconditional/CompactChainMaps/Paper.lean",
+        "JainFirst/Pairwise/OrdinarySplitSquare.lean",
+        "JainFirst/Pairwise/TorusChordBound.lean",
+        "JainFirst/Unconditional/CylindricalEndData/Selection/CommonTorusEnd.lean",
+        "JainFirst/Validation/OriginalCompactIndexedPrimaryThenRelative.lean",
+        "paper/v2_simplified_main/s2_flows_bridgeless_graphs.tex",
+        "JainFirst/Unconditional/FirstTorusOrder/Coordinate.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Degree.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Common.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Linear.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Split.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Gauge.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Transport.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Receiver.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Paper.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Order.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Choose.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Selected.lean",
+        "JainFirst/Unconditional/FirstTorusOrder/Audit.lean",
+        "docs/validation/first-torus-order-ea58/README.md",
+        "docs/validation/first-torus-order-ea58/checked.json",
+        "docs/validation/first-torus-order-ea58/audit.txt"
       ],
       "assumptions": "Fix the nonempty loopless bridgeless cubic graph, its binary circulation variables, a first edge and the original incidence ordering. Compare only the finitely many orders differing therefrom by a single transposition at one vertex. Use one common small ε, the very same symmetric local family member and the same admissible weight throughout. At the first edge keep the actual torus based comparison, its fixed branes, full chords, caps, integral character, fixed forward and reverse members and one relative parameter for each order. Use the same auxiliary operator Q for both orders. The acyclic support makes dh+hd nilpotent. Hence RI is invertible, and I is an isomorphism by the chord bound. Compare the two scalar squares through Q² and cancel the identical contributions from all other vertices.",
-      "evidence": "Apply incidence_order to the two actual torus comparisons. Both must reach one auxiliary end with the same operator and satisfy the chord bound.",
+      "evidence": "Formalized. For the same symmetric local member, weight and auxiliary torus, selected_incidence_order proves that the actual diagonal q is unchanged by either adjacent transposition at any one vertex. The compact maps and homotopy are selected for each order at its own ordinary member. PR #522 at 61532232a. Fresh Lean checks cover 307 declarations, including 232 private ones. The axiom union is propext, Classical.choice and Quot.sound. See docs/validation/first-torus-order-ea58/README.md.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
@@ -18293,7 +18317,7 @@
       "id": "vertex-zero--invariant-quadratic",
       "title": "Determine the invariant quadratic",
       "statement": "For the actual vertex values x,y,z the numerator xyz q belongs to {0, x²+xy+y²}.",
-      "status": "conditional",
+      "status": "open",
       "needs": [
         "pair-square--degree-support",
         "vertex-zero--incidence-order",
@@ -18311,22 +18335,12 @@
         "docs/validation/vertex-invariant-quadratic-ea58/audit.txt"
       ],
       "assumptions": "The three values are nonzero linear forms in the circuit indeterminates over 𝔽₂, with z=x+y. Thus x,y are independent coordinates. The same Laurent polynomial is evaluated in each order. Use the support restriction and the two transpositions.",
-      "evidence": "JainFirst.Pairwise.VertexQuadratic.vertex_numerator proves the alternative at the original circulation given one six-term polynomial and equality at the two transpositions. The tested differences are multiples of z² and x². The fresh audit of 80a402b5b (PR #333) covers 15 declarations, nine private, with only propext, Classical.choice and Quot.sound. The geometric support and order comparisons remain open. See docs/validation/vertex-invariant-quadratic-ea58/README.md.",
+      "evidence": "Apply the two transposition equalities to the numerator at the actual three local circulation values.",
       "legacyId": "vertex-zero",
       "group": "The four vertex generators",
       "paper": "s6",
       "paperLabel": "§6",
-      "label": "Determine the invariant quadratic",
-      "conditionalOn": [
-        {
-          "node": "pair-square--degree-support",
-          "hypothesis": "One binary Laurent polynomial on the six specified degrees gives the same diagonal q in all three orders of the chosen vertex data."
-        },
-        {
-          "node": "vertex-zero--incidence-order",
-          "hypothesis": "The values of that diagonal agree after (12) and (23) on the original circulation at this vertex."
-        }
-      ]
+      "label": "Determine the invariant quadratic"
     },
     {
       "id": "compact-homotopies--composition-coverage",
