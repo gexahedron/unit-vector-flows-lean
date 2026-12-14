@@ -45,7 +45,9 @@ python3 tools/lean/local_ci.py build \
   --plan .lean-ci/jain-first.json --fresh --jobs 2 --memory-mib 5000
 ```
 
-[Lean Comparator](comparator/README.md) checks the proof against a [standalone statement](comparator/Challenge.lean) that imports only Mathlib. The [verification record](docs/jain-validation-20261214.md) gives the scope of the build checks. See the [replay instructions](docs/validation/jain-first-ea58/README.md) for the exact sources and logs.
+[Lean Comparator](comparator/README.md#verification-on-14-december-2026) checked the [standalone statement](comparator/Challenge.lean) and the proof’s axioms. We stopped its default kernel replay early. Con-leche and Nanoda independently accepted the exported proof.
+
+[Build checks](docs/jain-validation-20261214.md) · [Sources, logs and replay instructions](docs/validation/jain-first-ea58/README.md)
 
 ---
 
