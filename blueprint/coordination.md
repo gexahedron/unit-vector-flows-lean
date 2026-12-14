@@ -1,3 +1,11 @@
+# Current proof coordination
+
+The [active blueprint](index.html#target) gives the current status of Jain’s first conjecture. The [proof guide](../docs/jain-current-20261212.md) links the checked contributions. Consult the [open claims](https://github.com/gexahedron/unit-vector-flows-lean/issues?q=is%3Aissue%20is%3Aopen) before starting related work.
+
+## Coordination history through 12 December
+
+The notes below record claims, counts and outstanding obligations at earlier revisions. Their dates and scopes are preserved.
+
 The 12 December 2026 [proof revision](evidence/support-20261212/README.md) has **65 Open, 3 Conditional and 531 Formalized** actions. The full theorem remains Open. See the [contract changes](evidence/support-20261212/migration.json) before working on vertex counts, the compact index formula, homotopy estimates or two-level limits. The active diagonal argument needs degree preservation during extraction. The disc normalization and gluing actions belong to the [earlier proof](evidence/energy-and-ends-20261211/README.md). Their original records and Lean sources are preserved.
 
 ## Current coordination after the complete source audit
