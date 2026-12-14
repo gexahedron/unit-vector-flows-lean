@@ -1,0 +1,418 @@
+@JainFirst.Unconditional.SelectedGraphIntersection.Small : {E : Type} →
+  [Fintype E] → ℝ → (JainFirst.Dart E → JainFirst.Vec3) → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.small_open : ∀ {E : Type} [inst : Fintype E] [DecidableEq E] (η : ℝ),
+  IsOpen {a | JainFirst.Unconditional.SelectedGraphIntersection.Small η a}
+@JainFirst.Unconditional.SelectedGraphIntersection.small_bound : ∀ {E : Type} [inst : Fintype E] [DecidableEq E] {η : ℝ}
+  {a : JainFirst.Dart E → JainFirst.Vec3},
+  JainFirst.Unconditional.SelectedGraphIntersection.Small η a →
+    ∀ (x : JainFirst.Dart E → ↑JainFirst.UnitSphere), |JainFirst.Floer.V4.sphereProductHeight a x| ≤ η
+@JainFirst.Unconditional.SelectedGraphIntersection.Tiny : {V E : Type} →
+  [Fintype E] → (G : JainFirst.Graph V E) → ((v : V) → Fin 3 ≃ G.Incident v) → ℝ → ℝ → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.tiny_near_zero : ∀ {V E : Type} [Fintype V] [inst : Fintype E]
+  [DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {η : ℝ},
+  0 < η → ∀ᶠ (ε : ℝ) in nhds 0, JainFirst.Unconditional.SelectedGraphIntersection.Tiny G φ η ε
+@JainFirst.Unconditional.SelectedGraphIntersection.ordinary_bound : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  {axes : JainFirst.Dart E → JainFirst.Vec3} {ε η : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL),
+  JainFirst.Unconditional.SelectedGraphIntersection.Small η (JainFirst.Pairwise.splitTorusAxes G φ ε) →
+    ∀ (t : ℝ) (x : JainFirst.Dart E → ↑JainFirst.UnitSphere), |(P.data ∅).hamiltonian (t, x)| ≤ η
+@JainFirst.Unconditional.SelectedGraphIntersection.EndHeight : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] →
+      [DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            E → {R : ℝ} → 0 < R → [Fact (R < 1 / 8)] → ℝ → (JainFirst.Dart E → JainFirst.Vec3) → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.one_height : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  (hR : 0 < R) [inst_3 : Fact (R < 1 / 8)] {η : ℝ},
+  0 < η →
+    ∀ᶠ (ε : ℝ) in nhds 0,
+      0 < ε → ε < Real.pi → ∃ a, JainFirst.Unconditional.SelectedGraphIntersection.EndHeight G φ edge hR η a
+@JainFirst.Unconditional.SelectedGraphIntersection.heights : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ} (hR : 0 < R)
+  [inst_3 : Fact (R < 1 / 8)] {η : ℝ},
+  0 < η →
+    ∃ ε,
+      0 < ε ∧
+        ε < Real.pi ∧
+          JainFirst.Unconditional.SelectedGraphIntersection.Tiny G φ η ε ∧
+            ∀ (e : E), ∃ a, JainFirst.Unconditional.SelectedGraphIntersection.EndHeight G φ e hR η a
+@JainFirst.Unconditional.SelectedGraphIntersection.Picked : {V E : Type} →
+  [Fintype V] →
+    [inst : Fintype E] →
+      [inst_1 : DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            (edge : E) →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [inst_2 : Fact (R < 1 / 8)] →
+                    {a : JainFirst.Dart E → JainFirst.Vec3} →
+                      {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)} →
+                        JainFirst.Unconditional.CylindricalEndData.EndFamily
+                            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a
+                            U →
+                          JainFirst.Pairwise.NativeCylindricalTestWindow hR →
+                            {ε : ℝ} →
+                              ↥JainFirst.Analysis.HilbertParameters →
+                                (JainFirst.Dart E → JainFirst.Vec3) →
+                                  JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε →
+                                    ↥JainFirst.Analysis.HilbertParameters → ℝ → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.order_cap : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) {ε : ℝ},
+  JainFirst.Unconditional.CylindricalEndData.EndMembers G φ edge
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U Q →
+    JainFirst.Unconditional.CylindricalEndData.EndCollar G edge
+        (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+        (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR a U →
+      ∀ (axes : JainFirst.Dart E → JainFirst.Vec3),
+        JainFirst.Unconditional.OrdinaryStage.GenericHeightAxes G φ axes →
+          0 < ε →
+            ε < Real.pi →
+              ∃ β > 0,
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    δ < β →
+                      ∀ (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε)
+                        (aL p : ↥JainFirst.Analysis.HilbertParameters),
+                        JainFirst.Unconditional.CylindricalEndData.Selection.EndTupleRegular G φ edge
+                            (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+                            (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) hR
+                            a U Q p δ →
+                          JainFirst.Unconditional.SelectedGraphIntersection.Picked G φ edge Q W p axes F aL δ
+@JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] →
+      [DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            E →
+              {R : ℝ} →
+                {hR : 0 < R} →
+                  [Fact (R < 1 / 8)] →
+                    JainFirst.Pairwise.NativeCylindricalTestWindow hR →
+                      (Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) →
+                        {ε : ℝ} →
+                          JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε →
+                            ↥JainFirst.Analysis.HilbertParameters → ℝ → ℝ → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.finite_cap : ∀ {J : Type} [Finite J] (b : J → ℝ),
+  (∀ (j : J), 0 < b j) → ∃ β > 0, ∀ (j : J), β < b j
+@JainFirst.Unconditional.SelectedGraphIntersection.edge_cap : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR)
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {ε η : ℝ},
+  (∀ (j : Option (V × Bool)),
+      JainFirst.Unconditional.OrdinaryStage.GenericHeightAxes G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j)
+        (axes j)) →
+    0 < ε →
+      ε < Real.pi →
+        ∀ {a : JainFirst.Dart E → JainFirst.Vec3},
+          JainFirst.Unconditional.SelectedGraphIntersection.EndHeight G φ edge hR η a →
+            ∃ β > 0,
+              ∀ (δ : ℝ),
+                0 < δ →
+                  δ < β →
+                    ∀ (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε)
+                      (aL : ↥JainFirst.Analysis.HilbertParameters),
+                      JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge G φ edge W axes F aL δ η
+@JainFirst.Unconditional.SelectedGraphIntersection.Ordinary : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] →
+      [DecidableEq E] →
+        (G : JainFirst.Graph V E) →
+          ((v : V) → Fin 3 ≃ G.Incident v) →
+            (Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) →
+              {ε : ℝ} →
+                JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε →
+                  ↥JainFirst.Analysis.HilbertParameters → ℝ → Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.ordinary_cap : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v)
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {ε : ℝ},
+  Nonempty E →
+    (∀ (j : Option (V × Bool)),
+        JainFirst.Unconditional.OrdinaryStage.GenericHeightAxes G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j)
+          (axes j)) →
+      0 < ε →
+        ε < Real.pi →
+          ∃ β > 0,
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ < β →
+                  ∀ (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε)
+                    (aL : ↥JainFirst.Analysis.HilbertParameters),
+                    JainFirst.Unconditional.SelectedGraphIntersection.Ordinary G φ axes F aL δ
+@JainFirst.Unconditional.SelectedGraphIntersection.joint_cap : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ} {hR : 0 < R}
+  [inst_3 : Fact (R < 1 / 8)] (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR)
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {ε η : ℝ},
+  Nonempty E →
+    (∀ (j : Option (V × Bool)),
+        JainFirst.Unconditional.OrdinaryStage.GenericHeightAxes G (JainFirst.Unconditional.FirstTorusOrder.orders G φ j)
+          (axes j)) →
+      0 < ε →
+        ε < Real.pi →
+          (∀ (e : E), ∃ a, JainFirst.Unconditional.SelectedGraphIntersection.EndHeight G φ e hR η a) →
+            ∃ β > 0,
+              ∀ (δ : ℝ),
+                0 < δ →
+                  δ < β →
+                    ∀ (F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε)
+                      (aL : ↥JainFirst.Analysis.HilbertParameters),
+                      δ < 1 ∧
+                        JainFirst.Unconditional.SelectedGraphIntersection.Ordinary G φ axes F aL δ ∧
+                          ∀ (e : E), JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge G φ e W axes F aL δ η
+@JainFirst.Unconditional.SelectedGraphIntersection.prepare : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] {a : JainFirst.Dart E → JainFirst.Vec3}
+  {U : Set (JainFirst.Dart E → ↑JainFirst.UnitSphere)}
+  {Q :
+    JainFirst.Unconditional.CylindricalEndData.EndFamily
+      (JainFirst.Native.Slice.Block.productStructure_compatible (JainFirst.Dart E))
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper hR edge)
+      (JainFirst.Unconditional.CylindricalEndData.Boundary.manuscriptUpper_compatible hR edge) a U}
+  (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) {ε η δ : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {axes : JainFirst.Dart E → JainFirst.Vec3}
+  (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ axes F aL)
+  (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G φ P δ),
+  JainFirst.Unconditional.StageRegularity.AllStripsRegular G φ P hw →
+    ∀ {p : ↥JainFirst.Analysis.HilbertParameters},
+      JainFirst.Unconditional.SelectedGraphIntersection.Picked G φ edge Q W p axes F aL δ →
+        JainFirst.Unconditional.SelectedGraphIntersection.Small η (JainFirst.Pairwise.splitTorusAxes G φ ε) →
+          JainFirst.Unconditional.SelectedGraphIntersection.Small η a →
+            JainFirst.Unconditional.FirstTorusOrder.Prepared G φ edge Q p F aL δ η
+@JainFirst.Unconditional.SelectedGraphIntersection.invariance : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (edge : E) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR) {ε η δ : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {rate : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi}
+  [rigid :
+    (i o :
+        JainFirst.Floer.HamiltonianChord (F.data aL) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+          (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+      Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+  [SimplyConnectedSpace (JainFirst.Dart E → ↑JainFirst.UnitSphere)],
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+    JainFirst.Unconditional.FirstTorusOrder.Simultaneous G φ η →
+      JainFirst.Unconditional.SelectedGraphIntersection.Tiny G φ η ε →
+        JainFirst.Unconditional.SelectedGraphIntersection.Ordinary G φ axes F aL δ →
+          JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge G φ edge W axes F aL δ η →
+            ∀ {k : Type} [inst : Field k] [CharP k 2] (f : E → kˣ),
+              JainFirst.Unconditional.FirstTorusOrder.Invariant G φ F aL f
+@JainFirst.Unconditional.SelectedGraphIntersection.hits : ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E]
+  [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ} {hR : 0 < R}
+  [inst_3 : Fact (R < 1 / 8)] (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR)
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {ε η : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi} (hb : G.Bridgeless),
+  JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+    ∀ (P : JainFirst.Unconditional.OrdinaryStage.OrdinaryStageFamily G φ (axes none) F aL)
+      (hw : JainFirst.Unconditional.SelectedWeight.StageWeight G φ P δ),
+      JainFirst.Unconditional.StageRegularity.AllStripsRegular G φ P hw →
+        δ < 1 →
+          (∀ (e : E), JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge G φ e W axes F aL δ η) →
+            JainFirst.Unconditional.SelectedBaseWitness.ZeroBase G hb φ P →
+              (G.vertexConstraint ∩ JainFirst.Graph.edgeConstraint E).Nonempty
+@JainFirst.Unconditional.SelectedGraphIntersection.with_polynomial : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : Fintype E] [inst_2 : DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) {R : ℝ}
+  {hR : 0 < R} [inst_3 : Fact (R < 1 / 8)] (W : JainFirst.Pairwise.NativeCylindricalTestWindow hR)
+  (axes : Option (V × Bool) → JainFirst.Dart E → JainFirst.Vec3) {ε η : ℝ}
+  {F : JainFirst.Pairwise.TrineAmbient.TrineKleinHilbertHeightFamily ε} {aL : ↥JainFirst.Analysis.HilbertParameters}
+  {rate δ : ℝ} {hε : 0 < ε} {hπ : ε < Real.pi},
+  G.Bridgeless →
+    ∀
+      [rigid :
+        (i o :
+            JainFirst.Floer.HamiltonianChord (F.data aL) (JainFirst.Pairwise.NativeTorusWeights.nativeLabels false)
+              (JainFirst.Pairwise.NativeTorusWeights.nativeLabels true)) →
+          Fintype (JainFirst.Floer.SplitProduct.IsolatedStrip i o)]
+      (e : E),
+      JainFirst.Pairwise.NativeBaseStage.OriginalLocalPacket ε hε hπ rate δ F aL →
+        JainFirst.Unconditional.FirstTorusOrder.Simultaneous G φ η →
+          JainFirst.Unconditional.SelectedGraphIntersection.Tiny G φ η ε →
+            δ < 1 →
+              JainFirst.Unconditional.SelectedGraphIntersection.Ordinary G φ axes F aL δ →
+                (∀ (e : E), JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge G φ e W axes F aL δ η) →
+                  (∃ c d,
+                      ∀ (x : Fin 3 → (JainFirst.Pairwise.GenericCirculation.Coeff E)ˣ),
+                        JainFirst.Unconditional.FirstTorusOrder.diagonal F aL x =
+                          JainFirst.Pairwise.VertexQuadratic.sixTerms c d ↑(x 0) ↑(x 1) ↑(x 2)) →
+                    (G.vertexConstraint ∩ JainFirst.Graph.edgeConstraint E).Nonempty
+JainFirst.Unconditional.SelectedGraphIntersection.SelectsLocal : Prop
+@JainFirst.Unconditional.SelectedGraphIntersection.with_selection : ∀ {V E : Type} [Fintype V] [inst : Fintype E]
+  [DecidableEq E] (G : JainFirst.Graph V E) (φ : (v : V) → Fin 3 ≃ G.Incident v) (e : E),
+  G.Bridgeless →
+    JainFirst.Unconditional.SelectedGraphIntersection.SelectsLocal →
+      (G.vertexConstraint ∩ JainFirst.Graph.edgeConstraint E).Nonempty
+@JainFirst.Unconditional.SelectedGraphIntersection.graph_intersection : ∀ {V E : Type} [Fintype V] [inst : Fintype E]
+  (G : JainFirst.Graph V E),
+  G.Loopless → G.Cubic → G.Bridgeless → (G.vertexConstraint ∩ JainFirst.Graph.edgeConstraint E).Nonempty
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termIV","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___unexpand_Option_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.small_bound","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_Option_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termSmall","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termSmall","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_2","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"JainFirst.Unconditional.SelectedGraphIntersection.ordinary_cap","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termHRef","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_Fact_out_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termPt_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termIV","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termHRef","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termHUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Joint___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Joint_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Bounds.0.JainFirst.Unconditional.SelectedGraphIntersection.small_bound._simp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_4","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"JainFirst.Unconditional.SelectedGraphIntersection.instSimplyConnectedSpaceForallDartElemVec3UnitSphere","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termHUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termBound__1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"JainFirst.Unconditional.SelectedGraphIntersection.invariance","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Select","name":"JainFirst.Unconditional.SelectedGraphIntersection.SelectsLocal._proof_2","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_Fact_out_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termHUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termBound_","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termBound__1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"JainFirst.Unconditional.SelectedGraphIntersection.hits","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Paper","name":"JainFirst.Unconditional.SelectedGraphIntersection.graph_intersection","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.edge_cap","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termPt","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.one_height","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.order_cap","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termSmall","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"JainFirst.Unconditional.SelectedGraphIntersection.with_polynomial","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction_0_JainFirst_Unconditional_SelectedGraphIntersection_termIdx_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termBound_","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termPt_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termIV","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termSmall_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termHRef_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.Picked._proof_1","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.Small","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.Tiny","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_7","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termIV_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termSmall_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termHRef_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection.termIdx","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge._proof_1","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termPt_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termSmall_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termBound__1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"JainFirst.Unconditional.SelectedGraphIntersection.prepare","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termIV_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termBound__1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termHRef","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termHUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_Fact_out_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_5","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termHUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"JainFirst.Unconditional.SelectedGraphIntersection.joint_cap","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termIV_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termBound_","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___unexpand_Fact_out_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.Picked._proof_2","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termHRef","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection.termIdx","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Select","name":"JainFirst.Unconditional.SelectedGraphIntersection.SelectsLocal._proof_1","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge._proof_3","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termSmall","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termHUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Joint___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_6","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termHRef_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termIdx","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.small_open","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Bounds.0.JainFirst.Floer.V4.sphereHeightComponent.eq_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection.term𝒪","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Joint___unexpand_Option_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Joint.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Joint___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Joint_0_JainFirst_Unconditional_SelectedGraphIntersection_termIdx_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termPt_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection.termF","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge._proof_2","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Select","name":"JainFirst.Unconditional.SelectedGraphIntersection.SelectsLocal","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_3","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_ModelWithCorners_pi_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Select","name":"JainFirst.Unconditional.SelectedGraphIntersection.with_selection","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_termHUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.Picked._proof_3","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termHUp_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.finite_cap","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termBound_","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___unexpand_JainFirst_Pairwise_GenericCirculation_circulation_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termIV","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"JainFirst.Unconditional.SelectedGraphIntersection.Picked._proof_4","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.heights","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection.termPt","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"JainFirst.Unconditional.SelectedGraphIntersection.EndHeight._proof_1","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection.termPt","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_JainFirst_Native_Slice_Block_productStructure_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.tiny_near_zero","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___unexpand_JainFirst_Unconditional_FirstTorusOrder_orders_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Obstruction","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Obstruction.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Obstruction_0_JainFirst_Unconditional_SelectedGraphIntersection_termF_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Joint","name":"JainFirst.Unconditional.SelectedGraphIntersection.Ordinary","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Height_0_JainFirst_Unconditional_SelectedGraphIntersection_term𝒪_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.ordinary_bound","private":false,"required":true}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection.termUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Height","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Height.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Height___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"JainFirst.Unconditional.SelectedGraphIntersection.ChosenEdge._proof_4","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":["propext","Classical.choice","Quot.sound"],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Bounds","name":"JainFirst.Unconditional.SelectedGraphIntersection.Small.eq_1","private":false,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___unexpand_JainFirst_Unconditional_CylindricalEndData_Boundary_manuscriptUpper_compatible_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termUp","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Prepare___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Prepare_0_JainFirst_Unconditional_SelectedGraphIntersection_termIV_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Prepare","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Prepare.0.JainFirst.Unconditional.SelectedGraphIntersection.termPt","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termHRef_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Edge","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Edge.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Edge___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Edge_0_JainFirst_Unconditional_SelectedGraphIntersection_termIdx_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_AXIOMS {"axioms":[],"module":"JainFirst.Unconditional.SelectedGraphIntersection.Picked","name":"_private.JainFirst.Unconditional.SelectedGraphIntersection.Picked.0.JainFirst.Unconditional.SelectedGraphIntersection._aux_JainFirst_Unconditional_SelectedGraphIntersection_Picked___macroRules__private_JainFirst_Unconditional_SelectedGraphIntersection_Picked_0_JainFirst_Unconditional_SelectedGraphIntersection_termSmall_1","private":true,"required":false}
+SELECTED_GRAPH_INTERSECTION_CHECKED 151 declarations, 108 private
