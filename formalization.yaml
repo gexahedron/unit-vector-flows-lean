@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Jain’s first conjecture on unit vector flows"
+  description: >-
+    Every finite bridgeless multigraph admits an S²-flow. For any prescribed
+    orientation, each edge can be assigned a unit vector in real Euclidean
+    three-space so that the incoming and outgoing sums agree at every vertex.
+    Loops, parallel edges and disconnected graphs are allowed. The proof reduces
+    to loopless cubic graphs and proves that the vertex and edge constraints
+    intersect in a product of two-spheres.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.SG]
+  msc2020: ["05C21", "53D40"]
+
+sources:
+  - title: "Unit vector flows"
+    authors: ["Kamal Jain"]
+    id: "https://www.openproblemgarden.org/op/unit_vector_flows"
+    type: "web discussion"
+    location: "First conjecture, Open Problem Garden, 7 March 2007"
+    relationship: formalizes
+    note: >-
+      Jain proposed the problem. The theorem proves the first conjecture,
+      which asks for a flow valued in the unit sphere in three-space.
+      The second conjecture concerns a separate antipodal labelling.
+  - title: "Graph Puzzles II.2-preview: S²-flows on bridgeless graphs (unfurled edition)"
+    authors: ["AI-Slop"]
+    contributors:
+      - name: "Nikolay Ulyanov"
+        role: "Communicator"
+    id: "https://github.com/gexahedron/unit-vector-flows-lean/blob/8d6ad53cf0b07b6a8b9f9c5be3e8a64e2575279e/paper/v2_simplified_main/s2_flows_bridgeless_graphs.pdf"
+    type: paper
+    location: "Repository edition v2, 12 December 2026, Theorem 1.1"
+    relationship: formalizes
+    note: >-
+      This is the version of the proof used here. AI-Slop is the byline
+      printed in the manuscript for AI-generated work. The theorem about
+      real algebraic coordinates is outside this submission.
+  - title: "Graph Puzzles II.2-preview: S²-flows on bridgeless graphs"
+    id: "https://hexagonmath.org/2611.01495v3"
+    type: paper
+    contributors:
+      - name: "Nikolay Ulyanov"
+        role: "Contributor"
+    relationship: background
+    note: >-
+      This earlier account records the AI-assisted discovery process.
+      Hexagon's version numbers are independent of the repository editions.
+  - title: "Group flow, complex flow, unit vector flow, and the (2+ε)-flow conjecture"
+    authors: ["Carsten Thomassen"]
+    id: "https://doi.org/10.1016/j.jctb.2014.02.012"
+    type: paper
+    relationship: background
+    note: "Graph-theoretic context for flows with unit vector values."
+  - title: "Graph Puzzles II.1: Counterexamples to Jain’s Second Unit Vector Flows Conjecture"
+    authors: ["Nikolay Ulyanov"]
+    id: "https://arxiv.org/abs/2603.23328"
+    type: paper
+    relationship: background
+    note: "Distinguishes the separate labelling conjecture from the flow problem."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+    relationship: builds-on
+    note: >-
+      The proof imports Tau Ceti and includes analytic and geometric work
+      credited to the Tau Ceti contributors. The Challenge imports only Mathlib.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7308d778fb017668cbed66cd6ebb2cd693f6d181/PaperLib/Combinatorics/NowhereZeroFlow/UnitVectorFlow.lean"
+    relationship: other
+    note: >-
+      This provides a related formulation as Graph.JainUnitVectorFlowConjecture.
+      The present statement uses labelled oriented edges and vertex cuts.
+      Neither the Challenge nor the Solution imports PaperLib.
+
+status:
+  scope: "The first conjecture for finite graphs in arbitrary vertex and edge universes."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: JainFirst.jainFirstConjecture
+      file: JainFirst/Unconditional/FinalTheorem/Main.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents developed and revised mathematical arguments, wrote Lean
+        modules, ran Lean and Lake, audited declarations and tracked proof
+        dependencies in the blueprint.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Fable 5.2"]
+      tool_setup: >-
+        Claude contributed Lean proofs and revisions in parallel with Codex.
+        The development history also records contributions as Quadradot.
+    - method: other
+      models: ["ChatGPT 6 pro", "Gemini Neon", "Claude Fable 5.2"]
+      tool_setup: >-
+        The earlier Hexagon account lists these tools for generating and
+        revising the informal proof. Individual passages are not attributed
+        to particular models.
+  notes: >-
+    Nikolay Ulyanov directed the project, selected the problem and coordinated
+    revisions and verification. AI systems produced the manuscript and Lean
+    code. The human project credit identifies responsibility for the project.
+    No complete human mathematical review is claimed.
+
+fidelity:
+  divergences: >-
+    No known gap between the compared statement and the first conjecture for
+    finite graphs. Orientations are arbitrary and fixed. The Boolean cut
+    condition says that no cut has exactly one crossing edge. A loop occurs
+    in both sums. The formal proof constructs the geometric data internally.
+    Only the main existence statement is compared. This does not certify
+    every argument or corollary in the prose, settle Tutte’s 5-flow conjecture
+    or establish priority.
+
+review:
+  status: self-assessed
+  notes: >-
+    Agent checks included a separately expanded statement and an axiom audit.
+    On the development revision, Comparator matched the statement and checked
+    the axioms. Its default kernel replay was stopped manually. Separate
+    con-leche and Nanoda checks accepted the same proof export. The README
+    links to the evidence. This release requires its own verification.
+    No independent human peer review is asserted.
+
+alignment:
+  namespace: JainFirst
+  statements:
+    - source: "Open Problem Garden, first conjecture, and the v2 manuscript, Theorem 1.1"
+      lean: JainFirst.jainFirstConjecture
+      module: JainFirst.Unconditional.FinalTheorem.Main
+      status: proved

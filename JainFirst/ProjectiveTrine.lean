@@ -1,0 +1,114 @@
+module
+
+public import JainFirst.TrineProjectiveHomology
+public import JainFirst.TrineTopology
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Cohomology
+import Mathlib.Algebra.Category.Grp.Injective
+import TauCeti.AlgebraicTopology.Cohomology.HomotopyInvariance
+import TauCeti.Geometry.Sphere.LinearIsometry
+import TauCeti.RepresentationTheory.SU2.Adjoint
+import TauCeti.Topology.Algebra.Quaternion.Unitary
+
+/-!
+# The projective topology of the rotation group
+
+The sphere in the real quaternions is homeomorphic to `SU(2)`. The fibres of the
+adjoint map to `SO(3)` consist of antipodal points. This identifies the rotation group
+with the real projective space used in Tau Ceti's cellular calculations.
+-/
+
+public section
+
+open AlgebraicTopology CategoryTheory Metric TauCeti
+open scoped Quaternion
+
+namespace JainFirst
+
+/-- The ordered trine is homeomorphic to three-dimensional real projective space. -/
+noncomputable def trineHomeomorphRealProjectiveThree : TrineLevel ≃ₜ RealProjectiveSpace 3 :=
+  trineHomeomorphSO3.trans realProjectiveThreeHomeomorphSpecialOrthogonal.symm
+
+section Homology
+
+variable {X : Type} [TopologicalSpace X]
+
+/-- The characteristic-two cohomology of a space identified with real projective three-space
+is one-dimensional from degree zero through three, and zero in higher degrees. -/
+theorem finrank_singularCohomology_of_realProjectiveThree (e : X ≃ₜ RealProjectiveSpace 3)
+    {K : Type} [Field K]
+    (hK : (2 : K) = 0) (d : ℕ) :
+    Module.finrank K ((TopCat.of X).singularCohomology (ModuleCat.of K K) K
+      (ModuleCat.of K K) d) = if d ≤ 3 then 1 else 0 := by
+  let h := e.toHomotopyEquiv.singularCohomologyIso (ModuleCat.of K K) K (ModuleCat.of K K) d
+  rw [← h.toLinearEquiv.finrank_eq]
+  exact RealProjectiveSpace.finrank_singularCohomology_of_two_eq_zero hK d
+
+/-- Cohomology above degree three vanishes in characteristic two. -/
+theorem subsingleton_singularCohomology_of_realProjectiveThree (e : X ≃ₜ RealProjectiveSpace 3)
+    {K : Type} [Field K]
+    (hK : (2 : K) = 0) {d : ℕ} (hd : 3 < d) :
+    Subsingleton ((TopCat.of X).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) d) := by
+  let h := e.toHomotopyEquiv.singularCohomologyIso (ModuleCat.of K K) K (ModuleCat.of K K) d
+  let : Subsingleton ((TopCat.of (RealProjectiveSpace 3)).singularCohomology
+      (ModuleCat.of K K) K (ModuleCat.of K K) d) :=
+    RealProjectiveSpace.subsingleton_singularCohomology_of_lt (.inl hK) _ hd
+  exact h.toLinearEquiv.toEquiv.symm.subsingleton
+
+/-- The multiplicative group of an algebraically closed field is divisible, hence an
+injective abelian group. -/
+theorem injective_units_module (K : Type) [Field K] [IsAlgClosed K] :
+    Injective (ModuleCat.of ℤ (Additive Kˣ)) := by
+  let : DivisibleBy (Additive Kˣ) ℕ := divisibleByOfSMulRightSurj _ _ fun {n} hn a ↦ by
+    obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (a.toMul : K) (Nat.pos_of_ne_zero hn)
+    have hz₀ : z ≠ 0 := fun h ↦ a.toMul.ne_zero (by simpa [h, hn] using hz.symm)
+    refine ⟨Additive.ofMul (Units.mk0 z hz₀), ?_⟩
+    change (Units.mk0 z hz₀) ^ n = a.toMul
+    exact Units.ext (by simpa only [Units.val_pow_eq_pow_val, Units.val_mk0] using hz)
+  let : DivisibleBy (Additive Kˣ) ℤ := AddGroup.divisibleByIntOfDivisibleByNat _
+  exact Module.injective_object_of_injective_module
+    (inj := (Module.Baer.of_divisible (Additive Kˣ)).injective)
+
+private theorem zero_of_two_nsmul_units {K : Type} [Field K] [CharP K 2] {u : Additive Kˣ}
+    (hu : (2 : ℕ) • u = 0) : u = 0 := by
+  change u.toMul ^ 2 = 1 at hu
+  change u.toMul = 1
+  apply Units.ext
+  apply CharTwo.sq_injective
+  simpa only [Units.val_pow_eq_pow_val, Units.val_one, one_pow] using
+    congrArg (fun z : Kˣ ↦ (z : K)) hu
+
+/-- The first two cohomology groups with coefficients in the underlying multiplicative group
+of an algebraically closed field of characteristic two vanish on real projective three-space. -/
+theorem subsingleton_singularCohomology_units_of_realProjectiveThree
+    (e : X ≃ₜ RealProjectiveSpace 3) (K : Type) [Field K] [CharP K 2] [IsAlgClosed K]
+    (d : ℕ) (hd : d = 1 ∨ d = 2) :
+    Subsingleton ((TopCat.of X).singularCohomology (ModuleCat.of ℤ ℤ) ℤ
+      (ModuleCat.of ℤ (Additive Kˣ)) d) := by
+  let H (i : ℕ) := ((singularHomologyFunctor (ModuleCat.{0} ℤ) i).obj
+    (ModuleCat.of ℤ ℤ)).obj (TopCat.of X)
+  let M := ModuleCat.of ℤ (Additive Kˣ)
+  let : Injective M := injective_units_module K
+  let kr := (TopCat.of X).singularKroneckerEquiv (R := ModuleCat.of ℤ ℤ) (M := M) ℤ d
+  let : Subsingleton (H d ⟶ M) := by
+    rcases hd with rfl | rfl
+    · let e₁ := singularHomologyOneIntOfRealProjectiveThree e
+      have hkill (x : H 1) : (2 : ℕ) • x = 0 := by
+        apply e₁.injective
+        rw [map_nsmul, map_zero]
+        exact (by decide : ∀ z : ZMod 2, (2 : ℕ) • z = 0) (e₁ x)
+      have hzero (f : H 1 ⟶ M) : f = 0 := by
+        apply ModuleCat.hom_ext
+        apply LinearMap.ext
+        intro x
+        change (f.hom x : Additive Kˣ) = 0
+        apply zero_of_two_nsmul_units
+        simpa only [map_nsmul, map_zero] using congrArg f.hom (hkill x)
+      exact ⟨fun f g ↦ (hzero f).trans (hzero g).symm⟩
+    · exact ⟨(isZero_singularHomologyTwoInt_of_realProjectiveThree e).eq_of_src⟩
+  exact kr.toEquiv.subsingleton
+
+end Homology
+
+end JainFirst
