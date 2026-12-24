@@ -62,7 +62,8 @@ theorem selectedCompactRelativeData_curvature_cost_bound
   have hcurv (z : R2) (x : (Dart E → UnitSphere)) :
       (selectedCompactRelativeData Qf Qr bf br T c).curvature z x =
         D.curvature z x - relativeScale T * P.curvature z x := by
-    exact curvature_perturbHamiltonian D K (relativeScale T) z x
+    exact curvature_perturbHamiltonian_direction D (cylindricalContinuationBetween A B)
+      K (relativeScale T) z x
   have hbound (z : R2) :
       |(selectedCompactRelativeData Qf Qr bf br T c).curvature z (v z)| ≤
         |D.curvature z (v z)| + |P.curvature z (v z)| := by

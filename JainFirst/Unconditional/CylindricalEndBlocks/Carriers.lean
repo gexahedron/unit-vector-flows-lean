@@ -73,35 +73,52 @@ variable {F H M : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 def chordTransport {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁') :
-    HamiltonianChord P₁ L₀ L₁ ≃ HamiltonianChord P₂ L₀' L₁' := by
-  subst hP h₀ h₁
-  exact Equiv.refl _
+    HamiltonianChord P₁ L₀ L₁ ≃ HamiltonianChord P₂ L₀' L₁' where
+  -- Keep the path literal. Only its endpoint and equation proofs need transport.
+  toFun x := ⟨x.val, by subst hP h₀ h₁; exact x.property⟩
+  invFun x := ⟨x.val, by subst hP h₀ h₁; exact x.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 @[simp] theorem chordTransport_val {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁') (x : HamiltonianChord P₁ L₀ L₁) :
-    (chordTransport hP h₀ h₁ x).val = x.val := by
-  subst hP h₀ h₁
-  rfl
+    (chordTransport hP h₀ h₁ x).val = x.val := rfl
+
+/-- Change the data and boundary labels without changing the continuous map. -/
+def relabelStrip {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
+    (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁')
+    {x y : HamiltonianChord P₁ L₀ L₁} (u : Strip P₁ x y) :
+    Strip P₂ (chordTransport hP h₀ h₁ x) (chordTransport hP h₀ h₁ y) where
+  map := u.map
+  atOutput := u.atOutput
+  atInput := u.atInput
+  atLower := by subst h₀; exact u.atLower
+  atUpper := by subst h₁; exact u.atUpper
+  smooth := u.smooth
+  equation := by subst hP; exact u.equation
+  finiteEnergy := by subst hP; exact u.finiteEnergy
 
 def stripTransport {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁')
     {x y : HamiltonianChord P₁ L₀ L₁} :
-    Strip P₁ x y ≃ₜ Strip P₂ (chordTransport hP h₀ h₁ x) (chordTransport hP h₀ h₁ y) := by
-  subst hP h₀ h₁
-  exact Homeomorph.refl _
+    Strip P₁ x y ≃ₜ Strip P₂ (chordTransport hP h₀ h₁ x) (chordTransport hP h₀ h₁ y) where
+  toFun := relabelStrip hP h₀ h₁
+  invFun v := relabelStrip hP.symm h₀.symm h₁.symm v
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by subst hP h₀ h₁; exact continuous_id
+  continuous_invFun := by subst hP h₀ h₁; exact continuous_id
 
 @[simp] theorem stripTransport_map {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁')
     {x y : HamiltonianChord P₁ L₀ L₁} (u : Strip P₁ x y) :
-    (stripTransport hP h₀ h₁ u).map = u.map := by
-  subst hP h₀ h₁
-  rfl
+    (stripTransport hP h₀ h₁ u).map = u.map := rfl
 
 def moduliTransport {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁')
     {x y : HamiltonianChord P₁ L₀ L₁} :
     StripModuli x y ≃ₜ StripModuli (chordTransport hP h₀ h₁ x) (chordTransport hP h₀ h₁ y) := by
-  subst hP h₀ h₁
+  subst h₁ h₀ hP
   exact Homeomorph.refl _
 
 @[simp] theorem moduliTransport_mk {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}
@@ -116,7 +133,7 @@ def isolatedTransport {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set 
     (hP : P₁ = P₂) (h₀ : L₀ = L₀') (h₁ : L₁ = L₁')
     {x y : HamiltonianChord P₁ L₀ L₁} :
     IsolatedStrip x y ≃ₜ IsolatedStrip (chordTransport hP h₀ h₁ x) (chordTransport hP h₀ h₁ y) := by
-  subst hP h₀ h₁
+  subst h₁ h₀ hP
   exact Homeomorph.refl _
 
 @[simp] theorem isolatedTransport_val {P₁ P₂ : StripData form} {L₀ L₀' L₁ L₁' : Set M}

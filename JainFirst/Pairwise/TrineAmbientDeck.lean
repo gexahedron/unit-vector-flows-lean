@@ -19,6 +19,8 @@ namespace JainFirst.Pairwise.TrineAmbient
 set_option backward.isDefEq.respectTransparency false
 
 local notation "IS" => 𝓘(ℝ, Space)
+local notation "E₃" => EuclideanSpace ℝ (Fin 2) ×
+  (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))
 local notation "I₃" => ModelWithCorners.prod (𝓡 2) (ModelWithCorners.prod (𝓡 2) (𝓡 2))
 
 /-- Translation in the three angle coordinates preserves the full source. -/
@@ -125,14 +127,16 @@ def fullSourceJ : SmoothAlmostComplexStructure IS ambientDomain :=
     Manifold.tangentSpaceOpenEquiv_apply, Manifold.tangentSpaceOpenEquiv_symm_apply,
     SmoothAlmostComplexStructure.toContMDiff_apply, AlmostComplexStructure.constSmooth_apply]
 
+-- Give both vector equalities the common model space explicitly. Otherwise the kernel
+-- may compare the two base points before unfolding TangentSpace during export replay.
 /-- The actual native map satisfies the tangent compatibility required by
 Tau Ceti's smooth almost-complex descent theorem. -/
 theorem fullSourceJ_respects_fibres {z w : ambientDomain}
     (v : TangentSpace IS z) (v' : TangentSpace IS w)
     (h : ambientMap z=ambientMap w)
-    (hv : mfderiv IS I₃ ambientMap z v=mfderiv IS I₃ ambientMap w v') :
-    mfderiv IS I₃ ambientMap z (fullSourceJ z v)=
-      mfderiv IS I₃ ambientMap w (fullSourceJ w v') := by
+    (hv : @Eq E₃ (mfderiv IS I₃ ambientMap z v) (mfderiv IS I₃ ambientMap w v')) :
+    @Eq E₃ (mfderiv IS I₃ ambientMap z (fullSourceJ z v))
+      (mfderiv IS I₃ ambientMap w (fullSourceJ w v')) := by
   obtain ⟨s,t,u,hs,ht,hu,he⟩ := ambientMap_fibre_translation h
   apply SmoothAlmostComplexStructure.mfderiv_apply_eq_of_deck fullSourceJ
     (ambientMap_derivative_injective w) he

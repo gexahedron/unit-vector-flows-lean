@@ -245,7 +245,9 @@ theorem endEscape_endVisits_of_straightened {a : Dart E → Vec3} {U : Set Mₛ}
     (hEsc : ∀ (input output : EndChord G edge hR A i) (u : Strip A input output), u.Nonstationary →
       ∃ z ∈ Floer.openStrip, (v u) z ∉ U) :
     EndEscape G edge hRef upper hUpper hR a U A i ∧ EndVisits G edge hRef upper hUpper hR a U A i := by
-  have hHam : (P a i).hamiltonian = (P a (∅, false)).hamiltonian := rfl
+  have hHam : (P a i).hamiltonian = (P a (∅, false)).hamiltonian := by
+    ext z
+    exact Eq.refl (sphereProductHeight a z.2)
   have hFree : chordFlowFreeTarget A U = endFreeRegion hRef upper hUpper a U := by
     change chordFlowFreeTarget A U = chordFlowFreeTarget (P a (∅, false)) U
     unfold chordFlowFreeTarget

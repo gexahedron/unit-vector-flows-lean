@@ -122,7 +122,7 @@ theorem exists_mixedStageCompatibleCore_spatialStripTube (δ : ℝ) (hδ : 0 ≤
       exact mixedStageCompatibleCoreSpatialCompactTube_boundary G φ axes u T side s z hz.1
     have ha : a ∈ Planes side s := hSide b side s
     have hBall : a ∈ ball (0 : Fibre) r := S.value_ball hb ⟨w, hw⟩
-    have hFrame : (S.frame b w : Fibre ≃L[ℝ] Fibre) = (e q a hBall).symm :=
+    have hFrame : @Eq (Fibre ≃L[ℝ] Fibre) (S.frame b w) (e q a hBall).symm :=
       S.frame_eq_tubeFrame hb hw
     have hVal : stripMap (S.map b) w = K (q, a) := S.stripMap_eq_tube hb hw
     have hFibre := spatialFiberBoundary_tangentAt Z hZ.2.1.isSmoothEmbedding

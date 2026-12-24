@@ -55,7 +55,8 @@ theorem selectedCompactRelativeData_signed_curvature {T : ℝ} (hT : 1 < T)
       D.curvature z x - relativeScale T *
         ((cylindricalContinuationBetween A B).withDirectionHamiltonian
           (Qf.family.perturbation c)).curvature z x :=
-    curvature_perturbHamiltonian D (Qf.family.perturbation c) (relativeScale T) z x
+    curvature_perturbHamiltonian_direction D (cylindricalContinuationBetween A B)
+      (Qf.family.perturbation c) (relativeScale T) z x
   rw [hpert]
   by_cases hz : z.1 < 0
   · have hz' : z.1 < T := by linarith

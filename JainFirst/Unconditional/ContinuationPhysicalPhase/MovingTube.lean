@@ -67,6 +67,21 @@ variable {rW : ℝ} {hrW : 0 < rW} {W : NativeCylindricalTestWindow hrW}
   {x y : HamiltonianChord P L₀ L₁}
   {C : ChordFlowCoordinates P L₀ L₁ x.val V}
 
+local notation "Sq" => (ChordInterval × ChordInterval)
+
+-- Read the clock and the centre before specializing to either preglue.
+private theorem physical_parts
+    {c : C(ChordInterval, ℝ)} {center : C(Sq, Target)}
+    {A : C(Sq, Fibre →L[ℝ] Amb)} {f : C(Sq, Point × (ℝ × Base))}
+    (h : f = compactContinuationPhysicalFeature forward c
+      (cobordismFixedBoundaryFeature (cobordismFixedBoundary_fullAmbientInclusion D) center A))
+    (q : Sq) :
+    (f q).2.1 = taperedGaugeClock forward q ∧
+    (f q).2.2.1 = q.2.val ∧
+    (f q).2.2.2.1 = cobordismFixedBoundary_fullAmbientInclusion D (center q) := by
+  subst f
+  exact ⟨rfl, rfl, rfl⟩
+
 section Negative
 
 variable {input : C(ChordInterval, (CobordismFixedBoundaryAmbient (D → UnitSphere)))}
@@ -100,21 +115,14 @@ theorem negative_moving_end_tube_comparison
     ← (T.frames R hR).readout_tube (negativeEndPoint R z)
       (negativeEndPoint_closed R hz) v hvA]
   simp only [T.readout_eq, continuationPhysicalReadout]
+  have a := physical_parts (T.features_eq S hS) (negativeEndSquare S z)
+  have b := physical_parts (T.features_eq R hR) (negativeEndSquare R z)
   apply congrArg₂ (planarGaugeAmbientMotion W)
-  · rw [T.features_eq S hS, T.features_eq R hR]
-    exact negative_moving_taper_comparison T R S hR hS z hRz hSz
+  · exact a.1.trans ((negative_moving_taper_comparison T R S hR hS z hRz hSz).trans b.1.symm)
   · apply hNatural
-    · rw [T.features_eq S hS, T.features_eq R hR]
-      rfl
-    · rw [T.features_eq S hS, T.features_eq R hR]
-      change cobordismFixedBoundary_fullAmbientInclusion D
-          (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u S)
-            (negativeEndSquare S z)) =
-        cobordismFixedBoundary_fullAmbientInclusion D
-          (planarGaugePullbackCenter W forward (negativeBreakingPreglue C w u R)
-            (negativeEndSquare R z))
-      exact congrArg (cobordismFixedBoundary_fullAmbientInclusion D)
-        (negative_moving_pullback_comparison T R S hR hS z hz hRz hSz)
+    · exact a.2.1.trans b.2.1.symm
+    · exact a.2.2.trans ((congrArg (cobordismFixedBoundary_fullAmbientInclusion D)
+        (negative_moving_pullback_comparison T R S hR hS z hz hRz hSz)).trans b.2.2.symm)
     · exact negative_moving_end_ambient_comparison T R S hR hS z₀ z
         hz₀ hz hR₀ hS₀ hRz hSz v
 
@@ -153,21 +161,14 @@ theorem positive_moving_end_tube_comparison
     ← (T.frames R hR).readout_tube (positiveEndPoint R z)
       (positiveEndPoint_closed R hz) v hvA]
   simp only [T.readout_eq, continuationPhysicalReadout]
+  have a := physical_parts (T.features_eq S hS) (positiveEndSquare S z)
+  have b := physical_parts (T.features_eq R hR) (positiveEndSquare R z)
   apply congrArg₂ (planarGaugeAmbientMotion W)
-  · rw [T.features_eq S hS, T.features_eq R hR]
-    exact positive_moving_taper_comparison T R S hR hS z hRz hSz
+  · exact a.1.trans ((positive_moving_taper_comparison T R S hR hS z hRz hSz).trans b.1.symm)
   · apply hNatural
-    · rw [T.features_eq S hS, T.features_eq R hR]
-      rfl
-    · rw [T.features_eq S hS, T.features_eq R hR]
-      change cobordismFixedBoundary_fullAmbientInclusion D
-          (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u S)
-            (positiveEndSquare S z)) =
-        cobordismFixedBoundary_fullAmbientInclusion D
-          (planarGaugePullbackCenter W forward (positiveBreakingPreglue C w u R)
-            (positiveEndSquare R z))
-      exact congrArg (cobordismFixedBoundary_fullAmbientInclusion D)
-        (positive_moving_pullback_comparison T R S hR hS z hz hRz hSz)
+    · exact a.2.1.trans b.2.1.symm
+    · exact a.2.2.trans ((congrArg (cobordismFixedBoundary_fullAmbientInclusion D)
+        (positive_moving_pullback_comparison T R S hR hS z hz hRz hSz)).trans b.2.2.symm)
     · exact positive_moving_end_ambient_comparison T R S hR hS z₀ z
         hz₀ hz hR₀ hS₀ hRz hSz v
 

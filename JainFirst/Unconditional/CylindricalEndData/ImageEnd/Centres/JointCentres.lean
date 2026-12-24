@@ -131,7 +131,9 @@ theorem Centres.isCompact_imageFrozenSet (a : D → Vec3) (U : Set Pt) :
 theorem Centres.chordFlow_member {a : D → Vec3} {U : Set Pt} (Q : EndFamily hJ₀ Up hUp a U)
     (s : Finset E) (p : Λ) :
     chordFlow (Q.data p (imageIndex edge s)) = chordFlow (P a (∅, false)) :=
-  finalFrame_chordFlow_eq (Q.sameHamiltonian p (imageIndex edge s))
+  finalFrame_chordFlow_eq ((Q.sameHamiltonian p (imageIndex edge s)).trans (by
+    ext z
+    exact Eq.refl (sphereProductHeight a z.2)))
 
 /-- Off the frozen set (and at the base parameter) all final-frame members agree. -/
 theorem Centres.imageFinal_frozen {a : D → Vec3} {U : Set Pt} (Q : EndFamily hJ₀ Up hUp a U)

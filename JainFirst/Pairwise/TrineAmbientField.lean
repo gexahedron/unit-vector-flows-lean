@@ -78,8 +78,8 @@ theorem contMDiffOn_fullLocalField (J₀ : SmoothAlmostComplexStructure I₃ Tri
       (hq.localInverse_open_source.mem_nhds hq.localInverse_mem_source)
   filter_upwards [hev] with p hp
   have hqs : ambientMap (s p.proj)=p.proj := hq.localInverse_right_inv hp
-  have hchain : mfderiv IS I₃ ambientMap (s p.proj)
-      (mfderiv I₃ IS s p.proj p.2)=p.2 := by
+  have hchain : @Eq E₃ (mfderiv IS I₃ ambientMap (s p.proj)
+      (mfderiv I₃ IS s p.proj p.2)) p.2 := by
     have hid : ambientMap ∘ s =ᶠ[𝓝 p.proj] id :=
       eventuallyEq_of_mem (hq.localInverse_open_source.mem_nhds hp)
         hq.localInverse_eqOn_right
@@ -91,7 +91,7 @@ theorem contMDiffOn_fullLocalField (J₀ : SmoothAlmostComplexStructure I₃ Tri
     rw [hid.mfderiv_eq,mfderiv_id] at h
     exact h.symm
   have key (a : ambientDomain) (b : TangentSpace IS a)
-      (ha : ambientMap a=p.proj) (hb : mfderiv IS I₃ ambientMap a b=p.2) :
+      (ha : ambientMap a=p.proj) (hb : @Eq E₃ (mfderiv IS I₃ ambientMap a b) p.2) :
       (⟨p.proj,fullLocalField J₀ p.proj p.2⟩ : TangentBundle I₃ TrineProduct)=
       ⟨ambientMap a,mfderiv IS I₃ ambientMap a (fullSourceJ a b)⟩ := by
     cases p with | mk x V =>

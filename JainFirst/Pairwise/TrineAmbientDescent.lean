@@ -51,9 +51,9 @@ theorem fullCover_derivative (z : ambientDomain) (v : TangentSpace IS z) :
 theorem fullCover_respects (z w : ambientDomain)
     (v : TangentSpace IS z) (v' : TangentSpace IS w)
     (h : fullCover z=fullCover w)
-    (hv : mfderiv IS I₃ fullCover z v=mfderiv IS I₃ fullCover w v') :
-    mfderiv IS I₃ fullCover z (fullSourceJ z v)=
-      mfderiv IS I₃ fullCover w (fullSourceJ w v') := by
+    (hv : @Eq E₃ (mfderiv IS I₃ fullCover z v) (mfderiv IS I₃ fullCover w v')) :
+    @Eq E₃ (mfderiv IS I₃ fullCover z (fullSourceJ z v))
+      (mfderiv IS I₃ fullCover w (fullSourceJ w v')) := by
   simp only [fullCover_derivative] at hv ⊢
   exact fullSourceJ_respects_fibres v v' (congrArg Subtype.val h) hv
 
@@ -61,14 +61,14 @@ theorem fullCover_respects (z w : ambientDomain)
 neighbourhood. No angular-overlap certificate is an input. -/
 def fullTargetJ : SmoothAlmostComplexStructure I₃ fullTarget :=
   SmoothAlmostComplexStructure.descend fullCover_localDiffeomorph fullCover_surjective
-    fullSourceJ (fun {_ _} v v' h hv ↦ fullCover_respects _ _ v v' h hv)
+    fullSourceJ (fun {z w} ↦ fullCover_respects z w)
 
 theorem fullTargetJ_transport (z : ambientDomain) (v : TangentSpace IS z) :
     fullTargetJ (fullCover z) (mfderiv IS I₃ fullCover z v)=
       mfderiv IS I₃ fullCover z (fullLinearJ v) := by
   simpa only [fullTargetJ,fullSourceJ_apply] using SmoothAlmostComplexStructure.descend_apply_mfderiv
     fullCover_localDiffeomorph fullCover_surjective fullSourceJ
-      (fun {_ _} a b h hv ↦ fullCover_respects _ _ a b h hv) z v
+      (fun {z w} ↦ fullCover_respects z w) z v
 
 def fullTargetForm : SmoothTwoForm I₃ fullTarget :=
   SmoothForm.mpullback (Subtype.val : fullTarget → TrineProduct)

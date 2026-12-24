@@ -8,6 +8,7 @@ public import JainFirst.Floer.IsolatedStripCore
 public import JainFirst.Floer.StripOrbitEnergy
 import all JainFirst.Unconditional.SelectedSection.Interfaces
 import all JainFirst.NativeInterface.V2.Strips
+import all JainFirst.Pairwise.NativeSelectedStageSmoothZeroCoordinates
 
 /-!
 # The actual index and energy of every selected isolated orbit
@@ -78,7 +79,7 @@ theorem selectedStage_index_one_of_isolated
   obtain ⟨Q, N, hN, hN₀, hNQ, q, hq, hqInj, hq₀⟩ :=
     exists_selectedStage_nativeForwardSlice G φ P hw hs u hn
   have hSmooth : ContDiffOn ℝ ∞ C.chart.sectionMap C.chart.region :=
-    C.realized.2.2.2.2.2.2.2.1
+    NativeSelectedStageSmooth.realized_section_smooth C.chart C.realized
   have hSec : ContDiffOn ℝ 1 C.chart.sectionMap N :=
     (hSmooth.mono (hNQ.trans Q.window_region)).of_le (by simp)
   have hIso : IsOpen ({q ⟨⟨0, map_zero Q.slice⟩, hN₀, C.chart_centre.2.2⟩} :

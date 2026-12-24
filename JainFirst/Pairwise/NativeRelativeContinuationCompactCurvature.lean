@@ -43,6 +43,15 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {form : SmoothTwoForm I M}
 
 omit [FiniteDimensional ℝ E] in
+/-- Direction curvature only depends on the Hamiltonian `K`. We can read it
+on the fixed cylindrical datum even when the perturbed datum moves with the neck. -/
+theorem curvature_perturbHamiltonian_direction (D D₀ : ContinuationData form)
+    (K : ContinuationHamiltonian I M) (r : ℝ) (z : R2) (x : M) :
+    (D.perturbHamiltonian K r).curvature z x =
+      D.curvature z x - r * (D₀.withDirectionHamiltonian K).curvature z x :=
+  curvature_perturbHamiltonian D K r z x
+
+omit [FiniteDimensional ℝ E] in
 /-- Local equality to the same translated Hamiltonian gives equality of
 its actual source derivative, with the original target point retained. -/
 theorem curvature_eq_of_eventually_translated_hamiltonian

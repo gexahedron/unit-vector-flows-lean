@@ -159,13 +159,15 @@ theorem negativeMovingFeatures_eq_smoothReadout (R : Ici T.start) :
       smoothReadoutMap (movingPhysicalFeatureReadout W (sphereCoords (w.map (mid,mid))))
         (contDiff_movingPhysicalFeatureReadout W (sphereCoords (w.map (mid,mid))))
         ((movingFixedClocks T.clock forward).prodMk (negativeMovingCoreFeatures T R)) := by
+  refine (T.features_eq R R.property).trans ?_
+  rewrite [← T.preglue_mid R R.property]
   apply ContinuousMap.ext
   intro q
-  have hm := T.features_frame R R.property q
-  rw [T.features_eq R R.property] at hm ⊢
-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext
-    (planarGaugeAmbientMotion_inclusion W (-taperedGaugeClock forward q)
-      (negativeBreakingPreglue C w u R q)).symm hm)))
+  let v := negativeBreakingPreglue C w u R
+  let m := movingAssemble (sphereCoords (v (mid, mid))) ((T.field R R.property).matrixMap q)
+  exact congrArg (fun y : Amb ↦
+    (((T.clock q.1, q.2.val), (taperedGaugeClock forward q, (q.2.val, y, m))) : Feature))
+    (planarGaugeAmbientMotion_inclusion W (-taperedGaugeClock forward q) (v q)).symm
 
 /-- Uniform first-jet convergence of the actual retained physical negative
 moving family. All geometric regularity is supplied by the existing end jets
@@ -206,13 +208,15 @@ theorem positiveMovingFeatures_eq_smoothReadout (R : Ici T.start) :
       smoothReadoutMap (movingPhysicalFeatureReadout W (sphereCoords (w.map (mid,mid))))
         (contDiff_movingPhysicalFeatureReadout W (sphereCoords (w.map (mid,mid))))
         ((movingFixedClocks T.clock forward).prodMk (positiveMovingCoreFeatures T R)) := by
+  refine (T.features_eq R R.property).trans ?_
+  rewrite [← T.preglue_mid R R.property]
   apply ContinuousMap.ext
   intro q
-  have hm := T.features_frame R R.property q
-  rw [T.features_eq R R.property] at hm ⊢
-  exact Prod.ext rfl (Prod.ext rfl (Prod.ext rfl (Prod.ext
-    (planarGaugeAmbientMotion_inclusion W (-taperedGaugeClock forward q)
-      (positiveBreakingPreglue C w u R q)).symm hm)))
+  let v := positiveBreakingPreglue C w u R
+  let m := movingAssemble (sphereCoords (v (mid, mid))) ((T.field R R.property).matrixMap q)
+  exact congrArg (fun y : Amb ↦
+    (((T.clock q.1, q.2.val), (taperedGaugeClock forward q, (q.2.val, y, m))) : Feature))
+    (planarGaugeAmbientMotion_inclusion W (-taperedGaugeClock forward q) (v q)).symm
 
 theorem tendstoUniformlyOn_positiveMovingFeatureJet
     (hT : PositiveMovingFormula W forward T) (hH : ∀ t y, P.hamiltonian (t,y) = 0)

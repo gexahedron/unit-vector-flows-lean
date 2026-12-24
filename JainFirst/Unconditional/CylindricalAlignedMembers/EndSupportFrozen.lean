@@ -34,6 +34,7 @@ set_option linter.unusedSectionVars false
 variable {E : Type} [Fintype E] [DecidableEq E]
 
 local notation "Full" => (Dart E → UnitSphere)
+local notation "Fibre" => (Dart E → EuclideanSpace ℝ (Fin 2))
 local notation "Ifull" => sphereProductModel (Dart E)
 local notation "σ" => sphereProductForm (Dart E)
 local notation "hσ" => sphereProductForm_isSymplectic (Dart E)
@@ -55,27 +56,24 @@ theorem finalFrame_tangentEndomorphism_eq_of_hamiltonian
     (chordFinalFrameData A hσ).complexStructure.tangentEndomorphism (t, x) =
       (chordFinalFrameData B hσ).complexStructure.tangentEndomorphism (t, x) := by
   have hFlow := chordFlow_eq_of_hamiltonian hH
-  have he : chordFinalFrameTransport A (hσ).isNondegenerate x t =
-      chordFinalFrameTransport B (hσ).isNondegenerate x t := by
-    ext v
-    calc
-      _ = mfderiv Ifull Ifull (chordFlow A 1 t) x v :=
-        chordFinalFrameTransport_apply A (hσ).isNondegenerate x t v
-      _ = mfderiv Ifull Ifull (chordFlow B 1 t) x v :=
-        congrArg (fun f : Full → Full ↦
-          (mfderiv Ifull Ifull f x v : Dart E → EuclideanSpace ℝ (Fin 2)))
-          (congrFun (congrFun hFlow 1) t)
-      _ = _ := (chordFinalFrameTransport_apply B (hσ).isNondegenerate x t v).symm
+  -- Use the common model fibre when comparing maps over different flow expressions.
+  let e (C : StripData σ) : Fibre ≃L[ℝ] Fibre := chordFinalFrameTransport C (hσ).isNondegenerate x t
+  let J (C : StripData σ) (y : Full) : Fibre →L[ℝ] Fibre :=
+    C.complexStructure.tangentEndomorphism (t, y)
+  have he : e A = e B := by
+    apply ContinuousLinearEquiv.ext
+    funext w
+    have hd := congrArg (fun f : Full → Full ↦ (mfderiv Ifull Ifull f x w : Fibre))
+      (congrFun (congrFun hFlow 1) t)
+    exact Eq.trans (α := Fibre) (chordFinalFrameTransport_apply A (hσ).isNondegenerate x t w)
+      (hd.trans (chordFinalFrameTransport_apply B (hσ).isNondegenerate x t w).symm)
   ext v
   change (chordFinalFrameFamily A (hσ).isNondegenerate).tangentEndomorphism (t, x) v =
     (chordFinalFrameFamily B (hσ).isNondegenerate).tangentEndomorphism (t, x) v
   rw [chordFinalFrameFamily_apply, chordFinalFrameFamily_apply]
-  change (chordFinalFrameTransport A (hσ).isNondegenerate x t).symm
-    (A.complexStructure.tangentEndomorphism (t, chordFlow A 1 t x)
-      (chordFinalFrameTransport A (hσ).isNondegenerate x t v)) =
-    (chordFinalFrameTransport B (hσ).isNondegenerate x t).symm
-      (B.complexStructure.tangentEndomorphism (t, chordFlow B 1 t x)
-        (chordFinalFrameTransport B (hσ).isNondegenerate x t v))
+  change (e A).symm (J A (chordFlow A 1 t x) (e A v)) =
+    (e B).symm (J B (chordFlow B 1 t x) (e B v))
+  change J A (chordFlow B 1 t x) = J B (chordFlow B 1 t x) at hJ
   rw [he, hFlow, hJ]
 
 variable

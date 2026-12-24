@@ -76,8 +76,13 @@ private theorem patchRectangleClass_const {L : Bool → Set M} (q : M) (hq : q �
   have hC : patchRectangleChain (ContinuousMap.const (ℝ × ℝ) q) a b c d = 0 := by
     unfold patchRectangleChain
     apply sub_eq_zero.mpr
+    -- Both affine triangles are the same constant simplex, independently of the vertices.
+    have h (v w : Fin (2 + 1) → ℝ × ℝ) :
+        affineSimplex (ContinuousMap.const (ℝ × ℝ) q) v =
+          affineSimplex (ContinuousMap.const (ℝ × ℝ) q) w :=
+      ContinuousMap.ext fun _ ↦ rfl
     unfold affineChain
-    congr 1
+    exact congrArg _ (h ![(a, c), (b, c), (b, d)] ![(a, c), (a, d), (b, d)])
   have hSide : traceBoundary L false (ContinuousMap.const (ℝ × ℝ) q) c (fun _ ↦ hq) =
       traceBoundary L false (ContinuousMap.const (ℝ × ℝ) q) d (fun _ ↦ hq) :=
     ContinuousMap.ext fun _ ↦ rfl

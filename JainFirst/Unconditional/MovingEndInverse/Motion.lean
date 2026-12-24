@@ -116,17 +116,22 @@ variable {planes : Bool → ℝ → Submodule ℝ
 open JainFirst.Unconditional.ContinuationBreakingPreglue
 open JainFirst.Unconditional.RelativeIdentityRegularity
 
+private theorem movingTube_apply (T₁ : ℝ) (z : Point) (v : Fibre) :
+    (relativeMovingTube W forward S T₀ T₁).tube (z, v) =
+      sectionGaugeMotion W forward T₀ T₁ (stripParameter z.1, chordParameter z.2)
+        (S.tube (z, v)) := rfl
+
 theorem member_gauge_comp (T₁ T₂ : ℝ) :
     relativeMovingTube W forward (relativeMovingTube W forward S T₀ T₁) T₁ T₂ =
       relativeMovingTube W forward S T₀ T₂ := by
-  refine spatialTube_eq_of_coordinates _ _ rfl rfl ?_ ?_
-  · funext p
-    rcases p with ⟨z,x⟩
-    exact sectionGaugeMotion_comp W forward T₀ T₁ T₂
-      (stripParameter z.1,chordParameter z.2) (S.tube (z,x))
-  · funext p
-    rcases p with ⟨q,x⟩
-    exact sectionGaugeMotion_comp W forward T₀ T₁ T₂ q (S.compactTube (q,x))
+  refine spatialTube_eq_of_coordinates _ _ ?_ ?_ ?_ ?_
+  · simp only [relativeMovingTube_value]
+  · simp only [relativeMovingTube_radius]
+  · funext ⟨z, v⟩
+    rw [movingTube_apply, movingTube_apply, movingTube_apply, sectionGaugeMotion_comp]
+  · funext ⟨q, v⟩
+    rw [relativeMovingTube_compactTube, relativeMovingTube_compactTube,
+      relativeMovingTube_compactTube, sectionGaugeMotion_comp]
 
 variable {planes' : Bool → ℝ → Submodule ℝ
     ((ℂ × (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))) ×

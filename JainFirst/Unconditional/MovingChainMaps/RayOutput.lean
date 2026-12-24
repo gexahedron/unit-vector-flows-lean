@@ -369,9 +369,7 @@ theorem compare_negative_ray
     exact hn
   have heq : profile WB d 0 chordStart =
       NativeCylindricalSelectedComparison.movingProfile WB d (endTime false) := by
-    rw [actual_profile W d]
-    have h := moving_profile_at W d false
-    cases d <;> exact h.symm
+    exact (actual_profile W d).trans (movingProfile_start_eq WB d).symm
   obtain ⟨sel',hr,hk'⟩ := compare_profile_index hQ W s p b δ (LoReg d) (smoothAt d false)
     heq (sel d) (hSel d) v₀ (asLevel u) hm hk
   obtain ⟨B,hB,hInv⟩ := (hp i j.1 j.2.1.val j.2.1.property).1 o u hu sel' hr hk'

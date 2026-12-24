@@ -170,8 +170,11 @@ theorem moving_profile_at (d j : Bool) :
     NativeCylindricalSelectedComparison.movingProfile WB d (endTime j) =
       if d = j then (WB).incomingProfile else (WB).outgoingProfile := by
   cases j
-  · cases d <;> exact movingProfile_start_eq WB _
-  · cases d <;> exact movingProfile_finish_eq WB _
+  · have swap (t : Bool) (x y : ℝ → ℝ) :
+        (if t then x else y) = (if t = false then y else x) := by
+      cases t <;> rfl
+    exact (movingProfile_start_eq WB d).trans (swap d _ _)
+  · exact movingProfile_finish_eq WB d
 
 include hQ in
 theorem moving_support_at (d j : Bool) : (loAt d j).support = Track d (endTime j) :=

@@ -64,6 +64,16 @@ local notation "μ" => (volume.restrict Floer.openStrip : Measure Point)
 
 local instance : Fact ((1 : ℝ≥0∞) ≤ 4) := ⟨by norm_num⟩
 
+-- Project before specializing the full chart realization to the sphere product.
+private theorem realized_weight_pos
+    {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {form : SmoothTwoForm I M} {A : StripData form} {L₀ L₁ : Set M}
+    {i o : HamiltonianChord A L₀ L₁} {δ : ℝ} {lower upper : BraneData I M}
+    (c : StripSectionChart A i o 4 δ) (h : c.SectionRealized A i o lower upper) :
+    0 < δ := h.2.2.2.1
+
 variable (axes : Dart E → Vec3) {A : StripData (sphereProductForm (Dart E))} {stage : Finset E}
   (m₀ : MixedStageCompatibleCoreMap G stage) {i o : mixedStageChord G A stage}
   (u : Strip A i o) {δ : ℝ}
@@ -166,7 +176,7 @@ theorem exists_mixedStageOffCentre_frameMaps :
   obtain ⟨hDom, hDom', ⟨hSmooth, hValue, hJet⟩, ⟨hSmooth', hValue', hJetInv⟩⟩ :=
     mixedStageOffCentre_frameChange_memLp G φ axes m₀ u T₀ bg₀ hbg₀ S₀ hS₀ W₀ hDom₀ hBg₀ b hb
       hMap C
-  have hδ : 0 ≤ δ := C.realized.2.2.2.1.le
+  have hδ : 0 ≤ δ := (realized_weight_pos C.chart C.realized).le
   have hbR := S₀.core_subset_region hb
   have hcR := C.tube.core_subset_region C.tube.zero_mem_core
   have hMap' : S₀.map b = C.tube.map 0 := hMap.trans C.map_zero.symm

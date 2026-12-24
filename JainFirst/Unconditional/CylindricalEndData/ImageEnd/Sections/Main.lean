@@ -92,23 +92,24 @@ theorem chordFinalFrameData_tangentEndomorphism_eq {A B : StripData σ}
     (chordFinalFrameData A hσ).complexStructure.tangentEndomorphism (t, x) =
       (chordFinalFrameData B hσ).complexStructure.tangentEndomorphism (t, x) := by
   have hFlow : chordFlow A = chordFlow B := chordFlow_eq_of_hamiltonian hH
-  have he : chordFinalFrameTransport A hω x t = chordFinalFrameTransport B hω x t := by
-    ext w
-    calc
-      _ = mfderiv Iₛ Iₛ (chordFlow A 1 t) x w := chordFinalFrameTransport_apply A hω x t w
-      _ = mfderiv Iₛ Iₛ (chordFlow B 1 t) x w :=
-        congrArg (fun f : ℝ → ℝ → Pt → Pt ↦ (mfderiv Iₛ Iₛ (f 1 t) x w : Fibre)) hFlow
-      _ = _ := (chordFinalFrameTransport_apply B hω x t w).symm
+  -- Use the common model fibre when comparing maps over different flow expressions.
+  let e (C : StripData σ) : Fibre ≃L[ℝ] Fibre := chordFinalFrameTransport C hω x t
+  let J (C : StripData σ) (y : Pt) : Fibre →L[ℝ] Fibre :=
+    C.complexStructure.tangentEndomorphism (t, y)
+  have he : e A = e B := by
+    apply ContinuousLinearEquiv.ext
+    funext w
+    have hd := congrArg (fun f : Pt → Pt ↦ (mfderiv Iₛ Iₛ f x w : Fibre))
+      (congrFun (congrFun hFlow 1) t)
+    exact Eq.trans (α := Fibre) (chordFinalFrameTransport_apply A hω x t w)
+      (hd.trans (chordFinalFrameTransport_apply B hω x t w).symm)
   ext v
   change (chordFinalFrameFamily A hω).tangentEndomorphism (t, x) v =
     (chordFinalFrameFamily B hω).tangentEndomorphism (t, x) v
   rw [chordFinalFrameFamily_apply, chordFinalFrameFamily_apply]
-  change (chordFinalFrameTransport A hω x t).symm
-      (A.complexStructure.tangentEndomorphism (t, chordFlow A 1 t x)
-        (chordFinalFrameTransport A hω x t v)) =
-    (chordFinalFrameTransport B hω x t).symm
-      (B.complexStructure.tangentEndomorphism (t, chordFlow B 1 t x)
-        (chordFinalFrameTransport B hω x t v))
+  change (e A).symm (J A (chordFlow A 1 t x) (e A v)) =
+    (e B).symm (J B (chordFlow B 1 t x) (e B v))
+  change J A (chordFlow B 1 t x) = J B (chordFlow B 1 t x) at hJ
   rw [he, hFlow, hJ]
 
 /-! ## The image ends at the manuscript structures -/
@@ -125,7 +126,9 @@ local notation "IV" => ModelWithCorners.pi (fun _ : V ↦ 𝓘(ℝ, Fin 3 → �
 /-- All end seeds at one height have one chord flow (the height Hamiltonian). -/
 theorem chordFlow_imageSeed (a : D → Vec3) (s : Finset E) :
     chordFlow (P a (imageIndex edge s)) = chordFlow (P a (∅, false)) :=
-  chordFlow_eq_of_hamiltonian rfl
+  chordFlow_eq_of_hamiltonian (by
+    ext z
+    exact Eq.refl (sphereProductHeight a z.2))
 
 /-- The frozen set of the image-end final frames is closed. -/
 theorem isClosed_imageFrozenSet (a : D → Vec3) (U : Set Pt) : IsClosed (imageFrozenSet edge hR a U) := by

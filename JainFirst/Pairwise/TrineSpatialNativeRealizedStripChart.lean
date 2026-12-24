@@ -113,11 +113,8 @@ theorem exists_trineSpatialNative_realizedStripChart_of_centerRegular
     rw [hr'Map]
     exact hPhaseRead b.val (hN'S b.property.1) (hClose b)
   let c' := c.restrict N'
-  have hSmooth : ContDiffOn ℝ ∞ sec N' := by
-    have h := hRealized
-    unfold StripSectionChart.SectionRealized at h
-    obtain ⟨_, _, _, _, _, _, _, hs, _⟩ := h
-    exact hs
+  have hSmooth : ContDiffOn ℝ ∞ sec N' :=
+    (S.spatialSection_smooth background U hU g f hG hF hBackground).mono hN'S
   have hOrbit (x : W) (hx : x ∈ N') (hz : sec x = 0) :
       ∃ o : W, (o.val : Point → Fibre × Fibre × Fibre) =ᵐ[ν]
         stripJet δ (fun z ↦ S.frame x z (mfderiv 𝓘(ℝ, Point) Iₛ (stripMap (S.map x)) z (1, 0))) ∧

@@ -117,7 +117,7 @@ theorem exists_trineSpatialStripTube (δ : ℝ) (hδ : 0 ≤ δ) (ε : ℝ) (hε
       exact trineSpatialCompactTube_boundary u.map T (trineSpatialStripEdges u) side s z hz.1
     have ha : a ∈ Planes side s := hSide b side s
     have hBall : a ∈ ball (0 : Fibre) r := S.value_ball hb ⟨w, hw⟩
-    have hFrame : (S.frame b w : Fibre ≃L[ℝ] Fibre) = (e q a hBall).symm :=
+    have hFrame : @Eq (Fibre ≃L[ℝ] Fibre) (S.frame b w) (e q a hBall).symm :=
       S.frame_eq_tubeFrame hb hw
     have hVal : stripMap (S.map b) w = K (q, a) := S.stripMap_eq_tube hb hw
     have hFibre := trineArcSpatialFiber_tangentAt side (fun z ↦ K (q, z)) (Planes side s) r

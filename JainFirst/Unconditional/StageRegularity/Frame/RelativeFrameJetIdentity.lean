@@ -190,9 +190,12 @@ theorem mixedStageOffCentre_frameChange_geometricJet
         (S₀.tube_frame w (ξ w) (hBall w hw) :
           (Dart E → EuclideanSpace ℝ (Fin 2)) ≃L[ℝ] (Dart E → EuclideanSpace ℝ (Fin 2))
         ).symm.toContinuousLinearMap := by
-    have h := mixedStageCompatibleCoreSpatialFrameChange_eq_frames G φ axes m₀
-      (MixedStageCompatibleCoreMap.ofStrip G u) T₀ C.frame S₀ C.tube hS₀ C.compactTube_eq b 0 hR hR'
-      hMap' hw (hDom' w hw)
+    let F := Dart E → EuclideanSpace ℝ (Fin 2)
+    let compose (L R : F ≃L[ℝ] F) := L.toContinuousLinearMap.comp R.symm.toContinuousLinearMap
+    have h : M w = compose (C.tube.frame 0 w) (S₀.frame b w) :=
+      mixedStageCompatibleCoreSpatialFrameChange_eq_frames G φ axes m₀
+        (MixedStageCompatibleCoreMap.ofStrip G u) T₀ C.frame S₀ C.tube hS₀ C.compactTube_eq b 0 hR hR'
+        hMap' hw (hDom' w hw)
     rw [S₀.frame_eq_tubeFrame_fullBoundedValue hR hw (hBall w hw),
       C.tube.frame_eq_tubeFrame_fullBoundedValue hR' hw (hBall' w hw)] at h
     exact h

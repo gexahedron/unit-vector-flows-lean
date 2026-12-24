@@ -70,7 +70,10 @@ theorem membersOfFamily : MembersOfFamily G φ edge hRef upper hUpper hR := by
       DFunLike.congr_fun (Q.frozen p j (t, x) (Or.inr (hNotFree t ht x))) v
   have hLower (j : Finset E × Bool) : (Q.data p j).complexStructure.freezeSmooth 0 = Jref :=
     (hSlice j 0 (Or.inl rfl)).trans (seed_freeze_zero hRef upper hUpper a j)
-  have hFlow : chordFlow (P a i) = chordFlow (P a (∅, false)) := chordFlow_eq_of_hamiltonian rfl
+  have hFlow : chordFlow (P a i) = chordFlow (P a (∅, false)) :=
+    chordFlow_eq_of_hamiltonian (by
+      ext z
+      exact Eq.refl (sphereProductHeight a z.2))
   refine ⟨Q.sameHamiltonian p i, hLower i,
     (hSlice i 1 (Or.inr rfl)).trans (seed_freeze_one hRef upper hUpper a i), ?_, ?_, ?_, ?_, ?_⟩
   · intro q hq

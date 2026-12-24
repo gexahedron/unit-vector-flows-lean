@@ -232,6 +232,12 @@ theorem endCompactStrip_map (p : HilbertParameters) (s : Finset E) (k : Fin 3)
   rw [stripEndpointTransport_map]
   rfl
 
+-- Evaluate the composite before projecting the strip map or passing to the quotient.
+private theorem applyThree {X₀ X₁ X₂ X₃ : Type} [TopologicalSpace X₀] [TopologicalSpace X₁]
+    [TopologicalSpace X₂] [TopologicalSpace X₃] (e : X₀ ≃ₜ X₁) (f : X₁ ≃ₜ X₂)
+    (g : X₂ ≃ₜ X₃) (x : X₀) :
+    (e.trans (f.trans g)) x = g (f (e x)) := rfl
+
 theorem outgoingFullStripHomeomorph_map_eq_insertMap (p : HilbertParameters) (s : Finset E)
     (b : HilbertParameters) {x y : EndC p s 0} (w : Strip (Q.data p (endIndex edge s 0)) x y) :
     (outgoingFullStripHomeomorph hQ W p s b w).map =
@@ -247,9 +253,13 @@ theorem outgoingFullStripHomeomorph_map_eq_insertMap (p : HilbertParameters) (s 
         (chordFinalFrameChord (Q.data p (endIndex edge s 0)) hωF y)) :=
     stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s 0))
       (endUpperSupport_eq_originalUpper s 0) (chordFinalFrameStripHomeomorph hωF w)
-  have h1 : (outgoingFullStripHomeomorph hQ W p s b w).map =
-      (outgoingFinalStripHomeomorph hQ W p s b w₁).map := rfl
-  refine h1.trans ((outgoingFinalStripHomeomorph_map hQ W p s b w₁).trans ?_)
+  have hfull : outgoingFullStripHomeomorph hQ W p s b w = outgoingFinalStripHomeomorph hQ W p s b w₁ :=
+    applyThree (chordFinalFrameStripHomeomorph hωF)
+      (stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s 0))
+        (endUpperSupport_eq_originalUpper s 0))
+      (outgoingFinalStripHomeomorph hQ W p s b) w
+  refine (congrArg Strip.map hfull).trans
+    ((outgoingFinalStripHomeomorph_map hQ W p s b w₁).trans ?_)
   ext q : 1
   change NativeCylindricalDiagonal.Fibre.compactInsertion _ (coordinates edge (w₁.map q)) =
     NativeCylindricalDiagonal.Fibre.compactInsertion _ ((endCompactStrip hQ p s 0 w).map q)
@@ -277,9 +287,13 @@ theorem incomingFullStripHomeomorph_map_eq_insertMap (p : HilbertParameters) (s 
         (chordFinalFrameChord (Q.data p (endIndex edge s i.succ)) hωF y)) :=
     stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s i.succ))
       (endUpperSupport_eq_originalUpper s i.succ) (chordFinalFrameStripHomeomorph hωF w)
-  have h1 : (incomingFullStripHomeomorph hQ W p s he b i w).map =
-      (incomingFinalStripHomeomorph hQ W p s he b i w₁).map := rfl
-  refine h1.trans ((incomingFinalStripHomeomorph_map hQ W p s he b i w₁).trans ?_)
+  have hfull : incomingFullStripHomeomorph hQ W p s he b i w = incomingFinalStripHomeomorph hQ W p s he b i w₁ :=
+    applyThree (chordFinalFrameStripHomeomorph hωF)
+      (stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s i.succ))
+        (endUpperSupport_eq_originalUpper s i.succ))
+      (incomingFinalStripHomeomorph hQ W p s he b i) w
+  refine (congrArg Strip.map hfull).trans
+    ((incomingFinalStripHomeomorph_map hQ W p s he b i w₁).trans ?_)
   ext q : 1
   change NativeCylindricalDiagonal.Fibre.compactInsertion _ (coordinates edge (w₁.map q)) =
     NativeCylindricalDiagonal.Fibre.compactInsertion _ ((endCompactStrip hQ p s i.succ w).map q)
@@ -696,16 +710,25 @@ theorem outgoingFullModuliHomeomorph_stripPoint (p : HilbertParameters) (s : Fin
       (moduliTransport_mk rfl (member_chordFinalLower_eq hQ p (endIndex edge s 0))
         (endUpperSupport_eq_originalUpper s 0) (chordFinalFrameStrip hωF w)
         ((chordFinalFrameStrip_nonstationary_iff hωF w).mpr hw))
+  have hfull : outgoingFullStripHomeomorph hQ W p s b w = outgoingFinalStripHomeomorph hQ W p s b w₁.val :=
+    applyThree (chordFinalFrameStripHomeomorph hωF)
+      (stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s 0))
+        (endUpperSupport_eq_originalUpper s 0))
+      (outgoingFinalStripHomeomorph hQ W p s b) w
+  have hns := (outgoingFullStripHomeomorph_nonstationary_iff hQ W p s b w).mpr hw
+  rw [hfull] at hns
   have hstep2 :
       outgoingFinalModuliHomeomorph hQ W p s b (Quotient.mk (stripTranslation _ _) w₁) =
         Quotient.mk (stripTranslation _ _)
           ⟨outgoingFinalStripHomeomorph hQ W p s b w₁.val,
-            (outgoingFullStripHomeomorph_nonstationary_iff hQ W p s b w).mpr hw⟩ := by
+            hns⟩ := by
     dsimp only [outgoingFinalModuliHomeomorph, Homeomorph.trans_apply]
     rw [moduliEndpointTransport_mk, NativeCylindricalGraph.moduliHomeomorph_symm_mk,
       moduliTransport_mk]
     exact rfl
-  exact (congrArg (outgoingFinalModuliHomeomorph hQ W p s b) hstep1).trans hstep2
+  refine ((congrArg (outgoingFinalModuliHomeomorph hQ W p s b) hstep1).trans hstep2).trans ?_
+  apply congrArg (Quotient.mk _)
+  exact Subtype.ext hfull.symm
 
 /-- **Exact outgoing `indexOneQuotient` predicate match (discharges `hP` with zero hypotheses):**
 a moduli class `q` lies in the intrinsic outgoing end index-one quotient iff its image under
@@ -927,16 +950,25 @@ theorem incomingFullModuliHomeomorph_stripPoint (p : HilbertParameters) (s : Fin
       (moduliTransport_mk rfl (member_chordFinalLower_eq hQ p (endIndex edge s i.succ))
         (endUpperSupport_eq_originalUpper s i.succ) (chordFinalFrameStrip hωF w)
         ((chordFinalFrameStrip_nonstationary_iff hωF w).mpr hw))
+  have hfull : incomingFullStripHomeomorph hQ W p s he b i w = incomingFinalStripHomeomorph hQ W p s he b i w₁.val :=
+    applyThree (chordFinalFrameStripHomeomorph hωF)
+      (stripTransport rfl (member_chordFinalLower_eq hQ p (endIndex edge s i.succ))
+        (endUpperSupport_eq_originalUpper s i.succ))
+      (incomingFinalStripHomeomorph hQ W p s he b i) w
+  have hns := (incomingFullStripHomeomorph_nonstationary_iff hQ W p s he b i w).mpr hw
+  rw [hfull] at hns
   have hstep2 :
       incomingFinalModuliHomeomorph hQ W p s he b i (Quotient.mk (stripTranslation _ _) w₁) =
         Quotient.mk (stripTranslation _ _)
           ⟨incomingFinalStripHomeomorph hQ W p s he b i w₁.val,
-            (incomingFullStripHomeomorph_nonstationary_iff hQ W p s he b i w).mpr hw⟩ := by
+            hns⟩ := by
     dsimp only [incomingFinalModuliHomeomorph, Homeomorph.trans_apply]
     rw [moduliEndpointTransport_mk, NativeCylindricalGraph.moduliHomeomorph_symm_mk,
       moduliTransport_mk]
     exact rfl
-  exact (congrArg (incomingFinalModuliHomeomorph hQ W p s he b i) hstep1).trans hstep2
+  refine ((congrArg (incomingFinalModuliHomeomorph hQ W p s he b i) hstep1).trans hstep2).trans ?_
+  apply congrArg (Quotient.mk _)
+  exact Subtype.ext hfull.symm
 
 /-- **Exact incoming `indexOneQuotient` predicate match (discharges `hP` with zero hypotheses):**
 for `i = 0` (torus `(s, false)`) and `i = 1` (antidiagonal `(insert edge s, false)`), `edge ∉ s`. -/

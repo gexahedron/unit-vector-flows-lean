@@ -129,10 +129,13 @@ theorem TrineSpatialOffCenterRegularity.frameChange_geometricJet
   have hFrames (w : Point) (hw : w ∈ closedStrip) :
       F w = (S'.tube_frame w (η w) (hBall' w hw) : Fibre ≃L[ℝ] Fibre).toContinuousLinearMap.comp
         (S₀.tube_frame w (ξ w) (hBall w hw) : Fibre ≃L[ℝ] Fibre).symm.toContinuousLinearMap := by
-    rw [trineSpatialFrameChange_eq_frames r.reference u r.transport T' S₀ S'
-      r.tube_literal hTube' r.coordinate 0 hR hR' hMap hw (hDom' w hw),
-      S₀.frame_eq_tubeFrame_fullBoundedValue hR hw (hBall w hw),
-      S'.frame_eq_tubeFrame_fullBoundedValue hR' hw (hBall' w hw)]
+    let compose (L R : Fibre ≃L[ℝ] Fibre) := L.toContinuousLinearMap.comp R.symm.toContinuousLinearMap
+    have h : F w = compose (S'.frame 0 w) (S₀.frame r.coordinate w) :=
+      trineSpatialFrameChange_eq_frames r.reference u r.transport T' S₀ S'
+        r.tube_literal hTube' r.coordinate 0 hR hR' hMap hw (hDom' w hw)
+    rw [S₀.frame_eq_tubeFrame_fullBoundedValue hR hw (hBall w hw),
+      S'.frame_eq_tubeFrame_fullBoundedValue hR' hw (hBall' w hw)] at h
+    exact h
   have hResidual : stripResidual D (S₀.map r.coordinate) z = 0 := by
     rw [r.actual_map]
     exact u.equation z hz

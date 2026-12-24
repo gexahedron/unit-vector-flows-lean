@@ -891,14 +891,15 @@ theorem eventually_heldComposition_both_original_rails
   have hLimR := tendsto_stripMap_atBot_of_face u₂.map (fun t ↦ (u₂.atOutput t).trans (hg t))
   have hBuf := JainFirst.StripGluing.eventually_commonChart_preglue_mem_target
     ψ.toOpenPartialHomeomorph hψmem hψzero hLimL hLimR
-  have hEndsLow : Track (!forward) chordFinish = Track forward chordStart := by
-    rw [Kminus.lower_positive_collar chordFinish (Or.inl rfl),
-      Kplus.lower_negative_collar chordStart (Or.inl rfl)]
-    cases forward <;> rfl
-  have hMiddleLow : Track (!forward) chordStart = Track forward chordFinish := by
-    rw [Kminus.lower_negative_collar chordStart (Or.inl rfl),
-      Kplus.lower_positive_collar chordFinish (Or.inl rfl)]
-    cases forward <;> rfl
+  have swap {α : Type} (t : Bool) (x y : α) :
+      (if !t then x else y) = (if t then y else x) := by
+    cases t <;> rfl
+  have hEndsLow : Track (!forward) chordFinish = Track forward chordStart :=
+    (Kminus.lower_positive_collar chordFinish (Or.inl rfl)).trans
+      ((swap forward _ _).trans (Kplus.lower_negative_collar chordStart (Or.inl rfl)).symm)
+  have hMiddleLow : Track (!forward) chordStart = Track forward chordFinish :=
+    (Kminus.lower_negative_collar chordStart (Or.inl rfl)).trans
+      ((swap forward _ _).trans (Kplus.lower_positive_collar chordFinish (Or.inl rfl)).symm)
   filter_upwards [hLiteral, hBuf, eventually_ge_atTop (3 : ℝ)] with T hP hb hT
   obtain ⟨hEq, hEnds⟩ := hP
   have hL (z : Point) (hz : z ∈ JainFirst.Floer.closedStrip) (h : z.1 ≤ -1) :
@@ -1395,10 +1396,12 @@ theorem exists_original_literal_pair_whole_jets_and_native_rows
           (stripMap u₁.map) (stripMap u₂.map) T (r,(t : ℝ)) at hfinite
       rw [show chordParameter (t : ℝ) = t from projIcc_val zero_le_one t] at hfinite
       exact hfinite
-  have hMid : Track forward chordFinish = Track (!forward) chordStart := by
-    rw [Kplus.lower_positive_collar chordFinish (Or.inl rfl),
-      Kminus.lower_negative_collar chordStart (Or.inl rfl)]
-    cases forward <;> rfl
+  have swap {α : Type} (t : Bool) (x y : α) :
+      (if !t then x else y) = (if t then y else x) := by
+    cases t <;> rfl
+  have hMid : Track forward chordFinish = Track (!forward) chordStart :=
+    (Kplus.lower_positive_collar chordFinish (Or.inl rfl)).trans
+      ((swap forward _ _).symm.trans (Kminus.lower_negative_collar chordStart (Or.inl rfl)).symm)
   let g' : HamiltonianChord Datum (Track (!forward) chordStart) ((upperBrane edge hR s).support) :=
     ⟨g.val, hMid ▸ g.property.1, g.property.2.1, g.property.2.2.1, g.property.2.2.2⟩
   have hFull₁ := selectedContinuation_fullEndJets_of_retainedRates hQ W s p b

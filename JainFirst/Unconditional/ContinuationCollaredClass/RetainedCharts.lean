@@ -142,6 +142,8 @@ theorem selectedContinuation_endpointCapChartsWithGeometry_of_actualRates {δ : 
   let Lout := lowerBrane G φ edge P₀ hprofOut
   let Lin := lowerBrane G φ edge P₀ hprofIn
   let Lupper := upperBrane edge hR s
+  -- Both profiles have this same model space.
+  let dim := Module.finrank ℝ (ℝ × (V → Fin 3 → ℝ))
   have hdataMinus (c : HilbertParameters) : ∀ᶠ r in atBot,
       (K.family.data c).AgreesOnSlice Datum r := by
     filter_upwards [eventually_le_atBot (0 : ℝ)] with r hr
@@ -172,11 +174,11 @@ theorem selectedContinuation_endpointCapChartsWithGeometry_of_actualRates {δ : 
         output.property.2.2.1, output.property.2.2.2⟩
     obtain ⟨pp, qp, hpp, _, Wp, _⟩ := incoming input' false
     obtain ⟨pn, qn, hpn, _, Wn, _⟩ := outgoing output' true
-    refine ⟨_, Wn.ψ, Wp.ψ,
+    refine ⟨dim, Wn.ψ, Wp.ψ,
       ⟨CenteredBoundaryGeometry.ofRateAt Wn hpn hNegEq.symm rfl⟩,
       ⟨CenteredBoundaryGeometry.ofRateAt Wp hpp hPosEq.symm rfl⟩, ?_⟩
     intro c u
-    apply u.endpointCapsAtCharts_of_witnesses hA.isNondegenerate Wn Wp
+    apply u.endpointCapsAtCharts_of_witnesses (n := dim) hA.isNondegenerate Wn Wp
       (hdataMinus c) (hdataPlus c)
       (fun t ↦ (houtput t).trans hpn.symm)
       (fun t ↦ (hinput t).trans hpp.symm) _ _ hNegEq hPosEq (fun _ ↦ rfl) 0 1
@@ -197,11 +199,11 @@ theorem selectedContinuation_endpointCapChartsWithGeometry_of_actualRates {δ : 
         output.property.2.2.1, output.property.2.2.2⟩
     obtain ⟨pp, qp, hpp, _, Wp, _⟩ := outgoing input' false
     obtain ⟨pn, qn, hpn, _, Wn, _⟩ := incoming output' true
-    refine ⟨_, Wn.ψ, Wp.ψ,
+    refine ⟨dim, Wn.ψ, Wp.ψ,
       ⟨CenteredBoundaryGeometry.ofRateAt Wn hpn hNegEq.symm rfl⟩,
       ⟨CenteredBoundaryGeometry.ofRateAt Wp hpp hPosEq.symm rfl⟩, ?_⟩
     intro c u
-    apply u.endpointCapsAtCharts_of_witnesses hA.isNondegenerate Wn Wp
+    apply u.endpointCapsAtCharts_of_witnesses (n := dim) hA.isNondegenerate Wn Wp
       (hdataMinus c) (hdataPlus c)
       (fun t ↦ (houtput t).trans hpn.symm)
       (fun t ↦ (hinput t).trans hpp.symm) _ _ hNegEq hPosEq (fun _ ↦ rfl) 0 1

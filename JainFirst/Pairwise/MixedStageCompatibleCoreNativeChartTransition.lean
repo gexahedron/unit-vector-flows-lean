@@ -92,7 +92,8 @@ theorem mixedStageCompatibleCore_undoHamiltonian_centre_frame
     let q : Square := (stripParameter z.1, chordParameter z.2)
     let U := S.undoHamiltonian A hω
     U.tube (z, 0) = Straight q ∧
-      ∀ a : Fibre, (U.tube_frame z 0 (mem_ball_self U.radius_pos)).symm a = T.tangentFromModel q a := by
+      ∀ a : Fibre, @Eq Fibre ((U.tube_frame z 0 (mem_ball_self U.radius_pos)).symm a)
+        (T.tangentFromModel q a) := by
   let q : Square := (stripParameter z.1, chordParameter z.2)
   let U := S.undoHamiltonian A hω
   have ht : (q.2 : ℝ) = z.2 := congrArg Subtype.val (projIcc_of_mem zero_le_one hz)
@@ -109,8 +110,8 @@ theorem mixedStageCompatibleCore_undoHamiltonian_centre_frame
   refine ⟨hU, fun a ↦ ?_⟩
   let e : Fibre ≃L[ℝ] Fibre := chordFlowTangentTransport A hω
     (U.tube (z, 0)) (q.2 : ℝ)
-  have hF : (S.tube_frame z 0 (mem_ball_self S.radius_pos)).symm a =
-      mixedStageCompatibleCoreSpatialCentreFrame G axes u T q a := by
+  have hF : @Eq Fibre ((S.tube_frame z 0 (mem_ball_self S.radius_pos)).symm a)
+      (mixedStageCompatibleCoreSpatialCentreFrame G axes u T q a) := by
     have h := DFunLike.congr_fun (mixedStageCompatibleCoreSpatialTube_frame_symm_zero G φ axes u T S hK z) a
     rw [ContinuousLinearEquiv.trans_apply] at h
     exact h.trans (eq_of_heq (heq_tangentSpaceCast hP.symm (mixedStageCompatibleCoreSpatialCentreFrame G axes u T q a)))
@@ -124,9 +125,9 @@ theorem mixedStageCompatibleCore_undoHamiltonian_centre_frame
       (mixedStageCompatibleCore_chordVectorField axes hH), sub_zero]
   have hF' : e (T.tangentFromModel q a) = mixedStageCompatibleCoreSpatialCentreFrame G axes u T q a := by
     have h := chordFlowTangentTransport_apply A hω (U.tube (z, 0)) (q.2 : ℝ)
-      (T.tangentFromModel q a)
+      (@id Fibre (T.tangentFromModel q a))
     change e (T.tangentFromModel q a) =
-      (mfderiv Iₛ Iₛ (chordFlow A 0 (q.2 : ℝ)) (U.tube (z, 0)) (T.tangentFromModel q a) : Fibre) at h
+      (mfderiv Iₛ Iₛ (chordFlow A 0 (q.2 : ℝ)) (U.tube (z, 0)) (@id Fibre (T.tangentFromModel q a)) : Fibre) at h
     erw [hU, hFlow'] at h
     exact h.trans (mixedStageCompatibleCoreSpatialCentreFrame_apply G axes u T q a).symm
   exact e.injective (hFe.trans hF'.symm)
@@ -150,9 +151,13 @@ theorem mixedStageCompatibleCore_chartFibreFDeriv_undoHamiltonian_eq
   apply ContinuousLinearMap.ext
   intro a
   have h := DFunLike.congr_fun hD a
+  -- Compare both frames on the common model fibre, then evaluate at the same vector.
+  let L : Fibre ≃L[ℝ] Fibre := partialChartFrame ψ (U.tube (z, 0)) hψ₀
+  let R : Fibre ≃L[ℝ] Fibre := partialChartFrame ψ (Straight q) hψ
+  have hLR : L = R := partialChartFrame_eq_of_eq ψ hψ₀ hψ hU
   change chartFibreFDeriv (U.coordinateTube ψ) z 0 a =
-    partialChartFrame ψ (U.tube (z, 0)) hψ₀ ((U.tube_frame z 0 (mem_ball_self U.radius_pos)).symm a) at h
-  erw [hF a, partialChartFrame_eq_of_eq ψ hψ₀ hψ hU] at h
+    L ((U.tube_frame z 0 (mem_ball_self U.radius_pos)).symm a) at h
+  rw [hF a, hLR] at h
   exact h.trans (mixedStageCompatibleCoreRotationChartTransition_eq G axes u T ψ q hψ a).symm
 
 end JainFirst.Pairwise

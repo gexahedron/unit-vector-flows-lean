@@ -198,6 +198,10 @@ def movingCollarCoordinates
   Classical.choice (nonempty_movingCollarCoordinates G φ edge hR hRef upper hUpper W a hEnd A hH s
     he forward c incoming hc x)
 
+private theorem bool_cases_swap {α : Sort*} (b : Bool) (x y : α) :
+    (if b then x else y) = (if !b then y else x) := by
+  cases b <;> rfl
+
 omit [Fact (R < 1 / 8)] in
 /-- The track value at the negative end is the outgoing curve's brane for `forward = true` and the
 incoming curve's for `forward = false`, given the negative collar clause of the family. -/
@@ -215,8 +219,7 @@ theorem track_start_eq (forward : Bool)
       else
         (lowerBrane G φ edge (originalHeightData hRef upper hUpper a (∅, false))
           (contDiff_cylindricalTestProfile W.H (W.C + 1))).support := by
-  rw [hneg chordStart (Or.inl rfl)]
-  cases forward <;> rfl
+  exact (hneg chordStart (Or.inl rfl)).trans (bool_cases_swap forward _ _)
 
 omit [Fact (R < 1 / 8)] in
 /-- The track value at the positive end is the incoming curve's brane for `forward = true` and the
